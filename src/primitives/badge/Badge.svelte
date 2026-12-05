@@ -5,7 +5,20 @@
 	/** Visual style of a badge. */
 	export type BadgeVariant = 'primary' | 'secondary' | 'outline' | 'destructive';
 
-	/** Props of `Badge`, a small inline label. Also accepts any `<span>` attribute. */
+	/**
+	 * Props of `Badge`, a small inline label. Also accepts any `<span>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Badge } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Badge>New</Badge>
+	 * <Badge variant="destructive">Failed</Badge>
+	 * <Badge fill="#22c55e">Online</Badge>
+	 * ```
+	 */
 	export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 		/** Visual style. Defaults to `'primary'`. */
 		variant?: BadgeVariant;

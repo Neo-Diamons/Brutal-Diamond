@@ -1,7 +1,20 @@
 <script lang="ts" module>
 	import type { HTMLTextareaAttributes } from 'svelte/elements';
 
-	/** Props of `Textarea`, a labelled multi-line field. Also accepts any `<textarea>` attribute. */
+	/**
+	 * Props of `Textarea`, a labelled multi-line field. Also accepts any `<textarea>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Textarea } from 'brutal-diamond';
+	 *
+	 * 	let message = $state('');
+	 * <\/script>
+	 *
+	 * <Textarea label="Message" rows={6} bind:value={message} />
+	 * ```
+	 */
 	export type TextareaProps = HTMLTextareaAttributes & {
 		/** Text of the label shown above the textarea. */
 		label?: string;

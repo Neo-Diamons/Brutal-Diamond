@@ -2,7 +2,22 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `Accordion`, a stack of collapsible items. Also accepts any `<div>` attribute. */
+	/**
+	 * Props of `Accordion`, a stack of collapsible items. Also accepts any `<div>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Accordion, AccordionItem } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Accordion multiple>
+	 * 	<AccordionItem title="Shipping" open>Ships within 2 days.</AccordionItem>
+	 * 	<AccordionItem title="Returns" level={3}>Free within 30 days.</AccordionItem>
+	 * 	<AccordionItem title="Warranty" disabled>Not available.</AccordionItem>
+	 * </Accordion>
+	 * ```
+	 */
 	export type AccordionProps = HTMLAttributes<HTMLDivElement> & {
 		/** Lets several items stay open at once. Defaults to `false`: opening one closes the others. */
 		multiple?: boolean;
@@ -77,12 +92,12 @@
 	}
 
 	/** Opens every enabled item. Does nothing unless `multiple` is set. */
-	export function expandAll() {
+	export function expandAll(): void {
 		setAll(true);
 	}
 
 	/** Closes every enabled item. Does nothing unless `multiple` is set. */
-	export function collapseAll() {
+	export function collapseAll(): void {
 		setAll(false);
 	}
 </script>

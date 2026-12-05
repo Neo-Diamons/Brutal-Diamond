@@ -2,7 +2,25 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
-	/** Button that selects the `TabPanel` sharing its `value`. */
+	/**
+	 * Button that selects the `TabPanel` sharing its `value`.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Tabs value="account">
+	 * 	<TabList aria-label="Settings">
+	 * 		<Tab value="account">Account</Tab>
+	 * 		<Tab value="billing" disabled>Billing</Tab>
+	 * 	</TabList>
+	 * 	<TabPanel value="account">Account settings.</TabPanel>
+	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
+	 * </Tabs>
+	 * ```
+	 */
 	export type TabProps = Omit<
 		HTMLButtonAttributes,
 		'value' | 'role' | 'id' | 'tabindex' | 'aria-selected' | 'aria-controls'

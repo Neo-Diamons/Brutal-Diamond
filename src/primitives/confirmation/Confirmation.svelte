@@ -1,5 +1,20 @@
 <script lang="ts" module>
-	/** Props of `Confirmation`, a delete button that asks for confirmation in a dialog. */
+	/**
+	 * Props of `Confirmation`, a delete button that asks for confirmation in a dialog.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Confirmation } from 'brutal-diamond';
+	 *
+	 * 	function remove(id: number) {
+	 * 		console.log('removed', id);
+	 * 	}
+	 * <\/script>
+	 *
+	 * <Confirmation itemName="invoice #42" onconfirm={() => remove(42)} />
+	 * ```
+	 */
 	export type ConfirmationProps = {
 		/** Name of the item to delete, used in the default dialog title. */
 		itemName: string;

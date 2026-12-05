@@ -32,7 +32,26 @@
 			disabled?: boolean;
 		};
 
-	/** Props of `Button`: a `<button>`, or a link when `href` is set. */
+	/**
+	 * Props of `Button`: a `<button>`, or a link when `href` is set.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Button } from 'brutal-diamond';
+	 *
+	 * 	let on = $state(false);
+	 * <\/script>
+	 *
+	 * <Button onclick={() => console.log('saved')}>Save</Button>
+	 * <Button variant="destructive" disabled>Delete</Button>
+	 * <Button variant="outline" href="/docs">Read the docs</Button>
+	 * <Button icon aria-label="Menu">
+	 * 	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" /></svg>
+	 * </Button>
+	 * <Button aria-pressed={on} onclick={() => (on = !on)}>Toggle</Button>
+	 * ```
+	 */
 	export type ButtonProps = ButtonElementProps | ButtonLinkProps;
 </script>
 

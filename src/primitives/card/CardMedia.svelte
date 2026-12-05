@@ -4,6 +4,17 @@
 	/**
 	 * Props of `CardMedia`, the image of a card. Also accepts any `<img>` attribute. A placeholder
 	 * showing `alt` replaces the image when `src` is missing or fails to load.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Card, CardMedia } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Card>
+	 * 	<CardMedia src="/cover.jpg" alt="Cover" />
+	 * </Card>
+	 * ```
 	 */
 	export type CardMediaProps = HTMLImgAttributes;
 </script>

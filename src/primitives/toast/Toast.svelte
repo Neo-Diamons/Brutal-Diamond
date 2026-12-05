@@ -5,7 +5,23 @@
 	/** Visual and semantic flavour of a toast. */
 	export type ToastVariant = 'info' | 'error';
 
-	/** Props of `Toast`, a transient message card. Also accepts any `<div>` attribute. */
+	/**
+	 * Props of `Toast`, a transient message card. Also accepts any `<div>` attribute.
+	 * Use it directly for a custom layout; otherwise push messages with the `toaster`.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Toast } from 'brutal-diamond';
+	 *
+	 * 	let failed = $state(true);
+	 * <\/script>
+	 *
+	 * {#if failed}
+	 * 	<Toast variant="error" duration={0} ondismiss={() => (failed = false)}>Sync failed.</Toast>
+	 * {/if}
+	 * ```
+	 */
 	export type ToastProps = HTMLAttributes<HTMLDivElement> & {
 		/** `'error'` is announced as an alert, `'info'` as a status. Defaults to `'info'`. */
 		variant?: ToastVariant;

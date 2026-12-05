@@ -8,6 +8,19 @@
 	/**
 	 * Props of `List`, a vertical list of `ListItem`s, rendered as `<ol>` when `ordered` and `<ul>`
 	 * otherwise. Also accepts any `<ol>` attribute but `reversed` and `type`.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { List, ListItem } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <List ordered>
+	 * 	<ListItem active>Account</ListItem>
+	 * 	<ListItem badge="3" description="Unread messages" href="/inbox">Inbox</ListItem>
+	 * 	<ListItem onclick={() => console.log('signed out')}>Sign out</ListItem>
+	 * </List>
+	 * ```
 	 */
 	export type ListProps = Omit<HTMLOlAttributes, 'reversed' | 'type'> & {
 		/** Colour scheme of the active item. Defaults to `'primary'`. */

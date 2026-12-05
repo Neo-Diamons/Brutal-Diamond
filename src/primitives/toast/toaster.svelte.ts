@@ -54,5 +54,16 @@ class Toaster {
 /**
  * Shared toast queue; render a `Toaster` once to display it.
  * Only push from the browser, since the queue is shared between server requests.
+ *
+ * @example
+ * ```svelte
+ * <script lang="ts">
+ * 	import { Button, Toaster, toaster } from 'brutal-diamond';
+ * <\/script>
+ *
+ * <Toaster />
+ * <Button onclick={() => toaster.push('Saved')}>Save</Button>
+ * <Button onclick={() => toaster.push('Upload failed', { variant: 'error', duration: 0 })}>Fail</Button>
+ * ```
  */
 export const toaster = new Toaster();

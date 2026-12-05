@@ -2,7 +2,18 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `H3`, a sub-section heading. Also accepts any `<h3>` attribute. */
+	/**
+	 * Props of `H3`, a sub-section heading. Also accepts any `<h3>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { H3 } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <H3>Shipping</H3>
+	 * ```
+	 */
 	export type H3Props = HTMLAttributes<HTMLHeadingElement> & {
 		/** Text content. */
 		children?: Snippet;

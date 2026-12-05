@@ -59,12 +59,16 @@ export function isAccepted(file: File, accept: string | null | undefined): boole
 export function mayAcceptType(type: string, accept: string | null | undefined): boolean {
 	const rules = parseAccept(accept);
 	if (rules.length === 0 || type === '') return true;
+
 	const mime = type.toLowerCase();
-	return rules.some(
-		(rule) =>
-			rule.startsWith('.') ||
-			(rule.endsWith('/*') ? mime.startsWith(rule.slice(0, -1)) : mime === rule)
-	);
+
+	function matches(rule: string): boolean {
+		if (rule.startsWith('.')) return true;
+		if (rule.endsWith('/*')) return mime.startsWith(rule.slice(0, -1));
+		return mime === rule;
+	}
+
+	return rules.some(matches);
 }
 
 /**

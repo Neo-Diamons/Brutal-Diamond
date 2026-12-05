@@ -5,6 +5,22 @@
 	/**
 	 * Row of `Tab`s. Arrow keys move the selection (left/right, or up/down when vertical);
 	 * `Home`/`End` jump to the ends.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Tabs value="account">
+	 * 	<TabList aria-label="Settings">
+	 * 		<Tab value="account">Account</Tab>
+	 * 		<Tab value="billing" disabled>Billing</Tab>
+	 * 	</TabList>
+	 * 	<TabPanel value="account">Account settings.</TabPanel>
+	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
+	 * </Tabs>
+	 * ```
 	 */
 	export type TabListProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
 		/** The `Tab`s. */
@@ -36,11 +52,16 @@
 		return { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[key];
 	}
 
-	function targetIndex(key: string, index: number, count: number, vertical: boolean, rtl: boolean) {
+	type TargetOptions = { index: number; count: number; vertical: boolean; rtl: boolean };
+
+	function targetIndex(key: string, { index, count, vertical, rtl }: TargetOptions) {
 		if (key === 'Home') return 0;
 		if (key === 'End') return count - 1;
+
 		const delta = step(key, vertical, rtl);
-		return delta === undefined ? undefined : (index + delta + count) % count;
+		if (delta === undefined) return undefined;
+
+		return (index + delta + count) % count;
 	}
 
 	function handleKeydown(event: Parameters<NonNullable<TabListProps['onkeydown']>>[0]) {
@@ -54,7 +75,7 @@
 
 		const vertical = tabs.orientation === 'vertical';
 		const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
-		const nextIndex = targetIndex(event.key, index, enabled.length, vertical, rtl);
+		const nextIndex = targetIndex(event.key, { index, count: enabled.length, vertical, rtl });
 		if (nextIndex === undefined) return;
 
 		event.preventDefault();

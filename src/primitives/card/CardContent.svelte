@@ -2,7 +2,20 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `CardContent`, the body of a card. Also accepts any `<div>` attribute. */
+	/**
+	 * Props of `CardContent`, the body of a card. Also accepts any `<div>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Card, CardContent, P } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Card>
+	 * 	<CardContent><P>Body text.</P></CardContent>
+	 * </Card>
+	 * ```
+	 */
 	export type CardContentProps = HTMLAttributes<HTMLDivElement> & {
 		/** Content of the card body. */
 		children?: Snippet;

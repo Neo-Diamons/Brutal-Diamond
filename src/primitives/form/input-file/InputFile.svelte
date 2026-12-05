@@ -60,6 +60,27 @@
 	/**
 	 * Props of `InputFile`, a labelled drop zone with a previewed list of the chosen files. Also
 	 * accepts any `<input>` attribute except `type`, `value` and `files`.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { InputFile, type InputFileStatus } from 'brutal-diamond';
+	 *
+	 * 	let files = $state<File[]>([]);
+	 * 	const uploads = new Map<File, InputFileStatus>();
+	 * <\/script>
+	 *
+	 * <InputFile
+	 * 	label="Attachments"
+	 * 	multiple
+	 * 	accept="image/*,.pdf"
+	 * 	maxSize={5 * 1024 * 1024}
+	 * 	maxFiles={3}
+	 * 	bind:files
+	 * 	onreject={(rejections) => console.warn(rejections)}
+	 * 	status={(file) => uploads.get(file)}
+	 * />
+	 * ```
 	 */
 	export type InputFileProps = Omit<HTMLInputAttributes, 'type' | 'value' | 'files'> & {
 		/** Text of the label shown above the drop zone. */

@@ -8,7 +8,27 @@
 	/** Colour scheme of the selected tab. */
 	export type TabsVariant = 'primary' | 'secondary';
 
-	/** Root of a set of tabs; owns the selected value. */
+	/**
+	 * Root of a set of tabs; owns the selected value.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 *
+	 * 	let value = $state('account');
+	 * <\/script>
+	 *
+	 * <Tabs bind:value orientation="horizontal" variant="secondary">
+	 * 	<TabList aria-label="Settings">
+	 * 		<Tab value="account">Account</Tab>
+	 * 		<Tab value="billing">Billing</Tab>
+	 * 	</TabList>
+	 * 	<TabPanel value="account">Account settings.</TabPanel>
+	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
+	 * </Tabs>
+	 * ```
+	 */
 	export type TabsProps = HTMLAttributes<HTMLDivElement> & {
 		/** Value of the selected tab. Bindable. */
 		value?: string;
@@ -40,11 +60,14 @@
 
 	function register(tab: TabEntry) {
 		untrack(() => {
-			if (tabs.some((other) => other.value === tab.value)) {
+			const isDuplicate = tabs.some((other) => other.value === tab.value);
+			if (isDuplicate) {
 				console.warn(`Tabs: duplicate Tab value "${tab.value}"; ids will collide.`);
 			}
+
 			tabs = [...tabs, tab];
 		});
+
 		return function unregister() {
 			tabs = tabs.filter((other) => other !== tab);
 		};

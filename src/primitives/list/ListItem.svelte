@@ -2,7 +2,20 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
-	/** Props of `ListItem`, rendered as a link when `href` is set and as a button otherwise. */
+	/**
+	 * Props of `ListItem`, rendered as a link when `href` is set and as a button otherwise.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { List, ListItem } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <List>
+	 * 	<ListItem badge="3" description="Unread messages" href="/inbox">Inbox</ListItem>
+	 * </List>
+	 * ```
+	 */
 	export type ListItemProps = {
 		/** Short text shown in a badge; replaces the number of an ordered list. */
 		badge?: string;

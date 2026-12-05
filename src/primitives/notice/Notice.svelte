@@ -5,7 +5,19 @@
 	/** Visual and semantic flavour of a notice. */
 	export type NoticeVariant = 'info' | 'error';
 
-	/** Props of `Notice`, an inline message block. Also accepts any `<div>` attribute. */
+	/**
+	 * Props of `Notice`, an inline message block. Also accepts any `<div>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Notice } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Notice>Your changes are saved.</Notice>
+	 * <Notice variant="error">The upload failed.</Notice>
+	 * ```
+	 */
 	export type NoticeProps = HTMLAttributes<HTMLDivElement> & {
 		/** `'error'` is announced as an alert, `'info'` as a status. Defaults to `'info'`. */
 		variant?: NoticeVariant;

@@ -5,7 +5,18 @@
 	/** Colour of a link. */
 	export type LinkVariant = 'primary' | 'secondary';
 
-	/** Props of `Link`, an inline link. Also accepts any `<a>` attribute. */
+	/**
+	 * Props of `Link`, an inline link. Also accepts any `<a>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Link, P } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <P>Read the <Link href="/docs">documentation</Link>.</P>
+	 * ```
+	 */
 	export type LinkProps = HTMLAnchorAttributes & {
 		/** Colour of the link. Defaults to `'primary'`. */
 		variant?: LinkVariant;

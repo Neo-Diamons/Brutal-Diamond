@@ -2,7 +2,20 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `CardHeader`, the title area of a card. Also accepts any `<div>` attribute. */
+	/**
+	 * Props of `CardHeader`, the title area of a card. Also accepts any `<div>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Card, CardHeader, H3 } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Card>
+	 * 	<CardHeader><H3>Title</H3></CardHeader>
+	 * </Card>
+	 * ```
+	 */
 	export type CardHeaderProps = HTMLAttributes<HTMLDivElement> & {
 		/** Content of the header, typically a heading. */
 		children?: Snippet;

@@ -2,7 +2,18 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLLabelAttributes } from 'svelte/elements';
 
-	/** Props of `Label`, the caption of a form field. Also accepts any `<label>` attribute. */
+	/**
+	 * Props of `Label`, the caption of a form field. Also accepts any `<label>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Label } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Label for="name" required>Name</Label>
+	 * ```
+	 */
 	export type LabelProps = HTMLLabelAttributes & {
 		/** Prefixes the text with a required marker. Defaults to `false`. */
 		required?: boolean;

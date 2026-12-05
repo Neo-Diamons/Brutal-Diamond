@@ -11,7 +11,27 @@
 		disabled?: boolean;
 	};
 
-	/** Props of `Select`, a labelled dropdown. Also accepts any `<select>` attribute but `children`. */
+	/**
+	 * Props of `Select`, a labelled dropdown. Also accepts any `<select>` attribute but `children`.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Select } from 'brutal-diamond';
+	 *
+	 * 	let country = $state('fr');
+	 * <\/script>
+	 *
+	 * <Select
+	 * 	label="Country"
+	 * 	bind:value={country}
+	 * 	options={[
+	 * 		{ value: 'fr', label: 'France' },
+	 * 		{ value: 'be', label: 'Belgium', disabled: true }
+	 * 	]}
+	 * />
+	 * ```
+	 */
 	export type SelectProps = Omit<HTMLSelectAttributes, 'children'> & {
 		/** Text of the label shown above the select. */
 		label?: string;

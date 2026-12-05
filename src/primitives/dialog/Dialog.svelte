@@ -1,7 +1,35 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 
-	/** Props of `Dialog`, a modal closed by Escape or a click on its backdrop. */
+	/**
+	 * Props of `Dialog`, a modal closed by Escape or a click on its backdrop.
+	 *
+	 * The dialog itself is transparent and draws no background or border, so its content decides
+	 * how it looks: an image preview can sit directly in it, or `Card` can provide a ready-made
+	 * surface.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Button, Card, CardContent, CardFooter, CardHeader, Dialog, H2, Input } from 'brutal-diamond';
+	 *
+	 * 	let open = $state(false);
+	 * <\/script>
+	 *
+	 * <Dialog labelledby="profile-title" bind:open>
+	 * 	{#snippet trigger({ open: show })}
+	 * 		<Button onclick={show}>Edit profile</Button>
+	 * 	{/snippet}
+	 * 	<Card>
+	 * 		<CardHeader><H2 id="profile-title">Edit profile</H2></CardHeader>
+	 * 		<CardContent><Input label="Name" /></CardContent>
+	 * 		<CardFooter>
+	 * 			<Button onclick={() => (open = false)}>Done</Button>
+	 * 		</CardFooter>
+	 * 	</Card>
+	 * </Dialog>
+	 * ```
+	 */
 	export type DialogProps = {
 		/** Whether the dialog is shown. Bindable. Defaults to `false`. */
 		open?: boolean;

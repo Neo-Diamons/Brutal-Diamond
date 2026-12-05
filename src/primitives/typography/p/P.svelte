@@ -2,7 +2,18 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `P`, a paragraph. Also accepts any `<p>` attribute. */
+	/**
+	 * Props of `P`, a paragraph. Also accepts any `<p>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { P } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <P>Your order ships within two days.</P>
+	 * ```
+	 */
 	export type PProps = HTMLAttributes<HTMLParagraphElement> & {
 		/** Text content. */
 		children?: Snippet;

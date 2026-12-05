@@ -1,5 +1,19 @@
 <script lang="ts" module>
-	/** Props of `Toaster`, the stack that displays every toast pushed to the `toaster`. */
+	/**
+	 * Props of `Toaster`, the stack that displays every toast pushed to the `toaster`.
+	 * Render it once, near the root of the app, then call `toaster.push` from anywhere in the browser.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Button, Toaster, toaster } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Toaster />
+	 * <Button onclick={() => toaster.push('Saved')}>Save</Button>
+	 * <Button onclick={() => toaster.push('Upload failed', { variant: 'error', duration: 0 })}>Fail</Button>
+	 * ```
+	 */
 	export type ToasterProps = {
 		/** Accessible name of the notification region. Defaults to `'Notifications'`. */
 		label?: string;

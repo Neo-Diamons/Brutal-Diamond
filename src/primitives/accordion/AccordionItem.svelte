@@ -5,7 +5,25 @@
 	/** Heading level of an item title. */
 	export type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
-	/** Props of `AccordionItem`, one collapsible section. Also accepts any `<details>` attribute. */
+	/**
+	 * Props of `AccordionItem`, one collapsible section. Also accepts any `<details>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Accordion, AccordionItem, Badge } from 'brutal-diamond';
+	 *
+	 * 	let open = $state(false);
+	 * <\/script>
+	 *
+	 * <Accordion>
+	 * 	<AccordionItem title="Payment" bind:open>
+	 * 		{#snippet aside()}<Badge variant="destructive">FAILED</Badge>{/snippet}
+	 * 		Card declined.
+	 * 	</AccordionItem>
+	 * </Accordion>
+	 * ```
+	 */
 	export type AccordionItemProps = Omit<HTMLDetailsAttributes, 'open' | 'title'> & {
 		/** Header, always visible. A string, or a snippet for rich content such as an icon. */
 		title: string | Snippet;

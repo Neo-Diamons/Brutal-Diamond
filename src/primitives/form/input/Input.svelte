@@ -1,7 +1,20 @@
 <script lang="ts" module>
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
-	/** Props of `Input`, a labelled text field. Also accepts any `<input>` attribute. */
+	/**
+	 * Props of `Input`, a labelled text field. Also accepts any `<input>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Input } from 'brutal-diamond';
+	 *
+	 * 	let email = $state('');
+	 * <\/script>
+	 *
+	 * <Input label="Email" type="email" placeholder="you@example.com" required bind:value={email} />
+	 * ```
+	 */
 	export type InputProps = HTMLInputAttributes & {
 		/** Text of the label shown above the input. */
 		label?: string;

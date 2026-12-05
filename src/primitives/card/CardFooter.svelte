@@ -2,7 +2,23 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `CardFooter`, the action row of a card. Also accepts any `<div>` attribute. */
+	/**
+	 * Props of `CardFooter`, the action row of a card. Also accepts any `<div>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Button, Card, CardFooter } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Card>
+	 * 	<CardFooter split>
+	 * 		<Button variant="outline">Cancel</Button>
+	 * 		<Button>Save</Button>
+	 * 	</CardFooter>
+	 * </Card>
+	 * ```
+	 */
 	export type CardFooterProps = HTMLAttributes<HTMLDivElement> & {
 		/** Gives every button an equal share of the row. Defaults to `false`. */
 		split?: boolean;

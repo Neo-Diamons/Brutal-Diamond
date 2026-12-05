@@ -2,7 +2,18 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `H2`, a section heading. Also accepts any `<h2>` attribute. */
+	/**
+	 * Props of `H2`, a section heading. Also accepts any `<h2>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { H2 } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <H2>Recent orders</H2>
+	 * ```
+	 */
 	export type H2Props = HTMLAttributes<HTMLHeadingElement> & {
 		/** Text content. */
 		children?: Snippet;

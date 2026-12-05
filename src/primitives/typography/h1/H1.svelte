@@ -2,7 +2,18 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	/** Props of `H1`, a top-level heading. Also accepts any `<h1>` attribute. */
+	/**
+	 * Props of `H1`, a top-level heading. Also accepts any `<h1>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { H1 } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <H1>Dashboard</H1>
+	 * ```
+	 */
 	export type H1Props = HTMLAttributes<HTMLHeadingElement> & {
 		/** Text content. */
 		children?: Snippet;
