@@ -1,0 +1,54 @@
+# AGENTS.md
+
+Brutal Diamond (`brutal-diamond`): a Svelte 5 component library with a neo-brutalist look, themed
+through CSS custom properties. Published from `dist/`, documented in Storybook.
+
+## Read first
+
+- [CONVENTIONS.md](CONVENTIONS.md): structure, component props, styles, accessibility, tests,
+  JSDoc and naming. Follow it for every change.
+- [README.md](README.md): usage and customisation for consumers.
+
+## Commands
+
+Requires Node 24 and npm 11.
+
+```sh
+npm run storybook      # component explorer on http://localhost:6006
+npm test               # vitest, browser tests via Playwright (real Chromium)
+npm run check          # svelte-check + compile every JSDoc @example
+npm run lint           # prettier --check + eslint
+npm run format         # prettier --write
+npm run build          # svelte-package, dist/llms-full.txt, publint
+```
+
+Before finishing a change, run `npm run format`, `npm run lint`, `npm run check` and `npm test`.
+
+## Layout
+
+- `src/primitives/<name>/`: one folder per component with `<Name>.svelte`, `<Name>.stories.svelte`,
+  `<Name>.test.ts` and `index.ts`. Each folder is re-exported from `src/primitives/index.ts`.
+- `src/styles/tokens.css`: layout, derived tokens and default component tokens.
+- `src/styles/theming/themes/` and `src/styles/theming/modes/`: per-theme primitives and per-mode
+  neutrals.
+- `scripts/`: build helpers (`generate-llms.ts`, `check-examples.ts`).
+- `dist/`, `coverage/`, `storybook-static/`: generated, never edit.
+
+## Rules that are easy to miss
+
+- Styles go inside `@layer bd.components` and use tokens only; no literal colour, spacing, border,
+  shadow, font or duration.
+- Components stay theme-agnostic. Theme differences are component tokens overridden per theme.
+- Only JSDoc, lint suppressions and TypeScript directives are allowed as comments. Every exported
+  type and prop gets a one-sentence JSDoc, and each component's main props type has a complete
+  `@example` (write `<\/script>` inside it).
+- Select states on ARIA attributes, and guard interactions against every way an element can be
+  disabled.
+- Keep the Storybook a11y addon clean; fix violations rather than disabling rules.
+- Tests use `page.getByRole`, assert behaviour rather than markup, and run in real Chromium.
+
+## Commits and releases
+
+Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`). Releases are automated by
+release-please; don't edit `CHANGELOG.md`, `.release-please-manifest.json` or the version in
+`package.json` by hand.

@@ -117,6 +117,10 @@ Wrap everything in the component layer, and only use tokens:
   already states them.
 - **Allowed comments:** JSDoc, lint/check suppressions and TypeScript directives only. No inline `//` or `/* */`
   comments in any language.
+- **Examples:** the main props type of each component has an `@example` with a complete, copyable
+  ` ```svelte ` block: the `<script lang="ts">` importing from `'brutal-diamond'`, then the markup.
+  Write the closing tag as `<\/script>`, or the Svelte parser ends the module script there.
+  `npm run check` compiles every example, and `npm run build` publishes them in `dist/llms-full.txt`.
 - **Lint suppressions** stay narrow and close right after the line they cover.
 
 ```ts
@@ -124,6 +128,42 @@ Wrap everything in the component layer, and only use tokens:
 href?: string;
 /** Browsing context of the link. Only used with `href`. */
 target?: HTMLAnchorAttributes['target'];
+```
+
+## Functions
+
+Write functions to be read top to bottom, not decoded.
+
+- **One job:** a function does one thing; split it when its name needs "and" or it passes about 25
+  lines.
+- **Phases:** separate guards, computation and side effects with a blank line.
+- **Guards first:** return early on invalid or trivial input instead of nesting the main path.
+- **Named steps:** give each intermediate result a `const` that says what it is, rather than chaining
+  or nesting expressions into one statement.
+- **Conditions:** name a compound condition (`const isOutside = ...`); no nested ternaries, use
+  `if` or a lookup object.
+- **One statement per line:** no comma tricks or long `&&` / `?.` chains doing work for effect.
+- **Signatures:** annotate the return type of exported functions; keep parameters to three or fewer,
+  past that take an options object.
+- **Pure first:** extract logic that needs no DOM or state into a plain function in a `.ts` file so
+  it can be tested alone.
+
+```ts
+/**
+ * Tells whether a click landed on the backdrop, outside the dialog box.
+ *
+ * @param event - Click event received by the `<dialog>` element.
+ */
+function isBackdropClick(event: MouseEvent): boolean {
+	const dialog = event.currentTarget as HTMLDialogElement;
+	if (event.target !== dialog) return false;
+
+	const rect = dialog.getBoundingClientRect();
+	const isInsideHorizontally = event.clientX >= rect.left && event.clientX <= rect.right;
+	const isInsideVertically = event.clientY >= rect.top && event.clientY <= rect.bottom;
+
+	return !(isInsideHorizontally && isInsideVertically);
+}
 ```
 
 ## Naming

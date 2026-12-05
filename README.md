@@ -91,6 +91,35 @@ await setMode(null); // back to the theme's own mode
 `THEMES`, `MODES`, `isTheme` and `isMode` are also exported, and `themeOptions` / `modeOptions`
 are ready to feed a picker.
 
+## Customising
+
+Components read design tokens (CSS custom properties) and every rule lives in the `bd.components`
+cascade layer, so plain CSS overrides them without `!important`.
+
+Change a token to restyle every component, or scope it to a subtree:
+
+```css
+:root {
+	--bg-primary: #2563eb;
+	--shadow-offset: 6px;
+}
+
+.compact {
+	--space-unit: 1px;
+}
+```
+
+| Family                          | Examples                                       |
+| ------------------------------- | ---------------------------------------------- |
+| `--bg-*`, `--color-*`           | `--bg-primary`, `--bg-main`, `--color-ink`     |
+| `--border-*`, `--radius-*`      | `--border-thin`, `--radius-sharp`              |
+| `--shadow-*`                    | `--shadow-offset`, `--shadow-flat`             |
+| `--space-*`, `--font-*`         | `--space-4`, `--font-size-md`, `--font-family` |
+| Component tokens (`--<name>-*`) | `--button-primary-bg`, `--textarea-max-height` |
+
+Components also accept `class` and any native attribute of their element, so `<Button class="wide" />`
+works with your own CSS.
+
 ## Development
 
 Requires Node 24 and npm 11.
