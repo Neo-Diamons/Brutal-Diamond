@@ -22,6 +22,7 @@
 		P,
 		Radio,
 		Select,
+		Switch,
 		Tabs,
 		Textarea,
 		Toaster,
@@ -63,6 +64,7 @@
 	let column = $state('todo');
 	let notes = $state('');
 	let plan = $state('free');
+	let notifications = $state(true);
 	let channels = $state({ email: true, sms: false, push: false });
 
 	const channelCount = $derived(Object.values(channels).filter(Boolean).length);
@@ -127,7 +129,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(18);
+		await expect(links).toHaveLength(19);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -279,6 +281,13 @@
 			</Radio.Root>
 		{/snippet}
 
+		{#snippet switches()}
+			<div class="col">
+				<Switch label="Notifications" bind:checked={notifications} />
+				<Switch label="Dark mode" />
+			</div>
+		{/snippet}
+
 		{#snippet textareas()}
 			<Textarea
 				id="gallery-notes"
@@ -386,6 +395,7 @@
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
 			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}
 			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}
+			{@render showcase('Form/Switch', 'Primitives/Form/Switch', switches)}
 			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
 			{@render showcase('Typography/Link', 'Primitives/Typography/Link', links)}
 			{@render showcase('Typography/Text', 'Primitives/Typography/Text', typography)}

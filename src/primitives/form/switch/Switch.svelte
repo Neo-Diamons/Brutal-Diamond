@@ -1,0 +1,127 @@
+<script lang="ts" module>
+	import type { HTMLInputAttributes } from 'svelte/elements';
+
+	/**
+	 * Props of `Switch`, a labelled on/off toggle whose change applies right away. Also accepts any
+	 * `<input>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Switch } from 'brutal-diamond';
+	 *
+	 * 	let notifications = $state(true);
+	 * <\/script>
+	 *
+	 * <Switch label="Notifications" bind:checked={notifications} />
+	 * ```
+	 */
+	export type SwitchProps = Omit<HTMLInputAttributes, 'type' | 'role'> & {
+		/** Text shown next to the switch. */
+		label?: string;
+	};
+</script>
+
+<script lang="ts">
+	import { Label } from '../../typography';
+
+	let {
+		label,
+		id,
+		required,
+		checked = $bindable(false),
+		class: className,
+		...rest
+	}: SwitchProps = $props();
+
+	const generatedId = $props.id();
+	const inputId = $derived(id?.trim() || generatedId);
+</script>
+
+<div class="field">
+	<input
+		id={inputId}
+		type="checkbox"
+		role="switch"
+		class={['track', className]}
+		bind:checked
+		aria-checked={checked}
+		{required}
+		{...rest}
+	/>
+	{#if label}
+		<Label for={inputId} required={!!required}>{label}</Label>
+	{/if}
+</div>
+
+<style>
+	@layer bd.components {
+		.field {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--gap-sm);
+			margin-bottom: var(--margin-field);
+		}
+
+		.field :global(label) {
+			text-box: trim-both cap alphabetic;
+			cursor: pointer;
+		}
+
+		.track {
+			--thumb-size: calc(var(--checkbox-size) - 2 * var(--border-width-md) - 2 * var(--space-1));
+
+			appearance: none;
+			position: relative;
+			flex: none;
+			width: var(--switch-width);
+			height: var(--checkbox-size);
+			margin: 0;
+
+			color: var(--color-on-surface);
+			background-color: var(--bg-main);
+
+			border: var(--border-md);
+			border-radius: var(--radius-sharp);
+			box-shadow: var(--shadow-sm);
+
+			cursor: pointer;
+			transition:
+				transform var(--duration-press) ease,
+				box-shadow var(--duration-press) ease;
+		}
+
+		.track::after {
+			content: '';
+			position: absolute;
+			top: var(--space-1);
+			left: var(--space-1);
+			width: var(--thumb-size);
+			height: var(--thumb-size);
+			background-color: currentColor;
+			transition: left var(--duration-press) ease;
+		}
+
+		.track[aria-checked='true'] {
+			color: var(--color-on-accent);
+			background-color: var(--bg-primary);
+		}
+
+		.track[aria-checked='true']::after {
+			left: calc(100% - var(--thumb-size) - var(--space-1));
+		}
+
+		.track:focus-visible {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-focus);
+		}
+
+		.track:disabled {
+			color: var(--color-muted);
+			background-color: var(--bg-disabled);
+			border-color: var(--color-muted);
+			box-shadow: var(--shadow-none);
+			cursor: not-allowed;
+		}
+	}
+</style>
