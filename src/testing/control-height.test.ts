@@ -14,7 +14,7 @@ import AccordionItem from '../primitives/accordion/AccordionItem.svelte';
 import AccordionBadgeHarness from '../primitives/accordion/AccordionBadgeHarness.test.svelte';
 import Button from '../primitives/button/Button.svelte';
 import Input from '../primitives/form/input/Input.svelte';
-import Select from '../primitives/form/select/Select.svelte';
+import Select from '../primitives/form/select/SelectNative.svelte';
 import Textarea from '../primitives/form/textarea/Textarea.svelte';
 import InputFile from '../primitives/form/input-file/InputFile.svelte';
 

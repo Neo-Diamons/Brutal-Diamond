@@ -11,6 +11,16 @@
 		disabled?: boolean;
 	};
 
+	/** A titled set of choices, rendered as an `<optgroup>`. */
+	export type SelectOptionGroup = {
+		/** Title of the group. */
+		label: string;
+		/** Choices of the group. */
+		options: SelectOption[];
+		/** Prevents choosing any option of the group. */
+		disabled?: boolean;
+	};
+
 	/**
 	 * Props of `Select`, a labelled dropdown. Also accepts any `<select>` attribute but `children`.
 	 *
@@ -35,8 +45,8 @@
 	export type SelectProps = Omit<HTMLSelectAttributes, 'children'> & {
 		/** Text of the label shown above the select. */
 		label?: string;
-		/** Choices offered by the select. */
-		options: SelectOption[];
+		/** Choices offered by the select, optionally grouped. */
+		options: (SelectOption | SelectOptionGroup)[];
 	};
 </script>
 
@@ -63,8 +73,16 @@
 	{/if}
 	<div class="control">
 		<select id={selectId} class={['select', className]} bind:value {required} {...rest}>
-			{#each options as option (option.value)}
-				<option value={option.value} disabled={option.disabled}>{option.label}</option>
+			{#each options as entry (('options' in entry ? 'group:' : 'option:') + ('options' in entry ? entry.label : entry.value))}
+				{#if 'options' in entry}
+					<optgroup label={entry.label} disabled={entry.disabled}>
+						{#each entry.options as option (option.value)}
+							<option value={option.value} disabled={option.disabled}>{option.label}</option>
+						{/each}
+					</optgroup>
+				{:else}
+					<option value={entry.value} disabled={entry.disabled}>{entry.label}</option>
+				{/if}
 			{/each}
 		</select>
 	</div>

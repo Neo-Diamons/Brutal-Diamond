@@ -1,1 +1,6 @@
-export { default as Select, type SelectOption, type SelectProps } from './Select.svelte';
+export {
+	default as Select,
+	type SelectOption,
+	type SelectOptionGroup,
+	type SelectProps
+} from './SelectNative.svelte';

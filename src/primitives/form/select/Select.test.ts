@@ -2,7 +2,7 @@ import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import Select from './Select.svelte';
+import Select from './SelectNative.svelte';
 
 const options = [
 	{ value: 'todo', label: 'To do' },
@@ -69,5 +69,18 @@ describe('Select', () => {
 		render(Select, { id: 'col', label: 'Column', options, disabled: true });
 
 		await expect.element(page.getByLabelText(/Column/)).toBeDisabled();
+	});
+
+	it('renders grouped options', async () => {
+		await render(Select, {
+			label: 'Column',
+			options: [
+				{ label: 'Fruits', options: [{ value: 'apple', label: 'Apple' }] },
+				{ value: 'other', label: 'Other' }
+			]
+		});
+
+		expect(document.querySelector('optgroup')?.label).toBe('Fruits');
+		expect(document.querySelector('optgroup option')?.getAttribute('value')).toBe('apple');
 	});
 });

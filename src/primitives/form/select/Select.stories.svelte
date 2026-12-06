@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
-	import Select from './Select.svelte';
+	import Select from './SelectNative.svelte';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Form/Select',
@@ -41,3 +41,20 @@
 <Story name="Required" args={{ required: true }} />
 
 <Story name="Disabled" args={{ disabled: true, value: 'done' }} />
+
+<Story
+	name="Grouped"
+	args={{
+		label: 'Produce',
+		options: [
+			{
+				label: 'Vegetables',
+				options: [
+					{ value: 'carrot', label: 'Carrot' },
+					{ value: 'leek', label: 'Leek' }
+				]
+			},
+			{ label: 'Fruits', options: [{ value: 'apple', label: 'Apple' }] }
+		]
+	}}
+/>
