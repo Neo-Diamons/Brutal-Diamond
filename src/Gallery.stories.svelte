@@ -26,7 +26,8 @@
 		Tabs,
 		Textarea,
 		Toaster,
-		toaster
+		toaster,
+		Tooltip
 	} from './primitives';
 
 	import { expect, within } from 'storybook/test';
@@ -129,7 +130,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(19);
+		await expect(links).toHaveLength(20);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -198,6 +199,19 @@
 					<Card.Content><P>Press Escape or click the backdrop to dismiss.</P></Card.Content>
 				</Card.Root>
 			</Dialog>
+		{/snippet}
+
+		{#snippet tooltips()}
+			<P>
+				Built with
+				<Tooltip placement="bottom" delay={300}>
+					{#snippet trigger({ describedby })}
+						<Link href="https://svelte.dev" aria-describedby={describedby}>Svelte</Link>
+					{/snippet}
+					<strong>Svelte</strong>: a compiler-based framework for building user interfaces.
+				</Tooltip>
+				and a handful of CSS variables.
+			</P>
 		{/snippet}
 
 		{#snippet inputs()}
@@ -405,6 +419,7 @@
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
+			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
 			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
 			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}

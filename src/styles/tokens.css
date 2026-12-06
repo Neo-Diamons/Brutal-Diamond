@@ -160,6 +160,8 @@
 		--margin-field: var(--margin-button);
 		--textarea-max-height: 20lh;
 		--select-max-height: 20rem;
+		--tooltip-bg: var(--bg-main);
+		--tooltip-fg: var(--color-on-surface);
 		--input-file-height: 9em;
 		--checkbox-size: 1.75em;
 		--switch-width: calc(var(--checkbox-size) * 2);
