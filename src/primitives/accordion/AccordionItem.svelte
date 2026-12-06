@@ -6,22 +6,22 @@
 	export type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
 	/**
-	 * Props of `AccordionItem`, one collapsible section. Also accepts any `<details>` attribute.
+	 * Props of `Accordion.Item`, one collapsible section. Also accepts any `<details>` attribute.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Accordion, AccordionItem, Badge } from 'brutal-diamond';
+	 * 	import { Accordion, Badge } from 'brutal-diamond';
 	 *
 	 * 	let open = $state(false);
 	 * <\/script>
 	 *
-	 * <Accordion>
-	 * 	<AccordionItem title="Payment" bind:open>
+	 * <Accordion.Root>
+	 * 	<Accordion.Item title="Payment" bind:open>
 	 * 		{#snippet aside()}<Badge variant="destructive">FAILED</Badge>{/snippet}
 	 * 		Card declined.
-	 * 	</AccordionItem>
-	 * </Accordion>
+	 * 	</Accordion.Item>
+	 * </Accordion.Root>
 	 * ```
 	 */
 	export type AccordionItemProps = Omit<HTMLDetailsAttributes, 'open' | 'title'> & {

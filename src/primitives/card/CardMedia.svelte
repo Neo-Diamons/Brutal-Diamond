@@ -8,12 +8,12 @@
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Card, CardMedia } from 'brutal-diamond';
+	 * 	import { Card } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Card>
-	 * 	<CardMedia src="/cover.jpg" alt="Cover" />
-	 * </Card>
+	 * <Card.Root>
+	 * 	<Card.Media src="/cover.jpg" alt="Cover" />
+	 * </Card.Root>
 	 * ```
 	 */
 	export type CardMediaProps = HTMLImgAttributes;

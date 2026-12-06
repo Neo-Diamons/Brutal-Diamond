@@ -2,11 +2,11 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
-	import Tabs from './Tabs.svelte';
-	import TabList from './TabList.svelte';
-	import Tab from './Tab.svelte';
-	import TabPanel from './TabPanel.svelte';
-	import { Card, CardContent } from '../card';
+	import Tabs from './TabsRoot.svelte';
+	import TabList from './TabsList.svelte';
+	import Tab from './TabsTab.svelte';
+	import TabPanel from './TabsPanel.svelte';
+	import { Card } from '../card';
 	import { H3, P } from '../typography';
 
 	const { Story } = defineMeta({
@@ -35,12 +35,12 @@
 </script>
 
 {#snippet card(title: string, text: string)}
-	<Card style="min-height: 12rem">
-		<CardContent>
+	<Card.Root style="min-height: 12rem">
+		<Card.Content>
 			<H3>{title}</H3>
 			<P>{text}</P>
-		</CardContent>
-	</Card>
+		</Card.Content>
+	</Card.Root>
 {/snippet}
 
 {#snippet panels()}

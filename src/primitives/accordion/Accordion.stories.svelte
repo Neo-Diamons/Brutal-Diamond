@@ -4,7 +4,7 @@
 
 	import Badge from '../badge/Badge.svelte';
 	import Button from '../button/Button.svelte';
-	import Accordion from './Accordion.svelte';
+	import Accordion from './AccordionRoot.svelte';
 	import AccordionItem from './AccordionItem.svelte';
 
 	const { Story } = defineMeta({

@@ -6,23 +6,23 @@
 	export type ListVariant = 'primary' | 'secondary';
 
 	/**
-	 * Props of `List`, a vertical list of `ListItem`s, rendered as `<ol>` when `ordered` and `<ul>`
+	 * Props of `List.Root`, a vertical list of `List.Item`s, rendered as `<ol>` when `ordered` and `<ul>`
 	 * otherwise. Also accepts any `<ol>` attribute but `reversed` and `type`.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { List, ListItem } from 'brutal-diamond';
+	 * 	import { List } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <List ordered>
-	 * 	<ListItem active>Account</ListItem>
-	 * 	<ListItem badge="3" description="Unread messages" href="/inbox">Inbox</ListItem>
-	 * 	<ListItem onclick={() => console.log('signed out')}>Sign out</ListItem>
-	 * </List>
+	 * <List.Root ordered>
+	 * 	<List.Item active>Account</List.Item>
+	 * 	<List.Item badge="3" description="Unread messages" href="/inbox">Inbox</List.Item>
+	 * 	<List.Item onclick={() => console.log('signed out')}>Sign out</List.Item>
+	 * </List.Root>
 	 * ```
 	 */
-	export type ListProps = Omit<HTMLOlAttributes, 'reversed' | 'type'> & {
+	export type ListRootProps = Omit<HTMLOlAttributes, 'reversed' | 'type'> & {
 		/** Colour scheme of the active item. Defaults to `'primary'`. */
 		variant?: ListVariant;
 		/** Numbers the items. Defaults to `false`. */
@@ -44,7 +44,7 @@
 		class: className,
 		children,
 		...rest
-	}: ListProps = $props();
+	}: ListRootProps = $props();
 
 	setContext<ListContext>(LIST, {
 		get ordered() {

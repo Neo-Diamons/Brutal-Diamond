@@ -35,15 +35,15 @@ Then use the components:
 
 ```svelte
 <script lang="ts">
-	import { Button, Card, CardContent, Input } from 'brutal-diamond';
+	import { Button, Card, Input } from 'brutal-diamond';
 </script>
 
-<Card>
-	<CardContent>
+<Card.Root>
+	<Card.Content>
 		<Input placeholder="Email" />
 		<Button variant="primary">Subscribe</Button>
-	</CardContent>
-</Card>
+	</Card.Content>
+</Card.Root>
 ```
 
 ## Components
@@ -53,11 +53,11 @@ Then use the components:
 | Actions    | `Button` (`primary`, `secondary`, `outline`, `destructive`; or link) |
 | Form       | `Input`, `InputFile`, `Select`, `Textarea`                           |
 | Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                    |
-| Layout     | `Card` (+ `CardHeader`, `CardContent`, `CardMedia`, `CardFooter`)    |
-| Lists      | `List`, `ListItem`                                                   |
+| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`              |
+| Lists      | `List.Root`, `List.Item`                                             |
 | Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                    |
-| Disclosure | `Accordion`, `AccordionItem`                                         |
-| Navigation | `Tabs` (+ `TabList`, `Tab`, `TabPanel`)                              |
+| Disclosure | `Accordion.Root`, `Accordion.Item`                                   |
+| Navigation | `Tabs.Root`, `.List`, `.Tab`, `.Panel`                               |
 | Overlays   | `Dialog`, `Confirmation`                                             |
 
 Browse them all, with live props, in Storybook (see [Development](#development)).

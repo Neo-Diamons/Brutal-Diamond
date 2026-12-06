@@ -3,14 +3,10 @@
 
 	import {
 		Accordion,
-		AccordionItem,
 		Badge,
 		Button,
 		Caption,
 		Card,
-		CardContent,
-		CardFooter,
-		CardHeader,
 		Confirmation,
 		Dialog,
 		H1,
@@ -21,13 +17,9 @@
 		Label,
 		Link,
 		List,
-		ListItem,
 		Notice,
 		P,
 		Select,
-		Tab,
-		TabList,
-		TabPanel,
 		Tabs,
 		Textarea,
 		Toaster,
@@ -167,14 +159,14 @@
 		{/snippet}
 
 		{#snippet cards()}
-			<Card>
-				<CardHeader><H3>Card title</H3></CardHeader>
-				<CardContent><P>Header, content and footer.</P></CardContent>
-				<CardFooter>
+			<Card.Root>
+				<Card.Header><H3>Card title</H3></Card.Header>
+				<Card.Content><P>Header, content and footer.</P></Card.Content>
+				<Card.Footer>
 					<Button variant="outline" onclick={() => toaster.push('Cancelled')}>Cancel</Button>
 					<Button onclick={() => toaster.push('Changes saved')}>Save</Button>
-				</CardFooter>
-			</Card>
+				</Card.Footer>
+			</Card.Root>
 		{/snippet}
 
 		{#snippet confirmations()}
@@ -186,10 +178,10 @@
 				{#snippet trigger({ open })}
 					<Button onclick={open}>Open dialog</Button>
 				{/snippet}
-				<Card>
-					<CardHeader><H3>Hello</H3></CardHeader>
-					<CardContent><P>Press Escape or click the backdrop to dismiss.</P></CardContent>
-				</Card>
+				<Card.Root>
+					<Card.Header><H3>Hello</H3></Card.Header>
+					<Card.Content><P>Press Escape or click the backdrop to dismiss.</P></Card.Content>
+				</Card.Root>
 			</Dialog>
 		{/snippet}
 
@@ -216,9 +208,9 @@
 		{/snippet}
 
 		{#snippet lists()}
-			<List>
+			<List.Root>
 				{#each ['All items', 'Projects', 'Archive'] as item (item)}
-					<ListItem
+					<List.Item
 						active={listActive === item}
 						onclick={() => {
 							listActive = item;
@@ -226,9 +218,9 @@
 						}}
 					>
 						{item}
-					</ListItem>
+					</List.Item>
 				{/each}
-			</List>
+			</List.Root>
 		{/snippet}
 
 		{#snippet badges()}
@@ -263,60 +255,61 @@
 		{/snippet}
 
 		{#snippet accordions()}
-			<Accordion multiple>
+			<Accordion.Root multiple>
 				{#each steps as step (step.title)}
-					<AccordionItem title={step.title} open={step.open}>
+					<Accordion.Item title={step.title} open={step.open}>
 						{#snippet aside()}
 							<Badge variant={step.variant}>{step.status}</Badge>
 						{/snippet}
 						<Caption>{step.duration}</Caption>
 						<P>{step.log}</P>
-					</AccordionItem>
+					</Accordion.Item>
 				{/each}
-			</Accordion>
+			</Accordion.Root>
 		{/snippet}
 
 		{#snippet tabsDemo()}
-			<Tabs bind:value={tab}>
-				<TabList aria-label="Project sections">
-					<Tab value="overview">Overview</Tab>
-					<Tab value="activity">Activity</Tab>
-					<Tab value="settings">Settings</Tab>
-				</TabList>
-				<TabPanel value="overview">
-					<Card class="tabs-demo-panel">
-						<CardContent>
+			<Tabs.Root bind:value={tab}>
+				<Tabs.List aria-label="Project sections">
+					<Tabs.Tab value="overview">Overview</Tabs.Tab>
+					<Tabs.Tab value="activity">Activity</Tabs.Tab>
+					<Tabs.Tab value="settings">Settings</Tabs.Tab>
+				</Tabs.List>
+				<Tabs.Panel value="overview">
+					<Card.Root class="tabs-demo-panel">
+						<Card.Content>
 							<div class="col">
 								<H3>Overview</H3>
 								<P>A summary of the project: owner, status and last deployment.</P>
 							</div>
-						</CardContent>
-					</Card>
-				</TabPanel>
-				<TabPanel value="activity">
-					<Card class="tabs-demo-panel">
-						<CardContent>
+						</Card.Content>
+					</Card.Root>
+				</Tabs.Panel>
+				<Tabs.Panel value="activity">
+					<Card.Root class="tabs-demo-panel">
+						<Card.Content>
 							<div class="col">
 								<H3>Activity</H3>
-								<List>
-									<ListItem badge="NEW" description="2 minutes ago">Deployment succeeded</ListItem>
-									<ListItem description="1 hour ago">Comment added</ListItem>
-								</List>
+								<List.Root>
+									<List.Item badge="NEW" description="2 minutes ago">Deployment succeeded</List.Item
+									>
+									<List.Item description="1 hour ago">Comment added</List.Item>
+								</List.Root>
 							</div>
-						</CardContent>
-					</Card>
-				</TabPanel>
-				<TabPanel value="settings">
-					<Card class="tabs-demo-panel">
-						<CardContent>
+						</Card.Content>
+					</Card.Root>
+				</Tabs.Panel>
+				<Tabs.Panel value="settings">
+					<Card.Root class="tabs-demo-panel">
+						<Card.Content>
 							<div class="col">
 								<H3>Settings</H3>
 								<Notice>Changes apply to every environment.</Notice>
 							</div>
-						</CardContent>
-					</Card>
-				</TabPanel>
-			</Tabs>
+						</Card.Content>
+					</Card.Root>
+				</Tabs.Panel>
+			</Tabs.Root>
 		{/snippet}
 
 		{#snippet toasts()}

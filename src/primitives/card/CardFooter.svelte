@@ -8,15 +8,15 @@
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Button, Card, CardFooter } from 'brutal-diamond';
+	 * 	import { Button, Card } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Card>
-	 * 	<CardFooter split>
+	 * <Card.Root>
+	 * 	<Card.Footer split>
 	 * 		<Button variant="outline">Cancel</Button>
 	 * 		<Button>Save</Button>
-	 * 	</CardFooter>
-	 * </Card>
+	 * 	</Card.Footer>
+	 * </Card.Root>
 	 * ```
 	 */
 	export type CardFooterProps = HTMLAttributes<HTMLDivElement> & {

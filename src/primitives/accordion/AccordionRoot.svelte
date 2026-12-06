@@ -3,22 +3,22 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `Accordion`, a stack of collapsible items. Also accepts any `<div>` attribute.
+	 * Props of `Accordion.Root`, a stack of collapsible items. Also accepts any `<div>` attribute.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Accordion, AccordionItem } from 'brutal-diamond';
+	 * 	import { Accordion } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Accordion multiple>
-	 * 	<AccordionItem title="Shipping" open>Ships within 2 days.</AccordionItem>
-	 * 	<AccordionItem title="Returns" level={3}>Free within 30 days.</AccordionItem>
-	 * 	<AccordionItem title="Warranty" disabled>Not available.</AccordionItem>
-	 * </Accordion>
+	 * <Accordion.Root multiple>
+	 * 	<Accordion.Item title="Shipping" open>Ships within 2 days.</Accordion.Item>
+	 * 	<Accordion.Item title="Returns" level={3}>Free within 30 days.</Accordion.Item>
+	 * 	<Accordion.Item title="Warranty" disabled>Not available.</Accordion.Item>
+	 * </Accordion.Root>
 	 * ```
 	 */
-	export type AccordionProps = HTMLAttributes<HTMLDivElement> & {
+	export type AccordionRootProps = HTMLAttributes<HTMLDivElement> & {
 		/** Lets several items stay open at once. Defaults to `false`: opening one closes the others. */
 		multiple?: boolean;
 		/** The `AccordionItem`s. */
@@ -36,7 +36,7 @@
 		onkeydown,
 		children,
 		...rest
-	}: AccordionProps = $props();
+	}: AccordionRootProps = $props();
 
 	const id = $props.id();
 	let root: HTMLDivElement | undefined = $state();

@@ -3,28 +3,28 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	/**
-	 * Panel shown while its `Tab` is selected. Unstyled.
+	 * Panel shown while its `Tabs.Tab` is selected. Unstyled.
 	 * Only rendered while selected, so inputs and scroll reset on every switch;
 	 * keep such state in the parent.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 * 	import { Tabs } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Tabs value="account">
-	 * 	<TabList aria-label="Settings">
-	 * 		<Tab value="account">Account</Tab>
-	 * 		<Tab value="billing" disabled>Billing</Tab>
-	 * 	</TabList>
-	 * 	<TabPanel value="account">Account settings.</TabPanel>
-	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
-	 * </Tabs>
+	 * <Tabs.Root value="account">
+	 * 	<Tabs.List aria-label="Settings">
+	 * 		<Tabs.Tab value="account">Account</Tabs.Tab>
+	 * 		<Tabs.Tab value="billing" disabled>Billing</Tabs.Tab>
+	 * 	</Tabs.List>
+	 * 	<Tabs.Panel value="account">Account settings.</Tabs.Panel>
+	 * 	<Tabs.Panel value="billing">Billing settings.</Tabs.Panel>
+	 * </Tabs.Root>
 	 * ```
 	 */
-	export type TabPanelProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
-		/** Value of the `Tab` controlling this panel. */
+	export type TabsPanelProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
+		/** Value of the `Tabs.Tab` controlling this panel. */
 		value: string;
 		/** Content of the panel. */
 		children?: Snippet;
@@ -34,7 +34,7 @@
 <script lang="ts">
 	import { getTabs } from './context';
 
-	let { value, class: className, children, ...rest }: TabPanelProps = $props();
+	let { value, class: className, children, ...rest }: TabsPanelProps = $props();
 
 	const tabs = getTabs('TabPanel');
 </script>

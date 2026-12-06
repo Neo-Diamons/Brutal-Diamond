@@ -3,7 +3,7 @@
 	import { expect, userEvent, within } from 'storybook/test';
 
 	import Button from '../button/Button.svelte';
-	import { Card, CardContent, CardHeader } from '../card';
+	import { Card } from '../card';
 	import H3 from '../typography/h3/H3.svelte';
 	import P from '../typography/p/P.svelte';
 	import Dialog from './Dialog.svelte';
@@ -23,10 +23,10 @@
 			{#snippet trigger({ open })}
 				<Button onclick={open}>Open dialog</Button>
 			{/snippet}
-			<Card>
-				<CardHeader><H3 id="dialog-greeting">Hello</H3></CardHeader>
-				<CardContent><P>Press Escape or click the backdrop to dismiss.</P></CardContent>
-			</Card>
+			<Card.Root>
+				<Card.Header><H3 id="dialog-greeting">Hello</H3></Card.Header>
+				<Card.Content><P>Press Escape or click the backdrop to dismiss.</P></Card.Content>
+			</Card.Root>
 		</Dialog>
 	{/snippet}
 </Story>

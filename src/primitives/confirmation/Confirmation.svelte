@@ -37,7 +37,7 @@
 
 <script lang="ts">
 	import Button from '../button/Button.svelte';
-	import { Card, CardContent, CardFooter, CardHeader } from '../card';
+	import { Card } from '../card';
 	import Dialog from '../dialog/Dialog.svelte';
 	import { H3, P } from '../typography';
 
@@ -61,10 +61,10 @@
 		<Button variant="destructive" onclick={show}>{triggerLabel}</Button>
 	{/snippet}
 	<div class="confirmation">
-		<Card>
-			<CardHeader><H3 id={titleId}>{title ?? `Delete ${itemName}?`}</H3></CardHeader>
-			<CardContent><P>{description}</P></CardContent>
-			<CardFooter {split}>
+		<Card.Root>
+			<Card.Header><H3 id={titleId}>{title ?? `Delete ${itemName}?`}</H3></Card.Header>
+			<Card.Content><P>{description}</P></Card.Content>
+			<Card.Footer {split}>
 				<Button variant="outline" onclick={() => (open = false)}>{cancelLabel}</Button>
 				<Button
 					variant="destructive"
@@ -75,8 +75,8 @@
 				>
 					{confirmLabel}
 				</Button>
-			</CardFooter>
-		</Card>
+			</Card.Footer>
+		</Card.Root>
 	</div>
 </Dialog>
 

@@ -3,33 +3,33 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `Card`, a bordered container for card parts. Also accepts any `<div>` attribute.
+	 * Props of `Card.Root`, a bordered container for card parts. Also accepts any `<div>` attribute.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Button, Card, CardContent, CardFooter, CardHeader, CardMedia, H3, P } from 'brutal-diamond';
+	 * 	import { Button, Card, H3, P } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Card>
-	 * 	<CardMedia src="/cover.jpg" alt="Cover" />
-	 * 	<CardHeader><H3>Title</H3></CardHeader>
-	 * 	<CardContent><P>Body text.</P></CardContent>
-	 * 	<CardFooter split>
+	 * <Card.Root>
+	 * 	<Card.Media src="/cover.jpg" alt="Cover" />
+	 * 	<Card.Header><H3>Title</H3></Card.Header>
+	 * 	<Card.Content><P>Body text.</P></Card.Content>
+	 * 	<Card.Footer split>
 	 * 		<Button variant="outline">Cancel</Button>
 	 * 		<Button>Save</Button>
-	 * 	</CardFooter>
-	 * </Card>
+	 * 	</Card.Footer>
+	 * </Card.Root>
 	 * ```
 	 */
-	export type CardProps = HTMLAttributes<HTMLDivElement> & {
+	export type CardRootProps = HTMLAttributes<HTMLDivElement> & {
 		/** Card parts (`CardMedia`, `CardHeader`, `CardContent`, `CardFooter`). */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
-	let { class: className, children, ...rest }: CardProps = $props();
+	let { class: className, children, ...rest }: CardRootProps = $props();
 </script>
 
 <div class={['card', className]} {...rest}>

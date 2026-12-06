@@ -3,17 +3,17 @@
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `ListItem`, rendered as a link when `href` is set and as a button otherwise.
+	 * Props of `List.Item`, rendered as a link when `href` is set and as a button otherwise.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { List, ListItem } from 'brutal-diamond';
+	 * 	import { List } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <List>
-	 * 	<ListItem badge="3" description="Unread messages" href="/inbox">Inbox</ListItem>
-	 * </List>
+	 * <List.Root>
+	 * 	<List.Item badge="3" description="Unread messages" href="/inbox">Inbox</List.Item>
+	 * </List.Root>
 	 * ```
 	 */
 	export type ListItemProps = {

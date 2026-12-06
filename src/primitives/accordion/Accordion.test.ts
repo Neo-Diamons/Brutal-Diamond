@@ -9,7 +9,7 @@ import '../../styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '../../styles/theming/theme';
 import { contrast } from '../../testing/contrast';
 import { isDev } from '../utils/dev';
-import Accordion from './Accordion.svelte';
+import Accordion from './AccordionRoot.svelte';
 import AccordionHarness from './AccordionHarness.test.svelte';
 import AccordionItem from './AccordionItem.svelte';
 

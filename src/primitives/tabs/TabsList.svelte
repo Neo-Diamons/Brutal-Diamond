@@ -3,27 +3,27 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	/**
-	 * Row of `Tab`s. Arrow keys move the selection (left/right, or up/down when vertical);
+	 * Row of `Tabs.Tab`s. Arrow keys move the selection (left/right, or up/down when vertical);
 	 * `Home`/`End` jump to the ends.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 * 	import { Tabs } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Tabs value="account">
-	 * 	<TabList aria-label="Settings">
-	 * 		<Tab value="account">Account</Tab>
-	 * 		<Tab value="billing" disabled>Billing</Tab>
-	 * 	</TabList>
-	 * 	<TabPanel value="account">Account settings.</TabPanel>
-	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
-	 * </Tabs>
+	 * <Tabs.Root value="account">
+	 * 	<Tabs.List aria-label="Settings">
+	 * 		<Tabs.Tab value="account">Account</Tabs.Tab>
+	 * 		<Tabs.Tab value="billing" disabled>Billing</Tabs.Tab>
+	 * 	</Tabs.List>
+	 * 	<Tabs.Panel value="account">Account settings.</Tabs.Panel>
+	 * 	<Tabs.Panel value="billing">Billing settings.</Tabs.Panel>
+	 * </Tabs.Root>
 	 * ```
 	 */
-	export type TabListProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
-		/** The `Tab`s. */
+	export type TabsListProps = Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
+		/** The `Tabs.Tab`s. */
 		children?: Snippet;
 	};
 </script>
@@ -31,7 +31,7 @@
 <script lang="ts">
 	import { getTabs } from './context';
 
-	let { class: className, children, onkeydown, ...rest }: TabListProps = $props();
+	let { class: className, children, onkeydown, ...rest }: TabsListProps = $props();
 
 	const tabs = getTabs('TabList');
 	let list: HTMLDivElement;
@@ -64,7 +64,7 @@
 		return (index + delta + count) % count;
 	}
 
-	function handleKeydown(event: Parameters<NonNullable<TabListProps['onkeydown']>>[0]) {
+	function handleKeydown(event: Parameters<NonNullable<TabsListProps['onkeydown']>>[0]) {
 		onkeydown?.(event);
 		if (event.defaultPrevented) return;
 

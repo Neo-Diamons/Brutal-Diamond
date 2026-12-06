@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
-	import List from './List.svelte';
+	import List from './ListRoot.svelte';
 	import ListItem from './ListItem.svelte';
 
 	const { Story } = defineMeta({

@@ -4,26 +4,22 @@
 	import Button from '../button/Button.svelte';
 	import H3 from '../typography/h3/H3.svelte';
 	import P from '../typography/p/P.svelte';
-	import Card from './Card.svelte';
-	import CardContent from './CardContent.svelte';
-	import CardFooter from './CardFooter.svelte';
-	import CardHeader from './CardHeader.svelte';
-	import CardMedia from './CardMedia.svelte';
+	import { Card } from '.';
 
-	const { Story } = defineMeta({ title: 'Primitives/Card', component: Card });
+	const { Story } = defineMeta({ title: 'Primitives/Card', component: Card.Root });
 </script>
 
 <Story name="Basic">
 	{#snippet template()}
 		<div style="width: 24rem">
-			<Card>
-				<CardHeader><H3>Card title</H3></CardHeader>
-				<CardContent><P>Cards compose a header, content and footer slot.</P></CardContent>
-				<CardFooter>
+			<Card.Root>
+				<Card.Header><H3>Card title</H3></Card.Header>
+				<Card.Content><P>Cards compose a header, content and footer slot.</P></Card.Content>
+				<Card.Footer>
 					<Button variant="outline">Cancel</Button>
 					<Button>Save</Button>
-				</CardFooter>
-			</Card>
+				</Card.Footer>
+			</Card.Root>
 		</div>
 	{/snippet}
 </Story>
@@ -31,13 +27,13 @@
 <Story name="Split footer">
 	{#snippet template()}
 		<div style="width: 24rem">
-			<Card>
-				<CardContent><P>Buttons share the footer 50/50.</P></CardContent>
-				<CardFooter split>
+			<Card.Root>
+				<Card.Content><P>Buttons share the footer 50/50.</P></Card.Content>
+				<Card.Footer split>
 					<Button variant="outline">Cancel</Button>
 					<Button>Save</Button>
-				</CardFooter>
-			</Card>
+				</Card.Footer>
+			</Card.Root>
 		</div>
 	{/snippet}
 </Story>
@@ -45,13 +41,13 @@
 <Story name="With media">
 	{#snippet template()}
 		<div style="width: 24rem">
-			<Card>
-				<CardMedia
+			<Card.Root>
+				<Card.Media
 					src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='140'><rect width='400' height='140' fill='%23a855f7'/></svg>"
 					alt="Preview"
 				/>
-				<CardContent><P>Media sits flush at the top of the card.</P></CardContent>
-			</Card>
+				<Card.Content><P>Media sits flush at the top of the card.</P></Card.Content>
+			</Card.Root>
 		</div>
 	{/snippet}
 </Story>
@@ -59,10 +55,10 @@
 <Story name="Broken media">
 	{#snippet template()}
 		<div style="width: 24rem">
-			<Card>
-				<CardMedia src="/missing.jpg" alt="Preview" />
-				<CardContent><P>The image failed to load, so a placeholder is shown.</P></CardContent>
-			</Card>
+			<Card.Root>
+				<Card.Media src="/missing.jpg" alt="Preview" />
+				<Card.Content><P>The image failed to load, so a placeholder is shown.</P></Card.Content>
+			</Card.Root>
 		</div>
 	{/snippet}
 </Story>

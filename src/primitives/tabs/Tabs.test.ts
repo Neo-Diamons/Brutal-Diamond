@@ -9,10 +9,10 @@ import '../../styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '../../styles/theming/theme';
 import Button from '../button/Button.svelte';
 import { TABS } from './context';
-import Tab from './Tab.svelte';
-import TabList from './TabList.svelte';
-import TabPanel from './TabPanel.svelte';
-import Tabs from './Tabs.svelte';
+import Tab from './TabsTab.svelte';
+import TabList from './TabsList.svelte';
+import TabPanel from './TabsPanel.svelte';
+import Tabs from './TabsRoot.svelte';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Node = [component: Component<any>, props: Record<string, unknown>, children?: Node[]];

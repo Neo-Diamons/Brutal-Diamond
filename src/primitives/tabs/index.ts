@@ -1,9 +1,17 @@
-export {
-	default as Tabs,
-	type TabsProps,
-	type TabsOrientation,
-	type TabsVariant
-} from './Tabs.svelte';
-export { default as TabList, type TabListProps } from './TabList.svelte';
-export { default as Tab, type TabProps } from './Tab.svelte';
-export { default as TabPanel, type TabPanelProps } from './TabPanel.svelte';
+import TabsRoot from './TabsRoot.svelte';
+import TabsList from './TabsList.svelte';
+import TabsTab from './TabsTab.svelte';
+import TabsPanel from './TabsPanel.svelte';
+
+/** Parts of a tab set: `Tabs.Root`, `Tabs.List`, `Tabs.Tab` and `Tabs.Panel`. */
+export const Tabs = {
+	Root: TabsRoot,
+	List: TabsList,
+	Tab: TabsTab,
+	Panel: TabsPanel
+};
+
+export type { TabsRootProps, TabsOrientation, TabsVariant } from './TabsRoot.svelte';
+export type { TabsListProps } from './TabsList.svelte';
+export type { TabsTabProps } from './TabsTab.svelte';
+export type { TabsPanelProps } from './TabsPanel.svelte';

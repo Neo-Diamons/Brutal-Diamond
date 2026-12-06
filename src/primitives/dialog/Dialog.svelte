@@ -11,7 +11,7 @@
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Button, Card, CardContent, CardFooter, CardHeader, Dialog, H2, Input } from 'brutal-diamond';
+	 * 	import { Button, Card, Dialog, H2, Input } from 'brutal-diamond';
 	 *
 	 * 	let open = $state(false);
 	 * <\/script>
@@ -20,13 +20,13 @@
 	 * 	{#snippet trigger({ open: show })}
 	 * 		<Button onclick={show}>Edit profile</Button>
 	 * 	{/snippet}
-	 * 	<Card>
-	 * 		<CardHeader><H2 id="profile-title">Edit profile</H2></CardHeader>
-	 * 		<CardContent><Input label="Name" /></CardContent>
-	 * 		<CardFooter>
+	 * 	<Card.Root>
+	 * 		<Card.Header><H2 id="profile-title">Edit profile</H2></Card.Header>
+	 * 		<Card.Content><Input label="Name" /></Card.Content>
+	 * 		<Card.Footer>
 	 * 			<Button onclick={() => (open = false)}>Done</Button>
-	 * 		</CardFooter>
-	 * 	</Card>
+	 * 		</Card.Footer>
+	 * 	</Card.Root>
 	 * </Dialog>
 	 * ```
 	 */

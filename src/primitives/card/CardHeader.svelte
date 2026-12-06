@@ -8,12 +8,12 @@
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Card, CardHeader, H3 } from 'brutal-diamond';
+	 * 	import { Card, H3 } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Card>
-	 * 	<CardHeader><H3>Title</H3></CardHeader>
-	 * </Card>
+	 * <Card.Root>
+	 * 	<Card.Header><H3>Title</H3></Card.Header>
+	 * </Card.Root>
 	 * ```
 	 */
 	export type CardHeaderProps = HTMLAttributes<HTMLDivElement> & {

@@ -6,12 +6,9 @@ import { render } from 'vitest-browser-svelte';
 
 import '../styles/index.css';
 import {
-	AccordionItem,
+	Accordion,
 	Button,
 	Card,
-	CardContent,
-	CardFooter,
-	CardHeader,
 	Confirmation,
 	Dialog,
 	Input,
@@ -57,23 +54,23 @@ describe('accessibility', () => {
 	});
 
 	it('has no violations for a card with all its parts', async () => {
-		render(Card, {
+		render(Card.Root, {
 			children: createRawSnippet(() => ({
 				render: () => '<div><p>Header</p><p>Content</p><p>Footer</p></div>'
 			}))
 		});
-		render(CardHeader, { children: text('Header') });
-		render(CardContent, { children: text('Content') });
-		render(CardFooter, { children: text('Footer') });
+		render(Card.Header, { children: text('Header') });
+		render(Card.Content, { children: text('Content') });
+		render(Card.Footer, { children: text('Footer') });
 
 		expect(await violations()).toEqual([]);
 	});
 
 	it('has no violations for an accordion with open, disabled and heading items', async () => {
-		render(AccordionItem, { title: 'Plain', children: text('Body') });
-		render(AccordionItem, { title: 'Open', open: true, level: 3, children: text('Body') });
-		render(AccordionItem, { title: 'Disabled', disabled: true, children: text('Body') });
-		render(AccordionItem, { title: 'Badged', aside: text('FAILED'), children: text('Body') });
+		render(Accordion.Item, { title: 'Plain', children: text('Body') });
+		render(Accordion.Item, { title: 'Open', open: true, level: 3, children: text('Body') });
+		render(Accordion.Item, { title: 'Disabled', disabled: true, children: text('Body') });
+		render(Accordion.Item, { title: 'Badged', aside: text('FAILED'), children: text('Body') });
 
 		expect(await violations()).toEqual([]);
 	});
@@ -85,7 +82,7 @@ describe('accessibility', () => {
 	});
 
 	it('has no violations for a list', async () => {
-		render(List, {
+		render(List.Root, {
 			children: createRawSnippet(() => ({
 				render: () => '<li><a href="/one" aria-current="page">One</a></li>'
 			}))

@@ -14,29 +14,29 @@
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 * 	import { Tabs } from 'brutal-diamond';
 	 *
 	 * 	let value = $state('account');
 	 * <\/script>
 	 *
-	 * <Tabs bind:value orientation="horizontal" variant="secondary">
-	 * 	<TabList aria-label="Settings">
-	 * 		<Tab value="account">Account</Tab>
-	 * 		<Tab value="billing">Billing</Tab>
-	 * 	</TabList>
-	 * 	<TabPanel value="account">Account settings.</TabPanel>
-	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
-	 * </Tabs>
+	 * <Tabs.Root bind:value orientation="horizontal" variant="secondary">
+	 * 	<Tabs.List aria-label="Settings">
+	 * 		<Tabs.Tab value="account">Account</Tabs.Tab>
+	 * 		<Tabs.Tab value="billing">Billing</Tabs.Tab>
+	 * 	</Tabs.List>
+	 * 	<Tabs.Panel value="account">Account settings.</Tabs.Panel>
+	 * 	<Tabs.Panel value="billing">Billing settings.</Tabs.Panel>
+	 * </Tabs.Root>
 	 * ```
 	 */
-	export type TabsProps = HTMLAttributes<HTMLDivElement> & {
+	export type TabsRootProps = HTMLAttributes<HTMLDivElement> & {
 		/** Value of the selected tab. Bindable. */
 		value?: string;
 		/** Layout axis. `'vertical'` puts the list beside the panels. Defaults to `'horizontal'`. */
 		orientation?: TabsOrientation;
 		/** Colour scheme of the selected tab. Defaults to `'primary'`. */
 		variant?: TabsVariant;
-		/** The `TabList` and the `TabPanel`s. */
+		/** The `TabList` and the `Tabs.Panel`s. */
 		children?: Snippet;
 	};
 </script>
@@ -53,7 +53,7 @@
 		class: className,
 		children,
 		...rest
-	}: TabsProps = $props();
+	}: TabsRootProps = $props();
 
 	const id = $props.id();
 	let tabs = $state.raw<readonly TabEntry[]>([]);

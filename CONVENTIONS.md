@@ -19,6 +19,10 @@ src/primitives/<name>/
 - Export every public type of the component (props, variants) next to it.
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
+- **Compound components** (several parts used together, like `Card`) export one namespace object
+  from `index.ts`: `export const Card = { Root, Header, ... }`, used as `<Card.Root>` and
+  `<Card.Header>`. Part files are named `CardRoot.svelte`, `CardHeader.svelte`; their prop types
+  `CardRootProps`, `CardHeaderProps` are exported next to the namespace.
 
 ## Components
 

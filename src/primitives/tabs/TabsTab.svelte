@@ -3,29 +3,29 @@
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	/**
-	 * Button that selects the `TabPanel` sharing its `value`.
+	 * Button that selects the `Tabs.Panel` sharing its `value`.
 	 *
 	 * @example
 	 * ```svelte
 	 * <script lang="ts">
-	 * 	import { Tab, TabList, TabPanel, Tabs } from 'brutal-diamond';
+	 * 	import { Tabs } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Tabs value="account">
-	 * 	<TabList aria-label="Settings">
-	 * 		<Tab value="account">Account</Tab>
-	 * 		<Tab value="billing" disabled>Billing</Tab>
-	 * 	</TabList>
-	 * 	<TabPanel value="account">Account settings.</TabPanel>
-	 * 	<TabPanel value="billing">Billing settings.</TabPanel>
-	 * </Tabs>
+	 * <Tabs.Root value="account">
+	 * 	<Tabs.List aria-label="Settings">
+	 * 		<Tabs.Tab value="account">Account</Tabs.Tab>
+	 * 		<Tabs.Tab value="billing" disabled>Billing</Tabs.Tab>
+	 * 	</Tabs.List>
+	 * 	<Tabs.Panel value="account">Account settings.</Tabs.Panel>
+	 * 	<Tabs.Panel value="billing">Billing settings.</Tabs.Panel>
+	 * </Tabs.Root>
 	 * ```
 	 */
-	export type TabProps = Omit<
+	export type TabsTabProps = Omit<
 		HTMLButtonAttributes,
 		'value' | 'role' | 'id' | 'tabindex' | 'aria-selected' | 'aria-controls'
 	> & {
-		/** Unique value, matching the `value` of its `TabPanel`. */
+		/** Unique value, matching the `value` of its `Tabs.Panel`. */
 		value: string;
 		/** Label of the tab. */
 		children?: Snippet;
@@ -36,7 +36,15 @@
 	import { Button } from '../button';
 	import { getTabs } from './context';
 
-	let { value, disabled, class: className, style, children, onclick, ...rest }: TabProps = $props();
+	let {
+		value,
+		disabled,
+		class: className,
+		style,
+		children,
+		onclick,
+		...rest
+	}: TabsTabProps = $props();
 
 	const tabs = getTabs('Tab');
 	const selected = $derived(tabs.value === value);
@@ -50,7 +58,7 @@
 		})
 	);
 
-	function select(event: Parameters<NonNullable<TabProps['onclick']>>[0]) {
+	function select(event: Parameters<NonNullable<TabsTabProps['onclick']>>[0]) {
 		tabs.select(value);
 		onclick?.(event);
 	}

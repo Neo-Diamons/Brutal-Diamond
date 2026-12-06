@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import List from './List.svelte';
+import List from './ListRoot.svelte';
 
 const children = createRawSnippet(() => ({ render: () => '<li>First</li>' }));
 
