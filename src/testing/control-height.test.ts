@@ -15,6 +15,7 @@ import AccordionBadgeHarness from '../primitives/accordion/AccordionBadgeHarness
 import Button from '../primitives/button/Button.svelte';
 import Input from '../primitives/form/input/Input.svelte';
 import Select from '../primitives/form/select/SelectNative.svelte';
+import SelectParts from '../primitives/form/select/SelectSizeHarness.test.svelte';
 import Textarea from '../primitives/form/textarea/Textarea.svelte';
 import InputFile from '../primitives/form/input-file/InputFile.svelte';
 
@@ -46,6 +47,22 @@ describe.each(THEMES)('control height in the %s theme', (theme) => {
 		expect(height(page.getByLabelText('Choice').element())).toBe(button);
 		expect(height(page.getByLabelText('Notes').element())).toBe(button);
 		expect(height(document.querySelector('.dropzone.compact')!)).toBe(button);
+	});
+});
+
+describe.each(THEMES)('composed select trigger in the %s theme', (theme) => {
+	it('is as tall as a button and leaves the same room below, icon and badge included', async () => {
+		await setTheme(theme);
+		await renderControls();
+		render(SelectParts);
+
+		const button = page.getByRole('button', { name: 'Go' }).element();
+		const trigger = page.getByRole('combobox', { name: 'Mixed' }).element();
+
+		expect(height(trigger)).toBe(height(button));
+		expect(getComputedStyle(trigger.parentElement!).marginBottom).toBe(
+			getComputedStyle(button).marginBottom
+		);
 	});
 });
 

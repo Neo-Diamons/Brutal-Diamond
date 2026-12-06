@@ -2,7 +2,7 @@ import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import Select from './SelectNative.svelte';
+import { Select } from '.';
 
 const options = [
 	{ value: 'todo', label: 'To do' },
@@ -12,12 +12,12 @@ const options = [
 
 describe('Select', () => {
 	it('labels the select without an id', async () => {
-		render(Select, { label: 'Column', options });
+		render(Select.Root, { label: 'Column', options });
 		await expect.element(page.getByLabelText(/Column/)).toBeInTheDocument();
 	});
 
 	it('lists every option and starts on the first', async () => {
-		render(Select, { id: 'col', label: 'Column', options });
+		render(Select.Root, { id: 'col', label: 'Column', options });
 
 		const select = page.getByLabelText(/Column/);
 		await expect.element(select).toHaveValue('todo');
@@ -25,7 +25,7 @@ describe('Select', () => {
 	});
 
 	it('changes value when another option is picked', async () => {
-		render(Select, { id: 'col', label: 'Column', options });
+		render(Select.Root, { id: 'col', label: 'Column', options });
 		const select = page.getByLabelText(/Column/);
 
 		await select.selectOptions('doing');
@@ -34,7 +34,7 @@ describe('Select', () => {
 	});
 
 	it('follows options that change', async () => {
-		const { rerender } = await render(Select, { id: 'col', label: 'Column', options });
+		const { rerender } = await render(Select.Root, { id: 'col', label: 'Column', options });
 
 		await rerender({ options: [{ value: 'todo', label: 'Backlog', disabled: true }] });
 
@@ -44,7 +44,7 @@ describe('Select', () => {
 	});
 
 	it('renders an option without a value as empty', async () => {
-		await render(Select, {
+		await render(Select.Root, {
 			label: 'Column',
 			options: [{ value: null as unknown as string, label: 'None' }]
 		});
@@ -53,26 +53,26 @@ describe('Select', () => {
 	});
 
 	it('honours an initial value', async () => {
-		render(Select, { id: 'col', label: 'Column', options, value: 'doing' });
+		render(Select.Root, { id: 'col', label: 'Column', options, value: 'doing' });
 
 		await expect.element(page.getByLabelText(/Column/)).toHaveValue('doing');
 	});
 
 	it('marks a required select and its label', async () => {
-		render(Select, { id: 'col', label: 'Column', options, required: true });
+		render(Select.Root, { id: 'col', label: 'Column', options, required: true });
 
 		await expect.element(page.getByLabelText(/Column/)).toBeRequired();
 		expect(document.querySelector('label[for="col"] .required')).not.toBeNull();
 	});
 
 	it('can be disabled', async () => {
-		render(Select, { id: 'col', label: 'Column', options, disabled: true });
+		render(Select.Root, { id: 'col', label: 'Column', options, disabled: true });
 
 		await expect.element(page.getByLabelText(/Column/)).toBeDisabled();
 	});
 
 	it('renders grouped options', async () => {
-		await render(Select, {
+		await render(Select.Root, {
 			label: 'Column',
 			options: [
 				{ label: 'Fruits', options: [{ value: 'apple', label: 'Apple' }] },

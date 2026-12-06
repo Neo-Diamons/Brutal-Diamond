@@ -150,7 +150,8 @@
 
 		--padding-icon: var(--space-2);
 		--padding-badge: var(--space-1) var(--space-4);
-		--padding-action: var(--space-5) var(--space-8);
+		--padding-action-block: var(--space-5);
+		--padding-action: var(--padding-action-block) var(--space-8);
 		--padding-item: var(--space-5) var(--space-7);
 		--padding-control: var(--padding-action);
 		--padding-card: var(--space-9);
@@ -158,6 +159,7 @@
 
 		--margin-field: var(--margin-button);
 		--textarea-max-height: 20lh;
+		--select-max-height: 20rem;
 		--input-file-height: 9em;
 		--margin-card: var(--space-6);
 		--margin-text-sm: var(--space-4);

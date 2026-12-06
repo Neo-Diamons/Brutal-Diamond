@@ -1,0 +1,58 @@
+import { getContext } from 'svelte';
+
+/** Context key under which `Select.Root` shares its state with its parts. */
+export const SELECT = Symbol('bd-select');
+
+/** State `Select.Root` shares with `Select.Trigger`, `Select.Content` and `Select.Item`. */
+export type SelectContext = {
+	/** Value of the chosen item. */
+	readonly value: string | undefined;
+	/** Label of the chosen item, once that item is mounted. */
+	readonly selectedLabel: string | undefined;
+	/** Whether the list is shown. */
+	readonly open: boolean;
+	/** Whether the whole select is disabled. */
+	readonly disabled: boolean;
+	/** Whether a value is required. */
+	readonly required: boolean;
+	/** Value of the item the keyboard is on. */
+	readonly activeValue: string | undefined;
+	/** DOM id of the trigger. */
+	readonly triggerId: string;
+	/** DOM id of the label, when the select has one. */
+	readonly labelId: string | undefined;
+	/** DOM id of the list. */
+	readonly listboxId: string;
+	/** DOM id of the item with this value. */
+	optionId: (value: string) => string;
+	/** Registers a mounted item's label; returns the function that unregisters it. */
+	register: (value: string, label: string) => () => void;
+	/** Chooses the item with this value and closes the list. */
+	select: (value: string) => void;
+	/** Moves the keyboard highlight to the item with this value. */
+	setActive: (value: string) => void;
+	/** Shows the list. */
+	show: () => void;
+	/** Hides the list. */
+	hide: () => void;
+	/** Shows or hides the list. */
+	toggle: () => void;
+	/** Moves the highlight to the next or previous enabled item. */
+	move: (step: 1 | -1) => void;
+	/** Moves the highlight to the first or last enabled item. */
+	jump: (edge: 'first' | 'last') => void;
+	/** Chooses the highlighted item. */
+	selectActive: () => void;
+};
+
+/**
+ * Reads the state of the enclosing `Select.Root`.
+ *
+ * @param part - Name of the calling component, used in the error message.
+ * @throws When called outside a `Select.Root`.
+ */
+export function getSelect(part: string): SelectContext {
+	const select = getContext<SelectContext | undefined>(SELECT);
+	if (!select) throw new Error(`${part} must be used inside Select.Root`);
+	return select;
+}

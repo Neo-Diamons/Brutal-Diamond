@@ -48,7 +48,7 @@ describe('accessibility', () => {
 	it('has no violations for labelled fields', async () => {
 		render(Input, { label: 'Name', required: true });
 		render(Textarea, { label: 'Notes' });
-		render(Select, { label: 'Column', options: [{ value: 'a', label: 'A' }] });
+		render(Select.Root, { label: 'Column', options: [{ value: 'a', label: 'A' }] });
 
 		expect(await violations()).toEqual([]);
 	});

@@ -241,7 +241,7 @@
 		{/snippet}
 
 		{#snippet selects()}
-			<Select id="gallery-column" label="Column" bind:value={column} {options} />
+			<Select.Root id="gallery-column" label="Column" bind:value={column} {options} />
 		{/snippet}
 
 		{#snippet textareas()}

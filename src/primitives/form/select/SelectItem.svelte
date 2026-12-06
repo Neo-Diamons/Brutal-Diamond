@@ -1,0 +1,140 @@
+<script lang="ts" module>
+	import type { Snippet } from 'svelte';
+	import type { HTMLLiAttributes } from 'svelte/elements';
+
+	/** What `Select.Item` hands to its `children` snippet. */
+	export type SelectItemState = {
+		/** Whether this item is the chosen one. */
+		selected: boolean;
+		/** Whether the keyboard or pointer is on this item. */
+		active: boolean;
+	};
+
+	/**
+	 * Props of `Select.Item`, one choice with free content. Also accepts any `<li>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Badge, Select } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Select.Root label="Status">
+	 * 	<Select.Trigger placeholder="Pick one" />
+	 * 	<Select.Content>
+	 * 		<Select.Item value="reading" label="Reading">
+	 * 			{#snippet children({ selected })}
+	 * 				<Badge variant={selected ? 'primary' : 'secondary'}>175</Badge> Reading
+	 * 			{/snippet}
+	 * 		</Select.Item>
+	 * 	</Select.Content>
+	 * </Select.Root>
+	 * ```
+	 */
+	export type SelectItemProps = Omit<
+		HTMLLiAttributes,
+		'children' | 'role' | 'id' | 'value' | 'aria-selected' | 'aria-disabled'
+	> & {
+		/** Value the select takes when this item is chosen. Unique within the list. */
+		value: string;
+		/** Plain text shown in the trigger once chosen. Defaults to the text of the item. */
+		label?: string;
+		/** Prevents choosing this item. */
+		disabled?: boolean;
+		/** Content of the item. Defaults to its label. */
+		children?: Snippet<[SelectItemState]>;
+	};
+</script>
+
+<script lang="ts">
+	import { getSelect } from './context';
+
+	let {
+		value,
+		label,
+		disabled = false,
+		class: className,
+		children,
+		onclick,
+		onmousemove,
+		...rest
+	}: SelectItemProps = $props();
+
+	const select = getSelect('Select.Item');
+	const selected = $derived(select.value === value);
+	const active = $derived(select.activeValue === value);
+	let element: HTMLLIElement | undefined = $state();
+
+	$effect(() => select.register(value, label ?? element?.textContent?.trim() ?? value));
+
+	function handleClick(event: MouseEvent & { currentTarget: HTMLLIElement }): void {
+		onclick?.(event);
+		if (event.defaultPrevented || disabled) return;
+
+		select.select(value);
+	}
+
+	function handleMousemove(event: MouseEvent & { currentTarget: HTMLLIElement }): void {
+		onmousemove?.(event);
+		if (disabled) return;
+
+		select.setActive(value);
+	}
+</script>
+
+<li
+	{...rest}
+	bind:this={element}
+	id={select.optionId(value)}
+	role="option"
+	class={['item', className]}
+	data-value={value}
+	data-active={active || undefined}
+	aria-selected={selected}
+	aria-disabled={disabled || undefined}
+	onmousemove={handleMousemove}
+	onclick={handleClick}
+>
+	{#if children}
+		{@render children({ selected, active })}
+	{:else}
+		{label ?? value}
+	{/if}
+</li>
+
+<style>
+	@layer bd.components {
+		.item {
+			display: flex;
+			align-items: center;
+			gap: var(--gap-xs);
+			padding: var(--padding-control);
+			font: var(--font-field);
+			block-size: calc(1lh + 2 * var(--padding-action-block) + var(--border-width-thin));
+			overflow: hidden;
+			color: var(--color-ink);
+			background-color: var(--bg-main);
+			border-block-end: var(--border-width-thin) solid transparent;
+			cursor: pointer;
+		}
+
+		.item:not(:last-child) {
+			border-block-end-color: var(--color-line);
+		}
+
+		.item[data-active] {
+			background-color: var(--bg-surface-muted);
+		}
+
+		.item[aria-selected='true'] {
+			background-color: var(--bg-primary);
+			color: var(--color-on-accent);
+		}
+
+		.item[aria-disabled='true'] {
+			background-color: var(--bg-disabled);
+			color: var(--color-muted);
+			cursor: not-allowed;
+		}
+	}
+</style>

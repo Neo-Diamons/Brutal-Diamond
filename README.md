@@ -48,17 +48,17 @@ Then use the components:
 
 ## Components
 
-| Group      | Components                                                           |
-| ---------- | -------------------------------------------------------------------- |
-| Actions    | `Button` (`primary`, `secondary`, `outline`, `destructive`; or link) |
-| Form       | `Input`, `InputFile`, `Select`, `Textarea`                           |
-| Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                    |
-| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`              |
-| Lists      | `List.Root`, `List.Item`                                             |
-| Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                    |
-| Disclosure | `Accordion.Root`, `Accordion.Item`                                   |
-| Navigation | `Tabs.Root`, `.List`, `.Tab`, `.Panel`                               |
-| Overlays   | `Dialog`, `Confirmation`                                             |
+| Group      | Components                                                                       |
+| ---------- | -------------------------------------------------------------------------------- |
+| Actions    | `Button` (`primary`, `secondary`, `outline`, `destructive`; or link)             |
+| Form       | `Input`, `InputFile`, `Select.Root`, `.Trigger`, `.Content`, `.Item`, `Textarea` |
+| Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                                |
+| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`                          |
+| Lists      | `List.Root`, `List.Item`                                                         |
+| Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                                |
+| Disclosure | `Accordion.Root`, `Accordion.Item`                                               |
+| Navigation | `Tabs.Root`, `.List`, `.Tab`, `.Panel`                                           |
+| Overlays   | `Dialog`, `Confirmation`                                                         |
 
 Browse them all, with live props, in Storybook (see [Development](#development)).
 

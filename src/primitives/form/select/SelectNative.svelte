@@ -21,28 +21,8 @@
 		disabled?: boolean;
 	};
 
-	/**
-	 * Props of `Select`, a labelled dropdown. Also accepts any `<select>` attribute but `children`.
-	 *
-	 * @example
-	 * ```svelte
-	 * <script lang="ts">
-	 * 	import { Select } from 'brutal-diamond';
-	 *
-	 * 	let country = $state('fr');
-	 * <\/script>
-	 *
-	 * <Select
-	 * 	label="Country"
-	 * 	bind:value={country}
-	 * 	options={[
-	 * 		{ value: 'fr', label: 'France' },
-	 * 		{ value: 'be', label: 'Belgium', disabled: true }
-	 * 	]}
-	 * />
-	 * ```
-	 */
-	export type SelectProps = Omit<HTMLSelectAttributes, 'children'> & {
+	/** Props of the native `<select>` that `Select.Root` renders when given `options`. */
+	export type SelectNativeProps = Omit<HTMLSelectAttributes, 'children'> & {
 		/** Text of the label shown above the select. */
 		label?: string;
 		/** Choices offered by the select, optionally grouped. */
@@ -61,7 +41,7 @@
 		value = $bindable(),
 		class: className,
 		...rest
-	}: SelectProps = $props();
+	}: SelectNativeProps = $props();
 
 	const generatedId = $props.id();
 	const selectId = $derived(id?.trim() || generatedId);
