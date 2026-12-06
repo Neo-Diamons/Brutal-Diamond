@@ -1,0 +1,93 @@
+import { page, userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+
+import '../../../styles/index.css';
+import RadioHarness from './RadioHarness.test.svelte';
+
+describe('Radio', () => {
+	it('names the group with its label', async () => {
+		render(RadioHarness);
+		await expect.element(page.getByRole('group', { name: /Plan/ })).toBeInTheDocument();
+	});
+
+	it('starts on the bound value', async () => {
+		render(RadioHarness, { value: 'pro' });
+
+		await expect.element(page.getByRole('radio', { name: 'Pro' })).toBeChecked();
+		await expect.element(page.getByRole('radio', { name: 'Free' })).not.toBeChecked();
+	});
+
+	it('keeps a single selection and updates the bound value', async () => {
+		render(RadioHarness);
+
+		await page.getByRole('radio', { name: 'Pro' }).click();
+
+		await expect.element(page.getByRole('radio', { name: 'Pro' })).toBeChecked();
+		await expect.element(page.getByRole('radio', { name: 'Free' })).not.toBeChecked();
+		await expect.element(page.getByText('plan: pro')).toBeInTheDocument();
+	});
+
+	it('selects when a label is clicked', async () => {
+		render(RadioHarness);
+
+		await page.getByText('Pro', { exact: true }).click();
+
+		await expect.element(page.getByRole('radio', { name: 'Pro' })).toBeChecked();
+	});
+
+	it('calls onchange with the new value only when it changes', async () => {
+		const onchange = vi.fn();
+		render(RadioHarness, { onchange });
+
+		await page.getByRole('radio', { name: 'Free' }).click();
+		expect(onchange).not.toHaveBeenCalled();
+
+		await page.getByRole('radio', { name: 'Pro' }).click();
+		expect(onchange).toHaveBeenCalledExactlyOnceWith('pro');
+	});
+
+	it('moves the selection with the arrow keys', async () => {
+		render(RadioHarness);
+		await page.getByRole('radio', { name: 'Free' }).click();
+
+		await userEvent.keyboard('{ArrowDown}');
+
+		await expect.element(page.getByRole('radio', { name: 'Pro' })).toBeChecked();
+	});
+
+	it('shares one name across the items', async () => {
+		render(RadioHarness, { name: 'plan' });
+
+		const names = page
+			.getByRole('radio')
+			.elements()
+			.map((el) => (el as HTMLInputElement).name);
+
+		expect(new Set(names)).toEqual(new Set(['plan']));
+	});
+
+	it('marks the group and each radio as required', async () => {
+		render(RadioHarness, { required: true });
+
+		await expect.element(page.getByRole('radio', { name: 'Free' })).toBeRequired();
+		expect(document.querySelector('legend .required')).not.toBeNull();
+	});
+
+	it('does not select a disabled item', async () => {
+		render(RadioHarness);
+		const team = page.getByRole('radio', { name: 'Team' });
+
+		await expect.element(team).toBeDisabled();
+		await team.click({ force: true });
+
+		await expect.element(team).not.toBeChecked();
+	});
+
+	it('disables every item with the group', async () => {
+		render(RadioHarness, { disabled: true });
+
+		await expect.element(page.getByRole('radio', { name: 'Free' })).toBeDisabled();
+		await expect.element(page.getByRole('radio', { name: 'Pro' })).toBeDisabled();
+	});
+});

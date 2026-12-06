@@ -20,6 +20,7 @@
 		List,
 		Notice,
 		P,
+		Radio,
 		Select,
 		Tabs,
 		Textarea,
@@ -61,6 +62,7 @@
 	let url = $state('');
 	let column = $state('todo');
 	let notes = $state('');
+	let plan = $state('free');
 	let channels = $state({ email: true, sms: false, push: false });
 
 	const channelCount = $derived(Object.values(channels).filter(Boolean).length);
@@ -125,7 +127,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(17);
+		await expect(links).toHaveLength(18);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -269,6 +271,14 @@
 			</div>
 		{/snippet}
 
+		{#snippet radios()}
+			<Radio.Root label="Plan" name="gallery-plan" bind:value={plan}>
+				<Radio.Item value="free" label="Free" />
+				<Radio.Item value="pro" label="Pro" />
+				<Radio.Item value="team" label="Team" disabled />
+			</Radio.Root>
+		{/snippet}
+
 		{#snippet textareas()}
 			<Textarea
 				id="gallery-notes"
@@ -374,6 +384,7 @@
 			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
 			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
+			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}
 			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}
 			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
 			{@render showcase('Typography/Link', 'Primitives/Typography/Link', links)}

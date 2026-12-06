@@ -1,0 +1,128 @@
+<script lang="ts" module>
+	import type { HTMLInputAttributes } from 'svelte/elements';
+
+	/**
+	 * Props of `Radio.Item`, one labelled choice of a `Radio.Root`. Also accepts any `<input>`
+	 * attribute but `type`, `name` and `checked`.
+	 */
+	export type RadioItemProps = Omit<HTMLInputAttributes, 'type' | 'name' | 'checked' | 'value'> & {
+		/** Value the group takes when this item is selected. */
+		value: string;
+		/** Text shown next to the radio. */
+		label?: string;
+	};
+</script>
+
+<script lang="ts">
+	import { Label } from '../../typography';
+	import { getRadio } from './context';
+
+	let {
+		value,
+		label,
+		id,
+		disabled,
+		class: className,
+		onchange,
+		...rest
+	}: RadioItemProps = $props();
+
+	const radio = getRadio('Radio.Item');
+
+	const generatedId = $props.id();
+	const inputId = $derived(id?.trim() || generatedId);
+	const isChecked = $derived(radio.value === value);
+	const isDisabled = $derived(radio.disabled || !!disabled);
+
+	function handleChange(event: Event & { currentTarget: HTMLInputElement }): void {
+		if (isDisabled) return;
+		radio.select(value);
+		onchange?.(event as never);
+	}
+</script>
+
+<div class="field">
+	<input
+		id={inputId}
+		type="radio"
+		class={['mark', className]}
+		name={radio.name}
+		{value}
+		checked={isChecked}
+		aria-checked={isChecked}
+		required={radio.required}
+		disabled={isDisabled}
+		onchange={handleChange}
+		{...rest}
+	/>
+	{#if label}
+		<Label for={inputId}>{label}</Label>
+	{/if}
+</div>
+
+<style>
+	@layer bd.components {
+		.field {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--gap-sm);
+			margin-bottom: var(--margin-field);
+		}
+
+		.field :global(label) {
+			text-box: trim-both cap alphabetic;
+			cursor: pointer;
+		}
+
+		.mark {
+			appearance: none;
+			position: relative;
+			flex: none;
+			width: var(--checkbox-size);
+			height: var(--checkbox-size);
+			margin: 0;
+
+			color: var(--color-on-accent);
+			background-color: var(--bg-main);
+
+			border: var(--border-md);
+			border-radius: var(--radius-sharp);
+			box-shadow: var(--shadow-sm);
+
+			cursor: pointer;
+			transition:
+				transform var(--duration-press) ease,
+				box-shadow var(--duration-press) ease;
+		}
+
+		.mark::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background-color: currentColor;
+			clip-path: polygon(30% 30%, 70% 30%, 70% 70%, 30% 70%);
+			opacity: 0;
+		}
+
+		.mark[aria-checked='true'] {
+			background-color: var(--bg-primary);
+		}
+
+		.mark[aria-checked='true']::after {
+			opacity: 1;
+		}
+
+		.mark:focus-visible {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-focus);
+		}
+
+		.mark:disabled {
+			background-color: var(--bg-disabled);
+			color: var(--color-muted);
+			border-color: var(--color-muted);
+			box-shadow: var(--shadow-none);
+			cursor: not-allowed;
+		}
+	}
+</style>
