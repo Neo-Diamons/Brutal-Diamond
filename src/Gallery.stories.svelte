@@ -7,6 +7,7 @@
 		Button,
 		Caption,
 		Card,
+		Checkbox,
 		Confirmation,
 		Dialog,
 		H1,
@@ -60,6 +61,16 @@
 	let url = $state('');
 	let column = $state('todo');
 	let notes = $state('');
+	let channels = $state({ email: true, sms: false, push: false });
+
+	const channelCount = $derived(Object.values(channels).filter(Boolean).length);
+	const allChannels = $derived(channelCount === 3);
+	const someChannels = $derived(channelCount > 0 && channelCount < 3);
+
+	function toggleChannels(): void {
+		const next = !allChannels;
+		channels = { email: next, sms: next, push: next };
+	}
 	const steps: Step[] = [
 		{
 			title: 'Validate request',
@@ -114,7 +125,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(16);
+		await expect(links).toHaveLength(17);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -244,6 +255,20 @@
 			<Select.Root id="gallery-column" label="Column" bind:value={column} {options} />
 		{/snippet}
 
+		{#snippet checkboxes()}
+			<div class="col">
+				<Checkbox
+					label="All channels"
+					checked={allChannels}
+					indeterminate={someChannels}
+					onchange={toggleChannels}
+				/>
+				<Checkbox label="Email" bind:checked={channels.email} />
+				<Checkbox label="SMS" bind:checked={channels.sms} />
+				<Checkbox label="Push" bind:checked={channels.push} />
+			</div>
+		{/snippet}
+
 		{#snippet textareas()}
 			<Textarea
 				id="gallery-notes"
@@ -346,6 +371,7 @@
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
+			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
 			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
 			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}

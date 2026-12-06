@@ -161,6 +161,7 @@
 		--textarea-max-height: 20lh;
 		--select-max-height: 20rem;
 		--input-file-height: 9em;
+		--checkbox-size: 1.75em;
 		--margin-card: var(--space-6);
 		--margin-text-sm: var(--space-4);
 		--margin-text-md: var(--space-6);
