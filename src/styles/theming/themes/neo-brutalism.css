@@ -1,20 +1,69 @@
 @layer bd.tokens {
-	:where(:root, [data-theme='neo-brutalism']) {
+	[data-theme='neo-brutalism'],
+	[data-theme='neo-brutalism'] [data-mode]:not([data-theme]) {
 		--color-on-accent: #000000;
 		--bg-primary: #a855f7;
 		--bg-secondary: #ffde59;
 		--bg-destructive: #ff4a4a;
 
 		--shadow-offset: 4px;
+		--shadow-color: var(--color-ink);
+		--shadow-sm: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0 var(--shadow-color);
+		--shadow-flat: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+		--shadow-card: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
+			var(--shadow-color);
+		--shadow-badge: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
+			var(--color-badge-shadow);
+		--border-width-thick: var(--border-width, 5px);
+		--border-width-thin: var(--border-width, 4px);
+		--border-width-md: var(--border-width, 3px);
+		--border-width-sm: var(--border-width, 2px);
+
+		--shadow-hover: calc(var(--shadow-offset) + 1px) calc(var(--shadow-offset) + 1px) 0
+			var(--shadow-color);
+		--shadow-focus: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
+			var(--bg-primary);
+		--shadow-focus-destructive: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
+			var(--bg-destructive);
+
+		--margin-button: var(--space-3);
+		--padding-card: var(--space-3) var(--space-9);
+
+		--padding-footer: var(--padding-card);
+		--padding-footer-end: var(--padding-card-edge);
+		--gap-footer: var(--gap-md);
+		--margin-footer-button: var(--margin-button);
+		--footer-button-grow: 0;
+		--border-footer: 0px none;
+		--border-footer-button: var(--border-thin);
+		--border-footer-divider: var(--border-thin);
+
+		--list-badge-order: 0;
+		--list-badge-bg: var(--color-ink);
+		--list-badge-fg: var(--color-ink-inverse);
+		--list-badge-border: var(--border-sm);
+		--list-badge-padding: var(--padding-badge);
+		--list-badge-active-bg: initial;
+		--list-badge-active-fg: initial;
+
+		--toast-icon-accent: 0;
+		--toast-icon-border-width: var(--border-width-sm);
+		--toast-timer-height: var(--space-2);
+
+		--button-secondary-bg: var(--bg-secondary);
+		--button-secondary-fg: var(--color-on-accent);
+		--button-secondary-hover-bg: var(--bg-secondary);
+		--list-secondary-bg: var(--bg-secondary);
+		--list-secondary-fg: var(--color-on-accent);
 
 		--font-weight-regular: 500;
 		--font-weight-medium: 700;
 		--font-weight-bold: 800;
 		--font-weight-black: 900;
-		--tracking-wide: 0.05em;
 	}
 
-	[data-theme='neo-brutalism'][data-mode='dark'] {
+	[data-theme='neo-brutalism'][data-mode='dark'],
+	[data-theme='neo-brutalism'] [data-mode='dark']:not([data-theme]) {
 		--color-ink: #eceaf6;
 		--color-ink-inverse: #14141a;
 		--color-muted: #a9a8bc;

@@ -52,10 +52,16 @@
 
 	:where(:root, [data-theme], [data-mode]) {
 		--border-width: initial;
-		--border-width-thick: var(--border-width, 5px);
-		--border-width-thin: var(--border-width, 4px);
-		--border-width-md: var(--border-width, 3px);
-		--border-width-sm: var(--border-width, 2px);
+
+		--font-weight-regular: 400;
+		--font-weight-medium: 500;
+		--font-weight-bold: 600;
+		--font-weight-black: 700;
+		--tracking-wide: 0.05em;
+		--border-width-thick: var(--border-width, 1px);
+		--border-width-thin: var(--border-width, 1px);
+		--border-width-md: var(--border-width, 1px);
+		--border-width-sm: var(--border-width, 1px);
 
 		--offset-hover: calc(var(--shadow-offset) / -4);
 		--offset-press-sm: calc(var(--shadow-offset) / 2);
@@ -84,50 +90,48 @@
 		--accordion-chevron-size: 0.5em;
 		--accordion-aside-height: 1lh;
 
-		--shadow-color: var(--color-ink);
+		--shadow-offset: 0px;
+		--shadow-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
 		--shadow-none: 0 0 0 0 transparent;
-		--shadow-sm: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0 var(--shadow-color);
-		--shadow-flat: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
-		--shadow-hover: calc(var(--shadow-offset) + 1px) calc(var(--shadow-offset) + 1px) 0
-			var(--shadow-color);
-		--shadow-card: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
-			var(--shadow-color);
-		--shadow-focus: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
-			var(--bg-primary);
-		--shadow-focus-destructive: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
-			var(--bg-destructive);
-		--shadow-badge: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
-			var(--color-badge-shadow);
+		--shadow-sm: 0 1px 2px var(--shadow-color);
+		--shadow-flat: 0 2px 6px var(--shadow-color);
+		--shadow-hover: 0 4px 12px var(--shadow-color);
+		--shadow-card: 0 8px 24px var(--shadow-color);
+		--shadow-focus: 0 0 0 2px var(--bg-primary);
+		--shadow-focus-destructive: 0 0 0 2px var(--bg-destructive);
+		--shadow-badge: var(--shadow-none);
 		--shadow-pressed: var(--shadow-none);
 		--shadow-active: var(--shadow-sm);
 
-		--margin-button: var(--space-3);
+		--margin-button: 0px;
 
 		--button-primary-bg: var(--bg-primary);
 		--button-primary-fg: var(--color-on-accent);
 		--button-pressed-filter: none;
-		--button-secondary-bg: var(--bg-secondary);
-		--button-secondary-fg: var(--color-on-accent);
-		--button-secondary-hover-bg: var(--bg-secondary);
+		--button-secondary-bg: var(--bg-main);
+		--button-secondary-fg: var(--color-ink);
+		--button-secondary-hover-bg: var(--bg-surface-muted);
 
 		--link-primary-fg: color-mix(in srgb, var(--bg-primary) 45%, var(--color-ink));
 		--link-secondary-fg: inherit;
 
-		--list-secondary-bg: var(--bg-secondary);
+		--list-secondary-bg: var(--bg-surface-muted);
 		--list-secondary-item-bg: var(--bg-main);
-		--list-secondary-fg: var(--color-on-accent);
+		--list-secondary-fg: var(--color-ink);
 		--list-secondary-border: var(--border-md);
-		--list-badge-order: 0;
-		--list-badge-bg: var(--color-ink);
-		--list-badge-fg: var(--color-ink-inverse);
-		--list-badge-border: var(--border-sm);
-		--list-badge-padding: var(--padding-badge);
+		--list-badge-order: 1;
+		--list-badge-bg: transparent;
+		--list-badge-fg: var(--color-muted);
+		--list-badge-border: 0px none;
+		--list-badge-padding: 0px;
+		--list-badge-active-bg: transparent;
+		--list-badge-active-fg: currentColor;
 
 		--toast-border: var(--border-width-md) var(--border-style-alt) var(--color-line);
 		--toast-icon-block: 0;
-		--toast-icon-accent: 0;
-		--toast-icon-border-width: var(--border-width-sm);
-		--toast-timer-height: var(--space-2);
+		--toast-icon-accent: 1;
+		--toast-icon-border-width: 0px;
+		--toast-timer-height: var(--border-width-sm);
 
 		--gap-xs: var(--space-3);
 		--gap-sm: var(--space-4);
@@ -135,24 +139,24 @@
 		--gap-lg: var(--space-8);
 		--gap-list: var(--gap-md);
 
-		--padding-footer: var(--padding-card);
-		--padding-footer-end: var(--padding-card-edge);
-		--gap-footer: var(--gap-md);
-		--margin-footer-button: var(--margin-button);
-		--footer-button-grow: 0;
-		--border-footer: 0px none;
-		--border-footer-button: var(--border-thin);
-		--border-footer-divider: var(--border-thin);
+		--padding-footer: 0px;
+		--padding-footer-end: 0px;
+		--gap-footer: 0px;
+		--margin-footer-button: 0px;
+		--footer-button-grow: 1;
+		--border-footer: var(--border-sm);
+		--border-footer-button: 0px none;
+		--border-footer-divider: var(--border-sm);
 
 		--padding-icon: var(--space-2);
 		--padding-badge: var(--space-1) var(--space-4);
 		--padding-action: var(--space-5) var(--space-8);
 		--padding-item: var(--space-5) var(--space-7);
 		--padding-control: var(--padding-action);
-		--padding-card: var(--space-3) var(--space-9);
+		--padding-card: var(--space-9);
 		--padding-card-edge: var(--space-9);
 
-		--margin-field: var(--space-3);
+		--margin-field: var(--margin-button);
 		--textarea-max-height: 20lh;
 		--input-file-height: 9em;
 		--margin-card: var(--space-6);

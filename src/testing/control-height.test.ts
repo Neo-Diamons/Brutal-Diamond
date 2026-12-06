@@ -6,6 +6,7 @@ import { render } from 'vitest-browser-svelte';
 
 import '../styles/theming/font';
 import '../styles/index.css';
+import '../styles/theming/themes/neo-brutalism.css';
 import '../styles/theming/themes/outline.css';
 import '../styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '../styles/theming/theme';
@@ -134,16 +135,41 @@ describe.each(THEMES)('button with an icon in the %s theme', (theme) => {
 	});
 });
 
-describe('control spacing', () => {
-	it('leaves the same room under the field for its shadow', async () => {
+describe.each(THEMES)('control spacing in the %s theme', (theme) => {
+	it('leaves the same room under every control', async () => {
+		await setTheme(theme);
 		await renderControls();
 
 		const below = (el: Element) => getComputedStyle(el).marginBottom;
 		const button = below(page.getByRole('button', { name: 'Go' }).element());
 
-		expect(button).not.toBe('0px');
 		expect(below(page.getByLabelText('Text').element())).toBe(button);
 		expect(below(page.getByLabelText('Choice').element().parentElement!)).toBe(button);
 		expect(below(page.getByLabelText('Notes').element())).toBe(button);
+	});
+});
+
+describe.each(THEMES)('nested colour mode inside the %s theme', (theme) => {
+	it('keeps the theme tokens', async () => {
+		await setTheme(theme);
+		const scope = document.createElement('div');
+		scope.dataset.mode = 'dark';
+		document.body.append(scope);
+
+		try {
+			const read = (el: Element, name: string) => getComputedStyle(el).getPropertyValue(name);
+			for (const name of [
+				'--shadow-offset',
+				'--border-width-thin',
+				'--border-style-alt',
+				'--margin-button',
+				'--font-weight-regular',
+				'--tracking-wide'
+			]) {
+				expect(read(scope, name)).toBe(read(document.documentElement, name));
+			}
+		} finally {
+			scope.remove();
+		}
 	});
 });

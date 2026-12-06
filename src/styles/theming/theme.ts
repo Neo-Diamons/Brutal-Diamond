@@ -13,7 +13,7 @@ export const THEMES = Object.keys(themes) as Theme[];
 export const MODES = Object.keys(modes) as Mode[];
 
 /** The theme used when none is set. */
-export const DEFAULT_THEME: Theme = 'neo-brutalism';
+export const DEFAULT_THEME: Theme = 'base';
 
 /** The mode used when neither a mode nor a theme is set. */
 export const DEFAULT_MODE: Mode = 'light';

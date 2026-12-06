@@ -1,7 +1,8 @@
 @layer bd.tokens, bd.base, bd.components;
 
 @layer bd.tokens {
-	[data-theme='outline'] {
+	[data-theme='outline'],
+	[data-theme='outline'] [data-mode]:not([data-theme]) {
 		--color-on-accent: #0b0b0c;
 		--bg-primary: #2d81ff;
 		--bg-secondary: #ffc14d;
@@ -27,17 +28,6 @@
 
 		--margin-button: -1px;
 
-		--padding-card: var(--space-9);
-
-		--padding-footer: 0px;
-		--padding-footer-end: 0px;
-		--gap-footer: 0px;
-		--margin-footer-button: 0px;
-		--footer-button-grow: 1;
-		--border-footer: var(--border-sm);
-		--border-footer-button: 0px none;
-		--border-footer-divider: var(--border-sm);
-
 		--button-primary-bg: var(--color-ink);
 		--button-primary-fg: var(--color-ink-inverse);
 		--button-pressed-filter: brightness(0.75);
@@ -57,22 +47,13 @@
 		--list-secondary-bg: var(--color-ink);
 		--list-secondary-fg: var(--color-ink-inverse);
 		--list-secondary-border: var(--border-width-md) dotted var(--color-line);
-		--list-badge-order: 1;
-		--list-badge-bg: transparent;
-		--list-badge-fg: var(--color-muted);
-		--list-badge-border: 0px none;
-		--list-badge-padding: 0px;
-		--list-badge-active-bg: transparent;
-		--list-badge-active-fg: currentColor;
 
 		--toast-border: var(--border-width-md) solid var(--color-line);
-		--toast-icon-accent: 1;
-		--toast-icon-border-width: 0px;
-		--toast-timer-height: var(--border-width-sm);
 	}
 
 	@media (prefers-contrast: more) {
-		[data-theme='outline'] {
+		[data-theme='outline'],
+		[data-theme='outline'] [data-mode]:not([data-theme]) {
 			--color-line: var(--color-ink);
 		}
 	}

@@ -1,12 +1,12 @@
 # Brutal Diamond
 
-Neo-brutalist [Svelte 5](https://svelte.dev) component library built on design tokens.
+[Svelte 5](https://svelte.dev) component library built on design tokens, with a neo-brutalist theme and a clean base theme.
 
 ## Features
 
 - **Svelte 5** components, individually exported and tree-shakeable
 - **Design tokens** as CSS custom properties, scoped in CSS cascade layers (`bd.tokens`, `bd.base`, `bd.components`)
-- **Themes and colour modes**: Neo-Brutalism (default) and Outline; light and dark
+- **Themes and colour modes**: Base (default), Neo-Brutalism and Outline; light and dark
 - **Accessible**: axe checks and WCAG contrast tests on the tokens
 - **Typed**: every component exports its props and variant types
 
@@ -67,9 +67,10 @@ Browse them all, with live props, in Storybook (see [Development](#development))
 Themes set the design (borders, shadows, type); modes set the colours. Both are applied with
 `data-theme` and `data-mode` attributes on the root element.
 
-Neo-Brutalism and light are built into `styles.css`. Other themes and modes are separate files:
+Base and light are built into `styles.css`. Other themes and modes are separate files:
 
 ```ts
+import 'brutal-diamond/themes/neo-brutalism.css';
 import 'brutal-diamond/themes/outline.css';
 import 'brutal-diamond/modes/dark.css';
 ```

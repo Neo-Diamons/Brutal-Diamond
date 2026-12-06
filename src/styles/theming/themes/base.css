@@ -1,0 +1,8 @@
+@layer bd.tokens {
+	:where(:root, [data-theme]) {
+		--color-on-accent: #ffffff;
+		--bg-primary: #2563eb;
+		--bg-secondary: #475569;
+		--bg-destructive: #dc2626;
+	}
+}

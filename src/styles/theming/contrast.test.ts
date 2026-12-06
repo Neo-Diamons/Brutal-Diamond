@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { contrast, token } from '../../testing/contrast';
 import '../index.css';
+import './themes/neo-brutalism.css';
 import './themes/outline.css';
 import './modes/dark.css';
 import { MODES, THEMES, setMode, setTheme } from './theme';

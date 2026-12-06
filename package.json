@@ -50,6 +50,7 @@
 			"default": "./dist/index.js"
 		},
 		"./styles.css": "./dist/styles/index.css",
+		"./themes/neo-brutalism.css": "./dist/styles/theming/themes/neo-brutalism.css",
 		"./themes/outline.css": "./dist/styles/theming/themes/outline.css",
 		"./modes/dark.css": "./dist/styles/theming/modes/dark.css",
 		"./font": {

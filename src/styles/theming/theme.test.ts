@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import '../index.css';
+import './themes/neo-brutalism.css';
 import './themes/outline.css';
 import './modes/dark.css';
 import './font';
@@ -15,8 +16,8 @@ afterEach(() => {
 });
 
 describe('theme', () => {
-	it('defaults to neo-brutalism', () => {
-		expect(getTheme()).toBe('neo-brutalism');
+	it('defaults to base', () => {
+		expect(getTheme()).toBe('base');
 	});
 
 	it('switches the page and loads the outline styles on demand', async () => {
@@ -35,27 +36,36 @@ describe('theme', () => {
 		await setTheme('outline', box);
 
 		expect(getTheme(box)).toBe('outline');
-		expect(getTheme()).toBe('neo-brutalism');
+		expect(getTheme()).toBe('base');
 		box.remove();
 	});
 
 	it('keeps the last requested theme when calls overlap', async () => {
 		const slow = setTheme('outline');
-		const fast = setTheme('neo-brutalism');
+		const fast = setTheme('base');
 		await Promise.all([slow, fast]);
 
-		expect(getTheme()).toBe('neo-brutalism');
+		expect(getTheme()).toBe('base');
 	});
 
 	it('ignores an unknown theme name on the element', () => {
 		document.documentElement.dataset.theme = 'nope';
-		expect(getTheme()).toBe('neo-brutalism');
+		expect(getTheme()).toBe('base');
 	});
 
-	it('returns to neo-brutalism', async () => {
+	it('keeps the base colours for an unknown theme name', () => {
+		const accent = () =>
+			getComputedStyle(document.documentElement).getPropertyValue('--bg-primary');
+		const base = accent();
+		document.documentElement.dataset.theme = 'nope';
+		expect(base).not.toBe('');
+		expect(accent()).toBe(base);
+	});
+
+	it('returns to base', async () => {
 		await setTheme('outline');
-		await setTheme('neo-brutalism');
-		expect(getTheme()).toBe('neo-brutalism');
+		await setTheme('base');
+		expect(getTheme()).toBe('base');
 	});
 
 	it('follows the theme mode until one is chosen', async () => {
@@ -66,7 +76,7 @@ describe('theme', () => {
 		expect(getTheme()).toBe('outline');
 		expect(getMode()).toBe('light');
 
-		await setTheme('neo-brutalism');
+		await setTheme('base');
 		expect(getMode()).toBe('light');
 		await setTheme('outline');
 		expect(getMode()).toBe('light');
@@ -85,7 +95,7 @@ describe('theme', () => {
 		const root = document.createElement('div');
 		root.dataset.mode = 'dark';
 
-		await setTheme('neo-brutalism', root);
+		await setTheme('base', root);
 
 		expect(getMode(root)).toBe('dark');
 	});
@@ -115,19 +125,19 @@ describe('theme', () => {
 
 		await expect(setTheme('outline', root)).rejects.toThrow('offline');
 
-		expect(getTheme(root)).toBe('neo-brutalism');
+		expect(getTheme(root)).toBe('base');
 		expect(root.dataset.theme).toBeUndefined();
 	});
 
 	it('falls back to the last applied choice after a failed load', async () => {
 		const root = document.createElement('div');
-		await setTheme('neo-brutalism', root);
+		await setTheme('base', root);
 		vi.spyOn(themes.outline, 'load').mockRejectedValueOnce(new Error('offline'));
 
 		await expect(setTheme('outline', root)).rejects.toThrow('offline');
 		await setMode('dark', root);
 
-		expect(getTheme(root)).toBe('neo-brutalism');
+		expect(getTheme(root)).toBe('base');
 		expect(getMode(root)).toBe('dark');
 	});
 
@@ -135,11 +145,11 @@ describe('theme', () => {
 		vi.spyOn(themes.outline, 'load').mockRejectedValueOnce(new Error('offline'));
 
 		const failing = setTheme('outline');
-		const newer = setTheme('neo-brutalism');
+		const newer = setTheme('base');
 
 		await expect(failing).rejects.toThrow('offline');
 		await newer;
-		expect(getTheme()).toBe('neo-brutalism');
+		expect(getTheme()).toBe('base');
 	});
 });
 
@@ -153,18 +163,7 @@ const modeFiles = files(
 	import.meta.glob('./modes/*.css', { query: '?raw', import: 'default', eager: true })
 );
 
-const themeTokens = [
-	'--color-on-accent',
-	'--bg-primary',
-	'--bg-secondary',
-	'--bg-destructive',
-	'--shadow-offset',
-	'--font-weight-regular',
-	'--font-weight-medium',
-	'--font-weight-bold',
-	'--font-weight-black',
-	'--tracking-wide'
-];
+const themeTokens = ['--color-on-accent', '--bg-primary', '--bg-secondary', '--bg-destructive'];
 
 const modeTokens = [
 	'color-scheme',

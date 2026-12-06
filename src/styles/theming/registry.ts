@@ -11,10 +11,15 @@ export const modes = {
  * fetches the theme's CSS.
  */
 export const themes = {
+	base: {
+		label: 'Base',
+		mode: 'light',
+		load: async () => {}
+	},
 	'neo-brutalism': {
 		label: 'Neo-Brutalism',
 		mode: 'light',
-		load: async () => {}
+		load: () => import('./themes/neo-brutalism.css')
 	},
 	outline: {
 		label: 'Outline',

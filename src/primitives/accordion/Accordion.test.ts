@@ -323,13 +323,4 @@ describe.each(THEMES)('accordion legibility in the %s theme', (theme) => {
 		const hover = getComputedStyle(summary);
 		expect(contrast(hover.color, hover.backgroundColor)).toBeGreaterThanOrEqual(4.5);
 	});
-
-	it('is flat in the outline theme only', async () => {
-		await setTheme(theme);
-		render(AccordionItem, { title: 'Step 1', 'data-testid': 'item', children: text('Details') });
-
-		const shadow = getComputedStyle(page.getByTestId('item').element()).boxShadow;
-
-		expect(shadow === 'none').toBe(theme === 'outline');
-	});
 });
