@@ -2,9 +2,6 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, within } from 'storybook/test';
 
-	import { Button } from '../../button';
-	import Input from '../input/Input.svelte';
-	import Select from '../select/Select.svelte';
 	import InputFile from './InputFile.svelte';
 
 	const { Story } = defineMeta({
@@ -19,18 +16,6 @@
 			disabled: { control: 'boolean' }
 		}
 	});
-
-	const sameHeight = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-		await document.fonts.ready;
-		const height = (el: Element) => el.getBoundingClientRect().height;
-		const canvas = within(canvasElement);
-		const button = height(canvas.getByRole('button', { name: 'Go' }));
-		const compact = height(canvasElement.querySelector('.dropzone.compact')!);
-
-		await expect(height(canvas.getByLabelText('Text')), 'input').toBe(button);
-		await expect(height(canvas.getByLabelText('Choice')), 'select').toBe(button);
-		await expect(compact, `compact ${compact} vs button ${button}`).toBe(button);
-	};
 
 	const sample = [new File(['hello'], 'notes.txt', { type: 'text/plain' })];
 </script>
@@ -98,15 +83,6 @@
 		}
 	}}
 />
-
-<Story name="Same height as other controls" play={sameHeight}>
-	{#snippet template()}
-		<Button>Go</Button>
-		<Input id="same-text" label="Text" />
-		<Select id="same-choice" label="Choice" options={[{ value: 'x', label: 'X' }]} />
-		<InputFile id="same-file" label="File" variant="compact" />
-	{/snippet}
-</Story>
 
 <Story name="Required" args={{ required: true }} />
 

@@ -110,6 +110,30 @@ describe.each(THEMES)('compact file input in the %s theme', (theme) => {
 		expect(thumb.top).toBeGreaterThanOrEqual(zone.top);
 		expect(thumb.bottom).toBeLessThanOrEqual(zone.bottom);
 	});
+
+	it('stays as tall as a button with a progress bar and a long file name', async () => {
+		await setTheme(theme);
+		await document.fonts.load('bold 13px "Karla Variable"');
+		render(Button, { children: createRawSnippet(() => ({ render: () => '<span>Go</span>' })) });
+		render(InputFile, {
+			label: 'Resume',
+			variant: 'compact',
+			status: () => ({ progress: 40 })
+		});
+		const button = height(page.getByRole('button', { name: 'Go' }).element());
+		const zone = () => document.querySelector('.dropzone.compact')!;
+
+		expect(height(zone())).toBe(button);
+
+		const longName = `${'very-long-file-name-'.repeat(8)}.txt`;
+		await page.getByLabelText('Resume').upload(new File(['x'], longName, { type: 'text/plain' }));
+		await expect.poll(() => document.querySelector('.file')).not.toBeNull();
+
+		expect(height(zone())).toBe(button);
+		const row = document.querySelector('.file')!.getBoundingClientRect();
+		expect(row.top).toBeGreaterThanOrEqual(zone().getBoundingClientRect().top);
+		expect(row.bottom).toBeLessThanOrEqual(zone().getBoundingClientRect().bottom);
+	});
 });
 
 describe.each(THEMES)('button with an icon in the %s theme', (theme) => {

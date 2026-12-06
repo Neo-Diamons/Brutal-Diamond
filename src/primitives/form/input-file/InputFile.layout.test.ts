@@ -7,7 +7,6 @@ import '../../../styles/theming/themes/outline.css';
 import '../../../styles/theming/modes/dark.css';
 import { MODES, THEMES, setMode, setTheme } from '../../../styles/theming/theme';
 import Input from '../input/Input.svelte';
-import Select from '../select/Select.svelte';
 import InputFile from './InputFile.svelte';
 
 const text = (name: string, content = 'hello') => new File([content], name, { type: 'text/plain' });
@@ -238,32 +237,6 @@ describe('InputFile height token', () => {
 		host.style.setProperty('--input-file-height', '200px');
 
 		expect(box(zone()).height).toBe(200);
-	});
-});
-
-describe.each(THEMES)('InputFile compact variant in the %s theme', (theme) => {
-	it('is as tall as an input or a select, empty or holding a file', async () => {
-		await setTheme(theme);
-		render(Input, { id: 'text', label: 'Text' });
-		render(Select, { id: 'choice', label: 'Choice', options: [{ value: 'x', label: 'X' }] });
-		render(InputFile, {
-			label: 'Resume',
-			variant: 'compact',
-			status: () => ({ progress: 40 })
-		});
-		const control = box(page.getByLabelText('Text').element()).height;
-
-		expect(box(page.getByLabelText('Choice').element()).height).toBe(control);
-		expect(box(zone()).height).toBe(control);
-
-		await page.getByLabelText('Resume').upload(text(longName));
-		await expect.poll(() => document.querySelector('.file')).not.toBeNull();
-
-		expect(box(zone()).height).toBe(control);
-		const zoneBox = box(zone());
-		const row = box(document.querySelector('.file')!);
-		expect(row.top).toBeGreaterThanOrEqual(zoneBox.top);
-		expect(row.bottom).toBeLessThanOrEqual(zoneBox.bottom);
 	});
 });
 
