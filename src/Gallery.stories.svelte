@@ -20,6 +20,7 @@
 		List,
 		Notice,
 		P,
+		Popover,
 		Radio,
 		Select,
 		Switch,
@@ -62,6 +63,7 @@
 	let listActive = $state('All items');
 	let tab = $state('overview');
 	let url = $state('');
+	let filtersOpen = $state(false);
 	let column = $state('todo');
 	let notes = $state('');
 	let plan = $state('free');
@@ -130,7 +132,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(20);
+		await expect(links).toHaveLength(21);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -199,6 +201,18 @@
 					<Card.Content><P>Press Escape or click the backdrop to dismiss.</P></Card.Content>
 				</Card.Root>
 			</Dialog>
+		{/snippet}
+
+		{#snippet popovers()}
+			<Popover labelledby="gallery-filters-title" bind:open={filtersOpen}>
+				{#snippet trigger(props)}
+					<Button variant="outline" {...props}>Filters</Button>
+				{/snippet}
+				<H3 id="gallery-filters-title">Filter results</H3>
+				<Checkbox label="In stock only" />
+				<Checkbox label="Free shipping" />
+				<Button onclick={() => (filtersOpen = false)}>Apply</Button>
+			</Popover>
 		{/snippet}
 
 		{#snippet tooltips()}
@@ -417,6 +431,7 @@
 			{@render showcase('Dialog', 'Primitives/Dialog', dialogs)}
 			{@render showcase('List', 'Primitives/List', lists)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
+			{@render showcase('Popover', 'Primitives/Popover', popovers)}
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
