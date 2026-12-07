@@ -2,6 +2,10 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
+	import BookOpenIcon from 'phosphor-svelte/lib/BookOpenIcon';
+	import ListBulletsIcon from 'phosphor-svelte/lib/ListBulletsIcon';
+	import PauseIcon from 'phosphor-svelte/lib/PauseIcon';
+
 	import { Badge } from '../../badge';
 	import { Select } from '.';
 	import SelectRoot from './SelectRoot.svelte';
@@ -67,23 +71,6 @@
 	{/snippet}
 </Story>
 
-{#snippet icon(path: string)}
-	<svg
-		width="1em"
-		height="1em"
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="2"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-		style="display: block; flex-shrink: 0"
-	>
-		<path d={path} />
-	</svg>
-{/snippet}
-
 <Story
 	name="Composed"
 	args={{ options: undefined }}
@@ -106,32 +93,28 @@
 				<Select.Trigger>
 					{#snippet children({ value, label })}
 						{#if value === 'all'}
-							{@render icon('M4 6h16M4 12h16M4 18h16')}
+							<ListBulletsIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						{:else if value === 'reading'}
-							{@render icon(
-								'M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'
-							)}
+							<BookOpenIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						{:else if value === 'paused'}
-							{@render icon('M8 5v14M16 5v14')}
+							<PauseIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						{/if}
 						{label}
 					{/snippet}
 				</Select.Trigger>
 				<Select.Content>
 					<Select.Item value="all" label="All">
-						{@render icon('M4 6h16M4 12h16M4 18h16')}
+						<ListBulletsIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						All
 						<span style="display: flex; margin-inline-start: auto"><Badge>221</Badge></span>
 					</Select.Item>
 					<Select.Item value="reading" label="Reading">
-						{@render icon(
-							'M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'
-						)}
+						<BookOpenIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						Reading
 						<span style="display: flex; margin-inline-start: auto"><Badge>175</Badge></span>
 					</Select.Item>
 					<Select.Item value="paused" label="Paused" disabled>
-						{@render icon('M8 5v14M16 5v14')}
+						<PauseIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						Paused
 						<span style="display: flex; margin-inline-start: auto"><Badge>0</Badge></span>
 					</Select.Item>
