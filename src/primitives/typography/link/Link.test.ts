@@ -39,8 +39,9 @@ describe('Link', () => {
 	it('is underlined on hover only', async () => {
 		render(Link, { children, href: '/docs' });
 		const link = page.getByRole('link');
-		expect(getComputedStyle(link.element()).textDecorationLine).toBe('none');
+		const underline = () => getComputedStyle(link.element()).textDecorationColor;
+		const idle = underline();
 		await link.hover();
-		expect(getComputedStyle(link.element()).textDecorationLine).toBe('underline');
+		await expect.poll(underline).not.toBe(idle);
 	});
 });

@@ -116,7 +116,10 @@ Change a token to restyle every component, or scope it to a subtree:
 | `--border-*`, `--radius-*`      | `--border-thin`, `--radius-sharp`              |
 | `--shadow-*`                    | `--shadow-offset`, `--shadow-flat`             |
 | `--space-*`, `--font-*`         | `--space-4`, `--font-size-md`, `--font-family` |
+| `--duration-*`, `--ease-*`      | `--duration-overlay`, `--ease-pop`             |
 | Component tokens (`--<name>-*`) | `--button-primary-bg`, `--textarea-max-height` |
+
+Animations respect `prefers-reduced-motion`: the motion tokens drop to `0s` for users who ask for it.
 
 Components also accept `class` and any native attribute of their element, so `<Button class="wide" />`
 works with your own CSS.

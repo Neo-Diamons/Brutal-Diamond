@@ -107,6 +107,9 @@
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--accordion-shadow);
 			interpolate-size: allow-keywords;
+			transition:
+				transform var(--duration-press) ease,
+				box-shadow var(--duration-press) ease;
 		}
 
 		@supports (interpolate-size: allow-keywords) {
@@ -133,6 +136,7 @@
 			font: var(--font-action);
 			cursor: pointer;
 			list-style: none;
+			transition: background-color var(--duration-state) ease;
 		}
 
 		summary::-webkit-details-marker {
@@ -146,6 +150,16 @@
 
 		.item:not(:has(> summary[aria-disabled='true'])) > summary:hover {
 			background-color: var(--accordion-hover-bg);
+		}
+
+		.item:not(:has(> summary[aria-disabled='true'])):has(> summary:hover) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--accordion-hover-shadow, var(--shadow-hover));
+		}
+
+		.item:not(:has(> summary[aria-disabled='true'])):has(> summary:active) {
+			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
+			box-shadow: var(--accordion-pressed-shadow, var(--shadow-pressed));
 		}
 
 		.item:has(> summary[aria-disabled='true']) {
@@ -178,6 +192,7 @@
 			border-right: var(--border-md);
 			border-bottom: var(--border-md);
 			transform: rotate(45deg);
+			transition: transform var(--duration-state) var(--ease-pop);
 		}
 
 		.item[open] > summary .chevron {

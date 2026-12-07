@@ -37,10 +37,12 @@
 		.link {
 			font: inherit;
 			font-weight: var(--font-weight-bold);
-			text-decoration: none;
+			text-decoration: underline;
+			text-decoration-color: transparent;
+			transition: text-decoration-color var(--duration-state) ease;
 		}
 		.link:hover {
-			text-decoration: underline;
+			text-decoration-color: currentColor;
 		}
 		.primary {
 			color: var(--link-primary-fg);

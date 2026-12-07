@@ -517,10 +517,23 @@
 			background-color: var(--bg-surface-muted);
 		}
 
+		.dropzone:not(.disabled):hover {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+		}
+
+		.dropzone:not(.disabled, .invalid):hover {
+			box-shadow: var(--shadow-hover);
+		}
+
 		.dropzone.dragging,
 		.dropzone:focus-within {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
+		}
+
+		.dropzone:not(.disabled):active {
+			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
+			box-shadow: var(--shadow-pressed);
 		}
 
 		.dropzone.invalid {

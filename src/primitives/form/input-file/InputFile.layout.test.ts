@@ -1,4 +1,4 @@
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
@@ -114,6 +114,7 @@ describe.each(THEMES)('InputFile layout in the %s theme', (theme) => {
 			render(Input, { id: 'text', label: 'Text' });
 			render(InputFile, { label: 'Docs', multiple: true });
 			await page.getByLabelText('Docs').upload([text('a.txt'), text('b.txt')]);
+			await userEvent.unhover(zone());
 			const input = getComputedStyle(page.getByLabelText('Text').element());
 
 			const rows = Array.from(document.querySelectorAll('.file'));

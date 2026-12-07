@@ -92,7 +92,8 @@
 			cursor: pointer;
 			transition:
 				transform var(--duration-press) ease,
-				box-shadow var(--duration-press) ease;
+				box-shadow var(--duration-press) ease,
+				background-color var(--duration-state) ease;
 		}
 
 		.mark::after {
@@ -102,6 +103,10 @@
 			background-color: currentColor;
 			clip-path: polygon(30% 30%, 70% 30%, 70% 70%, 30% 70%);
 			opacity: 0;
+			transform: scale(0.3);
+			transition:
+				opacity var(--duration-state) ease,
+				transform var(--duration-state) var(--ease-pop);
 		}
 
 		.mark[aria-checked='true'] {
@@ -110,11 +115,22 @@
 
 		.mark[aria-checked='true']::after {
 			opacity: 1;
+			transform: none;
 		}
 
-		.mark:focus-visible {
+		.mark:hover:not(:disabled) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.mark:focus-visible:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
+		}
+
+		.mark:active:not(:disabled) {
+			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
+			box-shadow: var(--shadow-pressed);
 		}
 
 		.mark:disabled {

@@ -156,15 +156,26 @@
 			border-inline: var(--space-3) solid transparent;
 			border-top: var(--space-3) solid var(--color-ink);
 			pointer-events: none;
+			transition: rotate var(--duration-state) var(--ease-pop);
 		}
 
 		.trigger[aria-expanded='true']::after {
 			rotate: 180deg;
 		}
 
-		.trigger:focus-visible {
+		.trigger:hover:not(:disabled) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.trigger:focus-visible:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
+		}
+
+		.trigger:active:not(:disabled) {
+			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
+			box-shadow: var(--shadow-pressed);
 		}
 
 		.trigger:disabled {

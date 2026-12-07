@@ -44,7 +44,7 @@
 
 <div
 	class={['panel', className]}
-	hidden={!select.open}
+	data-closed={select.open ? undefined : ''}
 	role="presentation"
 	onmousedown={keepTriggerFocus}
 >
@@ -67,10 +67,22 @@
 			border: var(--border-thin);
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-flat);
+
+			transform-origin: top center;
+			transition:
+				opacity var(--duration-overlay) ease,
+				transform var(--duration-overlay) var(--ease-pop);
 		}
 
-		.panel[hidden] {
-			display: none;
+		.panel[data-closed] {
+			visibility: hidden;
+			opacity: 0;
+			transform: translateY(calc(-1 * var(--space-3))) scale(0.97);
+			pointer-events: none;
+			transition:
+				opacity var(--duration-overlay) ease,
+				transform var(--duration-overlay) var(--ease-pop),
+				visibility var(--duration-overlay) linear;
 		}
 
 		.list {

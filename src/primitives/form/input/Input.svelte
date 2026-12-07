@@ -76,7 +76,12 @@
 				box-shadow var(--duration-press) ease;
 		}
 
-		.input:focus {
+		.input:hover:not(:disabled) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.input:focus:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
 		}

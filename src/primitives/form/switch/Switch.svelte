@@ -88,7 +88,8 @@
 			cursor: pointer;
 			transition:
 				transform var(--duration-press) ease,
-				box-shadow var(--duration-press) ease;
+				box-shadow var(--duration-press) ease,
+				background-color var(--duration-state) ease;
 		}
 
 		.track::after {
@@ -99,7 +100,7 @@
 			width: var(--thumb-size);
 			height: var(--thumb-size);
 			background-color: currentColor;
-			transition: left var(--duration-press) ease;
+			transition: left var(--duration-state) var(--ease-pop);
 		}
 
 		.track[aria-checked='true'] {
@@ -111,9 +112,19 @@
 			left: calc(100% - var(--thumb-size) - var(--space-1));
 		}
 
-		.track:focus-visible {
+		.track:hover:not(:disabled) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.track:focus-visible:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
+		}
+
+		.track:active:not(:disabled) {
+			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
+			box-shadow: var(--shadow-pressed);
 		}
 
 		.track:disabled {

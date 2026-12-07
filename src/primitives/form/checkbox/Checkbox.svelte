@@ -95,7 +95,8 @@
 			cursor: pointer;
 			transition:
 				transform var(--duration-press) ease,
-				box-shadow var(--duration-press) ease;
+				box-shadow var(--duration-press) ease,
+				background-color var(--duration-state) ease;
 		}
 
 		.box::after {
@@ -104,6 +105,10 @@
 			inset: 0;
 			background-color: currentColor;
 			opacity: 0;
+			transform: scale(0.4);
+			transition:
+				opacity var(--duration-state) ease,
+				transform var(--duration-state) var(--ease-pop);
 		}
 
 		.box[aria-checked='true'],
@@ -113,17 +118,29 @@
 
 		.box[aria-checked='true']::after {
 			opacity: 1;
+			transform: none;
 			clip-path: polygon(14% 52%, 26% 40%, 42% 56%, 74% 22%, 86% 34%, 42% 80%);
 		}
 
 		.box[aria-checked='mixed']::after {
 			opacity: 1;
+			transform: none;
 			clip-path: polygon(18% 42%, 82% 42%, 82% 58%, 18% 58%);
 		}
 
-		.box:focus-visible {
+		.box:hover:not(:disabled) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.box:focus-visible:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
+		}
+
+		.box:active:not(:disabled) {
+			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
+			box-shadow: var(--shadow-pressed);
 		}
 
 		.box:disabled {

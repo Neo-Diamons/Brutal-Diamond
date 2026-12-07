@@ -119,7 +119,12 @@
 				box-shadow var(--duration-press) ease;
 		}
 
-		.select:focus {
+		.select:hover:not(:disabled) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.select:focus:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
 		}

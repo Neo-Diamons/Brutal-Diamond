@@ -58,5 +58,16 @@
 		.tabpanel[hidden] {
 			display: none;
 		}
+
+		.tabpanel:not([hidden]) {
+			animation: bd-tabpanel-in var(--duration-state) ease;
+		}
+
+		@keyframes bd-tabpanel-in {
+			from {
+				opacity: 0;
+				transform: translateY(var(--space-2));
+			}
+		}
 	}
 </style>
