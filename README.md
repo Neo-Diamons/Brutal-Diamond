@@ -48,17 +48,17 @@ Then use the components:
 
 ## Components
 
-| Group      | Components                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Actions    | `Button` (`primary`, `secondary`, `outline`, `destructive`; or link)                                                      |
-| Form       | `Input`, `InputFile`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select.Root`, `.Trigger`, `.Content`, `.Group`, `.Item` |
-| Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                                                                         |
-| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`                                                                   |
-| Lists      | `List.Root`, `List.Item`                                                                                                  |
-| Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                                                                         |
-| Disclosure | `Accordion.Root`, `Accordion.Item`                                                                                        |
-| Navigation | `Tabs.Root`, `.List`, `.Tab`, `.Panel`                                                                                    |
-| Overlays   | `Dialog`, `Confirmation`, `Popover`, `Tooltip`                                                                            |
+| Group      | Components                                                                                                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions    | `Button` (`primary`, `secondary`, `outline`, `destructive`; or link)                                                                                                                |
+| Form       | `Input`, `InputFile`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select.Root`, `.Trigger`, `.Content`, `.Group`, `.Item`, `Combobox.Root`, `.Input`, `.Content`, `.Group`, `.Item` |
+| Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                                                                                                                                   |
+| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`                                                                                                                             |
+| Lists      | `List.Root`, `List.Item`                                                                                                                                                            |
+| Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                                                                                                                                   |
+| Disclosure | `Accordion.Root`, `Accordion.Item`                                                                                                                                                  |
+| Navigation | `Tabs.Root`, `.List`, `.Tab`, `.Panel`                                                                                                                                              |
+| Overlays   | `Dialog`, `Confirmation`, `Popover`, `Tooltip`                                                                                                                                      |
 
 Browse them all, with live props, in Storybook (see [Development](#development)).
 

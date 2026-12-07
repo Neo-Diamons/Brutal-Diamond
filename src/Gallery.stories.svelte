@@ -8,6 +8,7 @@
 		Caption,
 		Card,
 		Checkbox,
+		Combobox,
 		Confirmation,
 		Dialog,
 		H1,
@@ -132,7 +133,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(21);
+		await expect(links).toHaveLength(22);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -302,6 +303,19 @@
 			</div>
 		{/snippet}
 
+		{#snippet comboboxes()}
+			<div class="col">
+				<Combobox.Root label="Country">
+					<Combobox.Input placeholder="Type a country" />
+					<Combobox.Content emptyMessage="No country found">
+						<Combobox.Item value="fr">France</Combobox.Item>
+						<Combobox.Item value="be">Belgium</Combobox.Item>
+						<Combobox.Item value="ch">Switzerland</Combobox.Item>
+					</Combobox.Content>
+				</Combobox.Root>
+			</div>
+		{/snippet}
+
 		{#snippet checkboxes()}
 			<div class="col">
 				<Checkbox
@@ -436,6 +450,7 @@
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
 			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
+			{@render showcase('Form/Combobox', 'Primitives/Form/Combobox', comboboxes)}
 			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
 			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}

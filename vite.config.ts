@@ -33,7 +33,16 @@ export default defineConfig({
 							}
 						]
 					},
-					include: ['src/**/*.test.{js,ts}']
+					include: ['src/**/*.test.{js,ts}'],
+					exclude: ['src/**/*.ssr.test.ts']
+				}
+			},
+			{
+				extends: true,
+				test: {
+					name: 'server',
+					environment: 'node',
+					include: ['src/**/*.ssr.test.ts']
 				}
 			},
 			{
