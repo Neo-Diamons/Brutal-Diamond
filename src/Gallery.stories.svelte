@@ -17,6 +17,9 @@
 		Input,
 		InputFile,
 		Label,
+		Rail,
+		Shell,
+		Sidebar,
 		Link,
 		List,
 		Notice,
@@ -33,6 +36,10 @@
 		Tooltip
 	} from './primitives';
 
+	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
+	import GearIcon from 'phosphor-svelte/lib/GearIcon';
+	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
+	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
 	import { expect, within } from 'storybook/test';
 
 	const { Story } = defineMeta({
@@ -63,6 +70,8 @@
 	};
 
 	let listActive = $state('All items');
+	let layoutSection = $state('inbox');
+	let shellSection = $state('inbox');
 	let tab = $state('overview');
 	let url = $state('');
 	let filtersOpen = $state(false);
@@ -134,7 +143,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(23);
+		await expect(links).toHaveLength(26);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -224,7 +233,8 @@
 					{#snippet trigger({ describedby })}
 						<Link href="https://svelte.dev" aria-describedby={describedby}>Svelte</Link>
 					{/snippet}
-					<strong>Svelte</strong>: a compiler-based framework for building user interfaces.
+					<strong>Svelte</strong>
+					: a compiler-based framework for building user interfaces.
 				</Tooltip>
 				and a handful of CSS variables.
 			</P>
@@ -250,6 +260,93 @@
 				Read the <Link href="#primary">primary link</Link> or the
 				<Link variant="secondary" href="#secondary">secondary link</Link> inside a sentence.
 			</P>
+		{/snippet}
+
+		{#snippet shells()}
+			<div class="layout-frame shell-frame">
+				<Shell.Root>
+					<Rail.Root bind:value={shellSection} label="Shell sections">
+						<Rail.Header><Sidebar.Toggle /></Rail.Header>
+						<Rail.Item value="inbox" label="Inbox">
+							<TrayIcon weight="bold" aria-hidden="true" />
+						</Rail.Item>
+						<Rail.Item value="projects" label="Projects">
+							<FolderIcon weight="bold" aria-hidden="true" />
+						</Rail.Item>
+					</Rail.Root>
+					<Sidebar.Root label="Shell navigation">
+						<Sidebar.Content>
+							<Sidebar.Section value="inbox">
+								<List.Root variant="secondary">
+									<List.Item href="#all" active>All mail</List.Item>
+									<List.Item href="#sent">Sent</List.Item>
+								</List.Root>
+							</Sidebar.Section>
+							<Sidebar.Section value="projects">
+								<List.Root variant="secondary">
+									<List.Item href="#roadmap">Roadmap</List.Item>
+									<List.Item href="#backlog">Backlog</List.Item>
+								</List.Root>
+							</Sidebar.Section>
+						</Sidebar.Content>
+					</Sidebar.Root>
+					<Shell.Main>
+						<div class="layout-page">
+							<Notice>Rail, sidebar and main, placed by Shell.Root.</Notice>
+						</div>
+					</Shell.Main>
+				</Shell.Root>
+			</div>
+		{/snippet}
+
+		{#snippet rails()}
+			<div class="layout-frame">
+				<Shell.Root>
+					<Rail.Root bind:value={layoutSection} label="Gallery sections">
+						<Rail.Item value="inbox" label="Inbox">
+							<TrayIcon weight="bold" aria-hidden="true" />
+						</Rail.Item>
+						<Rail.Item value="projects" label="Projects">
+							<FolderIcon weight="bold" aria-hidden="true" />
+						</Rail.Item>
+						<Rail.Footer>
+							<Rail.Item href="#settings" label="Settings">
+								<GearIcon weight="bold" aria-hidden="true" />
+							</Rail.Item>
+						</Rail.Footer>
+					</Rail.Root>
+					<div class="layout-page layout-side">
+						<Notice>Current section: {layoutSection}</Notice>
+					</div>
+				</Shell.Root>
+			</div>
+		{/snippet}
+
+		{#snippet sidebars()}
+			<div class="layout-frame sidebar-frame">
+				<Shell.Root>
+					<Sidebar.Root label="Gallery navigation">
+						<Sidebar.Header>
+							<Input type="search" aria-label="Search the gallery" placeholder="Search">
+								{#snippet icon()}
+									<MagnifyingGlassIcon weight="bold" />
+								{/snippet}
+							</Input>
+						</Sidebar.Header>
+						<Sidebar.Content>
+							<Sidebar.Group title="Workspace">
+								<List.Root variant="secondary">
+									<List.Item href="#dashboard" active>Dashboard</List.Item>
+									<List.Item href="#reports">Reports</List.Item>
+								</List.Root>
+							</Sidebar.Group>
+						</Sidebar.Content>
+					</Sidebar.Root>
+					<div class="layout-page layout-side">
+						<Notice>Search, groups and a footer.</Notice>
+					</div>
+				</Shell.Root>
+			</div>
 		{/snippet}
 
 		{#snippet lists()}
@@ -410,8 +507,9 @@
 							<div class="col">
 								<H3>Activity</H3>
 								<List.Root>
-									<List.Item badge="NEW" description="2 minutes ago">Deployment succeeded</List.Item
-									>
+									<List.Item badge="NEW" description="2 minutes ago">
+										Deployment succeeded
+									</List.Item>
 									<List.Item description="1 hour ago">Comment added</List.Item>
 								</List.Root>
 							</div>
@@ -476,6 +574,9 @@
 			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}
 			{@render showcase('Form/Switch', 'Primitives/Form/Switch', switches)}
 			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
+			{@render showcase('Layout/Rail', 'Primitives/Layout/Rail', rails)}
+			{@render showcase('Layout/Shell', 'Primitives/Layout/Shell', shells)}
+			{@render showcase('Layout/Sidebar', 'Primitives/Layout/Sidebar', sidebars)}
 			{@render showcase('Typography/Link', 'Primitives/Typography/Link', links)}
 			{@render showcase('Typography/Text', 'Primitives/Typography/Text', typography)}
 		</div>
@@ -525,6 +626,24 @@
 		}
 		.separated {
 			align-items: center;
+		}
+		.layout-frame {
+			--width-sidebar: 8rem;
+
+			height: 16rem;
+			border: var(--border-sm);
+		}
+		.shell-frame {
+			--width-sidebar: 9rem;
+		}
+		.sidebar-frame {
+			--width-sidebar: 12rem;
+		}
+		.layout-side {
+			grid-column: 3;
+		}
+		.layout-page {
+			padding: var(--layout-padding);
 		}
 		.grid :global(.tabs-demo-panel) {
 			min-height: 15rem;
