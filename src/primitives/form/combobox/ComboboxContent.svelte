@@ -35,7 +35,7 @@
 
 	let { emptyMessage = 'No results', children, ...rest }: ComboboxContentProps = $props();
 
-	const select = getSelect('Combobox.Content');
+	const select = getSelect('Combobox.Content', 'Combobox.Root');
 </script>
 
 <SelectPanel {...rest}>

@@ -41,7 +41,7 @@
 		...rest
 	}: ComboboxInputProps = $props();
 
-	const select = getSelect('Combobox.Input');
+	const select = getSelect('Combobox.Input', 'Combobox.Root');
 	const isDisabled = $derived(disabled || select.disabled);
 	let draft = $state<string>();
 	const text = $derived(draft ?? select.selectedLabel ?? '');
