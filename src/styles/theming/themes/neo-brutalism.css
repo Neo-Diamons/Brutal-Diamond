@@ -50,6 +50,11 @@
 		--toast-icon-border-width: var(--border-width-sm);
 		--toast-timer-height: var(--space-2);
 
+		--select-item-active-bg: var(--bg-secondary);
+		--select-item-active-fg: var(--color-on-accent);
+		--select-item-active-shadow: inset var(--shadow-offset) 0 0 var(--color-line);
+		--select-item-pressed-shadow: inset calc(var(--shadow-offset) * 2) 0 0 var(--color-line);
+
 		--button-secondary-bg: var(--bg-secondary);
 		--button-secondary-fg: var(--color-on-accent);
 		--button-secondary-hover-bg: var(--bg-secondary);

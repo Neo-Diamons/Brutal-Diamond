@@ -160,6 +160,10 @@
 		--margin-field: var(--margin-button);
 		--textarea-max-height: 20lh;
 		--select-max-height: 20rem;
+		--select-item-active-bg: var(--bg-surface-muted);
+		--select-item-active-fg: var(--color-ink);
+		--select-item-active-shadow: none;
+		--select-item-pressed-shadow: none;
 		--tooltip-bg: var(--bg-main);
 		--tooltip-fg: var(--color-on-surface);
 		--popover-bg: var(--bg-main);

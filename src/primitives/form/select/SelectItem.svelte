@@ -116,6 +116,10 @@
 			background-color: var(--bg-main);
 			border-block-end: var(--border-width-thin) solid transparent;
 			cursor: pointer;
+			transition:
+				background-color var(--duration-press) ease,
+				color var(--duration-press) ease,
+				box-shadow var(--duration-press) ease;
 		}
 
 		.item:not(:last-child) {
@@ -123,12 +127,18 @@
 		}
 
 		.item[data-active] {
-			background-color: var(--bg-surface-muted);
+			background-color: var(--select-item-active-bg);
+			color: var(--select-item-active-fg);
+			box-shadow: var(--select-item-active-shadow);
 		}
 
 		.item[aria-selected='true'] {
 			background-color: var(--bg-primary);
 			color: var(--color-on-accent);
+		}
+
+		.item:active:not([aria-disabled='true']) {
+			box-shadow: var(--select-item-pressed-shadow);
 		}
 
 		.item[aria-disabled='true'] {
