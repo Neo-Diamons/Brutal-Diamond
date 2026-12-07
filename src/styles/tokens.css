@@ -5,6 +5,7 @@
 		--width-container: 1140px;
 		--width-mobile: 320px;
 		--width-sidebar: 280px;
+		--width-rail: 4.5rem;
 		--width-card: 24rem;
 		--width-card-min: 240px;
 		--width-dialog: min(var(--width-form), 90vw);
@@ -88,6 +89,17 @@
 		--accordion-border: var(--border-thin);
 		--separator-border: var(--border-thin);
 		--separator-margin: 0;
+		--layout-bg: var(--bg-canvas);
+		--layout-main-bg: transparent;
+		--layout-rail-bg: var(--bg-main);
+		--layout-sidebar-bg: var(--bg-main);
+		--layout-header-bg: var(--bg-main);
+		--layout-border: var(--border-thin);
+		--layout-shadow: none;
+		--layout-gap: var(--gap-md);
+		--layout-padding: var(--space-6);
+		--layout-icon-size: var(--font-size-lg);
+		--layout-icon-padding: var(--space-3);
 		--accordion-hover-bg: var(--bg-surface-muted);
 		--duration-accordion: 0.15s;
 		--gap-accordion: var(--gap-md);

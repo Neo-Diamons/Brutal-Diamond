@@ -1,0 +1,116 @@
+<script lang="ts" module>
+	import type { Snippet } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
+
+	/**
+	 * Props of `Sidebar.Group`, a titled sub-category whose items fold away when its title is
+	 * pressed. Also accepts any `<div>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { List, Shell, Sidebar } from 'brutal-diamond';
+	 *
+	 * 	let open = $state(true);
+	 * <\/script>
+	 *
+	 * <Shell.Root>
+	 * 	<Sidebar.Root label="Navigation">
+	 * 		<Sidebar.Content>
+	 * 			<Sidebar.Group title="Labels" bind:open>
+	 * 				<List.Root>
+	 * 					<List.Item href="/work">Work</List.Item>
+	 * 					<List.Item href="/home">Home</List.Item>
+	 * 				</List.Root>
+	 * 			</Sidebar.Group>
+	 * 		</Sidebar.Content>
+	 * 	</Sidebar.Root>
+	 * </Shell.Root>
+	 * ```
+	 */
+	export type SidebarGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
+		/** Name of the sub-category, shown on the button that folds it. */
+		title: string;
+		/** Whether the items are shown. Bindable. Defaults to `true`. */
+		open?: boolean;
+		/** The items of the group. */
+		children?: Snippet;
+	};
+</script>
+
+<script lang="ts">
+	let {
+		title,
+		open = $bindable(true),
+		class: className,
+		children,
+		...rest
+	}: SidebarGroupProps = $props();
+
+	const id = $props.id();
+	const itemsId = `bd-sidebar-group-${id}`;
+</script>
+
+<div {...rest} class={['group', className]}>
+	<button
+		type="button"
+		class="title"
+		aria-expanded={open}
+		aria-controls={itemsId}
+		onclick={() => (open = !open)}
+	>
+		<span>{title}</span>
+		<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+			<path d="m6 9 6 6 6-6" />
+		</svg>
+	</button>
+	<div id={itemsId} class="items" hidden={!open}>
+		{@render children?.()}
+	</div>
+</div>
+
+<style>
+	@layer bd.components {
+		.group {
+			display: flex;
+			flex-direction: column;
+			gap: var(--gap-sm);
+		}
+
+		.title {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--gap-sm);
+			padding: var(--space-2) 0;
+			background: none;
+			border: 0;
+			color: var(--color-ink);
+			font: var(--font-label);
+			letter-spacing: var(--tracking-wide);
+			text-transform: uppercase;
+			cursor: pointer;
+		}
+
+		.title svg {
+			flex-shrink: 0;
+			width: 1em;
+			height: 1em;
+			transition: transform var(--duration-state) ease;
+		}
+
+		.title[aria-expanded='false'] svg {
+			transform: rotate(-90deg);
+		}
+
+		.items {
+			display: flex;
+			flex-direction: column;
+			gap: var(--layout-gap);
+		}
+
+		.items[hidden] {
+			display: none;
+		}
+	}
+</style>

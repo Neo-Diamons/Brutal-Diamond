@@ -1,0 +1,306 @@
+<script module lang="ts">
+	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import type { Component } from 'svelte';
+	import { expect, userEvent, within } from 'storybook/test';
+
+	import { Shell } from './index';
+	import { Rail } from '../rail';
+	import { Sidebar } from '../sidebar';
+	import { Badge, type BadgeVariant } from '../../badge';
+	import { Button } from '../../button';
+	import { Card } from '../../card';
+	import { Input } from '../../form';
+	import { List } from '../../list';
+	import { Notice } from '../../notice';
+	import { Caption, H1, H2 } from '../../typography';
+	import CalendarBlankIcon from 'phosphor-svelte/lib/CalendarBlankIcon';
+	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
+	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';
+	import PlusIcon from 'phosphor-svelte/lib/PlusIcon';
+	import PulseIcon from 'phosphor-svelte/lib/PulseIcon';
+	import RocketLaunchIcon from 'phosphor-svelte/lib/RocketLaunchIcon';
+	import WarningIcon from 'phosphor-svelte/lib/WarningIcon';
+	import XCircleIcon from 'phosphor-svelte/lib/XCircleIcon';
+	import SquaresFourIcon from 'phosphor-svelte/lib/SquaresFourIcon';
+	import GearIcon from 'phosphor-svelte/lib/GearIcon';
+	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
+	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
+
+	const { Story } = defineMeta({
+		title: 'Primitives/Layout/Shell',
+		component: Shell.Root,
+		parameters: { layout: 'fullscreen' }
+	});
+
+	const switchSection = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+		const canvas = within(canvasElement);
+		const projects = canvas.getByRole('button', { name: 'Projects' });
+
+		await expect(canvas.getByRole('button', { name: 'Overview' })).toHaveAttribute(
+			'aria-current',
+			'true'
+		);
+		await userEvent.click(projects);
+		await expect(projects).toHaveAttribute('aria-current', 'true');
+		await expect(canvas.getByRole('link', { name: 'Checkout redesign' })).toBeVisible();
+	};
+
+	const expand = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+		const canvas = within(canvasElement);
+		const toggle = canvas.getByRole('button', { name: 'Toggle navigation' });
+
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(canvas.queryByRole('navigation', { name: 'Navigation' })).toBeNull();
+		await userEvent.click(toggle);
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(await canvas.findByRole('navigation', { name: 'Navigation' })).toBeVisible();
+	};
+</script>
+
+<script lang="ts">
+	let section = $state('overview');
+	let query = $state('');
+
+	const stats: {
+		icon: Component;
+		label: string;
+		value: string;
+		trend: string;
+		variant: BadgeVariant;
+	}[] = [
+		{
+			icon: ListChecksIcon,
+			label: 'Open tasks',
+			value: '24',
+			trend: '+3 this week',
+			variant: 'primary'
+		},
+		{
+			icon: RocketLaunchIcon,
+			label: 'Deployments',
+			value: '128',
+			trend: '2 failed this week',
+			variant: 'destructive'
+		},
+		{ icon: PulseIcon, label: 'Uptime', value: '99.9%', trend: 'Last 30 days', variant: 'outline' }
+	];
+
+	const activity: { icon: Component; title: string; badge: string; when: string }[] = [
+		{
+			icon: RocketLaunchIcon,
+			title: 'Deployed Checkout redesign to Production',
+			badge: 'DEPLOY',
+			when: '2 minutes ago'
+		},
+		{
+			icon: ChatCircleIcon,
+			title: 'Ada commented on "Checkout redesign"',
+			badge: 'NOTE',
+			when: '1 hour ago'
+		},
+		{
+			icon: XCircleIcon,
+			title: 'Build failed on Login fixes',
+			badge: 'FAIL',
+			when: '3 hours ago'
+		},
+		{
+			icon: CalendarBlankIcon,
+			title: 'Mobile app review scheduled for Friday',
+			badge: 'MEET',
+			when: 'Yesterday'
+		}
+	];
+</script>
+
+<Story name="Default" play={switchSection}>
+	{#snippet template()}
+		<div style="height: 100vh">
+			<Shell.Root>
+				<Rail.Root bind:value={section} label="Sections">
+					<Rail.Header><Sidebar.Toggle /></Rail.Header>
+					<Rail.Item value="overview" label="Overview">
+						<SquaresFourIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+					<Rail.Item value="projects" label="Projects">
+						<FolderIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+					<Rail.Item value="deployments" label="Deployments">
+						<RocketLaunchIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+					<Rail.Footer>
+						<Rail.Item href="#settings" label="Settings">
+							<GearIcon weight="bold" aria-hidden="true" />
+						</Rail.Item>
+					</Rail.Footer>
+				</Rail.Root>
+				<Sidebar.Root label="Navigation">
+					<Sidebar.Header>
+						<Input type="search" aria-label="Search" placeholder="Search" bind:value={query}>
+							{#snippet icon()}<MagnifyingGlassIcon weight="bold" />{/snippet}
+						</Input>
+					</Sidebar.Header>
+					<Sidebar.Content>
+						<Sidebar.Section value="overview">
+							<Sidebar.Group title="Workspace">
+								<List.Root variant="secondary">
+									<List.Item href="#dashboard" active>Dashboard</List.Item>
+									<List.Item href="#activity">Activity</List.Item>
+									<List.Item href="#reports">Reports</List.Item>
+								</List.Root>
+							</Sidebar.Group>
+							<Sidebar.Group title="Saved views">
+								<List.Root variant="secondary">
+									<List.Item href="#tasks" badge="24">Open tasks</List.Item>
+									<List.Item href="#failed" badge="2">Failed builds</List.Item>
+								</List.Root>
+							</Sidebar.Group>
+						</Sidebar.Section>
+						<Sidebar.Section value="projects">
+							<Sidebar.Group title="Active">
+								<List.Root variant="secondary">
+									<List.Item href="#checkout">Checkout redesign</List.Item>
+									<List.Item href="#login">Login fixes</List.Item>
+									<List.Item href="#mobile">Mobile app</List.Item>
+								</List.Root>
+							</Sidebar.Group>
+							<Sidebar.Group title="Archived" open={false}>
+								<List.Root variant="secondary">
+									<List.Item href="#legacy">Legacy API</List.Item>
+								</List.Root>
+							</Sidebar.Group>
+						</Sidebar.Section>
+						<Sidebar.Section value="deployments">
+							<Sidebar.Group title="Environments">
+								<List.Root variant="secondary">
+									<List.Item href="#production" badge="LIVE">Production</List.Item>
+									<List.Item href="#staging">Staging</List.Item>
+									<List.Item href="#preview">Preview</List.Item>
+								</List.Root>
+							</Sidebar.Group>
+						</Sidebar.Section>
+					</Sidebar.Content>
+				</Sidebar.Root>
+				<Shell.Main>
+					<div class="page">
+						<div class="page-title">
+							<H1>Dashboard</H1>
+							<Button>
+								<PlusIcon weight="bold" aria-hidden="true" />
+								New project
+							</Button>
+						</div>
+
+						<div class="stats">
+							{#each stats as stat (stat.label)}
+								<Card.Root>
+									<Card.Content>
+										<div class="stat-label">
+											<stat.icon weight="bold" aria-hidden="true" />
+											<Caption>{stat.label}</Caption>
+										</div>
+										<H2>{stat.value}</H2>
+										<Badge variant={stat.variant}>{stat.trend}</Badge>
+									</Card.Content>
+								</Card.Root>
+							{/each}
+						</div>
+
+						<Notice>
+							<span class="notice-text">
+								<WarningIcon weight="bold" aria-hidden="true" />
+								Deployments are paused until 18:00 for maintenance.
+							</span>
+						</Notice>
+
+						<H2>Recent activity</H2>
+						<List.Root variant="secondary">
+							{#each activity as entry (entry.title)}
+								<List.Item badge={entry.badge} description={entry.when}>
+									<span class="entry">
+										<entry.icon weight="bold" aria-hidden="true" />
+										{entry.title}
+									</span>
+								</List.Item>
+							{/each}
+						</List.Root>
+					</div>
+				</Shell.Main>
+			</Shell.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story name="Collapsed sidebar" play={expand}>
+	{#snippet template()}
+		<div style="height: 100vh">
+			<Shell.Root>
+				<Rail.Root bind:value={section} label="Sections">
+					<Rail.Header><Sidebar.Toggle /></Rail.Header>
+					<Rail.Item value="overview" label="Overview">
+						<SquaresFourIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+					<Rail.Item value="projects" label="Projects">
+						<FolderIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+				</Rail.Root>
+				<Sidebar.Root label="Navigation" open={false}>
+					<Sidebar.Content>
+						<Sidebar.Section value="overview">
+							<List.Root variant="secondary">
+								<List.Item href="#dashboard" active>Dashboard</List.Item>
+								<List.Item href="#activity">Activity</List.Item>
+							</List.Root>
+						</Sidebar.Section>
+						<Sidebar.Section value="projects">
+							<List.Root variant="secondary">
+								<List.Item href="#checkout">Checkout redesign</List.Item>
+							</List.Root>
+						</Sidebar.Section>
+					</Sidebar.Content>
+				</Sidebar.Root>
+				<Shell.Main>
+					<div class="page">
+						<Notice>The sidebar starts collapsed; the toggle in the rail expands it.</Notice>
+					</div>
+				</Shell.Main>
+			</Shell.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<style>
+	@layer bd.components {
+		.page {
+			display: flex;
+			flex-direction: column;
+			gap: var(--gap-lg);
+			max-width: var(--width-container);
+			padding: var(--space-9);
+		}
+		.page-title {
+			display: flex;
+			align-items: center;
+			gap: var(--layout-gap);
+		}
+		.page-title :global(h1) {
+			margin: 0;
+		}
+		.page-title :global(.btn:not(.icon)) {
+			width: auto;
+			margin: 0 0 0 auto;
+		}
+		.stat-label,
+		.notice-text,
+		.entry {
+			display: flex;
+			align-items: center;
+			gap: var(--gap-sm);
+		}
+		.stats {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(var(--width-card-min), 1fr));
+			gap: var(--gap-lg);
+		}
+	}
+</style>

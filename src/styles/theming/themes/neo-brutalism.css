@@ -27,6 +27,7 @@
 			var(--bg-destructive);
 
 		--margin-button: var(--space-3);
+		--layout-shadow: var(--shadow-flat);
 		--padding-card: var(--space-3) var(--space-9);
 
 		--padding-footer: var(--padding-card);

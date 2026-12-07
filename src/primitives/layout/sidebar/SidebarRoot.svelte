@@ -1,0 +1,129 @@
+<script lang="ts" module>
+	import type { Snippet } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
+
+	/**
+	 * Props of `Sidebar.Root`, the wide `<nav>` panel. Next to a `Rail.Root` it shows only the
+	 * `Sidebar.Section` that matches the rail's value; alone it shows its content.  Also accepts any `<nav>` attribute.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Input, List, Shell, Sidebar } from 'brutal-diamond';
+	 *
+	 * 	let open = $state(true);
+	 * 	let query = $state('');
+	 * <\/script>
+	 *
+	 * <Shell.Root>
+	 * 	<Sidebar.Root bind:open label="Navigation">
+	 * 		<Sidebar.Header>
+	 * 			<Input type="search" aria-label="Search" placeholder="Search" bind:value={query} />
+	 * 		</Sidebar.Header>
+	 * 		<Sidebar.Content>
+	 * 			<Sidebar.Group title="Mailboxes">
+	 * 				<List.Root>
+	 * 					<List.Item href="/inbox" active>Inbox</List.Item>
+	 * 					<List.Item href="/sent">Sent</List.Item>
+	 * 				</List.Root>
+	 * 			</Sidebar.Group>
+	 * 		</Sidebar.Content>
+	 * 		<Sidebar.Footer>Signed in as Ada</Sidebar.Footer>
+	 * 	</Sidebar.Root>
+	 * 	<Shell.Main>Page content.</Shell.Main>
+	 * </Shell.Root>
+	 * ```
+	 */
+	export type SidebarRootProps = Omit<HTMLAttributes<HTMLElement>, 'aria-label'> & {
+		/** Accessible name of the sidebar landmark. */
+		label: string;
+		/** Whether the sidebar is expanded on a wide layout. Bindable. Defaults to `true`. */
+		open?: boolean;
+		/** Parts of the sidebar: a `Sidebar.Header`, a `Sidebar.Content` and a `Sidebar.Footer`. */
+		children?: Snippet;
+	};
+</script>
+
+<script lang="ts">
+	import { getLayout } from '../context';
+
+	let {
+		label,
+		open = $bindable(true),
+		id,
+		class: className,
+		children,
+		...rest
+	}: SidebarRootProps = $props();
+
+	const layout = getLayout('Sidebar.Root');
+	const generated = $props.id();
+	const sidebarId = $derived(id ?? `bd-layout-sidebar-${generated}`);
+
+	const unregister = layout.register('sidebar', () => sidebarId);
+	$effect(() => unregister);
+
+	layout.sidebarOpen = open;
+
+	$effect.pre(() => {
+		layout.sidebarOpen = open;
+	});
+
+	$effect(() => {
+		open = layout.sidebarOpen;
+	});
+
+	const collapsed = $derived(!open);
+</script>
+
+<nav
+	{...rest}
+	id={sidebarId}
+	class={['sidebar', className]}
+	aria-label={label}
+	data-state={collapsed ? 'closed' : 'open'}
+	inert={collapsed}
+>
+	<div class="inner">
+		{@render children?.()}
+	</div>
+</nav>
+
+<style>
+	@layer bd.components {
+		.sidebar {
+			--layout-sidebar-width: var(--width-sidebar);
+
+			grid-column: 2;
+			position: relative;
+			z-index: 1;
+			box-sizing: content-box;
+			inline-size: var(--layout-sidebar-width);
+			height: 100%;
+			overflow: hidden;
+			background: var(--layout-sidebar-bg);
+			border-inline-end: var(--layout-border);
+			box-shadow: var(--layout-shadow);
+			transition:
+				inline-size var(--motion-slide),
+				visibility var(--motion-slide);
+		}
+
+		.sidebar[data-state='closed'] {
+			--layout-sidebar-width: 0;
+
+			visibility: hidden;
+			border-inline-end-width: 0;
+			box-shadow: none;
+		}
+
+		.inner {
+			display: flex;
+			flex-direction: column;
+			box-sizing: border-box;
+			inline-size: var(--width-sidebar);
+			height: 100%;
+			overflow-y: auto;
+		}
+	}
+</style>

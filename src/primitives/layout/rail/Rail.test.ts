@@ -1,0 +1,151 @@
+import { page } from 'vitest/browser';
+import { describe, expect, it } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+
+import '../../../styles/index.css';
+import Harness from '../LayoutHarness.test.svelte';
+
+const rail = () => page.getByRole('navigation', { name: 'Sections' });
+const toggle = () => page.getByRole('button', { name: 'Toggle navigation' });
+const collapsedSidebar = () => page.getByTestId('sidebar');
+const field = (name: string) => page.getByTestId(name);
+const press = (name: string) =>
+	(page.getByRole('button', { name }).element() as HTMLElement).click();
+
+describe('Rail and sections', () => {
+	it('marks the active item with aria-current', async () => {
+		render(Harness);
+
+		await expect
+			.element(page.getByRole('button', { name: 'Inbox' }))
+			.toHaveAttribute('aria-current', 'true');
+		await expect
+			.element(page.getByRole('button', { name: 'Projects' }))
+			.not.toHaveAttribute('aria-current');
+	});
+
+	it('shows only the section of the active item', async () => {
+		render(Harness);
+
+		await expect.element(page.getByRole('link', { name: 'All mail' })).toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'New project' })).not.toBeInTheDocument();
+
+		await page.getByRole('button', { name: 'Projects' }).click();
+
+		await expect.element(page.getByRole('button', { name: 'New project' })).toBeVisible();
+		await expect.element(page.getByRole('link', { name: 'All mail' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('button', { name: 'Projects' }))
+			.toHaveAttribute('aria-current', 'true');
+	});
+
+	it('binds the value of the rail', async () => {
+		render(Harness);
+
+		await page.getByRole('button', { name: 'Projects' }).click();
+
+		await expect.element(field('section')).toHaveTextContent('projects');
+	});
+
+	it('follows the value set from outside', async () => {
+		render(Harness, { section: 'projects' });
+
+		await expect.element(page.getByRole('button', { name: 'New project' })).toBeVisible();
+	});
+
+	it('shows nothing in the sidebar when no section matches', async () => {
+		render(Harness, { section: 'none' });
+
+		await expect.element(page.getByRole('link', { name: 'All mail' })).not.toBeInTheDocument();
+		await expect.element(page.getByRole('button', { name: 'New project' })).not.toBeInTheDocument();
+	});
+
+	it('ignores a disabled item', async () => {
+		render(Harness);
+
+		await page.getByRole('button', { name: 'Archive' }).click({ force: true });
+
+		await expect.element(field('section')).toHaveTextContent('inbox');
+	});
+
+	it('renders an item with an href as a link', async () => {
+		render(Harness);
+
+		const help = page.getByRole('link', { name: 'Help' });
+		await expect.element(help).toHaveAttribute('href', '#help');
+		await expect.element(help).not.toHaveAttribute('aria-current');
+
+		await help.click();
+
+		await expect.element(field('click')).toHaveTextContent('help');
+		await expect.element(field('section')).toHaveTextContent('inbox');
+	});
+
+	it('marks a link flagged active with aria-current="page"', async () => {
+		render(Harness);
+
+		await expect
+			.element(page.getByRole('link', { name: 'Docs' }))
+			.toHaveAttribute('aria-current', 'page');
+	});
+
+	it('shows the label of an item as a tooltip', async () => {
+		render(Harness);
+
+		await page.getByRole('button', { name: 'Projects' }).hover();
+
+		await expect.element(page.getByRole('tooltip')).toHaveTextContent('Projects');
+	});
+
+	it('works without a sidebar', async () => {
+		render(Harness, { sidebar: false });
+
+		await page.getByRole('button', { name: 'Projects' }).click();
+
+		await expect.element(field('section')).toHaveTextContent('projects');
+		await expect.element(page.getByRole('main')).toBeVisible();
+	});
+
+	it('works without a rail: the sidebar shows its content', async () => {
+		render(Harness, { rail: false, sections: false });
+
+		await expect.element(page.getByText('Sidebar content')).toBeVisible();
+	});
+
+	it('shows every section when there is no rail', async () => {
+		render(Harness, { rail: false });
+
+		await expect.element(page.getByRole('link', { name: 'All mail' })).toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'New project' })).toBeVisible();
+	});
+
+	it('goes back to showing every section when the rail unmounts', async () => {
+		render(Harness);
+		await expect.element(page.getByRole('button', { name: 'New project' })).not.toBeInTheDocument();
+
+		await press('Remove rail');
+
+		await expect.element(page.getByRole('button', { name: 'New project' })).toBeVisible();
+	});
+
+	it('works without a toggle', async () => {
+		render(Harness, { header: false });
+
+		await expect.element(toggle()).not.toBeInTheDocument();
+		await expect.element(page.getByText('Page content')).toBeVisible();
+	});
+});
+
+describe('toggle in the rail', () => {
+	it('sits at the top of the rail and collapses the sidebar', async () => {
+		render(Harness, { railToggle: true });
+
+		await expect.element(rail().getByRole('button', { name: 'Toggle navigation' })).toBeVisible();
+		expect(toggle().elements()).toHaveLength(1);
+
+		await toggle().click();
+
+		await expect.element(collapsedSidebar()).not.toBeVisible();
+		await expect.element(rail()).toBeVisible();
+	});
+});
