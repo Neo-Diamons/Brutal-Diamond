@@ -72,6 +72,7 @@
 		"singleQuote": true,
 		"trailingComma": "none",
 		"printWidth": 100,
+		"htmlWhitespaceSensitivity": "ignore",
 		"plugins": [
 			"prettier-plugin-svelte"
 		]

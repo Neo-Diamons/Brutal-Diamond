@@ -374,8 +374,12 @@
 				</span>
 			{/if}
 			{#if !state?.error && state?.progress !== undefined && !state.done}
-				<progress class="progress" max="100" value={state.progress} aria-label={file.name}>
-				</progress>
+				<progress
+					class="progress"
+					max="100"
+					value={state.progress}
+					aria-label={file.name}
+				></progress>
 			{/if}
 		</span>
 		<Button

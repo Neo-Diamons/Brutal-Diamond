@@ -32,7 +32,7 @@
 					{#snippet trigger({ describedby })}
 						<Link href="https://svelte.dev" aria-describedby={describedby}>Svelte</Link>
 					{/snippet}
-					<strong>Svelte</strong>: a compiler-based framework for building user interfaces.
+					Svelte: a compiler-based framework for building user interfaces.
 				</Tooltip>
 				and a handful of CSS variables.
 			</P>

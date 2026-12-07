@@ -44,8 +44,13 @@
 	{#if label}
 		<Label for={inputId} required={!!required}>{label}</Label>
 	{/if}
-	<textarea id={inputId} class={['input', className]} bind:value {required} {rows} {...rest}
-	></textarea>
+	<textarea
+		id={inputId}
+		class={['input', className]}
+		bind:value
+		{required}
+		{rows}
+		{...rest}></textarea>
 </div>
 
 <style>
