@@ -7,6 +7,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 export default defineConfig({
 	logLevel: process.env.VITEST ? 'warn' : 'info',
 	plugins: [svelte({ configFile: false })],
+	optimizeDeps: { include: ['axe-core'], exclude: ['phosphor-svelte'] },
 	test: {
 		coverage: {
 			provider: 'v8',
