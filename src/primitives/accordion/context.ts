@@ -1,6 +1,7 @@
 import { getContext, setContext } from 'svelte';
 
-const KEY = Symbol('accordion');
+/** Context key under which `Accordion.Root` shares its state with its items. */
+export const ACCORDION = Symbol.for('bd-accordion');
 
 /** Shared state of an `Accordion`, read by its items. */
 export type AccordionContext = {
@@ -8,7 +9,7 @@ export type AccordionContext = {
 	name: string | undefined;
 };
 
-export const setAccordionContext = (context: AccordionContext) => setContext(KEY, context);
+export const setAccordionContext = (context: AccordionContext) => setContext(ACCORDION, context);
 
 export const getAccordionContext = (): AccordionContext | undefined =>
-	getContext<AccordionContext | undefined>(KEY);
+	getContext<AccordionContext | undefined>(ACCORDION);

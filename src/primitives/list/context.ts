@@ -1,5 +1,5 @@
 /** Context key under which `List` shares its settings with its `ListItem` children. */
-export const LIST = Symbol('bd-list');
+export const LIST = Symbol.for('bd-list');
 
 /** Settings `List` shares with its `ListItem` children. */
 export type ListContext = {

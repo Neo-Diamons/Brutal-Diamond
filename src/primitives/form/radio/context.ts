@@ -1,7 +1,7 @@
 import { getContext } from 'svelte';
 
 /** Context key under which `Radio.Root` shares its state with its items. */
-export const RADIO = Symbol('bd-radio');
+export const RADIO = Symbol.for('bd-radio');
 
 /** State `Radio.Root` shares with each `Radio.Item`. */
 export type RadioContext = {

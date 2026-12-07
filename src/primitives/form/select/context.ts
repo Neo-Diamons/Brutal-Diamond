@@ -1,10 +1,10 @@
 import { getContext } from 'svelte';
 
 /** Context key under which `Select.Root` shares its state with its parts. */
-export const SELECT = Symbol('bd-select');
+export const SELECT = Symbol.for('bd-select');
 
 /** Context key under which `Select.Group` lets its items report whether they match the search. */
-export const SELECT_GROUP = Symbol('bd-select-group');
+export const SELECT_GROUP = Symbol.for('bd-select-group');
 
 /** State `Select.Group` shares with its `Select.Item`s. */
 export type SelectGroupContext = {
@@ -68,10 +68,11 @@ export type SelectContext = {
  * Reads the state of the enclosing `Select.Root`.
  *
  * @param part - Name of the calling component, used in the error message.
- * @throws When called outside a `Select.Root`.
+ * @param root - Name of the root the caller belongs to, used in the error message.
+ * @throws When called outside that root.
  */
-export function getSelect(part: string): SelectContext {
+export function getSelect(part: string, root = 'Select.Root'): SelectContext {
 	const select = getContext<SelectContext | undefined>(SELECT);
-	if (!select) throw new Error(`${part} must be used inside Select.Root`);
+	if (!select) throw new Error(`${part} must be used inside ${root}`);
 	return select;
 }

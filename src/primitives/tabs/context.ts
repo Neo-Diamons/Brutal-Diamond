@@ -1,7 +1,7 @@
 import { getContext } from 'svelte';
 
 /** Context key under which `Tabs` shares its state with `TabList`, `Tab` and `TabPanel`. */
-export const TABS = Symbol('bd-tabs');
+export const TABS = Symbol.for('bd-tabs');
 
 /** A mounted `Tab` as seen by `TabList`. */
 export type TabEntry = {
