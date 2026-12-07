@@ -527,6 +527,29 @@ describe('InputFile upload status', () => {
 		expect(page.getByRole('progressbar').query()).toBeNull();
 	});
 
+	it('shows the size without a progress bar or upload mark for an empty status', async () => {
+		render(InputFile, { label: 'Docs', multiple: true, status: () => ({}) });
+
+		await page.getByLabelText('Docs').upload(text('a.txt'));
+
+		await expect.element(page.getByText('a.txt')).toBeVisible();
+		expect(page.getByText(/Uploaded/).query()).toBeNull();
+		expect(page.getByRole('progressbar').query()).toBeNull();
+	});
+
+	it('shows an error that comes without any progress', async () => {
+		render(InputFile, {
+			label: 'Docs',
+			multiple: true,
+			status: () => ({ error: 'Too heavy' })
+		});
+
+		await page.getByLabelText('Docs').upload(text('a.txt'));
+
+		await expect.element(page.getByText('Too heavy')).toBeVisible();
+		expect(page.getByText(/Uploaded/).query()).toBeNull();
+	});
+
 	it('shows nothing extra without a status', async () => {
 		render(InputFile, { label: 'Docs', multiple: true, status: () => undefined });
 

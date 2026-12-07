@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { parseCssTime, playExit } from './exit';
 
@@ -47,5 +47,111 @@ describe('playExit', () => {
 
 		await expect.poll(() => host.querySelector('[data-exit-copy]')).toBeNull();
 		host.remove();
+	});
+
+	describe('edge cases', () => {
+		const hosts: HTMLElement[] = [];
+		const makePopover = (html = 'Body') => {
+			const host = document.createElement('div');
+			host.innerHTML = `<div popover="manual" id="original" style="margin:0;inset:auto;top:50px;left:50px;width:80px;height:30px">${html}</div>`;
+			document.body.append(host);
+			hosts.push(host);
+			const original = host.querySelector<HTMLElement>('#original')!;
+			original.style.setProperty('--duration-overlay', '300ms');
+			original.showPopover();
+			return { host, original };
+		};
+		const copyIn = (host: HTMLElement) => host.querySelector<HTMLElement>('[data-exit-copy]');
+
+		afterEach(() => {
+			vi.restoreAllMocks();
+			hosts.splice(0).forEach((host) => host.remove());
+		});
+
+		it('does nothing when the duration is zero', () => {
+			const { host, original } = makePopover();
+			original.style.setProperty('--duration-overlay', '0s');
+
+			playExit(original);
+
+			expect(copyIn(host)).toBeNull();
+		});
+
+		it('does nothing for an element that has no parent element', () => {
+			const holder = document.createElement('div');
+			const shadow = holder.attachShadow({ mode: 'open' });
+			const orphan = document.createElement('div');
+			orphan.style.setProperty('--duration-overlay', '300ms');
+			shadow.append(orphan);
+			document.body.append(holder);
+			hosts.push(holder);
+			const animate = vi.spyOn(Element.prototype, 'animate');
+
+			playExit(orphan);
+
+			expect(animate).not.toHaveBeenCalled();
+			expect(shadow.querySelector('[data-exit-copy]')).toBeNull();
+		});
+
+		it('hides the copy from assistive tech, makes it inert and strips every id', () => {
+			const { host, original } = makePopover('<span id="inner">Body</span>');
+
+			playExit(original);
+
+			const copy = copyIn(host)!;
+			expect(copy.getAttribute('aria-hidden')).toBe('true');
+			expect(copy.hasAttribute('inert')).toBe(true);
+			expect(copy.id).toBe('');
+			expect(copy.querySelector('[id]')).toBeNull();
+			expect(document.querySelectorAll('#original, #inner')).toHaveLength(2);
+		});
+
+		it('scales the copy down as it fades', () => {
+			const { original } = makePopover();
+			const animate = vi.spyOn(Element.prototype, 'animate');
+
+			playExit(original, { scale: 0.5 });
+
+			const keyframes = animate.mock.calls[0][0] as Keyframe[];
+			expect(keyframes.at(-1)).toMatchObject({ opacity: 0, transform: 'scale(0.5)' });
+			expect(animate.mock.calls[0][1]).toMatchObject({ duration: 300 });
+		});
+
+		it('leaves the copy in place, unpromoted, when the browser refuses to show it', async () => {
+			const { host, original } = makePopover();
+			const show = vi.spyOn(HTMLElement.prototype, 'showPopover').mockImplementation(() => {
+				throw new DOMException('refused', 'InvalidStateError');
+			});
+
+			playExit(original);
+			const copy = copyIn(host)!;
+			await expect.poll(() => show.mock.calls.length).toBeGreaterThan(0);
+
+			expect(copy.isConnected).toBe(true);
+			expect(copy.hasAttribute('popover')).toBe(false);
+			expect(copy.style.position).toBe('fixed');
+		});
+
+		it('does not promote a copy that has already been removed', async () => {
+			const { host, original } = makePopover();
+			const show = vi.spyOn(HTMLElement.prototype, 'showPopover');
+
+			playExit(original);
+			copyIn(host)!.remove();
+			await new Promise((resolve) => setTimeout(resolve, 50));
+
+			expect(show).not.toHaveBeenCalled();
+		});
+
+		it('removes the copy once its animation is cancelled', async () => {
+			const { host, original } = makePopover();
+
+			playExit(original);
+			copyIn(host)!
+				.getAnimations()
+				.forEach((animation) => animation.cancel());
+
+			await expect.poll(() => copyIn(host)).toBeNull();
+		});
 	});
 });

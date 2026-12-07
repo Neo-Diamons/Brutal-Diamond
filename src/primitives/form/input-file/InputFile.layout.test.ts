@@ -115,6 +115,9 @@ describe.each(THEMES)('InputFile layout in the %s theme', (theme) => {
 			render(InputFile, { label: 'Docs', multiple: true });
 			await page.getByLabelText('Docs').upload([text('a.txt'), text('b.txt')]);
 			await userEvent.unhover(zone());
+			await expect
+				.poll(() => document.getAnimations().filter((a) => a instanceof CSSTransition).length)
+				.toBe(0);
 			const input = getComputedStyle(page.getByLabelText('Text').element());
 
 			const rows = Array.from(document.querySelectorAll('.file'));

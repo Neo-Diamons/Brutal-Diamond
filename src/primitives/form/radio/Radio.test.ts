@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
+import RadioBareHarness from './RadioBareHarness.test.svelte';
 import RadioHarness from './RadioHarness.test.svelte';
 
 describe('Radio', () => {
@@ -89,5 +90,37 @@ describe('Radio', () => {
 
 		await expect.element(page.getByRole('radio', { name: 'Free' })).toBeDisabled();
 		await expect.element(page.getByRole('radio', { name: 'Pro' })).toBeDisabled();
+	});
+
+	it('ignores a change reported by a disabled item', async () => {
+		const onchange = vi.fn();
+		render(RadioHarness, { onchange });
+		const team = page.getByRole('radio', { name: 'Team' }).element() as HTMLInputElement;
+
+		team.dispatchEvent(new Event('change', { bubbles: true }));
+
+		expect(onchange).not.toHaveBeenCalled();
+		await expect.element(page.getByText('plan: free')).toBeVisible();
+	});
+
+	it('ignores a change reported by the item that is already selected', async () => {
+		const onchange = vi.fn();
+		render(RadioHarness, { onchange });
+		const free = page.getByRole('radio', { name: 'Free' }).element();
+
+		free.dispatchEvent(new Event('change', { bubbles: true }));
+
+		expect(onchange).not.toHaveBeenCalled();
+		await expect.element(page.getByText('plan: free')).toBeVisible();
+	});
+
+	it('works for items that only have an aria-label', async () => {
+		render(RadioBareHarness);
+
+		await page.getByRole('radio', { name: 'Large' }).click();
+
+		await expect.element(page.getByRole('radio', { name: 'Large' })).toBeChecked();
+		await expect.element(page.getByText('size: l')).toBeVisible();
+		expect(document.querySelectorAll('label[for]')).toHaveLength(0);
 	});
 });

@@ -5,6 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import { Tooltip } from '../primitives';
+import ToggleHarness from './DialogToggleHarness.test.svelte';
 import SelectHarness from '../primitives/form/select/SelectCustomHarness.test.svelte';
 import Harness from './ExitHarness.test.svelte';
 
@@ -201,6 +202,22 @@ describe('Dialog exit', () => {
 		await expect.poll(() => dialog().open, { timeout: 2000 }).toBe(false);
 		expect(dialog().hasAttribute('data-closing')).toBe(false);
 		expect(page.getByText('Dialog body').elements()).toHaveLength(0);
+	});
+
+	it('stays open when it is reopened while it is still fading out', async () => {
+		document.documentElement.style.setProperty('--duration-overlay', '400ms');
+		render(ToggleHarness);
+		await expect.element(page.getByText('Dialog body')).toBeVisible();
+		await expect.poll(() => settled(dialog())).toBe(true);
+
+		(page.getByTestId('close').element() as HTMLElement).click();
+		await expect.poll(() => dialog().hasAttribute('data-closing')).toBe(true);
+		(page.getByTestId('reopen').element() as HTMLElement).click();
+		await new Promise((resolve) => setTimeout(resolve, 900));
+
+		expect(dialog().open).toBe(true);
+		expect(dialog().hasAttribute('data-closing')).toBe(false);
+		await expect.element(page.getByText('Dialog body')).toBeVisible();
 	});
 
 	it('opens again after closing', async () => {
