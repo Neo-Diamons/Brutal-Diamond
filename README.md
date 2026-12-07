@@ -53,7 +53,7 @@ Then use the components:
 | Actions    | `Button` (`primary`, `secondary`, `outline`, `destructive`; or link)                                                                                                                |
 | Form       | `Input`, `InputFile`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select.Root`, `.Trigger`, `.Content`, `.Group`, `.Item`, `Combobox.Root`, `.Input`, `.Content`, `.Group`, `.Item` |
 | Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                                                                                                                                   |
-| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`                                                                                                                             |
+| Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`, `Separator`                                                                                                                |
 | Lists      | `List.Root`, `List.Item`                                                                                                                                                            |
 | Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                                                                                                                                   |
 | Disclosure | `Accordion.Root`, `Accordion.Item`                                                                                                                                                  |

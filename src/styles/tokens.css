@@ -86,6 +86,8 @@
 		--border-outline: var(--border-width-thin) var(--border-style-alt) var(--color-line);
 		--tab-border: var(--border-outline);
 		--accordion-border: var(--border-thin);
+		--separator-border: var(--border-thin);
+		--separator-margin: 0;
 		--accordion-hover-bg: var(--bg-surface-muted);
 		--duration-accordion: 0.15s;
 		--gap-accordion: var(--gap-md);

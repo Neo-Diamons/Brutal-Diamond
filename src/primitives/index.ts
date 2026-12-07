@@ -8,6 +8,7 @@ export * from './form';
 export * from './list';
 export * from './notice';
 export * from './popover';
+export * from './separator';
 export * from './tabs';
 export * from './toast';
 export * from './tooltip';

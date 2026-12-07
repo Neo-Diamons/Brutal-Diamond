@@ -24,6 +24,7 @@
 		Popover,
 		Radio,
 		Select,
+		Separator,
 		Switch,
 		Tabs,
 		Textarea,
@@ -133,7 +134,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(22);
+		await expect(links).toHaveLength(23);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -274,6 +275,23 @@
 				<Badge variant="outline">Outline</Badge>
 				<Badge variant="destructive">Destructive</Badge>
 				<Badge fill="#22c55e">Custom</Badge>
+			</div>
+		{/snippet}
+
+		{#snippet separators()}
+			<div class="col">
+				<div>
+					<Label>Brutal Diamond</Label>
+					<Caption>A neo-brutalist Svelte component library.</Caption>
+				</div>
+				<Separator />
+				<nav class="row separated" aria-label="Example links">
+					<Link href="#docs">Docs</Link>
+					<Separator orientation="vertical" decorative />
+					<Link href="#components">Components</Link>
+					<Separator orientation="vertical" decorative />
+					<Link href="#themes">Themes</Link>
+				</nav>
 			</div>
 		{/snippet}
 
@@ -446,6 +464,7 @@
 			{@render showcase('List', 'Primitives/List', lists)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Popover', 'Primitives/Popover', popovers)}
+			{@render showcase('Separator', 'Primitives/Separator', separators)}
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
@@ -503,6 +522,9 @@
 		}
 		.col {
 			flex-direction: column;
+		}
+		.separated {
+			align-items: center;
 		}
 		.grid :global(.tabs-demo-panel) {
 			min-height: 15rem;
