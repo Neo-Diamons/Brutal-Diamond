@@ -114,7 +114,7 @@
 	{#if children}
 		{@render children({ value: select.value, label, open: select.open })}
 	{:else}
-		{label ?? placeholder ?? ''}
+		<span class="text">{label ?? placeholder ?? ''}</span>
 	{/if}
 </button>
 
@@ -147,6 +147,13 @@
 			transition:
 				transform var(--duration-press) ease,
 				box-shadow var(--duration-press) ease;
+		}
+
+		.text {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 		}
 
 		.trigger::after {

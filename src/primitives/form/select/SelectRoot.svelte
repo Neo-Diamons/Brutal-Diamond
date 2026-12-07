@@ -339,6 +339,7 @@
 			display: flex;
 			flex-direction: column;
 			width: 100%;
+			max-inline-size: var(--select-max-width);
 			gap: var(--gap-xs);
 		}
 

@@ -163,6 +163,7 @@
 		--margin-field: var(--margin-button);
 		--textarea-max-height: 20lh;
 		--select-max-height: 20rem;
+		--select-max-width: 24rem;
 		--select-item-active-bg: var(--bg-surface-muted);
 		--select-item-active-fg: var(--color-ink);
 		--select-item-active-shadow: none;
