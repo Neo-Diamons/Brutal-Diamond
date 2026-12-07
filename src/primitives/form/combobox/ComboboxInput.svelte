@@ -52,7 +52,6 @@
 
 	function handleInput(event: Event & { currentTarget: HTMLInputElement }): void {
 		oninput?.(event);
-		if (event.defaultPrevented) return;
 
 		draft = event.currentTarget.value;
 		if (!select.open) select.show();
@@ -69,7 +68,6 @@
 
 	function handleFocus(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
 		onfocus?.(event);
-		if (event.defaultPrevented) return;
 
 		event.currentTarget.select();
 	}

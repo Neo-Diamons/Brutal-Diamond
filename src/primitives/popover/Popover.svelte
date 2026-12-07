@@ -71,21 +71,24 @@
 	const popoverId = `bd-popover-${uid}`;
 	const anchorName = `--bd-popover-${uid}`;
 
-	let panel: HTMLElement | undefined = $state();
-
 	$effect(() => {
 		if (isDev() && !label && !labelledby) {
 			console.warn('Popover: set `label` or `labelledby` so the popover has an accessible name.');
 		}
 	});
 
-	$effect(() => {
-		if (!panel) return;
-
-		const isOpen = panel.matches(':popover-open');
-		if (open && !isOpen) panel.showPopover();
-		else if (!open && isOpen) panel.hidePopover();
-	});
+	/**
+	 * Keeps the native popover in step with `open`.
+	 *
+	 * @param panel - The popover element to synchronise.
+	 */
+	function syncOpen(panel: HTMLElement): void {
+		$effect(() => {
+			const isOpen = panel.matches(':popover-open');
+			if (open && !isOpen) panel.showPopover();
+			else if (!open && isOpen) panel.hidePopover();
+		});
+	}
 
 	/**
 	 * Fades out a copy of the panel as it closes, so the exit shows in every browser.
@@ -112,7 +115,7 @@
 </span>
 
 <div
-	bind:this={panel}
+	{@attach syncOpen}
 	id={popoverId}
 	class={['panel', placement]}
 	style:position-anchor={anchorName}

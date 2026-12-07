@@ -122,17 +122,15 @@
 	let typed = '';
 	let typedMatched = false;
 	let lastTypedAt = 0;
-	let control: HTMLElement | undefined = $state();
+	let control = $state() as HTMLElement;
 	const hasMatch = $derived(
 		Array.from(labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
 	);
 
 	function enabledValues(): string[] {
-		if (!control) return [];
-
 		const selector = '[role="option"]:not([aria-disabled="true"], [hidden])';
 		const options = control.querySelectorAll<HTMLElement>(selector);
-		return Array.from(options, (option) => option.dataset.value ?? '');
+		return Array.from(options, (option) => option.dataset.value as string);
 	}
 
 	function show(): void {
@@ -156,7 +154,7 @@
 
 		const entries = enabledValues().map((entryValue) => ({
 			value: entryValue,
-			label: labels.get(entryValue) ?? entryValue
+			label: labels.get(entryValue) as string
 		}));
 		const current = open ? activeValue : value;
 		let match = findTypeaheadMatch(entries, typed, current);
@@ -173,7 +171,7 @@
 	}
 
 	function hide(): void {
-		const hadFocusInside = control?.contains(document.activeElement) ?? false;
+		const hadFocusInside = control.contains(document.activeElement);
 		const isOnTrigger = document.activeElement?.id === triggerId;
 		open = false;
 		query = '';
@@ -244,7 +242,7 @@
 
 	function handleFocusout(event: FocusEvent): void {
 		const next = event.relatedTarget as Node | null;
-		if (next && control?.contains(next)) return;
+		if (next && control.contains(next)) return;
 
 		open = false;
 		query = '';

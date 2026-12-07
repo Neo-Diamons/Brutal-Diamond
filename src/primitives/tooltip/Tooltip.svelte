@@ -56,16 +56,20 @@
 	const tooltipId = `bd-tooltip-${uid}`;
 	const anchorName = `--bd-tooltip-${uid}`;
 
-	let tip: HTMLElement | undefined = $state();
 	let shown = $state(false);
 
-	$effect(() => {
-		if (!tip) return;
-
-		const isOpen = tip.matches(':popover-open');
-		if (shown && !isOpen) tip.showPopover();
-		else if (!shown && isOpen) tip.hidePopover();
-	});
+	/**
+	 * Keeps the native popover in step with `shown`.
+	 *
+	 * @param tip - The tooltip element to synchronise.
+	 */
+	function syncShown(tip: HTMLElement): void {
+		$effect(() => {
+			const isOpen = tip.matches(':popover-open');
+			if (shown && !isOpen) tip.showPopover();
+			else if (!shown && isOpen) tip.hidePopover();
+		});
+	}
 
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -115,7 +119,7 @@
 >
 	{@render trigger({ describedby: tooltipId })}
 	<span
-		bind:this={tip}
+		{@attach syncShown}
 		id={tooltipId}
 		class={['tip', placement]}
 		style:position-anchor={anchorName}
