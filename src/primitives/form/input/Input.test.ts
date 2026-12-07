@@ -1,7 +1,10 @@
 import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { createRawSnippet } from 'svelte';
 
+import '../../../styles/index.css';
+import { setTheme } from '../../../styles/theming/theme';
 import Input from './Input.svelte';
 
 describe('Input', () => {
@@ -62,5 +65,72 @@ describe('Input', () => {
 		const style = getComputedStyle(page.getByPlaceholder('x').element());
 		expect(style.borderTopColor).toBe('rgb(1, 2, 3)');
 		expect(style.boxShadow).toBe('rgb(7, 7, 7) 0px 0px 0px 0px');
+	});
+
+	describe('icon', () => {
+		const icon = createRawSnippet(() => ({
+			render: () => '<svg data-testid="glyph" viewBox="0 0 24 24"></svg>'
+		}));
+
+		it('draws the icon inside the field, hidden from assistive technology', async () => {
+			render(Input, { label: 'Search', icon });
+
+			const glyph = page.getByTestId('glyph').element();
+
+			expect(glyph.closest('[aria-hidden="true"]')).not.toBeNull();
+			await expect.element(page.getByLabelText('Search')).toBeVisible();
+		});
+
+		it('keeps the text clear of the icon', async () => {
+			render(Input, { label: 'Search', icon });
+
+			const input = page.getByLabelText('Search').element();
+			const glyph = page.getByTestId('glyph').element();
+			const textStart =
+				input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft);
+
+			expect(glyph.getBoundingClientRect().right).toBeLessThanOrEqual(textStart);
+		});
+
+		it('centres the icon vertically in the field', async () => {
+			render(Input, { label: 'Search', icon });
+
+			const input = page.getByLabelText('Search').element().getBoundingClientRect();
+			const glyph = page.getByTestId('glyph').element().getBoundingClientRect();
+
+			expect(Math.abs(glyph.top + glyph.height / 2 - (input.top + input.height / 2))).toBeLessThan(
+				2
+			);
+		});
+
+		it.each(['hover', 'focus'] as const)(
+			'moves the icon with the field on %s in neo-brutalism',
+			async (action) => {
+				await setTheme('neo-brutalism');
+				render(Input, { label: 'Search', icon });
+				const input = page.getByLabelText('Search');
+				const glyph = page.getByTestId('glyph').element();
+				const inputBefore = input.element().getBoundingClientRect();
+				const glyphBefore = glyph.getBoundingClientRect();
+
+				if (action === 'hover') await input.hover();
+				else await input.click();
+
+				const shift = (element: Element, before: DOMRect) =>
+					Math.round(element.getBoundingClientRect().left - before.left);
+
+				await expect.poll(() => shift(input.element(), inputBefore)).not.toBe(0);
+				await expect
+					.poll(() => shift(glyph, glyphBefore))
+					.toBe(shift(input.element(), inputBefore));
+				await setTheme('base');
+			}
+		);
+
+		it('leaves a field without icon untouched', async () => {
+			render(Input, { label: 'Name' });
+
+			await expect.element(page.getByLabelText('Name')).not.toHaveClass('with-icon');
+		});
 	});
 });

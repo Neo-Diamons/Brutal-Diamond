@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { Snippet } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	/**
@@ -13,11 +14,18 @@
 	 * <\/script>
 	 *
 	 * <Input label="Email" type="email" placeholder="you@example.com" required bind:value={email} />
+	 * <Input type="search" aria-label="Search" placeholder="Search">
+	 * 	{#snippet icon()}
+	 * 		<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /></svg>
+	 * 	{/snippet}
+	 * </Input>
 	 * ```
 	 */
 	export type InputProps = HTMLInputAttributes & {
 		/** Text of the label shown above the input. */
 		label?: string;
+		/** Icon shown inside the field, before the text. Hidden from assistive technology. */
+		icon?: Snippet;
 	};
 </script>
 
@@ -26,6 +34,7 @@
 
 	let {
 		label,
+		icon,
 		id,
 		required,
 		value = $bindable(),
@@ -41,7 +50,20 @@
 	{#if label}
 		<Label for={inputId} required={!!required}>{label}</Label>
 	{/if}
-	<input id={inputId} class={['input', className]} bind:value {required} {...rest} />
+	{#if icon}
+		<div class="control">
+			<input
+				id={inputId}
+				class={['input', 'with-icon', className]}
+				bind:value
+				{required}
+				{...rest}
+			/>
+			<span class="icon" aria-hidden="true">{@render icon()}</span>
+		</div>
+	{:else}
+		<input id={inputId} class={['input', className]} bind:value {required} {...rest} />
+	{/if}
 </div>
 
 <style>
@@ -51,6 +73,41 @@
 			flex-direction: column;
 			width: 100%;
 			gap: var(--gap-xs);
+		}
+
+		.control {
+			position: relative;
+			display: flex;
+			transition: transform var(--duration-press) ease;
+		}
+
+		.control:has(.input:hover:not(:disabled)),
+		.control:has(.input:focus:not(:disabled)) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+		}
+
+		.icon {
+			position: absolute;
+			inset-block: 0 var(--margin-field);
+			inset-inline-start: var(--space-8);
+			display: flex;
+			align-items: center;
+			color: var(--color-muted);
+			pointer-events: none;
+		}
+
+		.icon > :global(svg) {
+			width: 1.25em;
+			height: 1.25em;
+		}
+
+		.input.with-icon:hover:not(:disabled),
+		.input.with-icon:focus:not(:disabled) {
+			transform: none;
+		}
+
+		.input.with-icon {
+			padding-inline-start: calc(var(--space-8) + 1.25em + var(--gap-xs));
 		}
 
 		.input {

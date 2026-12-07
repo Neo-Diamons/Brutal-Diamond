@@ -2,6 +2,8 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
+	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
+
 	import Input from './Input.svelte';
 
 	const { Story } = defineMeta({
@@ -19,6 +21,24 @@
 		await expect(input).toHaveValue('https://svelte.dev');
 	}}
 />
+
+<Story
+	name="With icon"
+	args={{ id: 'search', label: 'Search', placeholder: 'Search projects', type: 'search' }}
+	play={async ({ canvasElement }) => {
+		const input = within(canvasElement).getByLabelText('Search');
+		await userEvent.type(input, 'checkout');
+		await expect(input).toHaveValue('checkout');
+	}}
+>
+	{#snippet template(args)}
+		<Input {...args}>
+			{#snippet icon()}
+				<MagnifyingGlassIcon weight="bold" />
+			{/snippet}
+		</Input>
+	{/snippet}
+</Story>
 
 <Story
 	name="Without label"
