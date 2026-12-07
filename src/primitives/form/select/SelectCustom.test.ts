@@ -158,3 +158,44 @@ describe('Select.Root sizing', () => {
 		expect(heights([trigger])[0]).toBe(heights([native])[0]);
 	});
 });
+
+describe('Select.Root typeahead', () => {
+	it('opens and highlights the item starting with the typed letters', async () => {
+		render(Harness);
+		trigger().element().focus();
+
+		await userEvent.keyboard('re');
+
+		await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
+		await expect
+			.element(trigger())
+			.toHaveAttribute('aria-activedescendant', expect.stringMatching(/option-reading/));
+	});
+
+	it('picks the highlighted item with Enter', async () => {
+		render(Harness);
+		trigger().element().focus();
+
+		await userEvent.keyboard('rea{Enter}');
+
+		await expect.element(trigger()).toHaveTextContent('Reading');
+	});
+
+	it('skips disabled items', async () => {
+		render(Harness);
+		trigger().element().focus();
+
+		await userEvent.keyboard('p');
+
+		await expect.element(trigger()).not.toHaveAttribute('aria-activedescendant');
+	});
+
+	it('still toggles the list with Space when nothing was just typed', async () => {
+		render(Harness);
+		trigger().element().focus();
+
+		await userEvent.keyboard(' ');
+
+		await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
+	});
+});

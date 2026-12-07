@@ -33,12 +33,34 @@
 </script>
 
 <script lang="ts">
+	import { setContext } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
+	import { SELECT_GROUP, getSelect, type SelectGroupContext } from './context';
+
 	let { label, class: className, children, ...rest }: SelectGroupProps = $props();
 
+	const select = getSelect('Select.Group');
+
 	const labelId = $props.id();
+	const visibleValues = new SvelteSet<string>();
+
+	setContext<SelectGroupContext>(SELECT_GROUP, {
+		setVisible(value, visible) {
+			if (visible) visibleValues.add(value);
+			else visibleValues.delete(value);
+
+			return () => visibleValues.delete(value);
+		}
+	});
 </script>
 
-<li {...rest} role="group" class={['group', className]} aria-labelledby={labelId}>
+<li
+	{...rest}
+	role="group"
+	hidden={select.query !== '' && visibleValues.size === 0}
+	class={['group', className]}
+	aria-labelledby={labelId}
+>
 	<span id={labelId} class="label">{label}</span>
 	<ul role="presentation" class="items">
 		{@render children?.()}
@@ -66,6 +88,10 @@
 			margin: 0;
 			padding: 0;
 			list-style: none;
+		}
+
+		.group[hidden] {
+			display: none;
 		}
 
 		.group:not(:last-child) {

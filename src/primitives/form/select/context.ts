@@ -3,6 +3,15 @@ import { getContext } from 'svelte';
 /** Context key under which `Select.Root` shares its state with its parts. */
 export const SELECT = Symbol('bd-select');
 
+/** Context key under which `Select.Group` lets its items report whether they match the search. */
+export const SELECT_GROUP = Symbol('bd-select-group');
+
+/** State `Select.Group` shares with its `Select.Item`s. */
+export type SelectGroupContext = {
+	/** Reports whether an item shows; returns the function that withdraws the report. */
+	setVisible: (value: string, visible: boolean) => () => void;
+};
+
 /** State `Select.Root` shares with `Select.Trigger`, `Select.Content` and `Select.Item`. */
 export type SelectContext = {
 	/** Value of the chosen item. */
@@ -23,6 +32,10 @@ export type SelectContext = {
 	readonly labelId: string | undefined;
 	/** DOM id of the list. */
 	readonly listboxId: string;
+	/** What the user typed in the search field. */
+	readonly query: string;
+	/** Whether at least one mounted item matches the search. */
+	readonly hasMatch: boolean;
 	/** DOM id of the item with this value. */
 	optionId: (value: string) => string;
 	/** Registers a mounted item's label; returns the function that unregisters it. */
@@ -31,6 +44,12 @@ export type SelectContext = {
 	select: (value: string) => void;
 	/** Moves the keyboard highlight to the item with this value. */
 	setActive: (value: string) => void;
+	/** Replaces the search text and moves the highlight to the first match. */
+	setQuery: (query: string) => void;
+	/** Whether the user typed a character recently enough for a space to belong to the search. */
+	readonly isTyping: boolean;
+	/** Highlights the item a native select would jump to after this typed character. */
+	type: (char: string) => void;
 	/** Shows the list. */
 	show: () => void;
 	/** Hides the list. */

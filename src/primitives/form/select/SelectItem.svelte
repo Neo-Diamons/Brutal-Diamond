@@ -47,7 +47,9 @@
 </script>
 
 <script lang="ts">
-	import { getSelect } from './context';
+	import { getContext } from 'svelte';
+	import { getSelect, SELECT_GROUP, type SelectGroupContext } from './context';
+	import { matchesQuery } from './search';
 
 	let {
 		value,
@@ -64,6 +66,11 @@
 	const selected = $derived(select.value === value);
 	const active = $derived(select.activeValue === value);
 	let element: HTMLLIElement | undefined = $state();
+	const text = $derived(label ?? element?.textContent?.trim() ?? value);
+	const matches = $derived(matchesQuery(text, select.query));
+	const group = getContext<SelectGroupContext | undefined>(SELECT_GROUP);
+
+	$effect(() => group?.setVisible(value, matches));
 
 	$effect(() => select.register(value, label ?? element?.textContent?.trim() ?? value));
 
@@ -89,6 +96,7 @@
 	role="option"
 	class={['item', className]}
 	data-value={value}
+	hidden={!matches}
 	data-active={active || undefined}
 	aria-selected={selected}
 	aria-disabled={disabled || undefined}
@@ -120,6 +128,10 @@
 				background-color var(--duration-press) ease,
 				color var(--duration-press) ease,
 				box-shadow var(--duration-press) ease;
+		}
+
+		.item[hidden] {
+			display: none;
 		}
 
 		.item:not(:last-child) {

@@ -87,11 +87,13 @@
 </script>
 
 <script lang="ts">
-	import { setContext } from 'svelte';
+	import { setContext, tick } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { Label } from '../../typography';
 	import SelectNative from './SelectNative.svelte';
 	import { SELECT, type SelectContext } from './context';
+	import { matchesQuery } from './search';
+	import { findTypeaheadMatch } from './typeahead';
 
 	let {
 		label,
@@ -107,6 +109,7 @@
 		...rest
 	}: SelectRootProps = $props();
 
+	const TYPEAHEAD_DELAY = 500;
 	const generatedId = $props.id();
 	const triggerId = $derived(id?.trim() || generatedId);
 	const listboxId = $derived(`${triggerId}-listbox`);
@@ -115,12 +118,19 @@
 	const labels = new SvelteMap<string, string>();
 	let open = $state(false);
 	let activeValue = $state<string>();
+	let query = $state('');
+	let typed = '';
+	let typedMatched = false;
+	let lastTypedAt = 0;
 	let control: HTMLElement | undefined = $state();
+	const hasMatch = $derived(
+		Array.from(labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
+	);
 
 	function enabledValues(): string[] {
 		if (!control) return [];
 
-		const selector = '[role="option"]:not([aria-disabled="true"])';
+		const selector = '[role="option"]:not([aria-disabled="true"], [hidden])';
 		const options = control.querySelectorAll<HTMLElement>(selector);
 		return Array.from(options, (option) => option.dataset.value ?? '');
 	}
@@ -131,11 +141,51 @@
 		const values = enabledValues();
 		const hasValue = value !== undefined && values.includes(value);
 		activeValue = hasValue ? value : values[0];
+		query = '';
 		open = true;
 	}
 
+	function type(char: string): void {
+		if (disabled) return;
+
+		const now = Date.now();
+		const isFresh = now - lastTypedAt > TYPEAHEAD_DELAY;
+		if (isFresh) typedMatched = false;
+		typed = (isFresh ? '' : typed) + char;
+		lastTypedAt = now;
+
+		const entries = enabledValues().map((entryValue) => ({
+			value: entryValue,
+			label: labels.get(entryValue) ?? entryValue
+		}));
+		const current = open ? activeValue : value;
+		let match = findTypeaheadMatch(entries, typed, current);
+		const hasBrokenMatch = match === undefined && typedMatched && typed !== char;
+		if (hasBrokenMatch) {
+			typed = char;
+			match = findTypeaheadMatch(entries, typed, current);
+		}
+		typedMatched = match !== undefined;
+		if (match === undefined) return;
+
+		if (!open) show();
+		activeValue = match;
+	}
+
 	function hide(): void {
+		const hadFocusInside = control?.contains(document.activeElement) ?? false;
+		const isOnTrigger = document.activeElement?.id === triggerId;
 		open = false;
+		query = '';
+
+		if (hadFocusInside && !isOnTrigger) document.getElementById(triggerId)?.focus();
+	}
+
+	async function setQuery(next: string): Promise<void> {
+		query = next;
+
+		await tick();
+		activeValue = enabledValues()[0];
 	}
 
 	function toggle(): void {
@@ -196,7 +246,8 @@
 		const next = event.relatedTarget as Node | null;
 		if (next && control?.contains(next)) return;
 
-		hide();
+		open = false;
+		query = '';
 	}
 
 	setContext<SelectContext>(SELECT, {
@@ -227,10 +278,21 @@
 		get listboxId() {
 			return listboxId;
 		},
+		get query() {
+			return query;
+		},
+		get isTyping() {
+			return typed !== '' && Date.now() - lastTypedAt <= TYPEAHEAD_DELAY;
+		},
+		get hasMatch() {
+			return hasMatch;
+		},
 		optionId: (itemValue) => `${triggerId}-option-${encodeURIComponent(itemValue)}`,
 		register,
 		select,
 		setActive,
+		setQuery,
+		type,
 		show,
 		hide,
 		toggle,

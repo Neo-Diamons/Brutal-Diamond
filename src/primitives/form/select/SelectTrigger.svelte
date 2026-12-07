@@ -47,6 +47,9 @@
 
 <script lang="ts">
 	import { getSelect } from './context';
+	import { navigate } from './keys';
+
+	const TRIGGER_KEYS = ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape', 'Tab', 'Enter', ' '];
 
 	let {
 		placeholder,
@@ -62,6 +65,14 @@
 	const isDisabled = $derived(disabled || select.disabled);
 	const label = $derived(select.selectedLabel ?? select.value);
 
+	function isTypeable(event: KeyboardEvent): boolean {
+		const isCharacter = event.key.length === 1;
+		const hasModifier = event.ctrlKey || event.metaKey || event.altKey;
+		const isSpaceToggle = event.key === ' ' && !select.isTyping;
+
+		return isCharacter && !hasModifier && !isSpaceToggle;
+	}
+
 	function handleClick(event: MouseEvent & { currentTarget: HTMLButtonElement }): void {
 		onclick?.(event);
 		if (event.defaultPrevented) return;
@@ -73,22 +84,13 @@
 		onkeydown?.(event);
 		if (event.defaultPrevented) return;
 
-		const toggleOrChoose = () => (select.open ? select.selectActive() : select.show());
-		const actions: Record<string, () => void> = {
-			ArrowDown: () => select.move(1),
-			ArrowUp: () => select.move(-1),
-			Home: () => select.jump('first'),
-			End: () => select.jump('last'),
-			Escape: select.hide,
-			Tab: select.hide,
-			Enter: toggleOrChoose,
-			' ': toggleOrChoose
-		};
-		const action = actions[event.key];
-		if (!action) return;
+		if (isTypeable(event)) {
+			event.preventDefault();
+			select.type(event.key);
+			return;
+		}
 
-		if (event.key !== 'Tab') event.preventDefault();
-		action();
+		navigate(select, event, TRIGGER_KEYS);
 	}
 </script>
 

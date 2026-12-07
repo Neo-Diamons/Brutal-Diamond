@@ -31,66 +31,11 @@
 </script>
 
 <script lang="ts">
-	import { getSelect } from './context';
+	import SelectPanel from './SelectPanel.svelte';
 
-	let { class: className, children, ...rest }: SelectContentProps = $props();
-
-	const select = getSelect('Select.Content');
-
-	function keepTriggerFocus(event: MouseEvent): void {
-		event.preventDefault();
-	}
+	let { children, ...rest }: SelectContentProps = $props();
 </script>
 
-<div
-	class={['panel', className]}
-	data-closed={select.open ? undefined : ''}
-	role="presentation"
-	onmousedown={keepTriggerFocus}
->
-	<ul {...rest} id={select.listboxId} role="listbox" class="list" aria-labelledby={select.labelId}>
-		{@render children?.()}
-	</ul>
-</div>
-
-<style>
-	@layer bd.components {
-		.panel {
-			position: absolute;
-			top: 100%;
-			inset-inline: 0;
-			z-index: 10;
-			margin: var(--gap-xs) 0 0;
-			max-height: var(--select-max-height);
-			overflow-y: auto;
-			background-color: var(--bg-main);
-			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
-			box-shadow: var(--shadow-flat);
-
-			transform-origin: top center;
-			transition:
-				opacity var(--duration-overlay) ease,
-				transform var(--duration-overlay) var(--ease-pop);
-		}
-
-		.panel[data-closed] {
-			visibility: hidden;
-			opacity: 0;
-			transform: translateY(calc(-1 * var(--space-3))) scale(0.97);
-			pointer-events: none;
-			transition:
-				opacity var(--duration-overlay) ease,
-				transform var(--duration-overlay) var(--ease-pop),
-				visibility var(--duration-overlay) linear;
-		}
-
-		.list {
-			display: flex;
-			flex-direction: column;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-		}
-	}
-</style>
+<SelectPanel {...rest}>
+	{@render children?.()}
+</SelectPanel>
