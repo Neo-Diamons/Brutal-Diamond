@@ -75,15 +75,18 @@
 	$effect(() => select.register(value, label ?? element?.textContent?.trim() ?? value));
 
 	function handleClick(event: MouseEvent & { currentTarget: HTMLLIElement }): void {
+		if (disabled) return;
+
 		onclick?.(event);
-		if (event.defaultPrevented || disabled) return;
+		if (event.defaultPrevented) return;
 
 		select.select(value);
 	}
 
 	function handleMousemove(event: MouseEvent & { currentTarget: HTMLLIElement }): void {
-		onmousemove?.(event);
 		if (disabled) return;
+
+		onmousemove?.(event);
 
 		select.setActive(value);
 	}
