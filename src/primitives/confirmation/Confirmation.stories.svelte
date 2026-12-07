@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect, fn, userEvent, within } from 'storybook/test';
+	import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 	import Confirmation from './Confirmation.svelte';
 
@@ -13,7 +13,7 @@
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await userEvent.click(canvas.getByRole('button', { name: 'Delete' }));
-		await expect(canvas.getByRole('dialog')).toBeVisible();
+		await waitFor(() => expect(canvas.getByRole('dialog')).toBeVisible());
 		await userEvent.click(canvas.getByRole('button', { name: 'Confirm' }));
 		await expect(onconfirm).toHaveBeenCalledOnce();
 	}}

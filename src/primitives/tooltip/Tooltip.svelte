@@ -41,6 +41,8 @@
 </script>
 
 <script lang="ts">
+	import { playExit } from '../utils/exit';
+
 	let {
 		placement = 'top',
 		delay = 0,
@@ -82,6 +84,19 @@
 		shown = false;
 	}
 
+	/**
+	 * Fades out a copy of the panel as it closes, so the exit shows in every browser.
+	 *
+	 * @param event - Toggle event received before the panel changes state.
+	 */
+	function animateExit(event: ToggleEvent): void {
+		const isClosing = event.newState === 'closed';
+		if (!isClosing) return;
+
+		const panel = event.currentTarget as HTMLElement;
+		playExit(panel, { scale: 0.92 });
+	}
+
 	function hideOnEscape(event: KeyboardEvent): void {
 		if (event.key === 'Escape') hide();
 	}
@@ -106,6 +121,7 @@
 		style:position-anchor={anchorName}
 		role="tooltip"
 		popover="manual"
+		onbeforetoggle={animateExit}
 	>
 		{@render children?.()}
 	</span>
@@ -133,27 +149,43 @@
 			font: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-body)
 				var(--font-family);
 			pointer-events: none;
+			transform-origin: var(--tip-origin, bottom center);
+		}
+
+		.tip:popover-open {
+			transition:
+				opacity var(--duration-overlay) ease,
+				transform var(--duration-overlay) var(--ease-pop);
+
+			@starting-style {
+				opacity: 0;
+				transform: scale(0.92);
+			}
 		}
 
 		.top {
+			--tip-origin: bottom center;
 			position-area: top;
 			margin-block-end: var(--gap-xs);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom {
+			--tip-origin: top center;
 			position-area: bottom;
 			margin-block-start: var(--gap-xs);
 			position-try-fallbacks: flip-block;
 		}
 
 		.left {
+			--tip-origin: center right;
 			position-area: left;
 			margin-inline-end: var(--gap-xs);
 			position-try-fallbacks: flip-inline;
 		}
 
 		.right {
+			--tip-origin: center left;
 			position-area: right;
 			margin-inline-start: var(--gap-xs);
 			position-try-fallbacks: flip-inline;

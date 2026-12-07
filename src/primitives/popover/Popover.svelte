@@ -55,6 +55,7 @@
 
 <script lang="ts">
 	import { isDev } from '../utils/dev';
+	import { playExit } from '../utils/exit';
 
 	let {
 		open = $bindable(false),
@@ -86,6 +87,19 @@
 		else if (!open && isOpen) panel.hidePopover();
 	});
 
+	/**
+	 * Fades out a copy of the panel as it closes, so the exit shows in every browser.
+	 *
+	 * @param event - Toggle event received before the panel changes state.
+	 */
+	function animateExit(event: ToggleEvent): void {
+		const isClosing = event.newState === 'closed';
+		if (!isClosing) return;
+
+		const panel = event.currentTarget as HTMLElement;
+		playExit(panel, { scale: 0.94 });
+	}
+
 	function syncState(event: ToggleEvent): void {
 		const wasOpen = open;
 		open = event.newState === 'open';
@@ -106,6 +120,7 @@
 	aria-label={labelledby ? undefined : label}
 	aria-labelledby={labelledby}
 	popover="auto"
+	onbeforetoggle={animateExit}
 	ontoggle={syncState}
 >
 	{#if open}
@@ -135,10 +150,19 @@
 			border: var(--border-thick);
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-card);
+			transform-origin: var(--panel-origin);
 		}
 
 		.panel:popover-open {
 			display: flex;
+			transition:
+				opacity var(--duration-overlay) ease,
+				transform var(--duration-overlay) var(--ease-pop);
+
+			@starting-style {
+				opacity: 0;
+				transform: scale(0.94);
+			}
 		}
 
 		.panel > :global(*) {
@@ -146,24 +170,28 @@
 		}
 
 		.top {
+			--panel-origin: bottom center;
 			position-area: top;
 			margin-block-end: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom {
+			--panel-origin: top center;
 			position-area: bottom;
 			margin-block-start: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.left {
+			--panel-origin: center right;
 			position-area: left;
 			margin-inline-end: var(--gap-md);
 			position-try-fallbacks: flip-inline;
 		}
 
 		.right {
+			--panel-origin: center left;
 			position-area: right;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: flip-inline;

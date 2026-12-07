@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { expect, userEvent, within } from 'storybook/test';
+	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 	import Button from '../button/Button.svelte';
 	import { Card } from '../card';
@@ -15,7 +15,7 @@
 	name="Default"
 	play={async ({ canvasElement }) => {
 		await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open dialog' }));
-		await expect(within(canvasElement).getByRole('dialog')).toBeVisible();
+		await waitFor(() => expect(within(canvasElement).getByRole('dialog')).toBeVisible());
 	}}
 >
 	{#snippet template()}
