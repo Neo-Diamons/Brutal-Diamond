@@ -159,6 +159,12 @@
 			overflow-wrap: anywhere;
 		}
 
+		.content {
+			display: var(--list-content-display);
+			align-items: var(--list-content-align);
+			gap: var(--list-content-gap);
+		}
+
 		.description {
 			font: var(--font-body);
 			font-size: var(--font-size-xs);

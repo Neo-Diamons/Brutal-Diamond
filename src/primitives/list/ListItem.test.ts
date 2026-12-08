@@ -43,6 +43,23 @@ describe('ListItem', () => {
 		}
 	});
 
+	it('lays its content out with the --list-content-* tokens', async () => {
+		document.body.style.setProperty('--list-content-display', 'flex');
+		document.body.style.setProperty('--list-content-align', 'center');
+		document.body.style.setProperty('--list-content-gap', '9px');
+		try {
+			render(ListItem, { children });
+
+			const style = getComputedStyle(page.getByText('Inbox').element().parentElement!);
+			expect(style.display).toBe('flex');
+			expect(style.alignItems).toBe('center');
+			expect(style.columnGap).toBe('9px');
+		} finally {
+			for (const name of ['display', 'align', 'gap'])
+				document.body.style.removeProperty(`--list-content-${name}`);
+		}
+	});
+
 	it('exposes the active state to assistive tech', async () => {
 		render(ListItem, { active: true, children });
 		await expect.element(page.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
