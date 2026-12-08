@@ -107,16 +107,21 @@
 			padding: var(--padding-action);
 			margin-bottom: var(--margin-button);
 			gap: var(--gap-xs);
+			min-height: var(--button-min-height);
+			white-space: var(--button-white-space);
 			cursor: pointer;
 			text-decoration: none;
 
 			border: var(--border-thin);
 			border-radius: var(--radius-sharp);
-			box-shadow: var(--shadow-flat);
+			box-shadow: var(--button-shadow, var(--shadow-flat));
 			transition:
 				transform var(--duration-press) ease,
 				box-shadow var(--duration-press) ease,
-				filter var(--duration-press) ease;
+				filter var(--duration-press) ease,
+				background-color var(--button-duration-color) ease,
+				color var(--button-duration-color) ease,
+				border-color var(--button-duration-color) ease;
 
 			&:not(.icon) > :global(svg) {
 				flex-shrink: 0;
@@ -142,6 +147,7 @@
 					z-index: 1;
 					transform: translate(var(--offset-hover), var(--offset-hover));
 					box-shadow: var(--shadow-hover);
+					filter: var(--button-hover-filter);
 				}
 				&:active {
 					transform: translate(var(--offset-press), var(--offset-press));

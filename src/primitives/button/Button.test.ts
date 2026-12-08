@@ -91,6 +91,38 @@ describe('Button theming', () => {
 		expect(getComputedStyle(button).boxShadow).toBe('rgb(255, 0, 0) 7px 7px 0px 0px');
 	});
 
+	it('reads its resting shadow, minimum height and wrapping from tokens', async () => {
+		render(Button, {
+			children: label('Go'),
+			style:
+				'--button-shadow: 3px 3px 0 rgb(4, 5, 6); --button-min-height: 90px; --button-white-space: nowrap'
+		});
+
+		const style = getComputedStyle(page.getByRole('button').element());
+		expect(style.boxShadow).toBe('rgb(4, 5, 6) 3px 3px 0px 0px');
+		expect(style.minHeight).toBe('90px');
+		expect(style.whiteSpace).toBe('nowrap');
+	});
+
+	it('fades its colours over --button-duration-color', async () => {
+		render(Button, {
+			children: label('Go'),
+			style: '--duration-press: 1s; --button-duration-color: 2s'
+		});
+
+		const style = getComputedStyle(page.getByRole('button').element());
+		expect(style.transitionProperty).toContain('background-color');
+		expect(style.transitionDuration).toContain('2s');
+	});
+
+	it('applies --button-hover-filter on hover', async () => {
+		render(Button, { children: label('Go'), style: '--button-hover-filter: brightness(2)' });
+		const button = page.getByRole('button');
+		await button.hover();
+
+		await vi.waitFor(() => expect(getComputedStyle(button.element()).filter).toBe('brightness(2)'));
+	});
+
 	it('renders an icon-only button as a square named by its aria-label', async () => {
 		const icon = createRawSnippet(() => ({
 			render: () => '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"></svg>'

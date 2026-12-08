@@ -126,7 +126,11 @@
 
 		--button-primary-bg: var(--bg-primary);
 		--button-primary-fg: var(--color-on-accent);
+		--button-duration-color: 0s;
+		--button-hover-filter: none;
 		--button-pressed-filter: none;
+		--button-min-height: 0px;
+		--button-white-space: normal;
 		--button-secondary-bg: var(--bg-main);
 		--button-secondary-fg: var(--color-ink);
 		--button-secondary-hover-bg: var(--bg-surface-muted);
