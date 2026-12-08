@@ -169,8 +169,8 @@
 
 		.input:disabled {
 			background-color: var(--bg-disabled);
-			color: var(--color-muted);
-			border-color: var(--color-muted);
+			color: var(--color-disabled);
+			border-color: var(--border-color-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

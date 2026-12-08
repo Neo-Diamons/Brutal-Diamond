@@ -59,7 +59,7 @@ describe('Input', () => {
 		render(Input, {
 			placeholder: 'x',
 			disabled: true,
-			style: '--color-muted: rgb(1, 2, 3); --shadow-none: 0 0 0 rgb(7, 7, 7)'
+			style: '--border-color-disabled: rgb(1, 2, 3); --shadow-none: 0 0 0 rgb(7, 7, 7)'
 		});
 
 		const style = getComputedStyle(page.getByPlaceholder('x').element());

@@ -548,7 +548,7 @@
 		.dropzone.disabled,
 		.dropzone.disabled:focus-within {
 			background-color: var(--bg-disabled);
-			border-color: var(--color-muted);
+			border-color: var(--border-color-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

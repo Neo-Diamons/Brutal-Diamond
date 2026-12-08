@@ -158,7 +158,7 @@
 
 		.item[aria-disabled='true'] {
 			background-color: var(--bg-disabled);
-			color: var(--color-muted);
+			color: var(--color-disabled);
 			cursor: not-allowed;
 		}
 	}

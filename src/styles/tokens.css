@@ -79,6 +79,8 @@
 		--border-dashed: var(--border-width-sm) dashed var(--color-line);
 
 		--color-line: var(--color-ink);
+		--color-disabled: var(--color-muted);
+		--border-color-disabled: var(--color-muted);
 		--color-on-surface: var(--color-ink);
 		--color-on-surface-inverse: var(--color-ink-inverse);
 		--color-on-surface-muted: var(--color-muted);
@@ -88,7 +90,8 @@
 		--border-outline: var(--border-width-thin) var(--border-style-alt) var(--color-line);
 		--tab-border: var(--border-outline);
 		--accordion-border: var(--border-thin);
-		--separator-border: var(--border-thin);
+		--separator-color: var(--color-line);
+		--separator-border: var(--border-width-thin) solid var(--separator-color);
 		--separator-margin: 0;
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
@@ -201,6 +204,7 @@
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
 		--input-file-height: 9em;
 		--checkbox-size: 1.75em;
+		--switch-thumb-color: currentColor;
 		--switch-width: calc(var(--checkbox-size) * 2);
 		--margin-card: var(--space-6);
 		--margin-text-sm: var(--space-4);

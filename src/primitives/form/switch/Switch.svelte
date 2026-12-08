@@ -99,7 +99,7 @@
 			left: var(--space-1);
 			width: var(--thumb-size);
 			height: var(--thumb-size);
-			background-color: currentColor;
+			background-color: var(--switch-thumb-color);
 			transition: left var(--duration-state) var(--ease-pop);
 		}
 
@@ -128,9 +128,10 @@
 		}
 
 		.track:disabled {
-			color: var(--color-muted);
+			--switch-thumb-color: currentColor;
+			color: var(--color-disabled);
 			background-color: var(--bg-disabled);
-			border-color: var(--color-muted);
+			border-color: var(--border-color-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}
