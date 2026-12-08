@@ -113,6 +113,24 @@ describe('sidebar parts', () => {
 		expect(document.getElementById(controls!)?.hidden).toBe(true);
 	});
 
+	it('styles group titles with the sidebar title tokens', async () => {
+		document.body.style.setProperty('--layout-title-fg', 'rgb(1, 2, 3)');
+		document.body.style.setProperty('--font-sidebar-title', '800 20px serif');
+		document.body.style.setProperty('--tracking-title', '3px');
+		try {
+			render(Harness);
+
+			const style = getComputedStyle(sidebar().getByRole('button', { name: 'Labels' }).element());
+			expect(style.color).toBe('rgb(1, 2, 3)');
+			expect(style.fontSize).toBe('20px');
+			expect(style.fontWeight).toBe('800');
+			expect(style.letterSpacing).toBe('3px');
+		} finally {
+			for (const name of ['--layout-title-fg', '--font-sidebar-title', '--tracking-title'])
+				document.body.style.removeProperty(name);
+		}
+	});
+
 	it('pins rail footer items below the others', async () => {
 		render(Harness);
 
