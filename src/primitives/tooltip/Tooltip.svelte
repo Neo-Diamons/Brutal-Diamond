@@ -141,7 +141,7 @@
 			inset: auto;
 			margin: 0;
 			width: max-content;
-			max-width: 20rem;
+			max-width: var(--tooltip-max-width);
 			text-align: start;
 			overflow: visible;
 			padding: var(--padding-badge);

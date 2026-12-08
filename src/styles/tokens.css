@@ -189,6 +189,7 @@
 		--select-item-pressed-shadow: none;
 		--tooltip-bg: var(--bg-main);
 		--tooltip-fg: var(--color-on-surface);
+		--tooltip-max-width: 20rem;
 		--popover-bg: var(--bg-main);
 		--popover-fg: var(--color-on-surface);
 		--menu-bg: var(--bg-main);

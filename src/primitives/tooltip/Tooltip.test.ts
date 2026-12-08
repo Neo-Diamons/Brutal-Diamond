@@ -31,6 +31,19 @@ describe('Tooltip', () => {
 		await expect.element(page.getByText('production')).toBeVisible();
 	});
 
+	it('caps its width with --tooltip-max-width', async () => {
+		const long = createRawSnippet(() => ({
+			render: () => `<span>${'word '.repeat(60)}</span>`
+		}));
+		render(Tooltip, { trigger, children: long, style: '--tooltip-max-width: 10rem' });
+		await button().hover();
+
+		const width = page.getByRole('tooltip').element().getBoundingClientRect().width;
+		expect(width).toBeLessThanOrEqual(
+			parseFloat(getComputedStyle(document.documentElement).fontSize) * 10
+		);
+	});
+
 	it('hides when the pointer leaves', async () => {
 		render(Tooltip, { trigger, children });
 		await button().hover();
