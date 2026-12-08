@@ -55,18 +55,16 @@
 	}
 
 	:where(:root, [data-theme], [data-mode]) {
-		--border-width: initial;
-
 		--font-weight-regular: 400;
 		--font-weight-medium: 500;
 		--font-weight-bold: 600;
 		--font-weight-black: 700;
 		--tracking-wide: 0.05em;
 		--text-transform: uppercase;
-		--border-width-thick: var(--border-width, 1px);
-		--border-width-thin: var(--border-width, 1px);
-		--border-width-md: var(--border-width, 1px);
-		--border-width-sm: var(--border-width, 1px);
+		--border-width-thick: 1px;
+		--border-width-thin: 1px;
+		--border-width-md: 1px;
+		--border-width-sm: 1px;
 
 		--offset-hover: calc(var(--shadow-offset) / -4);
 		--offset-press-sm: calc(var(--shadow-offset) / 2);

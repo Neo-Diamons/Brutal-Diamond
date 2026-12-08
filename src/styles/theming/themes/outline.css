@@ -10,7 +10,6 @@
 
 		--color-line: color-mix(in srgb, var(--color-ink) 45%, transparent);
 
-		--border-width: 1px;
 		--shadow-offset: 0px;
 		--shadow-color: transparent;
 		--border-style-alt: dashed;

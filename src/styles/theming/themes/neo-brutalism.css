@@ -14,10 +14,10 @@
 			var(--shadow-color);
 		--shadow-badge: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
 			var(--color-badge-shadow);
-		--border-width-thick: var(--border-width, 5px);
-		--border-width-thin: var(--border-width, 4px);
-		--border-width-md: var(--border-width, 3px);
-		--border-width-sm: var(--border-width, 2px);
+		--border-width-thick: 5px;
+		--border-width-thin: 4px;
+		--border-width-md: 3px;
+		--border-width-sm: 2px;
 
 		--shadow-hover: calc(var(--shadow-offset) + 1px) calc(var(--shadow-offset) + 1px) 0
 			var(--shadow-color);
