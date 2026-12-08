@@ -123,6 +123,53 @@ describe('Button theming', () => {
 		await vi.waitFor(() => expect(getComputedStyle(button.element()).filter).toBe('brightness(2)'));
 	});
 
+	it('paints the outline variant from its own tokens', async () => {
+		render(Button, {
+			children: label('Go'),
+			variant: 'outline',
+			style:
+				'--button-outline-bg: rgb(1, 2, 3); --button-outline-fg: rgb(4, 5, 6); --button-outline-border-color: rgb(7, 8, 9)'
+		});
+
+		const style = getComputedStyle(page.getByRole('button').element());
+		expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
+		expect(style.color).toBe('rgb(4, 5, 6)');
+		expect(style.borderTopColor).toBe('rgb(7, 8, 9)');
+	});
+
+	it('paints the outline variant on hover from its hover tokens', async () => {
+		render(Button, {
+			children: label('Go'),
+			variant: 'outline',
+			style: '--button-outline-hover-bg: rgb(1, 2, 3); --button-outline-hover-fg: rgb(4, 5, 6)'
+		});
+		const button = page.getByRole('button');
+		await button.hover();
+
+		await vi.waitFor(() => {
+			const style = getComputedStyle(button.element());
+			expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
+			expect(style.color).toBe('rgb(4, 5, 6)');
+		});
+	});
+
+	it('paints the secondary variant on hover from its hover tokens', async () => {
+		render(Button, {
+			children: label('Go'),
+			variant: 'secondary',
+			style:
+				'--button-secondary-hover-fg: rgb(4, 5, 6); --button-secondary-hover-border-color: rgb(7, 8, 9)'
+		});
+		const button = page.getByRole('button');
+		await button.hover();
+
+		await vi.waitFor(() => {
+			const style = getComputedStyle(button.element());
+			expect(style.color).toBe('rgb(4, 5, 6)');
+			expect(style.borderTopColor).toBe('rgb(7, 8, 9)');
+		});
+	});
+
 	it('renders an icon-only button as a square named by its aria-label', async () => {
 		const icon = createRawSnippet(() => ({
 			render: () => '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"></svg>'

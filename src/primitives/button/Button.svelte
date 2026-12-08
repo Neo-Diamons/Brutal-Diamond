@@ -162,6 +162,8 @@
 				&.secondary {
 					&:hover {
 						background-color: var(--button-secondary-hover-bg);
+						color: var(--button-secondary-hover-fg, var(--button-secondary-fg));
+						border-color: var(--button-secondary-hover-border-color, var(--color-line));
 						box-shadow: var(--button-secondary-hover-shadow, var(--shadow-hover));
 					}
 					&:active,
@@ -171,7 +173,8 @@
 					}
 				}
 				&.outline:hover {
-					background-color: var(--bg-surface-muted);
+					background-color: var(--button-outline-hover-bg, var(--bg-surface-muted));
+					color: var(--button-outline-hover-fg, var(--button-outline-fg, var(--color-ink)));
 				}
 
 				&:is(.primary, .destructive) {
@@ -198,12 +201,13 @@
 		}
 
 		.outline {
-			background-color: var(--bg-main);
+			background-color: var(--button-outline-bg, var(--bg-main));
 			--color-ink: var(--color-on-surface);
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
-			color: var(--color-ink);
+			color: var(--button-outline-fg, var(--color-ink));
 			border: var(--border-outline);
+			border-color: var(--button-outline-border-color, var(--color-line));
 		}
 
 		.destructive {
