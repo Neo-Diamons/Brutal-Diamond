@@ -60,6 +60,58 @@ describe('ListItem', () => {
 		}
 	});
 
+	it('does not fire onclick when disabled', async () => {
+		const onclick = vi.fn();
+		render(ListItem, { disabled: true, onclick, children });
+
+		await expect.element(page.getByRole('button')).toBeDisabled();
+		await page.getByRole('button').click({ force: true });
+		expect(onclick).not.toHaveBeenCalled();
+	});
+
+	it('marks a disabled link and takes it out of the tab order', async () => {
+		render(ListItem, { href: '#nowhere', disabled: true, children });
+
+		const link = page.getByRole('link', { name: 'Inbox' });
+		await expect.element(link).toHaveAttribute('aria-disabled', 'true');
+		await expect.element(link).toHaveAttribute('tabindex', '-1');
+	});
+
+	it('does not fire onclick or navigate when a link is disabled', async () => {
+		const onclick = vi.fn();
+		render(ListItem, { href: '#nowhere', disabled: true, onclick, children });
+
+		await page.getByRole('link', { name: 'Inbox' }).click({ force: true });
+
+		expect(onclick).not.toHaveBeenCalled();
+		expect(location.hash).not.toBe('#nowhere');
+	});
+
+	it('still fires onclick on an enabled link', async () => {
+		const onclick = vi.fn((event: MouseEvent) => event.preventDefault());
+		render(ListItem, { href: '#ok', onclick, children });
+
+		await page.getByRole('link', { name: 'Inbox' }).click();
+
+		expect(onclick).toHaveBeenCalledOnce();
+	});
+
+	it('greys a disabled item with the shared disabled tokens', async () => {
+		document.body.style.setProperty('--color-disabled', 'rgb(1, 2, 3)');
+		document.body.style.setProperty('--border-color-disabled', 'rgb(4, 5, 6)');
+		try {
+			render(ListItem, { disabled: true, active: true, children });
+
+			const style = getComputedStyle(page.getByRole('button').element());
+			expect(style.color).toBe('rgb(1, 2, 3)');
+			expect(style.borderTopColor).toBe('rgb(4, 5, 6)');
+			expect(style.cursor).toBe('not-allowed');
+		} finally {
+			document.body.style.removeProperty('--color-disabled');
+			document.body.style.removeProperty('--border-color-disabled');
+		}
+	});
+
 	it('exposes the active state to assistive tech', async () => {
 		render(ListItem, { active: true, children });
 		await expect.element(page.getByRole('button')).toHaveAttribute('aria-pressed', 'true');

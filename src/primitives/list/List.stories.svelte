@@ -96,6 +96,18 @@
 	{/snippet}
 </Story>
 
+<Story name="Disabled">
+	{#snippet template()}
+		<div style="width: 18rem">
+			<List>
+				<ListItem>Available</ListItem>
+				<ListItem disabled>Disabled</ListItem>
+				<ListItem href="#archive" disabled>Disabled link</ListItem>
+			</List>
+		</div>
+	{/snippet}
+</Story>
+
 <Story name="Links">
 	{#snippet template()}
 		<div style="width: 22rem">

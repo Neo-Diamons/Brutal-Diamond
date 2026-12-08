@@ -29,6 +29,11 @@
 		target?: HTMLAnchorAttributes['target'];
 		/** Relationship of the link to its target, only used with `href`. */
 		rel?: HTMLAnchorAttributes['rel'];
+		/**
+		 * Disables the item. A link gets `aria-disabled`, leaves the tab order and stops navigating.
+		 * Defaults to `false`.
+		 */
+		disabled?: boolean;
 		/** Called when the item is clicked. */
 		onclick?: (event: MouseEvent) => void;
 		/** Main content of the item. */
@@ -49,12 +54,19 @@
 		href,
 		target,
 		rel,
+		disabled = false,
 		onclick,
 		children
 	}: ListItemProps = $props();
 
 	const list = getContext<ListContext | undefined>(LIST);
 	const numbered = $derived(list?.ordered ?? false);
+
+	/** Stops a disabled link from navigating or reaching the consumer's `onclick`. */
+	function blockWhenDisabled(event: MouseEvent): void {
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
 </script>
 
 {#snippet body()}
@@ -81,13 +93,16 @@
 			class="item"
 			class:active
 			aria-current={active ? 'page' : undefined}
+			aria-disabled={disabled ? 'true' : undefined}
+			tabindex={disabled ? -1 : undefined}
+			onclickcapture={disabled ? blockWhenDisabled : undefined}
 			{onclick}
 		>
 			{@render body()}
 		</a>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	{:else}
-		<button type="button" class="item" class:active aria-pressed={active} {onclick}>
+		<button type="button" class="item" class:active aria-pressed={active} {disabled} {onclick}>
 			{@render body()}
 		</button>
 	{/if}
@@ -173,13 +188,13 @@
 		.item {
 			position: relative;
 		}
-		.item:hover {
+		.item:not(:is(:disabled, [aria-disabled='true'])):hover {
 			z-index: 1;
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-hover);
 		}
 
-		.item:active {
+		.item:not(:is(:disabled, [aria-disabled='true'])):active {
 			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
 			box-shadow: var(--shadow-sm);
 		}
@@ -190,6 +205,14 @@
 			border: var(--list-current-border, var(--list-item-border, var(--border-md)));
 			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
 			box-shadow: var(--shadow-active);
+		}
+
+		.item:is(:disabled, [aria-disabled='true']) {
+			background: var(--bg-disabled);
+			color: var(--color-disabled);
+			border-color: var(--border-color-disabled);
+			box-shadow: var(--shadow-none);
+			cursor: not-allowed;
 		}
 
 		.item.active .badge {
