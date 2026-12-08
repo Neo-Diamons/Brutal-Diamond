@@ -69,28 +69,33 @@ export default defineConfig({
 			},
 			...(process.env.VITEST_STORYBOOK
 				? []
-				: (['base', 'neo-brutalism', 'outline'].map((theme) => ({
-						extends: true,
-						define: { 'import.meta.env.VITE_STORYBOOK_THEME': JSON.stringify(theme) },
-						plugins: [
-							storybookTest({
-								configDir: path.join(import.meta.dirname, '.storybook')
-							})
-						],
-						test: {
-							name: `storybook-${theme}`,
-							browser: {
-								enabled: true,
-								headless: true,
-								provider: playwright({}),
-								instances: [
-									{
-										browser: 'chromium'
-									}
-								]
+				: (['base', 'neo-brutalism', 'outline'].flatMap((theme) =>
+						['light', 'dark'].map((mode) => ({
+							extends: true,
+							define: {
+								'import.meta.env.VITE_STORYBOOK_THEME': JSON.stringify(theme),
+								'import.meta.env.VITE_STORYBOOK_MODE': JSON.stringify(mode)
+							},
+							plugins: [
+								storybookTest({
+									configDir: path.join(import.meta.dirname, '.storybook')
+								})
+							],
+							test: {
+								name: `storybook-${theme}-${mode}`,
+								browser: {
+									enabled: true,
+									headless: true,
+									provider: playwright({}),
+									instances: [
+										{
+											browser: 'chromium'
+										}
+									]
+								}
 							}
-						}
-					})) satisfies TestProjectConfiguration[]))
+						}))
+					) satisfies TestProjectConfiguration[]))
 		]
 	}
 });
