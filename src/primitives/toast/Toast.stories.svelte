@@ -7,6 +7,20 @@
 	import Toaster from './Toaster.svelte';
 	import { toaster } from './toaster.svelte';
 
+	/** Waits until every entering animation of the story has finished, including pending ones. */
+	const settle = async (canvasElement: HTMLElement) => {
+		await waitFor(() =>
+			expect(canvasElement.querySelector('[role="status"], [role="alert"]')).toBeVisible()
+		);
+		await waitFor(() =>
+			expect(
+				canvasElement
+					.getAnimations({ subtree: true })
+					.filter((a) => a.playState === 'running' || a.playState === 'pending')
+			).toHaveLength(0)
+		);
+	};
+
 	const { Story } = defineMeta({
 		title: 'Primitives/Toast',
 		component: Toast,
@@ -21,11 +35,7 @@
 	name="Default"
 	args={{ duration: 4000 }}
 	play={async ({ canvasElement }) => {
-		await waitFor(() =>
-			expect(
-				canvasElement.getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
-			).toHaveLength(0)
-		);
+		await settle(canvasElement);
 	}}
 >
 	{#snippet template(args)}
@@ -37,11 +47,7 @@
 	name="Error"
 	args={{ variant: 'error', duration: 4000 }}
 	play={async ({ canvasElement }) => {
-		await waitFor(() =>
-			expect(
-				canvasElement.getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
-			).toHaveLength(0)
-		);
+		await settle(canvasElement);
 	}}
 >
 	{#snippet template(args)}
