@@ -22,6 +22,7 @@
 		Sidebar,
 		Link,
 		List,
+		Menu,
 		Notice,
 		P,
 		Popover,
@@ -143,7 +144,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(26);
+		await expect(links).toHaveLength(27);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -212,6 +213,19 @@
 					<Card.Content><P>Press Escape or click the backdrop to dismiss.</P></Card.Content>
 				</Card.Root>
 			</Dialog>
+		{/snippet}
+
+		{#snippet menus()}
+			<Menu.Root>
+				<Menu.Trigger>Actions</Menu.Trigger>
+				<Menu.Content label="Actions">
+					<Menu.Item onselect={() => toaster.push('Edit')}>Edit</Menu.Item>
+					<Menu.Item disabled>Archive</Menu.Item>
+					<Menu.Item variant="destructive" onselect={() => toaster.push('Deleted')}>
+						Delete
+					</Menu.Item>
+				</Menu.Content>
+			</Menu.Root>
 		{/snippet}
 
 		{#snippet popovers()}
@@ -560,6 +574,7 @@
 			{@render showcase('Confirmation', 'Primitives/Confirmation', confirmations)}
 			{@render showcase('Dialog', 'Primitives/Dialog', dialogs)}
 			{@render showcase('List', 'Primitives/List', lists)}
+			{@render showcase('Menu', 'Primitives/Menu', menus)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Popover', 'Primitives/Popover', popovers)}
 			{@render showcase('Separator', 'Primitives/Separator', separators)}

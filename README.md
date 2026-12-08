@@ -59,7 +59,7 @@ Then use the components:
 | Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                                                                                                                                   |
 | Disclosure | `Accordion.Root`, `Accordion.Item`                                                                                                                                                  |
 | Navigation | `Tabs.Root`, `.List`, `.Tab`, `.Panel`                                                                                                                                              |
-| Overlays   | `Dialog`, `Confirmation`, `Popover`, `Tooltip`                                                                                                                                      |
+| Overlays   | `Dialog`, `Confirmation`, `Popover`, `Tooltip`, `Menu.Root`, `.Trigger`, `.Content`, `.Group`, `.Item`                                                                              |
 
 Browse them all, with live props, in Storybook (see [Development](#development)).
 
