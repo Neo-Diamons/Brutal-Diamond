@@ -71,24 +71,26 @@
 
 	[data-theme='neo-brutalism'][data-mode='dark'],
 	[data-theme='neo-brutalism'] [data-mode='dark']:not([data-theme]) {
-		--color-ink: #eceaf6;
+		--color-ink: #f4f2fb;
 		--color-ink-inverse: #14141a;
-		--color-muted: #a9a8bc;
+		--color-muted: #e2e0f0;
 		--color-required: #ff8a80;
-		--color-on-surface: #000000;
-		--color-on-surface-inverse: #ead6fd;
-		--color-on-surface-muted: #50466a;
 		--color-line: #000000;
 		--shadow-color: #000000;
 
-		--bg-main: #ead6fd;
-		--bg-canvas: #1a1a24;
-		--bg-surface-muted: #dcc4f9;
-		--bg-disabled: #c8b6e0;
-		--bg-notice: #f3e6fe;
-		--bg-notice-error: #f6c9c4;
+		--color-disabled: #a3a1bd;
+		--border-color-disabled: #7b7996;
+
+		--switch-thumb-color: var(--color-line);
+
+		--bg-main: #5b5b7a;
+		--bg-canvas: #34344a;
+		--bg-surface-muted: #4e4e6b;
+		--bg-disabled: #4a4a66;
+		--bg-notice: #3f3f58;
+		--bg-notice-error: #6b3040;
 		--bg-overlay: rgba(0, 0, 0, 0.7);
 
-		--list-secondary-item-bg: color-mix(in srgb, var(--bg-secondary) 25%, white);
+		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 20%, var(--color-ink));
 	}
 }
