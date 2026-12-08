@@ -173,6 +173,7 @@
 		--padding-control: var(--padding-action);
 		--padding-card: var(--space-9);
 		--padding-card-edge: var(--space-9);
+		--padding-card-join: var(--space-4);
 
 		--margin-field: var(--margin-button);
 		--textarea-max-height: 20lh;

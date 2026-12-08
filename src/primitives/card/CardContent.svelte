@@ -45,7 +45,11 @@
 			padding-top: var(--padding-card-edge);
 		}
 
-		.card-content > :global(:last-child) {
+		:global(.card-header) + .card-content {
+			padding-top: var(--padding-card-join);
+		}
+
+		.card-content > :global(*) {
 			margin-bottom: 0;
 		}
 

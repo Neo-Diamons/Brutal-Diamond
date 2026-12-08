@@ -32,12 +32,17 @@
 
 <style>
 	@layer bd.components {
-		.card-header :global(h3) {
-			margin: 0;
+		.card-header :global(h3),
+		.card-header > :global(:last-child) {
+			margin-bottom: 0;
 		}
 
 		.card-header {
 			padding: var(--padding-card);
+		}
+
+		.card-header:has(+ :global(.card-content)) {
+			padding-bottom: 0;
 		}
 
 		.card-header:first-child,

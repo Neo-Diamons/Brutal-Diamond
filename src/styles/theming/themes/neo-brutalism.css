@@ -29,6 +29,7 @@
 		--margin-button: var(--space-3);
 		--layout-shadow: var(--shadow-flat);
 		--padding-card: var(--space-3) var(--space-9);
+		--padding-card-join: var(--space-3);
 
 		--padding-footer: var(--padding-card);
 		--padding-footer-end: var(--padding-card-edge);
