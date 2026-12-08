@@ -52,13 +52,17 @@
 
 		.panel[data-closed] {
 			visibility: hidden;
+			max-height: 0;
+			border-width: 0;
 			opacity: 0;
 			transform: translateY(calc(-1 * var(--space-3))) scale(0.97);
 			pointer-events: none;
 			transition:
 				opacity var(--duration-overlay) ease,
 				transform var(--duration-overlay) var(--ease-pop),
-				visibility var(--duration-overlay) linear;
+				visibility var(--duration-overlay) linear,
+				max-height 0s linear var(--duration-overlay),
+				border-width 0s linear var(--duration-overlay);
 		}
 
 		.list {

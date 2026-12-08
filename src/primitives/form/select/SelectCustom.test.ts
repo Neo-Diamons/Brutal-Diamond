@@ -32,6 +32,23 @@ describe('Select.Root with parts', () => {
 		expect(getComputedStyle(chosen).borderBlockEndColor).not.toBe('rgba(0, 0, 0, 0)');
 	});
 
+	it('does not make a scrolling container scroll while closed', async () => {
+		render(Harness);
+		const field = document.querySelector('.field-group') as HTMLElement;
+		const frame = document.body.appendChild(document.createElement('div'));
+		frame.style.cssText = 'height: 6rem; overflow: auto';
+		frame.appendChild(field);
+
+		try {
+			await expect.poll(() => frame.scrollHeight).toBe(frame.clientHeight);
+
+			await trigger().click();
+			await expect.poll(() => frame.scrollHeight).toBeGreaterThan(frame.clientHeight);
+		} finally {
+			frame.remove();
+		}
+	});
+
 	it('names the list after the field label', async () => {
 		render(Harness);
 
