@@ -111,14 +111,15 @@ Change a token to restyle every component, or scope it to a subtree:
 }
 ```
 
-| Family                          | Examples                                       |
-| ------------------------------- | ---------------------------------------------- |
-| `--bg-*`, `--color-*`           | `--bg-primary`, `--bg-main`, `--color-ink`     |
-| `--border-*`, `--radius-*`      | `--border-thin`, `--radius-sharp`              |
-| `--shadow-*`                    | `--shadow-offset`, `--shadow-flat`             |
-| `--space-*`, `--font-*`         | `--space-4`, `--font-size-md`, `--font-family` |
-| `--duration-*`, `--ease-*`      | `--duration-overlay`, `--ease-pop`             |
-| Component tokens (`--<name>-*`) | `--button-primary-bg`, `--textarea-max-height` |
+| Family                             | Examples                                       |
+| ---------------------------------- | ---------------------------------------------- |
+| `--bg-*`, `--color-*`              | `--bg-primary`, `--bg-main`, `--color-ink`     |
+| `--border-*`, `--radius-*`         | `--border-thin`, `--radius-sharp`              |
+| `--shadow-*`                       | `--shadow-offset`, `--shadow-flat`             |
+| `--space-*`, `--font-*`            | `--space-4`, `--font-size-md`, `--font-family` |
+| `--tracking-*`, `--text-transform` | `--tracking-wide`, `--text-transform: none`    |
+| `--duration-*`, `--ease-*`         | `--duration-overlay`, `--ease-pop`             |
+| Component tokens (`--<name>-*`)    | `--button-primary-bg`, `--textarea-max-height` |
 
 Animations respect `prefers-reduced-motion`: the motion tokens drop to `0s` for users who ask for it.
 

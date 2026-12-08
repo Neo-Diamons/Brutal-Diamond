@@ -77,7 +77,7 @@
 		.label {
 			padding: var(--padding-item);
 			font: var(--font-caption);
-			text-transform: uppercase;
+			text-transform: var(--text-transform);
 			color: var(--color-muted);
 			border-block-end: var(--border-thin);
 		}

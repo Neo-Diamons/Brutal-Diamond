@@ -62,7 +62,7 @@
 			font: var(--font-weight-bold) var(--font-size-xs) / var(--line-height-normal)
 				var(--font-family);
 			letter-spacing: var(--tracking-wide);
-			text-transform: uppercase;
+			text-transform: var(--text-transform);
 			border: var(--border-sm);
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-badge);

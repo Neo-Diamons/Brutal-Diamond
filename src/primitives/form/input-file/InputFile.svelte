@@ -658,7 +658,7 @@
 			align-items: center;
 			justify-content: center;
 			font: var(--font-caption);
-			text-transform: uppercase;
+			text-transform: var(--text-transform);
 		}
 
 		.note {

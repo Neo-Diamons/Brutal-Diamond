@@ -62,6 +62,7 @@
 		--font-weight-bold: 600;
 		--font-weight-black: 700;
 		--tracking-wide: 0.05em;
+		--text-transform: uppercase;
 		--border-width-thick: var(--border-width, 1px);
 		--border-width-thin: var(--border-width, 1px);
 		--border-width-md: var(--border-width, 1px);

@@ -108,7 +108,7 @@
 			margin-bottom: var(--gap-xs);
 			font: var(--font-label);
 			letter-spacing: var(--tracking-wide);
-			text-transform: uppercase;
+			text-transform: var(--text-transform);
 			color: var(--color-ink);
 		}
 
