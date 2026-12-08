@@ -191,6 +191,7 @@
 			height: var(--accordion-chevron-size);
 			border-right: var(--border-md);
 			border-bottom: var(--border-md);
+			border-color: var(--accordion-chevron-color, var(--color-line));
 			transform: rotate(45deg);
 			transition: transform var(--duration-state) var(--ease-pop);
 		}

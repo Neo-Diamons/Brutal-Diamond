@@ -18,6 +18,18 @@ vi.mock('../utils/dev', { spy: true });
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 
 describe('AccordionItem', () => {
+	it('colours the chevron with --accordion-chevron-color', async () => {
+		document.body.style.setProperty('--accordion-chevron-color', 'rgb(1, 2, 3)');
+		try {
+			render(AccordionItem, { title: 'Step 1', children: text('Details') });
+
+			const chevron = document.querySelector('.chevron')!;
+			expect(getComputedStyle(chevron).borderBottomColor).toBe('rgb(1, 2, 3)');
+		} finally {
+			document.body.style.removeProperty('--accordion-chevron-color');
+		}
+	});
+
 	it('is collapsed by default', async () => {
 		render(AccordionItem, { title: 'Step 1', children: text('Details') });
 
