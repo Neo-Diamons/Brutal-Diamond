@@ -18,6 +18,12 @@ describe('Toast', () => {
 		await expect.element(page.getByRole('status')).toMatchTextContent('Saved');
 	});
 
+	it('takes its corner radius from --radius-sharp', async () => {
+		render(Toast, { duration: 0, children, style: '--radius-sharp: 7px' });
+
+		expect(getComputedStyle(page.getByRole('status').element()).borderTopLeftRadius).toBe('7px');
+	});
+
 	it('is announced as an alert when it is an error', async () => {
 		render(Toast, { duration: 0, variant: 'error', children });
 

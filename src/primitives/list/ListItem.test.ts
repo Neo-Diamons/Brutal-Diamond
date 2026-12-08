@@ -16,6 +16,17 @@ describe('ListItem', () => {
 		await expect.element(page.getByText('Inbox')).toBeInTheDocument();
 	});
 
+	it('takes its corner radius from --radius-sharp', async () => {
+		document.body.style.setProperty('--radius-sharp', '7px');
+		try {
+			render(ListItem, { children });
+
+			expect(getComputedStyle(page.getByRole('button').element()).borderTopLeftRadius).toBe('7px');
+		} finally {
+			document.body.style.removeProperty('--radius-sharp');
+		}
+	});
+
 	it('exposes the active state to assistive tech', async () => {
 		render(ListItem, { active: true, children });
 		await expect.element(page.getByRole('button')).toHaveAttribute('aria-pressed', 'true');

@@ -14,6 +14,12 @@ describe('Notice', () => {
 		await expect.element(page.getByRole('status')).toHaveTextContent('Nothing here yet');
 	});
 
+	it('takes its corner radius from --radius-sharp', async () => {
+		render(Notice, { children, style: '--radius-sharp: 7px' });
+
+		expect(getComputedStyle(page.getByRole('status').element()).borderTopLeftRadius).toBe('7px');
+	});
+
 	it('is announced as an alert when it is an error', async () => {
 		render(Notice, { variant: 'error', children });
 

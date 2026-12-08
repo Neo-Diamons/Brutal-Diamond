@@ -48,6 +48,7 @@
 			--color-muted: var(--color-on-surface-muted);
 			color: var(--color-ink);
 			border: var(--border-dashed);
+			border-radius: var(--radius-sharp);
 			font: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-body)
 				var(--font-family);
 		}

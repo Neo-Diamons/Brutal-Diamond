@@ -143,6 +143,7 @@
 			color: var(--color-ink);
 
 			border: var(--toast-border);
+			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-card);
 
 			font: var(--font-weight-medium) var(--font-size-md) / var(--line-height-body)

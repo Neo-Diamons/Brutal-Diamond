@@ -111,6 +111,7 @@
 			text-decoration: none;
 
 			border: var(--list-item-border, var(--border-md));
+			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-flat);
 
 			font: var(--font-field);
