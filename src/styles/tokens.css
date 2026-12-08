@@ -186,6 +186,17 @@
 		--tooltip-fg: var(--color-on-surface);
 		--popover-bg: var(--bg-main);
 		--popover-fg: var(--color-on-surface);
+		--menu-bg: var(--bg-main);
+		--menu-fg: var(--color-on-surface);
+		--menu-shadow: var(--shadow-flat);
+		--menu-min-width: 12rem;
+		--menu-max-height: var(--select-max-height);
+		--menu-item-fg: var(--color-ink);
+		--menu-item-active-bg: var(--select-item-active-bg);
+		--menu-item-active-fg: var(--select-item-active-fg);
+		--menu-item-active-shadow: var(--select-item-active-shadow);
+		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
+		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
 		--input-file-height: 9em;
 		--checkbox-size: 1.75em;
 		--switch-width: calc(var(--checkbox-size) * 2);

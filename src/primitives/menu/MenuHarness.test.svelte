@@ -1,0 +1,28 @@
+<script lang="ts">
+	import { Menu } from './index';
+	import type { MenuPlacement } from './context';
+
+	let {
+		onselect,
+		placement = 'bottom-start',
+		open = $bindable(false)
+	}: {
+		onselect?: (name: string) => void;
+		placement?: MenuPlacement;
+		open?: boolean;
+	} = $props();
+</script>
+
+<button type="button">Before</button>
+<Menu.Root bind:open {placement}>
+	<Menu.Trigger>Actions</Menu.Trigger>
+	<Menu.Content label="Actions">
+		<Menu.Item onselect={() => onselect?.('Edit')}>Edit</Menu.Item>
+		<Menu.Item disabled onselect={() => onselect?.('Archive')}>Archive</Menu.Item>
+		<Menu.Group label="Danger">
+			<Menu.Item onselect={() => onselect?.('Duplicate')}>Duplicate</Menu.Item>
+			<Menu.Item variant="destructive" onselect={() => onselect?.('Delete')}>Delete</Menu.Item>
+		</Menu.Group>
+	</Menu.Content>
+</Menu.Root>
+<button type="button">After</button>

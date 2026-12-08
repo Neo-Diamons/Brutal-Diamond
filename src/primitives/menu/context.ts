@@ -1,0 +1,52 @@
+import { getContext } from 'svelte';
+
+/** Context key under which `Menu.Root` shares its state with its parts. */
+export const MENU = Symbol.for('bd-menu');
+
+/** Side and alignment of a menu relative to its trigger. */
+export type MenuPlacement =
+	| 'bottom-start'
+	| 'bottom-end'
+	| 'top-start'
+	| 'top-end'
+	| 'right-start'
+	| 'right-end'
+	| 'left-start'
+	| 'left-end';
+
+/** Item the keyboard lands on when the menu opens. */
+export type MenuEntry = 'pointer' | 'first' | 'last';
+
+/** State `Menu.Root` shares with `Menu.Trigger`, `Menu.Content` and `Menu.Item`. */
+export type MenuContext = {
+	/** Whether the menu is shown. */
+	open: boolean;
+	/** Side and alignment of the menu relative to its trigger. */
+	readonly placement: MenuPlacement;
+	/** DOM id of the trigger. */
+	readonly triggerId: string;
+	/** DOM id of the menu. */
+	readonly menuId: string;
+	/** CSS anchor name that ties the menu to its trigger. */
+	readonly anchorName: string;
+	/** Remembers which item should take focus when the menu next opens. */
+	expect: (entry: MenuEntry) => void;
+	/** Shows the menu and remembers which item should take focus. */
+	show: (entry: MenuEntry) => void;
+	/** Hides the menu and puts focus back on the trigger. */
+	hide: () => void;
+	/** Returns the entry requested by the last `show` and resets it to `'pointer'`. */
+	takeEntry: () => MenuEntry;
+};
+
+/**
+ * Reads the state of the enclosing `Menu.Root`.
+ *
+ * @param part - Name of the calling component, used in the error message.
+ * @throws When called outside that root.
+ */
+export function getMenu(part: string): MenuContext {
+	const menu = getContext<MenuContext | undefined>(MENU);
+	if (!menu) throw new Error(`${part} must be used inside Menu.Root`);
+	return menu;
+}
