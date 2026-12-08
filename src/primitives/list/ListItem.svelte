@@ -181,6 +181,7 @@
 		.item.active {
 			background: var(--list-current, var(--bg-primary));
 			color: var(--list-current-fg, var(--color-on-accent));
+			border: var(--list-current-border, var(--list-item-border, var(--border-md)));
 			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
 			box-shadow: var(--shadow-active);
 		}

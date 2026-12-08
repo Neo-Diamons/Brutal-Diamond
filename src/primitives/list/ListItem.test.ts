@@ -27,6 +27,22 @@ describe('ListItem', () => {
 		}
 	});
 
+	it('draws the active item with --list-current-border and a --list-current gradient', async () => {
+		document.body.style.setProperty('--list-current-border', '5px solid rgb(1, 2, 3)');
+		document.body.style.setProperty('--list-current', 'linear-gradient(red, blue)');
+		try {
+			render(ListItem, { active: true, children });
+
+			const style = getComputedStyle(page.getByRole('button').element());
+			expect(style.borderTopColor).toBe('rgb(1, 2, 3)');
+			expect(style.borderTopWidth).toBe('5px');
+			expect(style.backgroundImage).toContain('linear-gradient');
+		} finally {
+			document.body.style.removeProperty('--list-current-border');
+			document.body.style.removeProperty('--list-current');
+		}
+	});
+
 	it('exposes the active state to assistive tech', async () => {
 		render(ListItem, { active: true, children });
 		await expect.element(page.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
