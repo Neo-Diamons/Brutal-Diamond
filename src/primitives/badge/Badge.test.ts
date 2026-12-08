@@ -41,6 +41,20 @@ describe('Badge', () => {
 		await expect.element(badge()).toHaveClass('extra', 'badge');
 	});
 
+	it.each(['primary', 'destructive'] as const)(
+		'draws a filled %s badge border from --button-filled-border-color',
+		async (variant) => {
+			render(Badge, {
+				'data-testid': 'badge',
+				variant,
+				children,
+				style: '--button-filled-border-color: rgb(1, 2, 3)'
+			});
+
+			expect(getComputedStyle(badge().element()).borderTopColor).toBe('rgb(1, 2, 3)');
+		}
+	);
+
 	it('applies a custom fill', async () => {
 		render(Badge, { 'data-testid': 'badge', fill: 'rgb(0, 128, 0)', children });
 

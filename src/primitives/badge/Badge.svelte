@@ -71,6 +71,7 @@
 		.primary {
 			background-color: var(--button-primary-bg);
 			color: var(--button-primary-fg);
+			border-color: var(--button-filled-border-color, var(--color-line));
 		}
 
 		.secondary {
@@ -88,6 +89,7 @@
 		.destructive {
 			background-color: var(--bg-destructive);
 			color: var(--color-on-accent);
+			border-color: var(--button-filled-border-color, var(--color-line));
 		}
 
 		.custom {
