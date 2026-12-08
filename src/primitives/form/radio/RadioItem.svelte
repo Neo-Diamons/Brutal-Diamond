@@ -86,7 +86,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radio-radius, var(--radius-sharp));
 			box-shadow: var(--shadow-sm);
 
 			cursor: pointer;
@@ -101,7 +101,7 @@
 			position: absolute;
 			inset: 0;
 			background-color: currentColor;
-			clip-path: polygon(30% 30%, 70% 30%, 70% 70%, 30% 70%);
+			clip-path: var(--radio-dot, polygon(30% 30%, 70% 30%, 70% 70%, 30% 70%));
 			opacity: 0;
 			transform: scale(0.3);
 			transition:

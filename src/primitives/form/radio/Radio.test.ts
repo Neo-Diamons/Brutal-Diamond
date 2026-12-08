@@ -7,6 +7,21 @@ import RadioBareHarness from './RadioBareHarness.test.svelte';
 import RadioHarness from './RadioHarness.test.svelte';
 
 describe('Radio', () => {
+	it('shapes the mark with --radio-radius and --radio-dot', async () => {
+		document.body.style.setProperty('--radio-radius', '50%');
+		document.body.style.setProperty('--radio-dot', 'circle(30%)');
+		try {
+			render(RadioHarness, { value: 'pro' });
+
+			const mark = page.getByRole('radio', { name: 'Pro' }).element();
+			expect(getComputedStyle(mark).borderTopLeftRadius).toBe('50%');
+			expect(getComputedStyle(mark, '::after').clipPath).toBe('circle(30%)');
+		} finally {
+			document.body.style.removeProperty('--radio-radius');
+			document.body.style.removeProperty('--radio-dot');
+		}
+	});
+
 	it('names the group with its label', async () => {
 		render(RadioHarness);
 		await expect.element(page.getByRole('group', { name: /Plan/ })).toBeInTheDocument();
