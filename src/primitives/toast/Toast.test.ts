@@ -1,5 +1,5 @@
 import { page } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
@@ -8,6 +8,10 @@ import Toast from './Toast.svelte';
 const children = createRawSnippet(() => ({ render: () => '<span>Saved</span>' }));
 
 describe('Toast', () => {
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
 	it('renders its content as a status by default', async () => {
 		render(Toast, { duration: 0, children });
 
@@ -28,30 +32,33 @@ describe('Toast', () => {
 	});
 
 	it('never dismisses itself when the duration is 0', async () => {
+		vi.useFakeTimers();
 		const ondismiss = vi.fn();
-		render(Toast, { duration: 0, ondismiss, children });
-		await new Promise((resolve) => setTimeout(resolve, 100));
+		await render(Toast, { duration: 0, ondismiss, children });
+		await vi.advanceTimersByTimeAsync(100);
 
 		expect(ondismiss).not.toHaveBeenCalled();
 	});
 
 	it('does not time out while hovered', async () => {
+		vi.useFakeTimers();
 		const ondismiss = vi.fn();
-		render(Toast, { duration: 150, ondismiss, children });
+		await render(Toast, { duration: 150, ondismiss, children });
 		page.getByRole('status').element().dispatchEvent(new MouseEvent('mouseenter'));
-		await new Promise((resolve) => setTimeout(resolve, 400));
+		await vi.advanceTimersByTimeAsync(400);
 
 		expect(ondismiss).not.toHaveBeenCalled();
 	});
 
 	it('stays paused while focused after the pointer leaves', async () => {
+		vi.useFakeTimers();
 		const ondismiss = vi.fn();
-		render(Toast, { duration: 150, ondismiss, children });
+		await render(Toast, { duration: 150, ondismiss, children });
 		const toast = page.getByRole('status').element();
 		toast.dispatchEvent(new MouseEvent('mouseenter'));
 		toast.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
 		toast.dispatchEvent(new MouseEvent('mouseleave'));
-		await new Promise((resolve) => setTimeout(resolve, 400));
+		await vi.advanceTimersByTimeAsync(400);
 
 		expect(ondismiss).not.toHaveBeenCalled();
 	});

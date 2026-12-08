@@ -183,6 +183,7 @@ describe('Dialog exit', () => {
 	];
 
 	it.each(closers)('stays modal while it fades out, then closes on %s', async (_, close) => {
+		document.documentElement.style.setProperty('--duration-overlay', '600ms');
 		await openAndSettle();
 		await close();
 

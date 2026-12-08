@@ -17,13 +17,33 @@
 	});
 </script>
 
-<Story name="Default" args={{ duration: 4000 }}>
+<Story
+	name="Default"
+	args={{ duration: 4000 }}
+	play={async ({ canvasElement }) => {
+		await waitFor(() =>
+			expect(
+				canvasElement.getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
+			).toHaveLength(0)
+		);
+	}}
+>
 	{#snippet template(args)}
 		<div class="frozen"><Toast {...args}>Changes saved</Toast></div>
 	{/snippet}
 </Story>
 
-<Story name="Error" args={{ variant: 'error', duration: 4000 }}>
+<Story
+	name="Error"
+	args={{ variant: 'error', duration: 4000 }}
+	play={async ({ canvasElement }) => {
+		await waitFor(() =>
+			expect(
+				canvasElement.getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
+			).toHaveLength(0)
+		);
+	}}
+>
 	{#snippet template(args)}
 		<div class="frozen"><Toast {...args}>Failed to save</Toast></div>
 	{/snippet}
