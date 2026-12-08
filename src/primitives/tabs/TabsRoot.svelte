@@ -60,11 +60,6 @@
 
 	function register(tab: TabEntry) {
 		untrack(() => {
-			const isDuplicate = tabs.some((other) => other.value === tab.value);
-			if (isDuplicate) {
-				console.warn(`Tabs: duplicate Tab value "${tab.value}"; ids will collide.`);
-			}
-
 			tabs = [...tabs, tab];
 		});
 
@@ -72,6 +67,13 @@
 			tabs = tabs.filter((other) => other !== tab);
 		};
 	}
+
+	$effect(() => {
+		const keys = tabs.map((tab) => tab.value);
+		for (const key of new Set(keys.filter((one, index) => keys.indexOf(one) !== index))) {
+			console.warn(`Tabs: duplicate Tab value "${key}"; ids will collide.`);
+		}
+	});
 
 	function select(next: string) {
 		value = next;

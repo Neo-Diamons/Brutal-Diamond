@@ -10,6 +10,7 @@ import { THEMES, setTheme } from '../../styles/theming/theme';
 import Button from '../button/Button.svelte';
 import { TABS } from './context';
 import Tab from './TabsTab.svelte';
+import ShuffleHarness from './TabsShuffleHarness.test.svelte';
 import TabList from './TabsList.svelte';
 import TabPanel from './TabsPanel.svelte';
 import Tabs from './TabsRoot.svelte';
@@ -181,6 +182,17 @@ describe('Tabs', () => {
 
 		await expect.element(page.getByRole('tab', { name: 'Beta again' })).toBeInTheDocument();
 		expect(warn).toHaveBeenCalledWith(expect.stringContaining('duplicate Tab value "b"'));
+		warn.mockRestore();
+	});
+
+	it('does not warn while tabs from a changing list swap values', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		render(ShuffleHarness);
+
+		await page.getByRole('button', { name: 'Shift' }).click();
+
+		await expect.element(page.getByRole('tab', { name: 'c' })).toBeInTheDocument();
+		expect(warn).not.toHaveBeenCalled();
 		warn.mockRestore();
 	});
 
