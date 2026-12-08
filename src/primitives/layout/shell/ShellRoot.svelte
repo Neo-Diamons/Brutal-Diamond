@@ -104,7 +104,16 @@
 		:global(.btn.icon.bd-layout-icon) {
 			--padding-icon: var(--layout-icon-padding);
 
+			--button-outline-fg: var(--layout-rail-fg);
+			--button-outline-hover-bg: var(--layout-rail-hover-bg);
+			--button-outline-hover-fg: var(--layout-rail-hover-fg);
+
 			font-size: var(--layout-icon-size);
+		}
+
+		:global(.btn.icon.bd-layout-icon.primary) {
+			background-color: var(--layout-rail-current-bg, var(--button-primary-bg));
+			color: var(--layout-rail-current-fg, var(--button-primary-fg));
 		}
 	}
 </style>

@@ -1,5 +1,5 @@
 import { page } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
@@ -22,6 +22,35 @@ describe('Rail and sections', () => {
 		await expect
 			.element(page.getByRole('button', { name: 'Projects' }))
 			.not.toHaveAttribute('aria-current');
+	});
+
+	it('colours rail icons from the --layout-rail-* tokens', async () => {
+		const tokens = {
+			'--layout-rail-fg': 'rgb(1, 2, 3)',
+			'--layout-rail-hover-bg': 'rgb(4, 5, 6)',
+			'--layout-rail-hover-fg': 'rgb(7, 8, 9)',
+			'--layout-rail-current-bg': 'rgb(10, 11, 12)',
+			'--layout-rail-current-fg': 'rgb(13, 14, 15)'
+		};
+		for (const [name, value] of Object.entries(tokens))
+			document.body.style.setProperty(name, value);
+		try {
+			render(Harness);
+			const idle = page.getByRole('button', { name: 'Projects' });
+			const current = page.getByRole('button', { name: 'Inbox' });
+
+			expect(getComputedStyle(idle.element()).color).toBe('rgb(1, 2, 3)');
+			expect(getComputedStyle(current.element()).backgroundColor).toBe('rgb(10, 11, 12)');
+			expect(getComputedStyle(current.element()).color).toBe('rgb(13, 14, 15)');
+
+			await idle.hover();
+			await vi.waitFor(() => {
+				expect(getComputedStyle(idle.element()).backgroundColor).toBe('rgb(4, 5, 6)');
+				expect(getComputedStyle(idle.element()).color).toBe('rgb(7, 8, 9)');
+			});
+		} finally {
+			for (const name of Object.keys(tokens)) document.body.style.removeProperty(name);
+		}
 	});
 
 	it('shows only the section of the active item', async () => {
