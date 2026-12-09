@@ -37,6 +37,9 @@
 		Tooltip
 	} from './primitives';
 
+	import PaperPlaneIcon from 'phosphor-svelte/lib/PaperPlaneIcon';
+	import UsersIcon from 'phosphor-svelte/lib/UsersIcon';
+	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
@@ -317,12 +320,25 @@
 			<div class="layout-frame">
 				<Shell.Root>
 					<Rail.Root bind:value={layoutSection} label="Gallery sections">
-						<Rail.Item value="inbox" label="Inbox">
-							<TrayIcon weight="bold" aria-hidden="true" />
-						</Rail.Item>
-						<Rail.Item value="projects" label="Projects">
-							<FolderIcon weight="bold" aria-hidden="true" />
-						</Rail.Item>
+						<Rail.Group label="Mail">
+							<Rail.Item value="inbox" label="Inbox">
+								<TrayIcon weight="bold" aria-hidden="true" />
+							</Rail.Item>
+							<Rail.Item value="sent" label="Sent">
+								<PaperPlaneIcon weight="bold" aria-hidden="true" />
+							</Rail.Item>
+						</Rail.Group>
+						<Rail.Group label="Workspace">
+							<Rail.Item value="projects" label="Projects">
+								<FolderIcon weight="bold" aria-hidden="true" />
+							</Rail.Item>
+							<Rail.Item value="team" label="Team">
+								<UsersIcon weight="bold" aria-hidden="true" />
+							</Rail.Item>
+							<Rail.Item value="reports" label="Reports">
+								<ChartBarIcon weight="bold" aria-hidden="true" />
+							</Rail.Item>
+						</Rail.Group>
 						<Rail.Footer>
 							<Rail.Item href="#settings" label="Settings">
 								<GearIcon weight="bold" aria-hidden="true" />

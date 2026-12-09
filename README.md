@@ -54,7 +54,7 @@ Then use the components:
 | Form       | `Input`, `InputFile`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select.Root`, `.Trigger`, `.Content`, `.Group`, `.Item`, `Combobox.Root`, `.Input`, `.Content`, `.Group`, `.Item` |
 | Typography | `H1`, `H2`, `H3`, `P`, `Caption`, `Label`, `Link`                                                                                                                                   |
 | Layout     | `Card.Root`, `.Header`, `.Content`, `.Media`, `.Footer`, `Separator`                                                                                                                |
-| App shell  | `Shell.Root`, `.Main`, `Rail.Root`, `.Header`, `.Item`, `.Footer`, `Sidebar.Root`, `.Header`, `.Content`, `.Section`, `.Group`, `.Toggle`, `.Footer`                                |
+| App shell  | `Shell.Root`, `.Main`, `Rail.Root`, `.Header`, `.Group`, `.Item`, `.Footer`, `Sidebar.Root`, `.Header`, `.Content`, `.Section`, `.Group`, `.Toggle`, `.Footer`                      |
 | Lists      | `List.Root`, `List.Item`                                                                                                                                                            |
 | Feedback   | `Badge`, `Notice`, `Toast`, `Toaster` + `toaster`                                                                                                                                   |
 | Disclosure | `Accordion.Root`, `Accordion.Item`                                                                                                                                                  |
