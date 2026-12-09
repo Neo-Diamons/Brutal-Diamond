@@ -16,7 +16,7 @@
 			expect(
 				canvasElement
 					.getAnimations({ subtree: true })
-					.filter((a) => a.playState === 'running' || a.playState === 'pending')
+					.filter((a) => a.pending || a.playState === 'running')
 			).toHaveLength(0)
 		);
 	};
