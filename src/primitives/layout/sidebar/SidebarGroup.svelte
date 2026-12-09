@@ -31,6 +31,8 @@
 	export type SidebarGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 		/** Name of the sub-category, shown on the button that folds it. */
 		title: string;
+		/** Icon shown before the title. Hidden from assistive technology. */
+		icon?: Snippet;
 		/** Whether the items are shown. Bindable. Defaults to `true`. */
 		open?: boolean;
 		/** The items of the group. */
@@ -41,6 +43,7 @@
 <script lang="ts">
 	let {
 		title,
+		icon,
 		open = $bindable(true),
 		class: className,
 		children,
@@ -59,8 +62,20 @@
 		aria-controls={itemsId}
 		onclick={() => (open = !open)}
 	>
-		<span>{title}</span>
-		<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+		<span class="label">
+			{#if icon}
+				<span class="icon" aria-hidden="true">{@render icon()}</span>
+			{/if}
+			<span class="text">{title}</span>
+		</span>
+		<svg
+			class="chevron"
+			viewBox="0 0 24 24"
+			aria-hidden="true"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="3"
+		>
 			<path d="m6 9 6 6 6-6" />
 		</svg>
 	</button>
@@ -92,14 +107,34 @@
 			cursor: pointer;
 		}
 
-		.title svg {
+		.label {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--gap-sm);
+			min-width: 0;
+		}
+
+		.icon {
+			display: inline-flex;
+			flex-shrink: 0;
+		}
+
+		.icon:empty {
+			display: none;
+		}
+
+		.text {
+			min-width: 0;
+		}
+
+		.chevron {
 			flex-shrink: 0;
 			width: 1em;
 			height: 1em;
 			transition: transform var(--duration-state) ease;
 		}
 
-		.title[aria-expanded='false'] svg {
+		.title[aria-expanded='false'] .chevron {
 			transform: rotate(-90deg);
 		}
 
