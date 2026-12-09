@@ -28,7 +28,7 @@
 		label: string;
 		/** Value of the active item, which is the sidebar section on display. Bindable. */
 		value?: string;
-		/** The `Rail.Item`s, then an optional `Rail.Footer`. */
+		/** The `Rail.Item`s and `Rail.Group`s, then an optional `Rail.Footer`. */
 		children?: Snippet;
 	};
 </script>
