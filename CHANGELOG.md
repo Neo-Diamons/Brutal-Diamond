@@ -1,5 +1,63 @@
 # Changelog
 
+## [0.3.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.2.0...v0.3.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* the Select export is replaced by the Select.Root compound parts.
+* parts are now namespaced (Card.Header, Accordion.Item, Tabs.Tab, List.Item) and the flat exports are removed.
+* styles.css no longer bundles neo-brutalism and the default theme is now base. Import brutal-diamond/themes/neo-brutalism.css or call setTheme('neo-brutalism') to keep the previous look.
+
+### Features
+
+* **accordion:** add an --accordion-chevron-color token ([c027abe](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c027abe91d6cc314c3e823fae846c857d1480625))
+* add a --text-transform token for uppercase labels ([d35463d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d35463d7289b5f11364dfa2d275f87421ac4cd9f))
+* add Checkbox ([84f8571](https://github.com/Neo-Diamons/Brutal-Diamond/commit/84f857166c586c428acff780de68f53260e3c32a))
+* add Combobox ([523a8cc](https://github.com/Neo-Diamons/Brutal-Diamond/commit/523a8cc307af4a608588493336fafd222223d955))
+* add compound Select parts with a custom listbox ([45d5376](https://github.com/Neo-Diamons/Brutal-Diamond/commit/45d537686513530794cccd276c16a60b7b0c722d))
+* add disabled, separator and switch thumb colour tokens ([35c659b](https://github.com/Neo-Diamons/Brutal-Diamond/commit/35c659be9f3c4770a5eb1677377478ded2f0ec7c))
+* add motion tokens and state transitions ([d5bd9ea](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d5bd9ea961dcb25fa04df0b57a19f76c8a1778c0))
+* add Popover ([2ba10ab](https://github.com/Neo-Diamons/Brutal-Diamond/commit/2ba10ab2547ab94f64ec951506e175043b8e912d))
+* add Radio ([eef32a6](https://github.com/Neo-Diamons/Brutal-Diamond/commit/eef32a664ab5f8170d8ee2a4f02a797ffe2b5a36))
+* add Separator ([adb8737](https://github.com/Neo-Diamons/Brutal-Diamond/commit/adb873715deb4743c46fc151fdf3fa1d80f72c02))
+* add Switch ([e0e1e21](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e0e1e2172a22e4676270ccbc136194aea157ebfe))
+* add Tooltip ([eecd3a4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/eecd3a419cbed59b6d8c37c57861e2869ba9cdab))
+* animate dialog, popover and tooltip exits ([f0ec6c7](https://github.com/Neo-Diamons/Brutal-Diamond/commit/f0ec6c702582ab10c0bc7c1047598007af7fefab))
+* **badge:** read --button-filled-border-color on filled variants ([1eb90f4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/1eb90f405ee46d352f0a16287950a04aad9e063b))
+* **button:** add outline and secondary hover colour tokens ([230baad](https://github.com/Neo-Diamons/Brutal-Diamond/commit/230baaddce32844845e5c24375abd16091ad2986))
+* **button:** add shadow, colour fade, hover filter, min height and wrapping tokens ([5dddaa0](https://github.com/Neo-Diamons/Brutal-Diamond/commit/5dddaa0371f2073fe51ed406a58798261f173836))
+* **input:** add an icon slot ([3e65964](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3e65964d0d1abc27f99fb1655c5179e8f00a417f))
+* **layout:** add --layout-rail-* tokens for rail icon colours ([b03a123](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b03a123ef59482995ff99b871cbe89ba502961f3))
+* **layout:** add an icon snippet to Sidebar.Group ([00ff6ce](https://github.com/Neo-Diamons/Brutal-Diamond/commit/00ff6ce17d8e1c5cb0db163b5922e3dac50661d2))
+* **layout:** add Rail.Group ([4f78042](https://github.com/Neo-Diamons/Brutal-Diamond/commit/4f78042846dc571707597f1b24e04a69e2122d1f))
+* **layout:** add Shell, Rail and Sidebar app shell ([7ca21e6](https://github.com/Neo-Diamons/Brutal-Diamond/commit/7ca21e6e9dd3bb50816043724339a04a2e0d896c))
+* **layout:** add sidebar group title colour, font and tracking tokens ([959a30b](https://github.com/Neo-Diamons/Brutal-Diamond/commit/959a30b3acf0284fb4349429446d2c4d674f657d))
+* **list:** add --list-content-display, -align and -gap tokens ([69725af](https://github.com/Neo-Diamons/Brutal-Diamond/commit/69725af8020079fd876486cde2b88d8af4106dac))
+* **list:** add a --list-current-border token ([8c17255](https://github.com/Neo-Diamons/Brutal-Diamond/commit/8c1725568d34afcd59e6f3babc327a9c99a5bc60))
+* **list:** add a disabled state to List.Item ([9434c9d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9434c9d7115fd7a033dfb6c9e039dd289012219b))
+* make base the default theme and load neo-brutalism on demand ([d6a82ce](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d6a82ced6eb2abccf26272384663a0f4b60b31c5))
+* **menu:** add Menu with Root, Trigger, Content, Group and Item ([431acdc](https://github.com/Neo-Diamons/Brutal-Diamond/commit/431acdc51a56cc09d833b8d951b444689da9f56e))
+* **radio:** add --radio-radius and --radio-dot tokens ([202d4f1](https://github.com/Neo-Diamons/Brutal-Diamond/commit/202d4f16160ebd7ca10d60c06143ca94f9b41d19))
+* round list items, notices and toasts with --radius-sharp ([961e366](https://github.com/Neo-Diamons/Brutal-Diamond/commit/961e3667df753d3cd475c1a93c4acc8289cd990c))
+* **select:** add typeahead, search and shared panel ([1776150](https://github.com/Neo-Diamons/Brutal-Diamond/commit/1776150c11880c6e247885b80fe404d46bb458e7))
+* **select:** highlight the active item ([5a1b665](https://github.com/Neo-Diamons/Brutal-Diamond/commit/5a1b6651403b4dc069841900e89e5e0209e27b7d))
+* **tooltip:** add a --tooltip-max-width token ([3e653d9](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3e653d9eb13563ae6bc38c48a59816d64ec9bb20))
+* use compound parts for Card, Accordion, Tabs and List ([d026f5c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d026f5c093389181194835c20f236e9b3defc2df))
+
+
+### Bug Fixes
+
+* **card:** tighten the space between header and content ([c538755](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c5387559f8b9144468591a11cbd365f15db4a678))
+* **combobox:** name Combobox.Root in missing-root errors ([7f6f09e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/7f6f09e23ff505c958a4eb240d9567455f3213d2))
+* keep context keys stable across hot reloads ([9e24bff](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9e24bff05498fab54ec4bf4dac992cc577402b20))
+* **select:** cap the width of selects ([363cf24](https://github.com/Neo-Diamons/Brutal-Diamond/commit/363cf24840695e8303806c5d100ff2f4e4dc1ff2))
+* **select:** collapse the closed panel so it adds no scroll height ([78736f8](https://github.com/Neo-Diamons/Brutal-Diamond/commit/78736f8f3e8a050de37f8b225b023f654c600dce))
+* **select:** skip item handlers when disabled ([0c7fbda](https://github.com/Neo-Diamons/Brutal-Diamond/commit/0c7fbdaf1950e5577dc6aa434280a3849150ff80))
+* **tabs:** stop warning about duplicates that exist only mid-update ([62c855c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/62c855cc5c6966f6eb1d185f2d63d27c569f83ab))
+* **theme:** make neo-brutalism dark mode a real dark theme ([3f85d59](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3f85d595b3075e56b35fe21a6cff7d2653d4a48b))
+* **toast:** use animation pending flag in story settle helper ([c666855](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c66685523fdde13fe008bd28ab1f56bfe6e408a7))
+
 ## [0.2.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.1.1...v0.2.0) (2026-11-12)
 
 
