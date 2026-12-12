@@ -38,7 +38,7 @@
 <script lang="ts">
 	import { floating } from '../utils/floating.svelte';
 	import { getMenu } from './context';
-	import { isCharacterKey, targetIndex } from '../utils/keys';
+	import { isCharacterKey, moveFocus } from '../utils/keys';
 	import { createTypeahead } from '../utils/typeahead';
 
 	const ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
@@ -111,11 +111,7 @@
 
 		const items = enabledItems(panel);
 		const current = items.indexOf(document.activeElement as HTMLElement);
-		const index = targetIndex(event.key, current, items.length);
-		if (index === undefined) return;
-
-		event.preventDefault();
-		items[index].focus();
+		moveFocus(event, items, current);
 	}
 </script>
 

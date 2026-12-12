@@ -28,7 +28,7 @@
 
 <script lang="ts">
 	import { isDev } from '../utils/dev';
-	import { targetIndex } from '../utils/keys';
+	import { moveFocus } from '../utils/keys';
 	import { setAccordionContext } from './context';
 
 	let {
@@ -68,7 +68,7 @@
 		for (const item of enabledItems()) item.open = open;
 	}
 
-	function moveFocus(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
+	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
 		onkeydown?.(event as never);
 
 		const target = event.target as HTMLElement;
@@ -80,11 +80,7 @@
 		const index = headers.indexOf(target);
 		if (index === -1) return;
 
-		const next = targetIndex(event.key, index, headers.length);
-		if (next === undefined) return;
-
-		event.preventDefault();
-		headers[next].focus();
+		moveFocus(event, headers, index);
 	}
 
 	/** Opens every enabled item. Does nothing unless `multiple` is set. */
@@ -98,7 +94,7 @@
 	}
 </script>
 
-<div class={['accordion', className]} bind:this={root} {...rest} onkeydown={moveFocus}>
+<div class={['accordion', className]} bind:this={root} {...rest} onkeydown={handleKeydown}>
 	{@render children?.()}
 </div>
 

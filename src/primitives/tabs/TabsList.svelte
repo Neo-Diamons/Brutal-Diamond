@@ -29,7 +29,7 @@
 </script>
 
 <script lang="ts">
-	import { targetIndex } from '../utils/keys';
+	import { moveFocus } from '../utils/keys';
 	import { getTabs } from './context';
 
 	let { class: className, children, onkeydown, ...rest }: TabsListProps = $props();
@@ -58,16 +58,7 @@
 		if (index === -1) return;
 
 		const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
-		const nextIndex = targetIndex(event.key, index, enabled.length, {
-			orientation: tabs.orientation,
-			rtl
-		});
-		if (nextIndex === undefined) return;
-
-		event.preventDefault();
-		const next = enabled[nextIndex];
-		next.focus();
-		next.click();
+		moveFocus(event, enabled, index, { orientation: tabs.orientation, rtl })?.click();
 	}
 </script>
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCharacterKey, targetIndex } from './keys';
+import { isCharacterKey, moveFocus, targetIndex } from './keys';
 
 describe('targetIndex', () => {
 	it('moves down and wraps to the first item', () => {
@@ -53,5 +53,31 @@ describe('isCharacterKey', () => {
 	it('rejects named keys and shortcuts', () => {
 		expect(isCharacterKey(new KeyboardEvent('keydown', { key: 'Enter' }))).toBe(false);
 		expect(isCharacterKey(new KeyboardEvent('keydown', { key: 'a', ctrlKey: true }))).toBe(false);
+	});
+});
+
+describe('moveFocus', () => {
+	function setup() {
+		const items = ['a', 'b', 'c'].map(() =>
+			document.body.appendChild(document.createElement('button'))
+		);
+		return items;
+	}
+
+	it('focuses the next item and prevents the default', () => {
+		const items = setup();
+		const event = new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true });
+		expect(moveFocus(event, items, 0)).toBe(items[1]);
+		expect(document.activeElement).toBe(items[1]);
+		expect(event.defaultPrevented).toBe(true);
+		items.forEach((item) => item.remove());
+	});
+
+	it('leaves other keys alone', () => {
+		const items = setup();
+		const event = new KeyboardEvent('keydown', { key: 'a', cancelable: true });
+		expect(moveFocus(event, items, 0)).toBeUndefined();
+		expect(event.defaultPrevented).toBe(false);
+		items.forEach((item) => item.remove());
 	});
 });

@@ -44,3 +44,28 @@ export function targetIndex(
 export function isCharacterKey(event: KeyboardEvent): boolean {
 	return event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
 }
+
+/**
+ * Moves focus to the item an arrow or edge key leads to, and stops the browser from scrolling.
+ * Does nothing for the other keys.
+ *
+ * @param event - Key press to react to.
+ * @param items - Enabled items, in display order.
+ * @param current - Index of the focused item, or `-1` when none is.
+ * @param options - Axis and text direction of the list.
+ * @returns The item that received focus, or `undefined` when the key does not navigate.
+ */
+export function moveFocus(
+	event: KeyboardEvent,
+	items: readonly HTMLElement[],
+	current: number,
+	options: TargetIndexOptions = {}
+): HTMLElement | undefined {
+	const index = targetIndex(event.key, current, items.length, options);
+	if (index === undefined) return undefined;
+
+	event.preventDefault();
+	items[index].focus();
+
+	return items[index];
+}
