@@ -20,7 +20,7 @@
 		"npm": ">=11"
 	},
 	"scripts": {
-		"build": "svelte-package -i src && npm run llms && publint",
+		"build": "svelte-package -i src && npm run remove-dev-files && npm run llms && publint",
 		"storybook": "storybook dev -p 6006 --no-open",
 		"build-storybook": "storybook build",
 		"test": "vitest --run",
@@ -29,6 +29,7 @@
 		"check": "svelte-check --tsconfig ./tsconfig.json && node scripts/check-examples.ts",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
+		"remove-dev-files": "node scripts/remove-dev-files.ts",
 		"llms": "node scripts/generate-llms.ts"
 	},
 	"files": [
