@@ -1,9 +1,12 @@
 import { page } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
+import '../../styles/index.css';
+import { tabTo } from '../../testing/focus';
 import { Card } from '.';
+import PanelHarness from './CardPanelHarness.test.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 
@@ -25,6 +28,21 @@ describe('Card', () => {
 	it('merges a custom class', async () => {
 		render(Card.Root, { class: 'custom', 'data-testid': 'card', children: text('x') });
 		await expect.element(page.getByTestId('card')).toHaveClass('card', 'custom');
+	});
+
+	it('replaces its shadow with the focus shadow when its tab panel has keyboard focus', async () => {
+		document.body.style.setProperty('--shadow-card-focus', '6px 6px 0 rgb(1, 2, 3)');
+		try {
+			render(PanelHarness);
+			const card = page.getByTestId('card').element();
+			expect(getComputedStyle(card).boxShadow).not.toContain('rgb(1, 2, 3)');
+
+			await tabTo(page.getByRole('tabpanel').element());
+
+			await vi.waitFor(() => expect(getComputedStyle(card).boxShadow).toContain('rgb(1, 2, 3)'));
+		} finally {
+			document.body.style.removeProperty('--shadow-card-focus');
+		}
 	});
 });
 

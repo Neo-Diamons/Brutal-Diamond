@@ -32,7 +32,7 @@
 	let { class: className, children, ...rest }: CardRootProps = $props();
 </script>
 
-<div class={['card', className]} {...rest}>
+<div class={['card', className]} data-focus-surface {...rest}>
 	{@render children?.()}
 </div>
 
@@ -50,6 +50,12 @@
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-card);
 			margin-bottom: var(--margin-card);
+		}
+
+		.card:focus-visible,
+		:global([role='tabpanel']:focus-visible) > .card {
+			outline: var(--border-width-sm) solid transparent;
+			box-shadow: var(--shadow-card-focus);
 		}
 	}
 </style>
