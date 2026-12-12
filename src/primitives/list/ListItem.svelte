@@ -122,7 +122,7 @@
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
 			color: var(--color-ink);
-			text-align: left;
+			text-align: start;
 			text-decoration: none;
 
 			border: var(--list-item-border, var(--border-md));

@@ -59,12 +59,12 @@
 		}
 
 		.card-footer :global(.btn + .btn) {
-			border-left: var(--border-footer-divider);
+			border-inline-start: var(--border-footer-divider);
 		}
 
 		.card-footer :global(.btn:is(.primary, .destructive)),
 		.card-footer :global(.btn:is(.primary, .destructive) + .btn) {
-			border-left-color: var(--button-filled-border-color, var(--color-line));
+			border-inline-start-color: var(--button-filled-border-color, var(--color-line));
 		}
 
 		.card-footer.split {

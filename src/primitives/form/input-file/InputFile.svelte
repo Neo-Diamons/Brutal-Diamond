@@ -773,7 +773,7 @@
 		.filled .file :global(.btn) {
 			position: absolute;
 			top: var(--gap-xs);
-			right: var(--gap-xs);
+			inset-inline-end: var(--gap-xs);
 		}
 
 		.dropzone.compact {
