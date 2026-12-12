@@ -105,6 +105,7 @@
 		});
 	}
 
+	let wrapper: HTMLElement | undefined;
 	let rendered = $state(open);
 
 	$effect.pre(() => {
@@ -119,12 +120,16 @@
 	}
 </script>
 
-<span {@attach anchorToTrigger} class="anchor">
+<span bind:this={wrapper} {@attach anchorToTrigger} class="anchor">
 	{@render trigger({ popovertarget: popoverId, 'aria-expanded': open })}
 </span>
 
 <div
-	{@attach floating({ open: () => open, onchange: syncState })}
+	{@attach floating({
+		open: () => open,
+		anchor: () => wrapper?.firstElementChild as HTMLElement | null,
+		onchange: syncState
+	})}
 	id={popoverId}
 	class={['panel', placement]}
 	style:position-anchor={anchorName}
@@ -256,28 +261,28 @@
 		}
 
 		.right-start {
-			--panel-origin: left center;
+			--panel-origin: left top;
 			position-area: right span-bottom;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: --popover-left-start, --popover-right-end, --popover-left-end;
 		}
 
 		.right-end {
-			--panel-origin: left center;
+			--panel-origin: left bottom;
 			position-area: right span-top;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: --popover-left-end, --popover-right-start, --popover-left-start;
 		}
 
 		.left-start {
-			--panel-origin: right center;
+			--panel-origin: right top;
 			position-area: left span-bottom;
 			margin-inline-end: var(--gap-md);
 			position-try-fallbacks: --popover-right-start, --popover-left-end, --popover-right-end;
 		}
 
 		.left-end {
-			--panel-origin: right center;
+			--panel-origin: right bottom;
 			position-area: left span-top;
 			margin-inline-end: var(--gap-md);
 			position-try-fallbacks: --popover-right-end, --popover-left-start, --popover-right-start;

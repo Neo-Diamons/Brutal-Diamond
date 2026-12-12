@@ -19,7 +19,10 @@
 </script>
 
 <div
-	{@attach floating({ open: () => select.open })}
+	{@attach floating({
+		open: () => select.open,
+		anchor: () => document.getElementById(select.triggerId)
+	})}
 	class={['panel', className]}
 	style:position-anchor={select.anchorName}
 	popover="manual"
@@ -50,6 +53,8 @@
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-flat);
 			transform-origin: top center;
+			--panel-scale-x: 1;
+			--panel-scale-y: 0.94;
 		}
 
 		.panel:popover-open {
@@ -59,7 +64,7 @@
 
 			@starting-style {
 				opacity: 0;
-				transform: translateY(calc(-1 * var(--space-3))) scale(0.97);
+				transform: scale(var(--panel-scale-x), var(--panel-scale-y));
 			}
 		}
 

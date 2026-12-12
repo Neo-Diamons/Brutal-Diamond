@@ -14,8 +14,8 @@ export function parseCssTime(value: string): number {
 
 /** Options of `playExit`. */
 export type PlayExitOptions = {
-	/** Scale the copy shrinks to while it fades out. Defaults to `1`. */
-	scale?: number;
+	/** Scale (one factor, or an `x y` pair) the copy shrinks to while it fades out. Defaults to `1`. */
+	scale?: number | string;
 };
 
 /**
@@ -45,7 +45,7 @@ export function playExit(element: HTMLElement, options: PlayExitOptions = {}): v
 	const animation = copy.animate(
 		[
 			{ opacity: 1, transform: 'none' },
-			{ opacity: 0, transform: `scale(${scale})` }
+			{ opacity: 0, transform: `scale(${String(scale).trim().split(/\s+/).join(', ')})` }
 		],
 		{ duration, easing: 'ease' }
 	);
@@ -92,6 +92,7 @@ function makeCopy(element: HTMLElement, rect: DOMRect, display: string): HTMLEle
 		'position-area: none',
 		'position-anchor: none',
 		'pointer-events: none',
+		`transform-origin: ${getComputedStyle(element).transformOrigin}`,
 		'transition: none',
 		'z-index: 2147483647',
 		`display: ${display}`

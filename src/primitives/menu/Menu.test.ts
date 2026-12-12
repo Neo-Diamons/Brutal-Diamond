@@ -36,6 +36,28 @@ describe('Menu', () => {
 		expect(menuWidth).toBeGreaterThanOrEqual(triggerWidth);
 	});
 
+	it('grows from the trigger corner it opens from', async () => {
+		render(MenuHarness, { open: true });
+
+		const menu = page.getByRole('menu').element() as HTMLElement;
+
+		await expect.poll(() => menu.style.transformOrigin.split(' ').map(parseFloat)).toEqual([0, 0]);
+	});
+
+	it('grows from the bottom edge when it flips above the trigger', async () => {
+		document.body.style.paddingBlockStart = '85vh';
+		onTestFinished(() => {
+			document.body.style.removeProperty('padding-block-start');
+		});
+		render(MenuHarness, { open: true });
+
+		const menu = page.getByRole('menu').element() as HTMLElement;
+
+		await expect
+			.poll(() => parseFloat(menu.style.transformOrigin.split(' ')[1]))
+			.toBeCloseTo(menu.offsetHeight, 0);
+	});
+
 	it('aligns its end edge with a narrower trigger when placed at the end', async () => {
 		document.body.style.width = '8rem';
 		document.body.style.marginLeft = '14rem';
@@ -312,5 +334,29 @@ describe('Menu with a custom trigger', () => {
 		const elementWidth = (account().element() as HTMLElement).offsetWidth;
 		const menuWidth = (page.getByRole('menu').element() as HTMLElement).offsetWidth;
 		expect(menuWidth).toBeGreaterThanOrEqual(elementWidth);
+	});
+});
+
+describe('Menu opening animation', () => {
+	it('grows only vertically below a trigger as wide as the menu', async () => {
+		render(MenuHarness);
+		await page.getByRole('button', { name: 'Actions' }).click();
+
+		const menu = page.getByRole('menu').element() as HTMLElement;
+		await expect.poll(() => menu.style.getPropertyValue('--panel-scale-y')).not.toBe('1');
+		expect(menu.style.getPropertyValue('--panel-scale-x')).toBe('1');
+	});
+
+	it('grows on both axes when it is taller than a trigger it sits beside', async () => {
+		document.body.style.width = '8rem';
+		onTestFinished(() => {
+			document.body.style.removeProperty('width');
+		});
+		render(MenuHarness, { placement: 'right-start' });
+		await page.getByRole('button', { name: 'Actions' }).click();
+
+		const menu = page.getByRole('menu').element() as HTMLElement;
+		await expect.poll(() => menu.style.getPropertyValue('--panel-scale-x')).not.toBe('1');
+		expect(menu.style.getPropertyValue('--panel-scale-y')).not.toBe('1');
 	});
 });

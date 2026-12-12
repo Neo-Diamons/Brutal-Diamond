@@ -117,7 +117,11 @@
 
 <div
 	{...rest}
-	{@attach floating({ open: () => menu.open, onchange: syncState })}
+	{@attach floating({
+		open: () => menu.open,
+		anchor: () => document.getElementById(menu.triggerId),
+		onchange: syncState
+	})}
 	id={menu.menuId}
 	class={['panel', menu.placement, className]}
 	style:position-anchor={menu.anchorName}
@@ -170,6 +174,8 @@
 			box-shadow: var(--menu-shadow);
 			outline: none;
 			transform-origin: var(--panel-origin);
+			--panel-scale-x: 1;
+			--panel-scale-y: 0.94;
 		}
 
 		.panel:popover-open {
@@ -180,7 +186,7 @@
 
 			@starting-style {
 				opacity: 0;
-				transform: scale(0.94);
+				transform: scale(var(--panel-scale-x), var(--panel-scale-y));
 			}
 		}
 
@@ -213,28 +219,36 @@
 		}
 
 		.right-start {
-			--panel-origin: left center;
+			--panel-scale-x: 0.94;
+			--panel-scale-y: 1;
+			--panel-origin: left top;
 			position-area: right span-bottom;
 			margin-inline-start: var(--gap-xs);
 			position-try-fallbacks: --menu-left-start, --menu-right-end, --menu-left-end;
 		}
 
 		.right-end {
-			--panel-origin: left center;
+			--panel-scale-x: 0.94;
+			--panel-scale-y: 1;
+			--panel-origin: left bottom;
 			position-area: right span-top;
 			margin-inline-start: var(--gap-xs);
 			position-try-fallbacks: --menu-left-end, --menu-right-start, --menu-left-start;
 		}
 
 		.left-start {
-			--panel-origin: right center;
+			--panel-scale-x: 0.94;
+			--panel-scale-y: 1;
+			--panel-origin: right top;
 			position-area: left span-bottom;
 			margin-inline-end: var(--gap-xs);
 			position-try-fallbacks: --menu-right-start, --menu-left-end, --menu-right-end;
 		}
 
 		.left-end {
-			--panel-origin: right center;
+			--panel-scale-x: 0.94;
+			--panel-scale-y: 1;
+			--panel-origin: right bottom;
 			position-area: left span-top;
 			margin-inline-end: var(--gap-xs);
 			position-try-fallbacks: --menu-right-end, --menu-left-start, --menu-right-start;
