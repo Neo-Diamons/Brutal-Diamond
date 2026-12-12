@@ -86,4 +86,21 @@ describe('Switch', () => {
 			unpin();
 		}
 	});
+
+	it.each(['ltr', 'rtl'])('slides the thumb towards the inline end in %s', async (dir) => {
+		document.documentElement.dir = dir;
+		try {
+			render(Switch, { label: 'Notifications' });
+			const toggle = page.getByRole('switch', { name: 'Notifications' });
+			const inset = () =>
+				parseFloat(getComputedStyle(toggle.element(), '::after').insetInlineStart);
+			const start = inset();
+
+			await toggle.click();
+
+			await expect.poll(inset).toBeGreaterThan(start);
+		} finally {
+			document.documentElement.removeAttribute('dir');
+		}
+	});
 });

@@ -96,11 +96,11 @@
 			content: '';
 			position: absolute;
 			top: var(--space-1);
-			left: var(--space-1);
+			inset-inline-start: var(--space-1);
 			width: var(--thumb-size);
 			height: var(--thumb-size);
 			background-color: var(--switch-thumb-color);
-			transition: left var(--duration-state) var(--ease-pop);
+			transition: inset-inline-start var(--duration-state) var(--ease-pop);
 		}
 
 		.track[aria-checked='true'] {
@@ -109,7 +109,7 @@
 		}
 
 		.track[aria-checked='true']::after {
-			left: calc(100% - var(--thumb-size) - var(--space-1));
+			inset-inline-start: calc(100% - var(--thumb-size) - var(--space-1));
 		}
 
 		.track:hover:not(:disabled) {
