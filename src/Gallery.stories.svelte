@@ -49,7 +49,7 @@
 	const { Story } = defineMeta({
 		title: 'Overview/Gallery',
 		tags: ['!autodocs'],
-		parameters: { layout: 'fullscreen' }
+		parameters: { layout: 'fullscreen', options: { showPanel: false } }
 	});
 
 	const options = [

@@ -20,7 +20,8 @@ const preview: Preview = {
 	parameters: {
 		layout: 'centered',
 		options: {
-			storySort: { method: 'alphabetical', order: ['Overview'] }
+			storySort: { method: 'alphabetical', order: ['Overview'] },
+			showPanel: true
 		},
 		a11y: {
 			test: 'error'
