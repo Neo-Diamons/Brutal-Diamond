@@ -1,3 +1,7 @@
+<p align="center">
+	<img src="https://raw.githubusercontent.com/Neo-Diamons/Brutal-Diamond/cover/cover.png" alt="Brutal Diamond, a Svelte 5 component library" width="100%" />
+</p>
+
 # Brutal Diamond
 
 [Svelte 5](https://svelte.dev) component library built on design tokens, with a neo-brutalist theme and a clean base theme.
