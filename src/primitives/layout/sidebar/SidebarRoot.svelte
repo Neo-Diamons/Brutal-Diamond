@@ -125,5 +125,13 @@
 			height: 100%;
 			overflow-y: auto;
 		}
+
+		.inner:focus-visible {
+			outline: var(--border-width-sm) solid transparent;
+		}
+
+		.sidebar:has(.inner:focus-visible) {
+			box-shadow: var(--shadow-focus);
+		}
 	}
 </style>

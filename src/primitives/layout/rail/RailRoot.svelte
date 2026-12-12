@@ -87,6 +87,11 @@
 			box-shadow: var(--layout-shadow);
 		}
 
+		.rail:focus-visible {
+			outline: var(--border-width-sm) solid transparent;
+			box-shadow: var(--shadow-focus);
+		}
+
 		.items {
 			flex: 1;
 			display: flex;

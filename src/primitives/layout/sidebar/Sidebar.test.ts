@@ -1,9 +1,11 @@
 import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
 import Harness from '../LayoutHarness.test.svelte';
+import ScrollHarness from '../LayoutScrollHarness.test.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
@@ -153,6 +155,37 @@ describe('sidebar parts', () => {
 		const entries = [...rail().element().querySelectorAll('button, a')];
 		expect(entries.length).toBeGreaterThan(0);
 		for (const entry of entries) expect(entry.querySelector('svg')).not.toBeNull();
+	});
+});
+
+describe('sidebar focus', () => {
+	it('shows the focus shadow on the sidebar when its scrolling content has keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(ScrollHarness, { part: 'sidebar' });
+			const nav = sidebar().element();
+			expect(hasFocusShadow(nav)).toBe(false);
+
+			await vi.waitFor(async () => {
+				await userEvent.tab();
+				expect(nav.contains(document.activeElement)).toBe(true);
+			});
+
+			await vi.waitFor(() => expect(hasFocusShadow(nav)).toBe(true));
+			expect(hidesDefaultRing(document.activeElement!)).toBe(true);
+		} finally {
+			unpin();
+		}
+	});
+
+	it('draws an outline on a focused group title', async () => {
+		render(Harness);
+		const title = page.getByRole('button', { name: 'Labels' }).element();
+		expect(getComputedStyle(title).outlineStyle).toBe('none');
+
+		await tabTo(title);
+
+		expect(getComputedStyle(title).outlineStyle).toBe('solid');
 	});
 });
 

@@ -44,6 +44,11 @@
 		.link:hover {
 			text-decoration-color: currentColor;
 		}
+		.link:focus-visible {
+			text-decoration-color: currentColor;
+			outline: var(--border-thin);
+			outline-offset: var(--border-width-thin);
+		}
 		.primary {
 			color: var(--link-primary-fg);
 		}

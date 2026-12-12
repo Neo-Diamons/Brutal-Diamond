@@ -3,7 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
 import Harness from '../LayoutHarness.test.svelte';
+import ScrollHarness from '../LayoutScrollHarness.test.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const toggle = () => page.getByRole('button', { name: 'Toggle navigation' });
@@ -162,6 +164,24 @@ describe('Rail and sections', () => {
 
 		await expect.element(toggle()).not.toBeInTheDocument();
 		await expect.element(page.getByText('Page content')).toBeVisible();
+	});
+});
+
+describe('rail focus', () => {
+	it('shows the focus shadow when the scrolling rail itself has keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(ScrollHarness, { part: 'rail' });
+			const nav = rail().element();
+			expect(hasFocusShadow(nav)).toBe(false);
+
+			await tabTo(nav);
+
+			await vi.waitFor(() => expect(hasFocusShadow(nav)).toBe(true));
+			expect(hidesDefaultRing(nav)).toBe(true);
+		} finally {
+			unpin();
+		}
 	});
 });
 

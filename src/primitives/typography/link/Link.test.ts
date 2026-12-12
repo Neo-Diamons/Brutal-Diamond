@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
+import '../../../styles/index.css';
+import { tabTo } from '../../../testing/focus';
 import Link from './Link.svelte';
 
 const children = createRawSnippet(() => ({ render: () => '<span>Docs</span>' }));
@@ -43,5 +45,17 @@ describe('Link', () => {
 		const idle = underline();
 		await link.hover();
 		await expect.poll(underline).not.toBe(idle);
+	});
+
+	it('draws its own outline on keyboard focus', async () => {
+		render(Link, { children, href: '/docs' });
+		const link = page.getByRole('link', { name: 'Docs' }).element();
+		expect(getComputedStyle(link).outlineStyle).toBe('none');
+
+		await tabTo(link);
+
+		const style = getComputedStyle(link);
+		expect(style.outlineStyle).toBe('solid');
+		expect(style.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
 	});
 });

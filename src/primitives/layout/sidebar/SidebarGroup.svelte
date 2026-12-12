@@ -107,6 +107,11 @@
 			cursor: pointer;
 		}
 
+		.title:focus-visible {
+			outline: var(--border-thin);
+			outline-offset: var(--border-width-thin);
+		}
+
 		.label {
 			display: inline-flex;
 			align-items: center;
