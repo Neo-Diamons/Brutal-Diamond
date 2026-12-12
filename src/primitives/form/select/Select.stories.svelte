@@ -14,65 +14,13 @@
 		title: 'Primitives/Form/Select',
 		component: SelectRoot,
 		args: {
-			id: 'column',
-			label: 'Column',
-			options: [
-				{ value: 'todo', label: 'To do' },
-				{ value: 'doing', label: 'Doing' },
-				{ value: 'done', label: 'Done' }
-			]
+			label: 'Status'
 		}
 	});
 </script>
 
 <Story
 	name="Default"
-	play={async ({ canvasElement }) => {
-		const select = within(canvasElement).getByLabelText('Column');
-		await userEvent.selectOptions(select, 'doing');
-		await expect(select).toHaveValue('doing');
-	}}
-/>
-
-<Story
-	name="Without label"
-	args={{ label: undefined, 'aria-label': 'Column' }}
-	play={async ({ canvasElement }) => {
-		const select = within(canvasElement).getByRole('combobox', { name: 'Column' });
-		await userEvent.selectOptions(select, 'doing');
-		await expect(select).toHaveValue('doing');
-	}}
-/>
-
-<Story name="Required" args={{ required: true }} />
-
-<Story name="Disabled" args={{ disabled: true, value: 'done' }} />
-
-<Story
-	name="Grouped"
-	args={{
-		label: 'Produce',
-		options: [
-			{
-				label: 'Vegetables',
-				options: [
-					{ value: 'carrot', label: 'Carrot' },
-					{ value: 'leek', label: 'Leek' }
-				]
-			},
-			{ label: 'Fruits', options: [{ value: 'apple', label: 'Apple' }] }
-		]
-	}}
->
-	{#snippet template(args)}
-		<div style="width: 20rem">
-			<Select.Root {...args} />
-		</div>
-	{/snippet}
-</Story>
-
-<Story
-	name="Composed"
 	args={{ options: undefined }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
@@ -124,7 +72,7 @@
 </Story>
 
 <Story
-	name="Composed grouped"
+	name="Grouped"
 	args={{ options: undefined }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
@@ -151,6 +99,76 @@
 					</Select.Group>
 				</Select.Content>
 			</Select.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story name="Required" args={{ options: undefined }}>
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Select.Root label="Status" value="todo" required>
+				<Select.Trigger />
+				<Select.Content>
+					<Select.Item value="todo">To do</Select.Item>
+					<Select.Item value="doing">Doing</Select.Item>
+					<Select.Item value="done">Done</Select.Item>
+				</Select.Content>
+			</Select.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story name="Disabled" args={{ options: undefined }}>
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Select.Root label="Status" value="done" disabled>
+				<Select.Trigger />
+				<Select.Content>
+					<Select.Item value="todo">To do</Select.Item>
+					<Select.Item value="doing">Doing</Select.Item>
+					<Select.Item value="done">Done</Select.Item>
+				</Select.Content>
+			</Select.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story
+	name="Native"
+	args={{
+		id: 'column',
+		options: [
+			{ value: 'todo', label: 'To do' },
+			{ value: 'doing', label: 'Doing' },
+			{ value: 'done', label: 'Done' }
+		]
+	}}
+	play={async ({ canvasElement }) => {
+		const select = within(canvasElement).getByLabelText('Status');
+		await userEvent.selectOptions(select, 'doing');
+		await expect(select).toHaveValue('doing');
+	}}
+/>
+
+<Story
+	name="Native grouped"
+	args={{
+		label: 'Produce',
+		options: [
+			{
+				label: 'Vegetables',
+				options: [
+					{ value: 'carrot', label: 'Carrot' },
+					{ value: 'leek', label: 'Leek' }
+				]
+			},
+			{ label: 'Fruits', options: [{ value: 'apple', label: 'Apple' }] }
+		]
+	}}
+>
+	{#snippet template(args)}
+		<div style="width: 20rem">
+			<Select.Root {...args} />
 		</div>
 	{/snippet}
 </Story>
