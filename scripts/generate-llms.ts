@@ -24,9 +24,13 @@ type GroupDoc = {
 	docs: ApiDoc[];
 };
 
-const README_TITLE = /^# .*\n+/;
-const README_CONTRIBUTOR_PART = /\n## Development[\s\S]*$/;
-const README_STORYBOOK_NOTE = /Browse them all.*\n\n/;
+const GUIDE_PAGES = [
+	'docs/getting-started.md',
+	'docs/components.md',
+	'docs/theming.md',
+	'docs/styling.md'
+];
+const HEADING = /^(#{1,5}) /gm;
 const PROPS_PREFIX = /^Props of `\w+`[,:]?\s*/;
 
 /**
@@ -124,7 +128,7 @@ function buildIndex(groups: GroupDoc[], pkg: PackageInfo): string {
 
 	const docLinks = [
 		`- [Full documentation](${cdn}/dist/llms-full.txt): usage guide, props and examples of every component`,
-		`- [README](${cdn}/README.md): installation and theming`
+		`- [README](${cdn}/README.md): installation and quick start`
 	];
 	const themeLinks = [`- [Theme API](${themeApiUrl}): read and set the theme and colour mode`];
 
@@ -142,14 +146,12 @@ function buildIndex(groups: GroupDoc[], pkg: PackageInfo): string {
 }
 
 /**
- * Reads the README as a usage guide, without the title and the contributor sections.
+ * Reads the consumer pages of `docs/` as one usage guide, one heading level deeper.
  * @returns The Markdown of the guide.
  */
 function readGuide(): string {
-	return read('README.md')
-		.replace(README_TITLE, '')
-		.replace(README_CONTRIBUTOR_PART, '')
-		.replace(README_STORYBOOK_NOTE, '');
+	const pages = GUIDE_PAGES.map((page) => read(page).replace(HEADING, '$1# '));
+	return joinSections(pages).trim();
 }
 
 /**
