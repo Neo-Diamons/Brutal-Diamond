@@ -48,14 +48,28 @@ const preview: Preview = {
 				],
 				dynamicTitle: true
 			}
+		},
+		direction: {
+			description: 'Text direction',
+			toolbar: {
+				title: 'Direction',
+				icon: 'transfer',
+				items: [
+					{ value: 'ltr', title: 'Left to right' },
+					{ value: 'rtl', title: 'Right to left' }
+				],
+				dynamicTitle: true
+			}
 		}
 	},
 	initialGlobals: {
+		direction: 'ltr',
 		theme: import.meta.env.VITE_STORYBOOK_THEME ?? 'neo-brutalism',
 		mode: import.meta.env.VITE_STORYBOOK_MODE ?? 'auto'
 	},
 	decorators: [
 		(story, { globals }) => {
+			document.documentElement.dir = globals.direction === 'rtl' ? 'rtl' : 'ltr';
 			if (isTheme(globals.theme)) setTheme(globals.theme).catch(console.error);
 			setMode(isMode(globals.mode) ? globals.mode : null).catch(console.error);
 			return story();
