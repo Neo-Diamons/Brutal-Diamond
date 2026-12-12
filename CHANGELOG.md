@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.4.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.3.0...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* **popover:** add start and end placements ([ccca3f4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/ccca3f4ff4d6995162bebd0fdc91eeaceab95914))
+* **theme:** follow the system colour scheme ([76f63a7](https://github.com/Neo-Diamons/Brutal-Diamond/commit/76f63a76a308a379c6ce6708f25eb71fabc7f6b5))
+
+
+### Bug Fixes
+
+* **button:** show the focus shadow on keyboard focus ([2406acc](https://github.com/Neo-Diamons/Brutal-Diamond/commit/2406acc21bbb42e268846130dee3a6602f6a5e16))
+* **card:** show the focus shadow when its tab panel has keyboard focus ([43f5872](https://github.com/Neo-Diamons/Brutal-Diamond/commit/43f58724a276416d86a1205919ab23cc8bc8d729))
+* **form:** show the focus shadow on keyboard focus ([1a860fd](https://github.com/Neo-Diamons/Brutal-Diamond/commit/1a860fd100ada970d8fa519781ab24041d244e2a))
+* **layout:** show the focus shadow on scrollable regions and links ([4e97463](https://github.com/Neo-Diamons/Brutal-Diamond/commit/4e9746300f41978e66efd05c4bfe4b0405723909))
+* **menu:** grow the panel from the trigger edge along its own axes ([a97a56e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/a97a56e445c23bd4fff2b279607b2b9c7ef81c76))
+* **popover:** use the flat shadow and even padding ([cd0f4bb](https://github.com/Neo-Diamons/Brutal-Diamond/commit/cd0f4bbb11b9413b41e092935fe8bb9b338810a8))
+* **select:** show the list as a top-layer popover so it is not clipped ([87ebfbd](https://github.com/Neo-Diamons/Brutal-Diamond/commit/87ebfbdf33d767b662edc590e1818558436eacca))
+* show the focus shadow on keyboard focus in disclosure and list primitives ([5daf306](https://github.com/Neo-Diamons/Brutal-Diamond/commit/5daf30605b78f1070d351236f6595a8c7680c6cb))
+* **switch:** slide the thumb towards the inline end in rtl ([6959956](https://github.com/Neo-Diamons/Brutal-Diamond/commit/69599564a8f07ad919cc90882b0e58680b2453ce))
+* **tabs:** show the focus shadow on keyboard-focused panels ([82b14f5](https://github.com/Neo-Diamons/Brutal-Diamond/commit/82b14f528cf7d32abeafc2769791d6017c038dc0))
+* **theme:** keep the focus ring visible on filled elements ([3b6c144](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3b6c1440f415f19cd03b9c36a02812fd47ad0726))
+* **toast:** shrink the countdown bar towards the inline start in rtl ([f4ca4d2](https://github.com/Neo-Diamons/Brutal-Diamond/commit/f4ca4d272e4cbb6663f7d5d8a5327e2b0e2f1c61))
+* use logical properties for alignment and offsets in rtl ([c297c97](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c297c97bfc7b8a9de51d37ff9e3de6a2848c9480))
+
 ## [0.3.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.2.0...v0.3.0) (2026-12-10)
 
 
