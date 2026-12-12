@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.3.0...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* **popover:** add start and end placements ([ccca3f4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/ccca3f4ff4d6995162bebd0fdc91eeaceab95914))
+
+
+### Bug Fixes
+
+* **select:** show the list as a top-layer popover so it is not clipped ([87ebfbd](https://github.com/Neo-Diamons/Brutal-Diamond/commit/87ebfbdf33d767b662edc590e1818558436eacca))
+
 ## [0.3.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.2.0...v0.3.0) (2026-12-10)
 
 
