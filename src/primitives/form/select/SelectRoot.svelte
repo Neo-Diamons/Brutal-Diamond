@@ -92,8 +92,8 @@
 	import { Label } from '../../typography';
 	import SelectNative from './SelectNative.svelte';
 	import { SELECT, type SelectContext } from './context';
+	import { createTypeahead } from '../../utils/typeahead';
 	import { matchesQuery } from './search';
-	import { findTypeaheadMatch } from './typeahead';
 
 	let {
 		label,
@@ -109,7 +109,6 @@
 		...rest
 	}: SelectRootProps = $props();
 
-	const TYPEAHEAD_DELAY = 500;
 	const generatedId = $props.id();
 	const triggerId = $derived(id?.trim() || generatedId);
 	const listboxId = $derived(`${triggerId}-listbox`);
@@ -120,9 +119,7 @@
 	let open = $state(false);
 	let activeValue = $state<string>();
 	let query = $state('');
-	let typed = '';
-	let typedMatched = false;
-	let lastTypedAt = 0;
+	const typeahead = createTypeahead();
 	let control = $state() as HTMLElement;
 	const hasMatch = $derived(
 		Array.from(labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
@@ -147,24 +144,11 @@
 	function type(char: string): void {
 		if (disabled) return;
 
-		const now = Date.now();
-		const isFresh = now - lastTypedAt > TYPEAHEAD_DELAY;
-		if (isFresh) typedMatched = false;
-		typed = (isFresh ? '' : typed) + char;
-		lastTypedAt = now;
-
 		const entries = enabledValues().map((entryValue) => ({
 			value: entryValue,
 			label: labels.get(entryValue) as string
 		}));
-		const current = open ? activeValue : value;
-		let match = findTypeaheadMatch(entries, typed, current);
-		const hasBrokenMatch = match === undefined && typedMatched && typed !== char;
-		if (hasBrokenMatch) {
-			typed = char;
-			match = findTypeaheadMatch(entries, typed, current);
-		}
-		typedMatched = match !== undefined;
+		const match = typeahead.type(char, entries, open ? activeValue : value);
 		if (match === undefined) return;
 
 		if (!open) show();
@@ -282,7 +266,7 @@
 			return query;
 		},
 		get isTyping() {
-			return typed !== '' && Date.now() - lastTypedAt <= TYPEAHEAD_DELAY;
+			return typeahead.isTyping;
 		},
 		get hasMatch() {
 			return hasMatch;

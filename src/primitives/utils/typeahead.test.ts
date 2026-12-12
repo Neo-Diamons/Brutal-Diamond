@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { findTypeaheadMatch } from './typeahead';
+import { createTypeahead, findTypeaheadMatch, TYPEAHEAD_DELAY } from './typeahead';
 
 const entries = [
 	{ value: 'fr', label: 'France' },
@@ -46,5 +46,38 @@ describe('findTypeaheadMatch', () => {
 
 	it('returns nothing when there are no items', () => {
 		expect(findTypeaheadMatch([], 'a', undefined)).toBeUndefined();
+	});
+});
+
+describe('createTypeahead', () => {
+	beforeEach(() => vi.useFakeTimers());
+	afterEach(() => vi.useRealTimers());
+
+	it('builds the search from characters typed within the delay', () => {
+		const typeahead = createTypeahead();
+		expect(typeahead.type('f', entries, undefined)).toBe('fr');
+		expect(typeahead.type('i', entries, 'fr')).toBe('fi');
+	});
+
+	it('starts over once the delay has passed', () => {
+		const typeahead = createTypeahead();
+		typeahead.type('f', entries, undefined);
+		vi.advanceTimersByTime(TYPEAHEAD_DELAY + 1);
+		expect(typeahead.type('b', entries, 'fr')).toBe('be');
+	});
+
+	it('restarts from the last character when the search stops matching', () => {
+		const typeahead = createTypeahead();
+		typeahead.type('f', entries, undefined);
+		expect(typeahead.type('b', entries, 'fr')).toBe('be');
+	});
+
+	it('knows whether a character was typed recently', () => {
+		const typeahead = createTypeahead();
+		expect(typeahead.isTyping).toBe(false);
+		typeahead.type('f', entries, undefined);
+		expect(typeahead.isTyping).toBe(true);
+		vi.advanceTimersByTime(TYPEAHEAD_DELAY + 1);
+		expect(typeahead.isTyping).toBe(false);
 	});
 });

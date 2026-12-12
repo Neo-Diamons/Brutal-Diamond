@@ -36,19 +36,17 @@
 </script>
 
 <script lang="ts">
-	import { findTypeaheadMatch } from '../form/select/typeahead';
 	import { floating } from '../utils/floating.svelte';
 	import { getMenu } from './context';
 	import { isCharacterKey, targetIndex } from '../utils/keys';
+	import { createTypeahead } from '../utils/typeahead';
 
-	const TYPEAHEAD_DELAY = 500;
 	const ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
 
 	let { label, class: className, children, onkeydown, ...rest }: MenuContentProps = $props();
 
 	const menu = getMenu('Menu.Content');
-	let typed = '';
-	let lastTypedAt = 0;
+	const typeahead = createTypeahead();
 
 	function enabledItems(panel: HTMLElement): HTMLElement[] {
 		return Array.from(panel.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
@@ -75,19 +73,14 @@
 		else restoreTriggerFocus(panel);
 	}
 
-	function typeahead(panel: HTMLElement, char: string): void {
-		const now = Date.now();
-		const isFresh = now - lastTypedAt > TYPEAHEAD_DELAY;
-		typed = (isFresh ? '' : typed) + char;
-		lastTypedAt = now;
-
+	function jumpToTyped(panel: HTMLElement, char: string): void {
 		const items = enabledItems(panel);
 		const entries = items.map((item, index) => ({
 			value: String(index),
 			label: item.textContent?.trim() ?? ''
 		}));
 		const current = items.indexOf(document.activeElement as HTMLElement);
-		const match = findTypeaheadMatch(entries, typed, current < 0 ? undefined : String(current));
+		const match = typeahead.type(char, entries, current < 0 ? undefined : String(current));
 		if (match === undefined) return;
 
 		items[Number(match)].focus();
@@ -95,7 +88,7 @@
 
 	function isTypeable(event: KeyboardEvent): boolean {
 		const isSpaceOnItem = event.key === ' ' && (event.target as HTMLElement).role === 'menuitem';
-		const isSpaceStartingNothing = event.key === ' ' && Date.now() - lastTypedAt > TYPEAHEAD_DELAY;
+		const isSpaceStartingNothing = event.key === ' ' && !typeahead.isTyping;
 
 		return isCharacterKey(event) && !(isSpaceOnItem && isSpaceStartingNothing);
 	}
@@ -112,7 +105,7 @@
 
 		if (isTypeable(event)) {
 			event.preventDefault();
-			typeahead(panel, event.key);
+			jumpToTyped(panel, event.key);
 			return;
 		}
 
