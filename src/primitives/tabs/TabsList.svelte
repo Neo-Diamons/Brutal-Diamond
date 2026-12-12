@@ -29,6 +29,7 @@
 </script>
 
 <script lang="ts">
+	import { targetIndex } from '../utils/keys';
 	import { getTabs } from './context';
 
 	let { class: className, children, onkeydown, ...rest }: TabsListProps = $props();
@@ -47,23 +48,6 @@
 		if (first !== undefined) tabs.select(first);
 	});
 
-	function step(key: string, vertical: boolean, rtl: boolean) {
-		if (vertical) return { ArrowUp: -1, ArrowDown: 1 }[key];
-		return { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[key];
-	}
-
-	type TargetOptions = { index: number; count: number; vertical: boolean; rtl: boolean };
-
-	function targetIndex(key: string, { index, count, vertical, rtl }: TargetOptions) {
-		if (key === 'Home') return 0;
-		if (key === 'End') return count - 1;
-
-		const delta = step(key, vertical, rtl);
-		if (delta === undefined) return undefined;
-
-		return (index + delta + count) % count;
-	}
-
 	function handleKeydown(event: Parameters<NonNullable<TabsListProps['onkeydown']>>[0]) {
 		onkeydown?.(event);
 		if (event.defaultPrevented) return;
@@ -73,9 +57,11 @@
 		const index = current ? enabled.indexOf(current as HTMLElement) : -1;
 		if (index === -1) return;
 
-		const vertical = tabs.orientation === 'vertical';
 		const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
-		const nextIndex = targetIndex(event.key, { index, count: enabled.length, vertical, rtl });
+		const nextIndex = targetIndex(event.key, index, enabled.length, {
+			orientation: tabs.orientation,
+			rtl
+		});
 		if (nextIndex === undefined) return;
 
 		event.preventDefault();

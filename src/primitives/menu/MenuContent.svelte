@@ -39,7 +39,7 @@
 	import { findTypeaheadMatch } from '../form/select/typeahead';
 	import { floating } from '../utils/floating.svelte';
 	import { getMenu } from './context';
-	import { targetIndex } from './keys';
+	import { isCharacterKey, targetIndex } from '../utils/keys';
 
 	const TYPEAHEAD_DELAY = 500;
 	const ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
@@ -94,12 +94,10 @@
 	}
 
 	function isTypeable(event: KeyboardEvent): boolean {
-		const isCharacter = event.key.length === 1;
-		const hasModifier = event.ctrlKey || event.metaKey || event.altKey;
 		const isSpaceOnItem = event.key === ' ' && (event.target as HTMLElement).role === 'menuitem';
 		const isSpaceStartingNothing = event.key === ' ' && Date.now() - lastTypedAt > TYPEAHEAD_DELAY;
 
-		return isCharacter && !hasModifier && !(isSpaceOnItem && isSpaceStartingNothing);
+		return isCharacterKey(event) && !(isSpaceOnItem && isSpaceStartingNothing);
 	}
 
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }): void {

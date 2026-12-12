@@ -28,6 +28,7 @@
 
 <script lang="ts">
 	import { isDev } from '../utils/dev';
+	import { targetIndex } from '../utils/keys';
 	import { setAccordionContext } from './context';
 
 	let {
@@ -67,19 +68,11 @@
 		for (const item of enabledItems()) item.open = open;
 	}
 
-	const MOVES: Record<string, (index: number, last: number) => number> = {
-		ArrowDown: (index, last) => (index === last ? 0 : index + 1),
-		ArrowUp: (index, last) => (index === 0 ? last : index - 1),
-		Home: () => 0,
-		End: (_, last) => last
-	};
-
 	function moveFocus(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
 		onkeydown?.(event as never);
 
-		const move = MOVES[event.key];
 		const target = event.target as HTMLElement;
-		if (!move || event.defaultPrevented || !target.matches('details > summary')) return;
+		if (event.defaultPrevented || !target.matches('details > summary')) return;
 		const headers = enabledItems().map((item) =>
 			item.querySelector<HTMLElement>(':scope > summary')!
 		);
@@ -87,8 +80,11 @@
 		const index = headers.indexOf(target);
 		if (index === -1) return;
 
+		const next = targetIndex(event.key, index, headers.length);
+		if (next === undefined) return;
+
 		event.preventDefault();
-		headers[move(index, headers.length - 1)].focus();
+		headers[next].focus();
 	}
 
 	/** Opens every enabled item. Does nothing unless `multiple` is set. */
