@@ -241,6 +241,16 @@ describe('Menu', () => {
 		await expect.element(page.getByRole('menu')).toBeVisible();
 	});
 
+	it('closes when open is set back to false', async () => {
+		const view = await render(MenuHarness, { open: true });
+		await expect.element(page.getByRole('menu')).toBeVisible();
+
+		await view.rerender({ open: false });
+
+		await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+		await expect.element(trigger()).toHaveAttribute('aria-expanded', 'false');
+	});
+
 	it('does not open a disabled trigger', async () => {
 		render(MenuHarness);
 		const element = trigger().element() as HTMLButtonElement;

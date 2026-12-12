@@ -41,7 +41,7 @@
 </script>
 
 <script lang="ts">
-	import { playExit } from '../utils/exit';
+	import { floating } from '../utils/floating.svelte';
 
 	let {
 		placement = 'top',
@@ -58,19 +58,6 @@
 
 	let shown = $state(false);
 
-	/**
-	 * Keeps the native popover in step with `shown`.
-	 *
-	 * @param tip - The tooltip element to synchronise.
-	 */
-	function syncShown(tip: HTMLElement): void {
-		$effect(() => {
-			const isOpen = tip.matches(':popover-open');
-			if (shown && !isOpen) tip.showPopover();
-			else if (!shown && isOpen) tip.hidePopover();
-		});
-	}
-
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	function show(): void {
@@ -86,19 +73,6 @@
 	function hide(): void {
 		clearTimeout(timer);
 		shown = false;
-	}
-
-	/**
-	 * Fades out a copy of the panel as it closes, so the exit shows in every browser.
-	 *
-	 * @param event - Toggle event received before the panel changes state.
-	 */
-	function animateExit(event: ToggleEvent): void {
-		const isClosing = event.newState === 'closed';
-		if (!isClosing) return;
-
-		const panel = event.currentTarget as HTMLElement;
-		playExit(panel, { scale: 0.92 });
 	}
 
 	function hideOnEscape(event: KeyboardEvent): void {
@@ -119,13 +93,12 @@
 >
 	{@render trigger({ describedby: tooltipId })}
 	<span
-		{@attach syncShown}
+		{@attach floating({ open: () => shown, exitScale: 0.92 })}
 		id={tooltipId}
 		class={['tip', placement]}
 		style:position-anchor={anchorName}
 		role="tooltip"
 		popover="manual"
-		onbeforetoggle={animateExit}
 	>
 		{@render children?.()}
 	</span>

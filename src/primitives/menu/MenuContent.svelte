@@ -37,7 +37,7 @@
 
 <script lang="ts">
 	import { findTypeaheadMatch } from '../form/select/typeahead';
-	import { playExit } from '../utils/exit';
+	import { floating } from '../utils/floating.svelte';
 	import { getMenu } from './context';
 	import { targetIndex } from './keys';
 
@@ -54,26 +54,6 @@
 		return Array.from(panel.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
 	}
 
-	/**
-	 * Keeps the native popover in step with `menu.open`.
-	 *
-	 * @param panel - The popover element to synchronise.
-	 */
-	function syncOpen(panel: HTMLElement): void {
-		$effect(() => {
-			const isOpen = panel.matches(':popover-open');
-			if (menu.open && !isOpen) panel.showPopover();
-			else if (!menu.open && isOpen) panel.hidePopover();
-		});
-	}
-
-	function animateExit(event: ToggleEvent): void {
-		const isClosing = event.newState === 'closed';
-		if (!isClosing) return;
-
-		playExit(event.currentTarget as HTMLElement, { scale: 0.94 });
-	}
-
 	function focusEntry(panel: HTMLElement): void {
 		const items = enabledItems(panel);
 		const entry = menu.takeEntry();
@@ -88,9 +68,7 @@
 		if (isLost) document.getElementById(menu.triggerId)?.focus();
 	}
 
-	function syncState(event: ToggleEvent): void {
-		const panel = event.currentTarget as HTMLElement;
-		const isOpening = event.newState === 'open';
+	function syncState(isOpening: boolean, panel: HTMLElement): void {
 		menu.open = isOpening;
 
 		if (isOpening) focusEntry(panel);
@@ -152,7 +130,7 @@
 
 <div
 	{...rest}
-	{@attach syncOpen}
+	{@attach floating({ open: () => menu.open, onchange: syncState })}
 	id={menu.menuId}
 	class={['panel', menu.placement, className]}
 	style:position-anchor={menu.anchorName}
@@ -161,8 +139,6 @@
 	aria-label={label}
 	aria-labelledby={label ? undefined : menu.triggerId}
 	popover="auto"
-	onbeforetoggle={animateExit}
-	ontoggle={syncState}
 	onkeydown={handleKeydown}
 >
 	{@render children?.()}
