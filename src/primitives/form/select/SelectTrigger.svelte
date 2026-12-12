@@ -46,8 +46,9 @@
 </script>
 
 <script lang="ts">
+	import { isCharacterKey } from '../../utils/keys';
 	import { getSelect } from './context';
-	import { navigate } from './keys';
+	import { navigate } from './navigate';
 
 	const TRIGGER_KEYS = ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape', 'Tab', 'Enter', ' '];
 
@@ -66,11 +67,9 @@
 	const label = $derived(select.selectedLabel ?? select.value);
 
 	function isTypeable(event: KeyboardEvent): boolean {
-		const isCharacter = event.key.length === 1;
-		const hasModifier = event.ctrlKey || event.metaKey || event.altKey;
 		const isSpaceToggle = event.key === ' ' && !select.isTyping;
 
-		return isCharacter && !hasModifier && !isSpaceToggle;
+		return isCharacterKey(event) && !isSpaceToggle;
 	}
 
 	function handleClick(event: MouseEvent & { currentTarget: HTMLButtonElement }): void {

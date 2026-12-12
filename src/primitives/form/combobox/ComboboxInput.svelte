@@ -27,7 +27,7 @@
 
 <script lang="ts">
 	import { getSelect } from '../select/context';
-	import { navigate } from '../select/keys';
+	import { navigate } from '../select/navigate';
 
 	const INPUT_KEYS = ['ArrowDown', 'ArrowUp', 'Escape', 'Tab'];
 
