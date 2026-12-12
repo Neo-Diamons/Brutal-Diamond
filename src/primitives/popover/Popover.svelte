@@ -1,8 +1,23 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 
-	/** Side of the trigger where a popover appears. */
-	export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
+	/**
+	 * Side of the trigger where a popover appears, optionally aligned to one edge: `-start` lines it
+	 * up with the start edge of the trigger, `-end` with the end edge, and none centres it.
+	 */
+	export type PopoverPlacement =
+		| 'top'
+		| 'bottom'
+		| 'left'
+		| 'right'
+		| 'top-start'
+		| 'top-end'
+		| 'bottom-start'
+		| 'bottom-end'
+		| 'left-start'
+		| 'left-end'
+		| 'right-start'
+		| 'right-end';
 
 	/** Attributes to spread on the element that opens a popover. */
 	export type PopoverTriggerProps = {
@@ -38,11 +53,11 @@
 	export type PopoverProps = {
 		/** Whether the popover is shown. Bindable. Defaults to `false`. */
 		open?: boolean;
-		/** Side of the trigger where the popover appears. Defaults to `'bottom'`. */
+		/** Side and alignment of the popover relative to its trigger. Defaults to `'bottom'`. */
 		placement?: PopoverPlacement;
 		/** Renders the element that toggles the popover; spread the received props on it. */
 		trigger: Snippet<[PopoverTriggerProps]>;
-		/** Content of the popover, only rendered while it is open. */
+		/** Content of the popover, only rendered while it is open or fading out. */
 		children?: Snippet;
 		/** Accessible name of the popover, for when it has no visible heading. */
 		label?: string;
@@ -55,7 +70,7 @@
 
 <script lang="ts">
 	import { isDev } from '../utils/dev';
-	import { playExit } from '../utils/exit';
+	import { floating } from '../utils/floating.svelte';
 
 	let {
 		open = $bindable(false),
@@ -78,44 +93,38 @@
 	});
 
 	/**
-	 * Keeps the native popover in step with `open`.
+	 * Anchors the popover to the trigger element itself, so margins on the trigger do not count
+	 * as part of the element the popover aligns to.
 	 *
-	 * @param panel - The popover element to synchronise.
+	 * @param wrapper - Element that holds the rendered trigger.
 	 */
-	function syncOpen(panel: HTMLElement): void {
+	function anchorToTrigger(wrapper: HTMLElement): void {
 		$effect(() => {
-			const isOpen = panel.matches(':popover-open');
-			if (open && !isOpen) panel.showPopover();
-			else if (!open && isOpen) panel.hidePopover();
+			const element = wrapper.firstElementChild as HTMLElement | null;
+			element?.style.setProperty('anchor-name', anchorName);
 		});
 	}
 
-	/**
-	 * Fades out a copy of the panel as it closes, so the exit shows in every browser.
-	 *
-	 * @param event - Toggle event received before the panel changes state.
-	 */
-	function animateExit(event: ToggleEvent): void {
-		const isClosing = event.newState === 'closed';
-		if (!isClosing) return;
+	let rendered = $state(open);
 
-		const panel = event.currentTarget as HTMLElement;
-		playExit(panel, { scale: 0.94 });
-	}
+	$effect.pre(() => {
+		if (open) rendered = true;
+	});
 
-	function syncState(event: ToggleEvent): void {
+	function syncState(isOpen: boolean): void {
 		const wasOpen = open;
-		open = event.newState === 'open';
+		open = isOpen;
+		if (!isOpen) rendered = false;
 		if (wasOpen && !open) onclose?.();
 	}
 </script>
 
-<span class="anchor" style:anchor-name={anchorName}>
+<span {@attach anchorToTrigger} class="anchor">
 	{@render trigger({ popovertarget: popoverId, 'aria-expanded': open })}
 </span>
 
 <div
-	{@attach syncOpen}
+	{@attach floating({ open: () => open, onchange: syncState })}
 	id={popoverId}
 	class={['panel', placement]}
 	style:position-anchor={anchorName}
@@ -123,10 +132,8 @@
 	aria-label={labelledby ? undefined : label}
 	aria-labelledby={labelledby}
 	popover="auto"
-	onbeforetoggle={animateExit}
-	ontoggle={syncState}
 >
-	{#if open}
+	{#if rendered}
 		{@render children?.()}
 	{/if}
 </div>
@@ -134,7 +141,7 @@
 <style>
 	@layer bd.components {
 		.anchor {
-			display: inline-block;
+			display: contents;
 		}
 
 		.panel {
@@ -172,6 +179,26 @@
 			margin: 0;
 		}
 
+		@position-try --popover-right-start {
+			position-area: right span-bottom;
+			margin-inline: var(--gap-md) 0;
+		}
+
+		@position-try --popover-right-end {
+			position-area: right span-top;
+			margin-inline: var(--gap-md) 0;
+		}
+
+		@position-try --popover-left-start {
+			position-area: left span-bottom;
+			margin-inline: 0 var(--gap-md);
+		}
+
+		@position-try --popover-left-end {
+			position-area: left span-top;
+			margin-inline: 0 var(--gap-md);
+		}
+
 		.top {
 			--panel-origin: bottom center;
 			position-area: top;
@@ -198,6 +225,62 @@
 			position-area: right;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: flip-inline;
+		}
+
+		.bottom-start {
+			--panel-origin: top left;
+			position-area: bottom span-right;
+			margin-block-start: var(--gap-md);
+			position-try-fallbacks: flip-block;
+		}
+
+		.bottom-end {
+			--panel-origin: top right;
+			position-area: bottom span-left;
+			margin-block-start: var(--gap-md);
+			position-try-fallbacks: flip-block;
+		}
+
+		.top-start {
+			--panel-origin: bottom left;
+			position-area: top span-right;
+			margin-block-end: var(--gap-md);
+			position-try-fallbacks: flip-block;
+		}
+
+		.top-end {
+			--panel-origin: bottom right;
+			position-area: top span-left;
+			margin-block-end: var(--gap-md);
+			position-try-fallbacks: flip-block;
+		}
+
+		.right-start {
+			--panel-origin: left center;
+			position-area: right span-bottom;
+			margin-inline-start: var(--gap-md);
+			position-try-fallbacks: --popover-left-start, --popover-right-end, --popover-left-end;
+		}
+
+		.right-end {
+			--panel-origin: left center;
+			position-area: right span-top;
+			margin-inline-start: var(--gap-md);
+			position-try-fallbacks: --popover-left-end, --popover-right-start, --popover-left-start;
+		}
+
+		.left-start {
+			--panel-origin: right center;
+			position-area: left span-bottom;
+			margin-inline-end: var(--gap-md);
+			position-try-fallbacks: --popover-right-start, --popover-left-end, --popover-right-end;
+		}
+
+		.left-end {
+			--panel-origin: right center;
+			position-area: left span-top;
+			margin-inline-end: var(--gap-md);
+			position-try-fallbacks: --popover-right-end, --popover-left-start, --popover-right-start;
 		}
 	}
 </style>

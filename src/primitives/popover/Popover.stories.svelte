@@ -12,7 +12,23 @@
 		component: Popover,
 		args: { placement: 'bottom' },
 		argTypes: {
-			placement: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] }
+			placement: {
+				control: 'select',
+				options: [
+					'top',
+					'bottom',
+					'left',
+					'right',
+					'bottom-start',
+					'bottom-end',
+					'top-start',
+					'top-end',
+					'right-start',
+					'right-end',
+					'left-start',
+					'left-end'
+				]
+			}
 		}
 	});
 </script>
@@ -30,7 +46,7 @@
 	}}
 >
 	{#snippet template(args)}
-		<div style="padding: 4rem; display: flex; justify-content: center">
+		<div style="display: flex; justify-content: center">
 			<Popover {...args} labelledby="popover-title" bind:open>
 				{#snippet trigger(props)}
 					<Button variant="outline" {...props}>Filters</Button>
