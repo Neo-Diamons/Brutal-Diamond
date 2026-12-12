@@ -42,7 +42,7 @@
 	}}
 >
 	{#snippet template(args)}
-		<div style="padding: 4rem; display: flex; justify-content: center">
+		<div style="display: flex; justify-content: center">
 			<div style="width: 12rem">
 				<Menu.Root {...args}>
 					<Menu.Trigger>Actions</Menu.Trigger>
@@ -60,7 +60,7 @@
 
 <Story name="Groups">
 	{#snippet template(args)}
-		<div style="padding: 4rem; display: flex; justify-content: center">
+		<div style="display: flex; justify-content: center">
 			<div style="width: 12rem">
 				<Menu.Root {...args}>
 					<Menu.Trigger variant="primary">Account</Menu.Trigger>
@@ -81,7 +81,7 @@
 
 <Story name="Aligned to the end" args={{ placement: 'bottom-end' }}>
 	{#snippet template(args)}
-		<div style="padding: 4rem; display: flex; justify-content: flex-end">
+		<div style="display: flex; justify-content: flex-end">
 			<div style="width: 8rem">
 				<Menu.Root {...args}>
 					<Menu.Trigger>More</Menu.Trigger>
@@ -97,7 +97,7 @@
 
 <Story name="Wide trigger">
 	{#snippet template(args)}
-		<div style="padding: 4rem">
+		<div>
 			<Menu.Root {...args}>
 				<Menu.Trigger>Actions</Menu.Trigger>
 				<Menu.Content label="Actions">
@@ -111,7 +111,7 @@
 
 <Story name="With icons">
 	{#snippet template(args)}
-		<div style="padding: 4rem; display: flex; justify-content: center">
+		<div style="display: flex; justify-content: center">
 			<div style="width: 12rem">
 				<Menu.Root {...args}>
 					<Menu.Trigger>
@@ -143,7 +143,7 @@
 	}}
 >
 	{#snippet template(args)}
-		<div style="padding: 4rem">
+		<div>
 			<Menu.Root {...args} placement="right-end">
 				<Menu.Trigger>
 					{#snippet trigger(props)}

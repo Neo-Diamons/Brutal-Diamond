@@ -11,7 +11,7 @@
 		component: Tooltip,
 		args: { placement: 'bottom', delay: 300 },
 		argTypes: {
-			placement: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] }
+			placement: { control: 'select', options: ['top', 'bottom', 'left', 'right'] }
 		}
 	});
 </script>
@@ -25,7 +25,7 @@
 	}}
 >
 	{#snippet template(args)}
-		<div style="padding: 4rem">
+		<div>
 			<P>
 				Built with
 				<Tooltip {...args}>
@@ -42,7 +42,7 @@
 
 <Story name="Top, no delay" args={{ placement: 'top', delay: 0 }}>
 	{#snippet template(args)}
-		<div style="padding: 4rem">
+		<div>
 			<P>
 				Hover
 				<Tooltip {...args}>
