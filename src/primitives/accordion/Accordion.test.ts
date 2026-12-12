@@ -8,6 +8,7 @@ import '../../styles/theming/themes/outline.css';
 import '../../styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '../../styles/theming/theme';
 import { contrast } from '../../testing/contrast';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../testing/focus';
 import { isDev } from '../utils/dev';
 import Accordion from './AccordionRoot.svelte';
 import AccordionHarness from './AccordionHarness.test.svelte';
@@ -27,6 +28,38 @@ describe('AccordionItem', () => {
 			expect(getComputedStyle(chevron).borderBottomColor).toBe('rgb(1, 2, 3)');
 		} finally {
 			document.body.style.removeProperty('--accordion-chevron-color');
+		}
+	});
+
+	it('lifts the whole item and shows the focus shadow on keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(AccordionItem, { title: 'Step 1', children: text('Details') });
+			const summary = document.querySelector('summary')!;
+			const item = summary.parentElement!;
+			expect(hasFocusShadow(item)).toBe(false);
+
+			await tabTo(summary);
+
+			await vi.waitFor(() => expect(hasFocusShadow(item)).toBe(true));
+			await vi.waitFor(() => expect(getComputedStyle(item).transform).not.toBe('none'));
+			expect(hidesDefaultRing(summary)).toBe(true);
+		} finally {
+			unpin();
+		}
+	});
+
+	it('shows no focus shadow on a disabled item', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(AccordionItem, { title: 'Step 1', disabled: true, children: text('Details') });
+			const summary = document.querySelector('summary')!;
+
+			summary.focus();
+
+			expect(hasFocusShadow(summary.parentElement!)).toBe(false);
+		} finally {
+			unpin();
 		}
 	});
 

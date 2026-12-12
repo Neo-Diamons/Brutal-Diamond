@@ -7,6 +7,7 @@ import '../../styles/index.css';
 import '../../styles/theming/themes/outline.css';
 import '../../styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '../../styles/theming/theme';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../testing/focus';
 import Button from '../button/Button.svelte';
 import { TABS } from './context';
 import Tab from './TabsTab.svelte';
@@ -97,6 +98,33 @@ afterEach(() => {
 });
 
 describe('Tabs', () => {
+	it('draws an outline around a keyboard-focused panel whatever its content', async () => {
+		renderTabs({ value: 'a' });
+		const panel = page.getByRole('tabpanel').element() as HTMLElement;
+		expect(getComputedStyle(panel).outlineStyle).toBe('none');
+
+		await tabTo(panel);
+
+		const style = getComputedStyle(panel);
+		expect(style.outlineStyle).toBe('solid');
+		expect(style.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
+	});
+
+	it('shows the focus shadow on a keyboard-focused tab', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			renderTabs({ value: 'a' });
+			const tab = alpha().element();
+
+			await tabTo(tab);
+
+			await vi.waitFor(() => expect(hasFocusShadow(tab)).toBe(true));
+			expect(hidesDefaultRing(tab)).toBe(true);
+		} finally {
+			unpin();
+		}
+	});
+
 	it('selects the tab matching value and shows its panel', async () => {
 		renderTabs({ value: 'b' });
 

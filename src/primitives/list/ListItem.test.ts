@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../testing/focus';
+import '../../styles/index.css';
 import { LIST } from './context';
 import ListItem from './ListItem.svelte';
 
@@ -196,5 +198,22 @@ describe('ListItem', () => {
 	it('adds no number outside an ordered list', async () => {
 		render(ListItem, { children });
 		expect(page.getByRole('listitem').element().querySelector('.badge')).toBeNull();
+	});
+
+	it('lifts and shows the focus shadow on keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(ListItem, { children });
+			const item = page.getByRole('button', { name: 'Inbox' }).element();
+			expect(hasFocusShadow(item)).toBe(false);
+
+			await tabTo(item);
+
+			await vi.waitFor(() => expect(hasFocusShadow(item)).toBe(true));
+			await vi.waitFor(() => expect(getComputedStyle(item).transform).not.toBe('none'));
+			expect(hidesDefaultRing(item)).toBe(true);
+		} finally {
+			unpin();
+		}
 	});
 });

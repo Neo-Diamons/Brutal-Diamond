@@ -55,6 +55,11 @@
 
 <style>
 	@layer bd.components {
+		.tabpanel:focus-visible {
+			outline: var(--border-thin);
+			outline-offset: var(--border-width-thin);
+		}
+
 		.tabpanel[hidden] {
 			display: none;
 		}

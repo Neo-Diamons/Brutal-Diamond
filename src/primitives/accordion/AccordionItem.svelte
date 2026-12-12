@@ -143,9 +143,8 @@
 			display: none;
 		}
 
-		.item:not(:has(> summary[aria-disabled='true'])) > summary:focus-visible {
-			outline: var(--border-thin);
-			outline-offset: calc(var(--border-width-thin) * -3);
+		summary:focus-visible {
+			outline: var(--border-width-sm) solid transparent;
 		}
 
 		.item:not(:has(> summary[aria-disabled='true'])) > summary:hover {
@@ -155,6 +154,11 @@
 		.item:not(:has(> summary[aria-disabled='true'])):has(> summary:hover) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--accordion-hover-shadow, var(--shadow-hover));
+		}
+
+		.item:not(:has(> summary[aria-disabled='true'])):has(> summary:focus-visible) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-focus);
 		}
 
 		.item:not(:has(> summary[aria-disabled='true'])):has(> summary:active) {

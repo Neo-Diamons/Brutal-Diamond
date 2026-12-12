@@ -194,6 +194,13 @@
 			box-shadow: var(--shadow-hover);
 		}
 
+		.item:not(:is(:disabled, [aria-disabled='true'])):focus-visible {
+			z-index: 1;
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-focus);
+			outline: var(--border-width-sm) solid transparent;
+		}
+
 		.item:not(:is(:disabled, [aria-disabled='true'])):active {
 			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
 			box-shadow: var(--shadow-sm);

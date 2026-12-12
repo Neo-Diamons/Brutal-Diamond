@@ -115,6 +115,16 @@ describe('Menu', () => {
 		await expect.element(page.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
 	});
 
+	it('keeps a transparent outline on the focused item for forced-colours mode', async () => {
+		render(MenuHarness);
+		(trigger().element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowDown}');
+
+		const style = getComputedStyle(page.getByRole('menuitem', { name: 'Edit' }).element());
+		expect(style.outlineStyle).toBe('solid');
+		expect(style.outlineColor).toBe('rgba(0, 0, 0, 0)');
+	});
+
 	it('opens on ArrowUp with the last item focused', async () => {
 		render(MenuHarness);
 		(trigger().element() as HTMLElement).focus();
