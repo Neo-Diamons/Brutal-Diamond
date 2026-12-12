@@ -32,6 +32,8 @@ export type SelectContext = {
 	readonly labelId: string | undefined;
 	/** DOM id of the list. */
 	readonly listboxId: string;
+	/** CSS anchor name the list is positioned against. */
+	readonly anchorName: string;
 	/** What the user typed in the search field. */
 	readonly query: string;
 	/** Whether at least one mounted item matches the search. */

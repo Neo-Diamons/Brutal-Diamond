@@ -14,7 +14,6 @@
 
 <Story
 	name="Default"
-	parameters={{ docs: { story: { height: '21rem' } } }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const input = canvas.getByRole('combobox', { name: 'Country' });
@@ -42,7 +41,6 @@
 <Story
 	name="Grouped"
 	args={{ label: 'Produce', value: 'apple' }}
-	parameters={{ docs: { story: { height: '21rem' } } }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const input = canvas.getByRole('combobox', { name: 'Produce' });

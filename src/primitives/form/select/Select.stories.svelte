@@ -74,7 +74,6 @@
 <Story
 	name="Composed"
 	args={{ options: undefined }}
-	parameters={{ docs: { story: { height: '12rem' } } }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const trigger = canvas.getByRole('combobox', { name: 'Status' });
@@ -127,7 +126,6 @@
 <Story
 	name="Composed grouped"
 	args={{ options: undefined }}
-	parameters={{ docs: { story: { height: '21rem' } } }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const trigger = canvas.getByRole('combobox', { name: 'Produce' });

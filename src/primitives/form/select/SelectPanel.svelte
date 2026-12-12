@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { floating } from '../../utils/floating.svelte';
 	import { getSelect } from './context';
 
 	type Props = Omit<HTMLAttributes<HTMLUListElement>, 'children' | 'role' | 'id'> & {
@@ -18,8 +19,10 @@
 </script>
 
 <div
+	{@attach floating({ open: () => select.open })}
 	class={['panel', className]}
-	data-closed={select.open ? undefined : ''}
+	style:position-anchor={select.anchorName}
+	popover="manual"
 	role="presentation"
 	onmousedown={keepTriggerFocus}
 >
@@ -32,37 +35,32 @@
 <style>
 	@layer bd.components {
 		.panel {
-			position: absolute;
-			top: 100%;
-			inset-inline: 0;
-			z-index: 10;
-			margin: var(--gap-xs) 0 0;
+			inset: auto;
+			position-area: bottom;
+			position-try-fallbacks: flip-block;
+			width: anchor-size(width);
+			margin: 0;
+			margin-block: var(--gap-xs);
 			max-height: var(--select-max-height);
 			overflow-y: auto;
+			padding: 0;
 			background-color: var(--bg-main);
+			color: inherit;
 			border: var(--border-thin);
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-flat);
-
 			transform-origin: top center;
+		}
+
+		.panel:popover-open {
 			transition:
 				opacity var(--duration-overlay) ease,
 				transform var(--duration-overlay) var(--ease-pop);
-		}
 
-		.panel[data-closed] {
-			visibility: hidden;
-			max-height: 0;
-			border-width: 0;
-			opacity: 0;
-			transform: translateY(calc(-1 * var(--space-3))) scale(0.97);
-			pointer-events: none;
-			transition:
-				opacity var(--duration-overlay) ease,
-				transform var(--duration-overlay) var(--ease-pop),
-				visibility var(--duration-overlay) linear,
-				max-height 0s linear var(--duration-overlay),
-				border-width 0s linear var(--duration-overlay);
+			@starting-style {
+				opacity: 0;
+				transform: translateY(calc(-1 * var(--space-3))) scale(0.97);
+			}
 		}
 
 		.list {

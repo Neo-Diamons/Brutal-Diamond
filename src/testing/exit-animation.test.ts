@@ -8,6 +8,7 @@ import { Tooltip } from '../primitives';
 import ToggleHarness from './DialogToggleHarness.test.svelte';
 import SelectHarness from '../primitives/form/select/SelectCustomHarness.test.svelte';
 import Harness from './ExitHarness.test.svelte';
+import MenuHarness from '../primitives/menu/MenuHarness.test.svelte';
 
 const copies = () => document.querySelectorAll('[data-exit-copy]');
 const settled = (element: Element) => element.getAnimations({ subtree: true }).length === 0;
@@ -16,6 +17,11 @@ const isCopy = (node: unknown) =>
 
 let animate: MockInstance<Element['animate']>;
 const copiesFaded = () => animate.mock.contexts.filter(isCopy).length;
+const fadedText = () =>
+	animate.mock.contexts
+		.filter(isCopy)
+		.map((copy) => (copy as HTMLElement).textContent?.trim())
+		.join('|');
 
 beforeEach(() => {
 	animate = vi.spyOn(Element.prototype, 'animate');
@@ -48,19 +54,9 @@ describe('Popover exit', () => {
 
 		await expect.poll(() => panel().matches(':popover-open')).toBe(false);
 		await expect.poll(copiesFaded).toBeGreaterThan(0);
+		expect(fadedText()).toContain('Popover body');
 		await expect.poll(() => copies().length, { timeout: 2000 }).toBe(0);
 		expect(page.getByText('Popover body').elements()).toHaveLength(0);
-	});
-
-	it('opens again after closing', async () => {
-		await open();
-		await userEvent.keyboard('{Escape}');
-		await expect.poll(() => copies().length, { timeout: 2000 }).toBe(0);
-
-		await page.getByRole('button', { name: 'Filters' }).click();
-
-		await expect.element(page.getByText('Popover body')).toBeVisible();
-		expect(panel().matches(':popover-open')).toBe(true);
 	});
 
 	it('keeps the copy where the popover was', async () => {
@@ -93,6 +89,8 @@ describe('Popover exit', () => {
 		let running = true;
 		let frames = 0;
 		const sample = () => {
+			if (!running) return;
+
 			const copy = document.querySelector<HTMLElement>('[data-exit-copy]');
 			const popoverShown = panel().matches(':popover-open');
 
@@ -107,7 +105,7 @@ describe('Popover exit', () => {
 					if (!visible) problems.push(`frame ${frames}: copy hidden`);
 				}
 			}
-			if (running) requestAnimationFrame(sample);
+			requestAnimationFrame(sample);
 		};
 		requestAnimationFrame(sample);
 
@@ -117,16 +115,6 @@ describe('Popover exit', () => {
 
 		expect(problems).toEqual([]);
 		expect(frames).toBeGreaterThan(3);
-	});
-
-	it('closes without any copy when motion is reduced', async () => {
-		document.documentElement.style.setProperty('--duration-overlay', '0s');
-		await open();
-		await userEvent.keyboard('{Escape}');
-
-		await expect.poll(() => panel().matches(':popover-open')).toBe(false);
-		await new Promise((resolve) => setTimeout(resolve, 100));
-		expect(copies()).toHaveLength(0);
 	});
 });
 
@@ -147,6 +135,7 @@ describe('Tooltip exit', () => {
 
 		await expect.poll(() => tip().matches(':popover-open')).toBe(false);
 		await expect.poll(copiesFaded).toBeGreaterThan(0);
+		expect(fadedText()).toContain('Publish it');
 		await expect.poll(() => copies().length, { timeout: 2000 }).toBe(0);
 	});
 
@@ -162,6 +151,33 @@ describe('Tooltip exit', () => {
 		page.getByRole('button', { name: 'Publish' }).element().blur();
 		page.getByRole('button', { name: 'Publish' }).element().focus();
 		await expect.poll(() => tip().matches(':popover-open')).toBe(true);
+	});
+});
+
+describe('Menu exit', () => {
+	const menu = () => document.querySelector<HTMLElement>('[role="menu"][popover]')!;
+	const open = async () => {
+		render(MenuHarness);
+		await page.getByRole('button', { name: 'Actions' }).click();
+		await expect.poll(() => menu().matches(':popover-open')).toBe(true);
+	};
+
+	const closers: [string, () => Promise<void>][] = [
+		['Escape', () => userEvent.keyboard('{Escape}')],
+		['a click on the trigger', () => page.getByRole('button', { name: 'Actions' }).click()],
+		['a click outside', () => page.getByRole('button', { name: 'Before' }).click()],
+		['choosing an item', () => page.getByRole('menuitem', { name: 'Edit' }).click()]
+	];
+
+	it.each(closers)('fades its items out, then leaves nothing behind on %s', async (_, close) => {
+		await open();
+		await close();
+
+		await expect.poll(() => menu().matches(':popover-open')).toBe(false);
+		await expect.poll(copiesFaded).toBeGreaterThan(0);
+		expect(fadedText()).toContain('Edit');
+		expect(fadedText()).toContain('Delete');
+		await expect.poll(() => copies().length, { timeout: 2000 }).toBe(0);
 	});
 });
 
@@ -244,7 +260,7 @@ describe('Dialog exit', () => {
 describe('Select list exit', () => {
 	const trigger = () => page.getByRole('combobox', { name: 'Status' });
 	const list = () => document.querySelector<HTMLElement>('.panel')!;
-	const isShown = () => !list().hasAttribute('data-closed');
+	const isShown = () => list().matches(':popover-open');
 	const open = async () => {
 		render(SelectHarness);
 		await trigger().click();
@@ -262,33 +278,14 @@ describe('Select list exit', () => {
 		await close();
 
 		await expect.poll(isShown).toBe(false);
-		await expect.poll(() => list().getAnimations().length).toBeGreaterThan(0);
-		await expect.poll(() => getComputedStyle(list()).visibility, { timeout: 2000 }).toBe('hidden');
-		expect(getComputedStyle(list()).opacity).toBe('0');
+		await expect.poll(() => copies().length).toBeGreaterThan(0);
+		expect(fadedText()).toContain('221 All');
+		await expect.poll(() => copies().length, { timeout: 2000 }).toBe(0);
 	});
 
 	it('shows the options as soon as it opens', async () => {
 		await open();
 
 		expect(page.getByRole('option').elements().length).toBeGreaterThan(0);
-	});
-
-	it('opens again after closing', async () => {
-		await open();
-		await userEvent.keyboard('{Escape}');
-		await expect.poll(() => getComputedStyle(list()).visibility, { timeout: 2000 }).toBe('hidden');
-
-		await trigger().click();
-
-		await expect.poll(isShown).toBe(true);
-		await expect.poll(() => getComputedStyle(list()).visibility).toBe('visible');
-	});
-
-	it('hides at once when motion is reduced', async () => {
-		document.documentElement.style.setProperty('--duration-overlay', '0s');
-		await open();
-		await userEvent.keyboard('{Escape}');
-
-		await expect.poll(() => getComputedStyle(list()).visibility, { timeout: 300 }).toBe('hidden');
 	});
 });

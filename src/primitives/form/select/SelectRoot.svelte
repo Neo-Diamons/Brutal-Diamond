@@ -113,6 +113,7 @@
 	const generatedId = $props.id();
 	const triggerId = $derived(id?.trim() || generatedId);
 	const listboxId = $derived(`${triggerId}-listbox`);
+	const anchorName = `--bd-select-${generatedId}`;
 	const labelId = $derived(label ? `${triggerId}-label` : undefined);
 
 	const labels = new SvelteMap<string, string>();
@@ -276,6 +277,7 @@
 		get listboxId() {
 			return listboxId;
 		},
+		anchorName,
 		get query() {
 			return query;
 		},
@@ -318,7 +320,12 @@
 		{#if label}
 			<Label id={labelId} for={triggerId} {required}>{label}</Label>
 		{/if}
-		<div class={['control', className]} bind:this={control} onfocusout={handleFocusout}>
+		<div
+			class={['control', className]}
+			style:anchor-name={anchorName}
+			bind:this={control}
+			onfocusout={handleFocusout}
+		>
 			<input
 				class="proxy"
 				{name}

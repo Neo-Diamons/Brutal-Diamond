@@ -32,7 +32,7 @@ describe('Select.Root with parts', () => {
 		expect(getComputedStyle(chosen).borderBlockEndColor).not.toBe('rgba(0, 0, 0, 0)');
 	});
 
-	it('does not make a scrolling container scroll while closed', async () => {
+	it('does not make a scrolling container scroll when open', async () => {
 		render(Harness);
 		const field = document.querySelector('.field-group') as HTMLElement;
 		const frame = document.body.appendChild(document.createElement('div'));
@@ -43,7 +43,7 @@ describe('Select.Root with parts', () => {
 			await expect.poll(() => frame.scrollHeight).toBe(frame.clientHeight);
 
 			await trigger().click();
-			await expect.poll(() => frame.scrollHeight).toBeGreaterThan(frame.clientHeight);
+			await expect.poll(() => frame.scrollHeight).toBe(frame.clientHeight);
 		} finally {
 			frame.remove();
 		}
