@@ -286,6 +286,18 @@ describe('Tabs keyboard', () => {
 			.toHaveAttribute('aria-selected', 'true');
 	});
 
+	it('does not mirror ArrowUp and ArrowDown in a vertical right-to-left list', async () => {
+		renderTabs({ value: 'a', orientation: 'vertical' }, { listProps: { dir: 'rtl' } });
+
+		alpha().element().focus();
+		await userEvent.keyboard('{ArrowLeft}');
+		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
+		await userEvent.keyboard('{ArrowDown}');
+		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
+		await userEvent.keyboard('{ArrowUp}');
+		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
+	});
+
 	it('keeps arrow navigation when the tablist has its own onkeydown', async () => {
 		const onkeydown = vi.fn();
 		renderTabs({ value: 'a' }, { listProps: { onkeydown } });
