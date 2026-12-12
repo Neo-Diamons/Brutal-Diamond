@@ -203,6 +203,10 @@
 			animation: bd-toast-timer var(--toast-duration) linear forwards;
 		}
 
+		.toast:dir(rtl) .timer {
+			transform-origin: right;
+		}
+
 		.toast:is(:hover, :focus-within) .timer {
 			animation-play-state: paused;
 		}
