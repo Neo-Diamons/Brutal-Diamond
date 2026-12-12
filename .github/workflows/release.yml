@@ -31,6 +31,46 @@ jobs:
   checks:
     uses: ./.github/workflows/checks.yml
 
+  publish-cover:
+    needs: [release-please]
+    if: needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # force-push the cover branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      - name: Screenshot the gallery
+        run: npm run cover
+
+      - name: Publish the cover branch
+        run: |
+          cp assets/cover.png "$RUNNER_TEMP/cover.png"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --orphan cover
+          git rm -rf -q .
+          cp "$RUNNER_TEMP/cover.png" cover.png
+          git add cover.png
+          git commit -q -m 'chore: update the README cover'
+          git push --force origin cover
+
   deploy-storybook:
     needs: [release-please, checks]
     if: needs.release-please.outputs.release_created == 'true'
