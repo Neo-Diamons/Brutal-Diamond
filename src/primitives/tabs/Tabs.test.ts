@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet, getContext, mount, unmount, type Component, type Snippet } from 'svelte';
 
 import '../../styles/index.css';
+import '../../styles/theming/themes/neo-brutalism.css';
 import '../../styles/theming/themes/outline.css';
 import '../../styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '../../styles/theming/theme';
@@ -98,16 +99,36 @@ afterEach(() => {
 });
 
 describe('Tabs', () => {
-	it('draws an outline around a keyboard-focused panel whatever its content', async () => {
+	it('shows the focus shadow on a keyboard-focused panel with plain content', async () => {
+		const unpin = pinFocusTokens();
+		document.body.style.setProperty('--tabpanel-focus-shadow', 'var(--shadow-focus)');
+		try {
+			renderTabs({ value: 'a' });
+			const panel = page.getByRole('tabpanel').element() as HTMLElement;
+			expect(hasFocusShadow(panel)).toBe(false);
+
+			await tabTo(panel);
+
+			await vi.waitFor(() => expect(hasFocusShadow(panel)).toBe(true));
+			expect(hidesDefaultRing(panel)).toBe(true);
+		} finally {
+			document.body.style.removeProperty('--tabpanel-focus-shadow');
+			unpin();
+		}
+	});
+
+	it('draws an offset outline around a keyboard-focused panel in neo-brutalism', async () => {
+		document.documentElement.dataset.theme = 'neo-brutalism';
 		renderTabs({ value: 'a' });
 		const panel = page.getByRole('tabpanel').element() as HTMLElement;
-		expect(getComputedStyle(panel).outlineStyle).toBe('none');
 
 		await tabTo(panel);
 
 		const style = getComputedStyle(panel);
 		expect(style.outlineStyle).toBe('solid');
 		expect(style.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
+		expect(parseFloat(style.outlineOffset)).toBeGreaterThan(0);
+		expect(style.boxShadow).toBe('none');
 	});
 
 	it('shows the focus shadow on a keyboard-focused tab', async () => {
