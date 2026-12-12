@@ -123,3 +123,19 @@ export const setTheme = (theme: Theme, root: HTMLElement = document.documentElem
  */
 export const setMode = (mode: Mode | null, root: HTMLElement = document.documentElement) =>
 	commit(root, { mode });
+
+/**
+ * Follows the operating system's light or dark preference, live.
+ *
+ * @param root - Element that receives the mode (the whole page by default).
+ * @returns Stops following.
+ */
+export function followSystemMode(root: HTMLElement = document.documentElement): () => void {
+	const query = window.matchMedia('(prefers-color-scheme: dark)');
+	const apply = () => setMode(query.matches ? 'dark' : 'light', root).catch(() => {});
+
+	apply();
+	query.addEventListener('change', apply);
+
+	return () => query.removeEventListener('change', apply);
+}

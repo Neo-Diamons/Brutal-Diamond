@@ -7,7 +7,7 @@ import './themes/outline.css';
 import './modes/dark.css';
 import './font';
 import { themes } from './registry';
-import { MODES, getMode, getTheme, setMode, setTheme } from './theme';
+import { MODES, followSystemMode, getMode, getTheme, setMode, setTheme } from './theme';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -89,6 +89,26 @@ describe('theme', () => {
 		await setMode(mode);
 
 		expect(getComputedStyle(document.documentElement).colorScheme).toBe(mode);
+	});
+
+	it('follows the system colour scheme until stopped', async () => {
+		const listeners = new Set<() => void>();
+		const query = {
+			matches: true,
+			addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+			removeEventListener: (_: string, fn: () => void) => listeners.delete(fn)
+		};
+		vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+
+		const stop = followSystemMode();
+		await vi.waitUntil(() => getMode() === 'dark');
+
+		query.matches = false;
+		listeners.forEach((fn) => fn());
+		await vi.waitUntil(() => getMode() === 'light');
+
+		stop();
+		expect(listeners.size).toBe(0);
 	});
 
 	it('keeps a mode already set on the element when switching theme', async () => {

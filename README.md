@@ -83,11 +83,22 @@ import 'brutal-diamond/modes/dark.css';
 The library also exposes helpers that load the CSS on demand and set the attributes for you:
 
 ```ts
-import { setTheme, setMode, getTheme, getMode, themeOptions, modeOptions } from 'brutal-diamond';
+import {
+	setTheme,
+	setMode,
+	followSystemMode,
+	getTheme,
+	getMode,
+	themeOptions,
+	modeOptions
+} from 'brutal-diamond';
 
 await setTheme('outline'); // loads the theme's CSS, then applies it
 await setMode('dark');
 await setMode(null); // back to the theme's own mode
+
+const stop = followSystemMode(); // follow the OS light/dark preference, live
+stop(); // e.g. before the user picks a mode with setMode
 ```
 
 `THEMES`, `MODES`, `isTheme` and `isMode` are also exported, and `themeOptions` / `modeOptions`
