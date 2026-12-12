@@ -156,15 +156,14 @@
 			min-width: var(--width-card-min);
 			max-width: min(var(--width-dialog), 90vw);
 			overflow: visible;
-			padding: var(--padding-card-edge);
-			padding-block-end: calc(var(--padding-card-edge) + var(--gap-xs));
+			padding: var(--popover-padding);
 			flex-direction: column;
 			gap: var(--gap-sm);
 			background-color: var(--popover-bg);
 			color: var(--popover-fg);
 			border: var(--border-thick);
 			border-radius: var(--radius-sharp);
-			box-shadow: var(--shadow-card);
+			box-shadow: var(--popover-shadow);
 			transform-origin: var(--panel-origin);
 		}
 

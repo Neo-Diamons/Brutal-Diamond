@@ -201,6 +201,8 @@
 		--tooltip-max-width: 20rem;
 		--popover-bg: var(--bg-main);
 		--popover-fg: var(--color-on-surface);
+		--popover-padding: var(--padding-card);
+		--popover-shadow: var(--shadow-flat);
 		--menu-bg: var(--bg-main);
 		--menu-fg: var(--color-on-surface);
 		--menu-shadow: var(--shadow-flat);
