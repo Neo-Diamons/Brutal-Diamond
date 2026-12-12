@@ -42,6 +42,11 @@
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
+	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
+	import FunnelIcon from 'phosphor-svelte/lib/FunnelIcon';
+	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
+	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
+	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
 	import { expect, within } from 'storybook/test';
@@ -51,12 +56,6 @@
 		tags: ['!autodocs'],
 		parameters: { layout: 'fullscreen', options: { showPanel: false } }
 	});
-
-	const options = [
-		{ value: 'todo', label: 'To do' },
-		{ value: 'doing', label: 'Doing' },
-		{ value: 'done', label: 'Done' }
-	];
 </script>
 
 <script lang="ts">
@@ -79,7 +78,6 @@
 	let tab = $state('overview');
 	let url = $state('');
 	let filtersOpen = $state(false);
-	let column = $state('todo');
 	let notes = $state('');
 	let plan = $state('free');
 	let notifications = $state(true);
@@ -220,11 +218,21 @@
 
 		{#snippet menus()}
 			<Menu.Root>
-				<Menu.Trigger>Actions</Menu.Trigger>
+				<Menu.Trigger>
+					<LightningIcon weight="bold" aria-hidden="true" />
+					Actions
+				</Menu.Trigger>
 				<Menu.Content label="Actions">
-					<Menu.Item onselect={() => toaster.push('Edit')}>Edit</Menu.Item>
-					<Menu.Item disabled>Archive</Menu.Item>
+					<Menu.Item onselect={() => toaster.push('Edit')}>
+						<PencilSimpleIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
+						Edit
+					</Menu.Item>
+					<Menu.Item disabled>
+						<ArchiveIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
+						Archive
+					</Menu.Item>
 					<Menu.Item variant="destructive" onselect={() => toaster.push('Deleted')}>
+						<TrashIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
 						Delete
 					</Menu.Item>
 				</Menu.Content>
@@ -232,9 +240,12 @@
 		{/snippet}
 
 		{#snippet popovers()}
-			<Popover labelledby="gallery-filters-title" bind:open={filtersOpen}>
+			<Popover labelledby="gallery-filters-title" placement="right-start" bind:open={filtersOpen}>
 				{#snippet trigger(props)}
-					<Button variant="outline" {...props}>Filters</Button>
+					<Button variant="outline" class="fit" {...props}>
+						<FunnelIcon weight="bold" aria-hidden="true" />
+						Filters
+					</Button>
 				{/snippet}
 				<H3 id="gallery-filters-title">Filter results</H3>
 				<Checkbox label="In stock only" />
@@ -431,7 +442,6 @@
 
 		{#snippet selects()}
 			<div class="col">
-				<Select.Root id="gallery-column" label="Column" bind:value={column} {options} />
 				<Select.Root label="Produce" value="apple">
 					<Select.Trigger />
 					<Select.Content>
@@ -675,6 +685,9 @@
 		}
 		.layout-page {
 			padding: var(--layout-padding);
+		}
+		.grid :global(.fit) {
+			width: fit-content;
 		}
 		.grid :global(.tabs-demo-panel) {
 			min-height: 15rem;
