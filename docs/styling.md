@@ -1,0 +1,179 @@
+# Styling
+
+Brutal Diamond is styled with CSS custom properties (design tokens). You restyle the library from
+your own CSS: no build step, no `!important`, no fork.
+
+## How the CSS is layered
+
+`styles.css` declares three cascade layers, lowest priority first:
+
+| Layer           | Content                                                           |
+| --------------- | ----------------------------------------------------------------- |
+| `bd.tokens`     | Every token, the theme and the colour mode                        |
+| `bd.base`       | Minimal resets (`box-sizing`, `body` font and colours, selection) |
+| `bd.components` | The rules of the components, using tokens only                    |
+
+Unlayered CSS always beats layered CSS, whatever its specificity or order. Everything you write
+outside a layer overrides the library:
+
+```css
+:root {
+	--bg-primary: #7c3aed;
+}
+
+.my-button {
+	border-radius: 8px;
+}
+```
+
+If your app uses its own layers (Tailwind, for example), declare the order once, with the library
+first, so your layers win:
+
+```css
+@layer bd.tokens, bd.base, bd.components, app;
+```
+
+Import `brutal-diamond/styles.css` before your own stylesheet.
+
+## Change a token
+
+A token set on `:root` restyles every component. Start with the ones that define the identity of
+the app:
+
+```css
+:root {
+	--bg-primary: #7c3aed; /* primary buttons, focus ring, selection */
+	--bg-secondary: #0f172a;
+	--bg-destructive: #dc2626;
+	--color-on-accent: #ffffff; /* text on the three colours above */
+	--font-family: 'Inter', system-ui, sans-serif;
+	--shadow-offset: 4px; /* hard shadow of the brutalist themes */
+}
+```
+
+| Family                                         | Controls                  | Examples                                       |
+| ---------------------------------------------- | ------------------------- | ---------------------------------------------- |
+| `--bg-*`                                       | Fills                     | `--bg-primary`, `--bg-main`, `--bg-canvas`     |
+| `--color-*`                                    | Text and lines            | `--color-ink`, `--color-muted`, `--color-line` |
+| `--border-*`, `--radius-*`                     | Borders and corners       | `--border-width-thin`, `--radius-sharp`        |
+| `--shadow-*`                                   | Elevation and focus rings | `--shadow-offset`, `--shadow-flat`             |
+| `--space-*`, `--gap-*`, `--padding-*`          | Spacing                   | `--space-unit`, `--gap-md`, `--padding-action` |
+| `--font-*`, `--tracking-*`, `--text-transform` | Typography                | `--font-size-md`, `--tracking-wide`            |
+| `--duration-*`, `--ease-*`                     | Motion                    | `--duration-overlay`, `--ease-pop`             |
+| `--<component>-*`                              | One component             | `--button-primary-bg`, `--textarea-max-height` |
+
+The full list, with defaults, is in `src/styles/tokens.css` (and the theme and mode files next to
+it). Prefer the global tokens: they keep every component consistent. Reach for a component token
+only when one component must differ.
+
+## Style one component
+
+Component tokens are named `--<component>-<part>-<property>`. Set them on `:root` to change a
+component everywhere:
+
+```css
+:root {
+	--button-primary-bg: var(--bg-secondary);
+	--button-min-height: 44px;
+}
+```
+
+Every component accepts `class` and the native attributes of its element, so you can also target a
+single instance:
+
+```svelte
+<Button class="cta">Subscribe</Button>
+
+<style>
+	:global(.cta) {
+		--button-primary-bg: #16a34a;
+		min-width: 12rem;
+	}
+</style>
+```
+
+Svelte scopes `<style>` to the component that declares it, so use `:global(...)` (or a
+stylesheet) to reach the rule of a library component.
+
+## Scope a change to a subtree
+
+Tokens inherit, so a token set on a wrapper applies to every component inside it:
+
+```css
+.marketing {
+	--bg-primary: #db2777;
+	--button-primary-bg: var(--bg-primary);
+}
+```
+
+Some tokens are computed where they are defined, not where they are used: the spacing scale
+(`--space-4` is `4 * --space-unit` evaluated on `:root`), the borders and the shadows. Changing
+`--space-unit` or `--color-line` on a wrapper does **not** recompute them. Instead:
+
+- set the token you want to change on `:root`; or
+- on a wrapper, override the final token (`--space-4`, `--border-thin`); or
+- put `data-theme` or `data-mode` on the wrapper, which recomputes the derived tokens for that
+  subtree (see below).
+
+## Themes and colour modes
+
+Themes and colour modes (`data-theme`, `data-mode`) are set up as described in
+[Theming](theming.md). Your unlayered overrides keep winning over any theme, so keep them on `:root`
+and they apply to every theme:
+
+```css
+:root {
+	--bg-primary: #7c3aed;
+}
+```
+
+To change a token for one theme or mode only, scope it with the attribute:
+
+```css
+[data-theme='outline'] {
+	--shadow-offset: 0px;
+}
+
+[data-mode='dark'] {
+	--bg-main: #0b0b0c;
+}
+```
+
+## Build your own theme
+
+Copy a file from `themes/` (and `modes/` for colours) as a starting point: a theme is a set of
+primitives (accent colours, `--shadow-offset`, font weights, tracking) plus the component tokens
+that differ. Declare it with your own attribute value:
+
+```css
+[data-theme='mine'] {
+	--bg-primary: #7c3aed;
+	--shadow-offset: 3px;
+	--font-weight-bold: 700;
+	--button-primary-fg: var(--color-on-accent);
+}
+```
+
+```html
+<html data-theme="mine"></html>
+```
+
+## Motion
+
+Animations respect `prefers-reduced-motion`: the `--duration-*` tokens drop to `0s` for users who
+ask for it. Change a duration, don't remove the media query. Colours also follow
+`prefers-contrast: more`, which raises `--color-muted` to `--color-ink`.
+
+## Fonts
+
+The default font is Karla, loaded by `import 'brutal-diamond/font'` (needs
+`@fontsource-variable/karla`). To use another font, load it yourself and set `--font-family`; you can
+skip the `font` import and the peer dependency.
+
+## Accessibility when restyling
+
+- Keep a 4.5:1 contrast between text and its fill; check `--color-on-accent` when you change an
+  accent colour.
+- Keep a visible focus indicator: restyle `--shadow-focus` rather than removing it.
+- States are driven by ARIA attributes (`[aria-pressed='true']`, `[aria-disabled='true']`); select
+  them in your CSS instead of adding classes.

@@ -19,7 +19,7 @@ src/primitives/<name>/
 - Export every public type of the component (props, variants) next to it.
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
-- **Every public component is listed** in the `README.md` components table (each part of a compound
+- **Every public component is listed** in the `docs/components.md` components table (each part of a compound
   component too) and shown in `src/Gallery.stories.svelte`. Update both when you add, rename or
   remove a component, and check that no exported component is missing from either.
 - **Compound components** (several parts used together, like `Card`) export one namespace object

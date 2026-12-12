@@ -5,9 +5,9 @@ through CSS custom properties. Published from `dist/`, documented in Storybook.
 
 ## Read first
 
-- [CONVENTIONS.md](CONVENTIONS.md): structure, component props, styles, accessibility, tests,
+- [docs/conventions.md](docs/conventions.md): structure, component props, styles, accessibility, tests,
   JSDoc and naming. Follow it for every change.
-- [README.md](README.md): usage and customisation for consumers.
+- [README.md](README.md): install and index of the [docs/](docs) for consumers.
 
 ## Commands
 
