@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
 import RadioBareHarness from './RadioBareHarness.test.svelte';
 import RadioHarness from './RadioHarness.test.svelte';
 
@@ -137,5 +138,21 @@ describe('Radio', () => {
 		await expect.element(page.getByRole('radio', { name: 'Large' })).toBeChecked();
 		await expect.element(page.getByText('size: l')).toBeVisible();
 		expect(document.querySelectorAll('label[for]')).toHaveLength(0);
+	});
+
+	it('shows the focus shadow instead of the default ring on keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(RadioHarness, { value: 'pro' });
+			const mark = page.getByRole('radio', { name: 'Pro' }).element();
+			expect(hasFocusShadow(mark)).toBe(false);
+
+			await tabTo(mark);
+
+			await vi.waitFor(() => expect(hasFocusShadow(mark)).toBe(true));
+			expect(hidesDefaultRing(mark)).toBe(true);
+		} finally {
+			unpin();
+		}
 	});
 });

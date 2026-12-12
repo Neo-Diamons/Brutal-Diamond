@@ -126,6 +126,8 @@
 			color: var(--color-ink);
 			background-color: var(--bg-main);
 			border-block-end: var(--border-width-thin) solid transparent;
+			outline: var(--border-width-sm) solid transparent;
+			outline-offset: calc(var(--border-width-sm) * -1);
 			cursor: pointer;
 			transition:
 				background-color var(--duration-press) ease,

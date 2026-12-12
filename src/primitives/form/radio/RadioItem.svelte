@@ -124,6 +124,7 @@
 		}
 
 		.mark:focus-visible:not(:disabled) {
+			outline: var(--border-width-sm) solid transparent;
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
 		}

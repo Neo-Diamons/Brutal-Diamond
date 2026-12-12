@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
 import Switch from './Switch.svelte';
 
 describe('Switch', () => {
@@ -68,5 +69,21 @@ describe('Switch', () => {
 		await expect.element(toggle).toBeDisabled();
 		await toggle.click({ force: true });
 		await expect.element(toggle).not.toBeChecked();
+	});
+
+	it('shows the focus shadow instead of the default ring on keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(Switch, { label: 'Notifications' });
+			const track = page.getByRole('switch', { name: 'Notifications' }).element();
+			expect(hasFocusShadow(track)).toBe(false);
+
+			await tabTo(track);
+
+			await vi.waitFor(() => expect(hasFocusShadow(track)).toBe(true));
+			expect(hidesDefaultRing(track)).toBe(true);
+		} finally {
+			unpin();
+		}
 	});
 });

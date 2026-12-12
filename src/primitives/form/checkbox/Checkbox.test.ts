@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '../../../styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
 import Checkbox from './Checkbox.svelte';
 
 describe('Checkbox', () => {
@@ -70,5 +71,21 @@ describe('Checkbox', () => {
 		await expect.element(box).toBeDisabled();
 		await box.click({ force: true });
 		await expect.element(box).not.toBeChecked();
+	});
+
+	it('shows the focus shadow instead of the default ring on keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(Checkbox, { label: 'Accept' });
+			const box = page.getByRole('checkbox', { name: 'Accept' }).element();
+			expect(hasFocusShadow(box)).toBe(false);
+
+			await tabTo(box);
+
+			await vi.waitFor(() => expect(hasFocusShadow(box)).toBe(true));
+			expect(hidesDefaultRing(box)).toBe(true);
+		} finally {
+			unpin();
+		}
 	});
 });

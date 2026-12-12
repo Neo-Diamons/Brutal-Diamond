@@ -1,13 +1,30 @@
 import { page } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '../../../styles/index.css';
 import { setTheme } from '../../../styles/theming/theme';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
 import Input from './Input.svelte';
 
 describe('Input', () => {
+	it('shows the focus shadow instead of the default ring on keyboard focus', async () => {
+		const unpin = pinFocusTokens();
+		try {
+			render(Input, { label: 'Name' });
+			const input = page.getByLabelText('Name').element();
+			expect(hasFocusShadow(input)).toBe(false);
+
+			await tabTo(input);
+
+			await vi.waitFor(() => expect(hasFocusShadow(input)).toBe(true));
+			expect(hidesDefaultRing(input)).toBe(true);
+		} finally {
+			unpin();
+		}
+	});
+
 	it('associates the label with the input through id', async () => {
 		render(Input, { id: 'url', label: 'Target URL' });
 		await expect.element(page.getByLabelText(/Target URL/)).toBeInTheDocument();

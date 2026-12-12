@@ -11,6 +11,17 @@ import SelectNative from './SelectNative.svelte';
 const trigger = () => page.getByRole('combobox', { name: 'Status' });
 
 describe('Select.Root with parts', () => {
+	it('keeps a transparent outline on the active option for forced-colours mode', async () => {
+		render(Harness);
+		(trigger().element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowDown}');
+
+		const active = document.querySelector('[role="option"][data-active]')!;
+		const style = getComputedStyle(active);
+		expect(style.outlineStyle).toBe('solid');
+		expect(style.outlineColor).toBe('rgba(0, 0, 0, 0)');
+	});
+
 	it('blocks form validation until a value is chosen when required', async () => {
 		render(Harness, { required: true });
 		const field = document.querySelector<HTMLInputElement>('input[name="status"]');
