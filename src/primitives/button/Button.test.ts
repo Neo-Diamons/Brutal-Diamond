@@ -1,8 +1,9 @@
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../testing/focus';
 import Button from './Button.svelte';
 
 const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
@@ -261,6 +262,54 @@ describe('Button theming', () => {
 			render(Button, { children: label('Plain') });
 
 			expect(transform('Plain')).toBe('none');
+		});
+	});
+	describe('keyboard focus', () => {
+		const shadow = (name: string) =>
+			getComputedStyle(page.getByRole('button', { name }).element()).boxShadow;
+
+		it('shows a focus shadow different from the resting one', async () => {
+			render(Button, {
+				children: label('Save'),
+				style: '--shadow-flat: 4px 4px 0 rgb(9, 9, 9); --shadow-focus: 0 0 0 2px rgb(1, 2, 3)'
+			});
+			const resting = shadow('Save');
+
+			await userEvent.tab();
+
+			await expect.element(page.getByRole('button', { name: 'Save' })).toHaveFocus();
+			await vi.waitFor(() => expect(shadow('Save')).not.toBe(resting));
+		});
+
+		it('uses the destructive focus shadow on a destructive button', async () => {
+			const unpin = pinFocusTokens();
+			try {
+				render(Button, { children: label('Delete'), variant: 'destructive' });
+				const button = page.getByRole('button', { name: 'Delete' }).element();
+
+				await tabTo(button);
+
+				await vi.waitFor(() => expect(hasFocusShadow(button, true)).toBe(true));
+				expect(hidesDefaultRing(button)).toBe(true);
+			} finally {
+				unpin();
+			}
+		});
+
+		it('keeps a selected button pressed while it has focus', async () => {
+			const unpin = pinFocusTokens();
+			try {
+				render(Button, { children: label('Page'), 'aria-current': 'page' });
+				const button = page.getByRole('button', { name: 'Page' }).element();
+				const pressed = getComputedStyle(button).transform;
+
+				await tabTo(button);
+
+				await vi.waitFor(() => expect(hasFocusShadow(button)).toBe(true));
+				expect(getComputedStyle(button).transform).toBe(pressed);
+			} finally {
+				unpin();
+			}
 		});
 	});
 });

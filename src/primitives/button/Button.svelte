@@ -115,6 +115,7 @@
 			border: var(--border-thin);
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--button-shadow, var(--shadow-flat));
+			outline: var(--border-width-sm) solid transparent;
 			transition:
 				transform var(--duration-press) ease,
 				box-shadow var(--duration-press) ease,
@@ -149,6 +150,9 @@
 					box-shadow: var(--shadow-hover);
 					filter: var(--button-hover-filter);
 				}
+				&:focus-visible {
+					transform: translate(var(--offset-hover), var(--offset-hover));
+				}
 				&:active {
 					transform: translate(var(--offset-press), var(--offset-press));
 					box-shadow: var(--shadow-pressed);
@@ -175,6 +179,14 @@
 				&.outline:hover {
 					background-color: var(--button-outline-hover-bg, var(--bg-surface-muted));
 					color: var(--button-outline-hover-fg, var(--button-outline-fg, var(--color-ink)));
+				}
+
+				&:is(.primary, .secondary, .outline, .destructive):focus-visible:not(:active) {
+					z-index: 1;
+					box-shadow: var(--shadow-focus);
+				}
+				&.destructive:focus-visible:not(:active) {
+					box-shadow: var(--shadow-focus-destructive);
 				}
 
 				&:is(.primary, .destructive) {
