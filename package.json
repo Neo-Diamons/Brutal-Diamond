@@ -30,7 +30,8 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"remove-dev-files": "node scripts/remove-dev-files.ts",
-		"llms": "node scripts/generate-llms.ts"
+		"llms": "node scripts/generate-llms.ts",
+		"cover": "node scripts/screenshot-cover.ts"
 	},
 	"files": [
 		"dist",
