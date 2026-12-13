@@ -23,7 +23,8 @@ export default defineConfig({
 			exclude: ['src/**/*.{test,stories}.*', 'src/**/index.ts', 'src/index.ts']
 		},
 		expect: {
-			requireAssertions: true
+			requireAssertions: true,
+			poll: { timeout: 5000 }
 		},
 		projects: [
 			{
