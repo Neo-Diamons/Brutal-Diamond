@@ -4,6 +4,12 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import path from 'node:path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 
+process.setMaxListeners(20);
+
+const browserProvider = () => playwright({ contextOptions: { reducedMotion: 'reduce' } });
+
+const serialTests = ['src/primitives/toast/Toast.test.ts'];
+
 export default defineConfig({
 	logLevel: process.env.VITEST ? 'warn' : 'info',
 	plugins: [svelte({ configFile: false })],
@@ -26,7 +32,7 @@ export default defineConfig({
 					name: 'client',
 					browser: {
 						enabled: true,
-						provider: playwright(),
+						provider: browserProvider(),
 						instances: [
 							{
 								browser: 'chromium',
@@ -35,7 +41,21 @@ export default defineConfig({
 						]
 					},
 					include: ['src/**/*.test.{js,ts}'],
-					exclude: ['src/**/*.ssr.test.ts']
+					exclude: ['src/**/*.ssr.test.ts', ...serialTests]
+				}
+			},
+			{
+				extends: true,
+				test: {
+					name: 'client-serial',
+					fileParallelism: false,
+					sequence: { groupOrder: 1 },
+					browser: {
+						enabled: true,
+						provider: browserProvider(),
+						instances: [{ browser: 'chromium', headless: true }]
+					},
+					include: serialTests
 				}
 			},
 			{
@@ -58,7 +78,7 @@ export default defineConfig({
 					browser: {
 						enabled: true,
 						headless: true,
-						provider: playwright({}),
+						provider: browserProvider(),
 						instances: [
 							{
 								browser: 'chromium'
@@ -86,7 +106,7 @@ export default defineConfig({
 								browser: {
 									enabled: true,
 									headless: true,
-									provider: playwright({}),
+									provider: browserProvider(),
 									instances: [
 										{
 											browser: 'chromium'

@@ -110,8 +110,6 @@ async function openAt(placement: PopoverPlacement, spot?: string, triggerStyle?:
 	render(PlacementHarness, { placement, spot, triggerStyle });
 	await trigger$().click();
 	await expect.element(page.getByRole('dialog')).toBeVisible();
-	const panel = page.getByRole('dialog').element();
-	await expect.poll(() => getComputedStyle(panel).transform).toBe('none');
 	return boxes();
 }
 

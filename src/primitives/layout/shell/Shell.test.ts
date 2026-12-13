@@ -61,6 +61,9 @@ describe('reduced motion', () => {
 	});
 
 	it('shortens the sidebar transition when the user prefers reduced motion', async () => {
+		await cdp().send('Emulation.setEmulatedMedia', {
+			features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+		});
 		render(Harness);
 		const element = sidebar().element();
 		const normal = getComputedStyle(element).transitionDuration;

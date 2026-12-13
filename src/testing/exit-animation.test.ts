@@ -1,5 +1,5 @@
 import '../styles/index.css';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
@@ -23,11 +23,15 @@ const fadedText = () =>
 		.map((copy) => (copy as HTMLElement).textContent?.trim())
 		.join('|');
 
-beforeEach(() => {
+beforeEach(async () => {
+	await cdp().send('Emulation.setEmulatedMedia', {
+		features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }]
+	});
 	animate = vi.spyOn(Element.prototype, 'animate');
 });
 
-afterEach(() => {
+afterEach(async () => {
+	await cdp().send('Emulation.setEmulatedMedia', { features: [] });
 	vi.restoreAllMocks();
 	document.documentElement.style.removeProperty('--duration-overlay');
 	document.body.replaceChildren();
