@@ -11,6 +11,7 @@ export * from './menu';
 export * from './notice';
 export * from './popover';
 export * from './separator';
+export * from './table';
 export * from './tabs';
 export * from './toast';
 export * from './tooltip';

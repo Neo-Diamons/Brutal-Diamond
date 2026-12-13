@@ -203,6 +203,17 @@
 		--popover-fg: var(--color-on-surface);
 		--popover-padding: var(--padding-card);
 		--popover-shadow: var(--shadow-flat);
+		--table-bg: var(--bg-main);
+		--table-border: var(--border-thin);
+		--table-row-border: var(--border-width-thin) solid var(--color-line);
+		--table-shadow: var(--shadow-flat);
+		--table-head-bg: var(--bg-surface-muted);
+		--table-head-fg: var(--color-ink);
+		--table-cell-padding: var(--padding-item);
+		--table-row-hover-bg: var(--bg-surface-muted);
+		--table-row-selected-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
+		--table-row-selected-fg: var(--color-ink);
+		--table-row-selected-marker: inset var(--border-width-thick) 0 0 var(--bg-primary);
 		--menu-bg: var(--bg-main);
 		--menu-fg: var(--color-on-surface);
 		--menu-shadow: var(--shadow-flat);

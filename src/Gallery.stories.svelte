@@ -30,6 +30,7 @@
 		Select,
 		Separator,
 		Switch,
+		Table,
 		Tabs,
 		Textarea,
 		Toaster,
@@ -78,6 +79,18 @@
 	let tab = $state('overview');
 	let url = $state('');
 	let filtersOpen = $state(false);
+	let tableSort = $state<'ascending' | 'descending'>('ascending');
+	const tableData: { name: string; status: string; variant: BadgeVariant; hours: number }[] = [
+		{ name: 'Ada Lovelace', status: 'Active', variant: 'primary', hours: 42 },
+		{ name: 'Grace Hopper', status: 'Review', variant: 'secondary', hours: 37 },
+		{ name: 'Linus Torvalds', status: 'Active', variant: 'primary', hours: 51 },
+		{ name: 'Alan Turing', status: 'Away', variant: 'secondary', hours: 39 }
+	];
+	const tableRows = $derived(
+		[...tableData].sort(
+			(a, b) => a.name.localeCompare(b.name) * (tableSort === 'ascending' ? 1 : -1)
+		)
+	);
 	let notes = $state('');
 	let plan = $state('free');
 	let notifications = $state(true);
@@ -145,7 +158,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(27);
+		await expect(links).toHaveLength(28);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -406,6 +419,41 @@
 			</List.Root>
 		{/snippet}
 
+		{#snippet tables()}
+			<Table.Root regionLabel="Team hours">
+				<Table.Caption>Hours logged this week</Table.Caption>
+				<Table.Header>
+					<Table.Row>
+						<Table.Head
+							sort={tableSort}
+							onsort={() => (tableSort = tableSort === 'ascending' ? 'descending' : 'ascending')}
+						>
+							Name
+						</Table.Head>
+						<Table.Head>Status</Table.Head>
+						<Table.Head align="end">Hours</Table.Head>
+					</Table.Row>
+				</Table.Header>
+				<Table.Body>
+					{#each tableRows as row (row.name)}
+						<Table.Row selected={row.name === 'Ada Lovelace'}>
+							<Table.Cell>{row.name}</Table.Cell>
+							<Table.Cell><Badge variant={row.variant}>{row.status}</Badge></Table.Cell>
+							<Table.Cell align="end">{row.hours}</Table.Cell>
+						</Table.Row>
+					{/each}
+				</Table.Body>
+				<Table.Footer>
+					<Table.Row>
+						<Table.Cell colspan={2}>Total</Table.Cell>
+						<Table.Cell align="end">
+							{tableRows.reduce((sum, row) => sum + row.hours, 0)}
+						</Table.Cell>
+					</Table.Row>
+				</Table.Footer>
+			</Table.Root>
+		{/snippet}
+
 		{#snippet badges()}
 			<div class="row">
 				<Badge>Primary</Badge>
@@ -604,6 +652,7 @@
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Popover', 'Primitives/Popover', popovers)}
 			{@render showcase('Separator', 'Primitives/Separator', separators)}
+			{@render showcase('Table', 'Primitives/Table', tables)}
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
