@@ -106,7 +106,7 @@
 	{#snippet template(args)}
 		<div style="width: 20rem">
 			<Combobox.Root {...args}>
-				<Combobox.Input aria-invalid="true" />
+				<Combobox.Input aria-invalid="true" placeholder="Type a country" />
 				<Combobox.Content>
 					<Combobox.Item value="fr">France</Combobox.Item>
 				</Combobox.Content>
