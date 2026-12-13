@@ -47,3 +47,11 @@
 		</div>
 	{/snippet}
 </Story>
+
+<Story
+	name="Invalid"
+	args={{ 'aria-invalid': 'true', required: true }}
+	play={async ({ canvasElement }) => {
+		await expect(within(canvasElement).getByRole('switch')).toBeInvalid();
+	}}
+/>

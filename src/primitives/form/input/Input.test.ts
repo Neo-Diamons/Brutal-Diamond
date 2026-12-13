@@ -150,4 +150,19 @@ describe('Input', () => {
 			await expect.element(page.getByLabelText('Name')).not.toHaveClass('with-icon');
 		});
 	});
+
+	it('shows a distinct border and focus shadow while invalid', async () => {
+		const screen = await render(Input, { label: 'Name' });
+		const control = page.getByLabelText('Name').element() as HTMLElement;
+		control.focus();
+		const valid = getComputedStyle(control);
+		const validBorder = valid.borderColor;
+		const validShadow = valid.boxShadow;
+
+		await screen.rerender({ label: 'Name', 'aria-invalid': 'true' });
+
+		const invalid = getComputedStyle(control);
+		expect(invalid.borderColor).not.toBe(validBorder);
+		expect(invalid.boxShadow).not.toBe(validShadow);
+	});
 });

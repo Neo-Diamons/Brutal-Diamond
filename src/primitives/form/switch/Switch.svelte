@@ -128,6 +128,14 @@
 			box-shadow: var(--shadow-pressed);
 		}
 
+		.track[aria-invalid='true'] {
+			border-color: var(--border-color-invalid);
+		}
+
+		.track[aria-invalid='true']:focus-visible:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
 		.track:disabled {
 			--switch-thumb-color: currentColor;
 			color: var(--color-disabled);

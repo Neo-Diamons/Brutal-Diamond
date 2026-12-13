@@ -152,6 +152,7 @@
 		onchange,
 		class: className,
 		'aria-describedby': describedby,
+		'aria-invalid': ariaInvalid,
 		...rest
 	}: InputFileProps = $props();
 
@@ -172,6 +173,7 @@
 	let root = $state<HTMLElement>();
 	let input = $state<HTMLInputElement>();
 	let errors = $state<string[]>([]);
+	const flagged = $derived(errors.length > 0 || ariaInvalid === true || ariaInvalid === 'true');
 	let drag = $state<DragState>('idle');
 	let announcement = $state('');
 	let announcementId = $state(0);
@@ -408,6 +410,7 @@
 				compact: variant === 'compact',
 				dragging: drag !== 'idle',
 				invalid: drag === 'invalid',
+				flagged,
 				disabled,
 				filled: single
 			}
@@ -423,7 +426,7 @@
 			{multiple}
 			{accept}
 			{disabled}
-			aria-invalid={errors.length ? 'true' : undefined}
+			aria-invalid={flagged ? 'true' : undefined}
 			aria-describedby={[describedby, errors.length ? errorId : undefined]
 				.filter(Boolean)
 				.join(' ') || undefined}
@@ -793,6 +796,16 @@
 
 		.dropzone.compact.invalid {
 			border-color: var(--bg-destructive);
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
+		.dropzone.flagged:not(.disabled),
+		.dropzone.compact.flagged:not(.disabled) {
+			border-color: var(--border-color-invalid);
+		}
+
+		.dropzone.flagged:not(.disabled):focus-within,
+		.dropzone.compact.flagged:not(.disabled):focus-within {
 			box-shadow: var(--shadow-focus-destructive);
 		}
 

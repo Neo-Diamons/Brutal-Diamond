@@ -134,6 +134,16 @@
 			box-shadow: var(--shadow-pressed);
 		}
 
+		.mark[aria-invalid='true'],
+		:global(fieldset[aria-invalid='true']) .mark {
+			border-color: var(--border-color-invalid);
+		}
+
+		.mark[aria-invalid='true']:focus-visible:not(:disabled),
+		:global(fieldset[aria-invalid='true']) .mark:focus-visible:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
 		.mark:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);

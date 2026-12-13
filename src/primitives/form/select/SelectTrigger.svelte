@@ -186,6 +186,14 @@
 			box-shadow: var(--shadow-pressed);
 		}
 
+		.trigger[aria-invalid='true'] {
+			border-color: var(--border-color-invalid);
+		}
+
+		.trigger[aria-invalid='true']:focus-visible:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
 		.trigger:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);

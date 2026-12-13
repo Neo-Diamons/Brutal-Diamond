@@ -55,4 +55,19 @@ describe('Textarea', () => {
 
 		expect(await height(100)).toBeLessThan(five + 95 * perRow);
 	});
+
+	it('shows a distinct border and focus shadow while invalid', async () => {
+		const screen = await render(Textarea, { label: 'Name' });
+		const control = page.getByLabelText('Name').element() as HTMLElement;
+		control.focus();
+		const valid = getComputedStyle(control);
+		const validBorder = valid.borderColor;
+		const validShadow = valid.boxShadow;
+
+		await screen.rerender({ label: 'Name', 'aria-invalid': 'true' });
+
+		const invalid = getComputedStyle(control);
+		expect(invalid.borderColor).not.toBe(validBorder);
+		expect(invalid.boxShadow).not.toBe(validShadow);
+	});
 });

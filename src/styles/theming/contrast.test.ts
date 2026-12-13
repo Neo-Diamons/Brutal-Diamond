@@ -32,7 +32,10 @@ describe('colour contrast', () => {
 		['--list-secondary-fg', '--list-secondary-bg'],
 		['--link-primary-fg', '--bg-canvas']
 	];
-	const graphics: [string, string][] = [['--color-line', '--bg-main']];
+	const graphics: [string, string][] = [
+		['--color-line', '--bg-main'],
+		['--border-color-invalid', '--bg-main']
+	];
 
 	describe.each(THEMES.flatMap((theme) => MODES.map((mode) => [theme, mode] as const)))(
 		'%s in %s mode',

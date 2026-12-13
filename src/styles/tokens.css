@@ -168,6 +168,7 @@
 		--gap-md: var(--space-6);
 		--gap-lg: var(--space-8);
 		--gap-list: var(--gap-md);
+		--gap-form: var(--gap-lg);
 
 		--padding-footer: 0px;
 		--padding-footer-end: 0px;
@@ -189,6 +190,7 @@
 		--padding-card-join: var(--space-4);
 
 		--margin-field: var(--margin-button);
+		--border-color-invalid: var(--color-required);
 		--textarea-max-height: 20lh;
 		--select-max-height: 20rem;
 		--select-max-width: 24rem;

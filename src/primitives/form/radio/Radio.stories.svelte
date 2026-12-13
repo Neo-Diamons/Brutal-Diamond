@@ -55,3 +55,19 @@
 		</Radio.Root>
 	{/snippet}
 </Story>
+
+<Story
+	name="Invalid"
+	args={{ 'aria-invalid': 'true', required: true, value: undefined }}
+	play={async ({ canvasElement }) => {
+		await expect(within(canvasElement).getByRole('group', { name: /Plan/ })).toBeInvalid();
+	}}
+>
+	{#snippet template(args)}
+		<Radio.Root {...args}>
+			<Radio.Item value="free" label="Free" />
+			<Radio.Item value="pro" label="Pro" />
+			<Radio.Item value="team" label="Team" />
+		</Radio.Root>
+	{/snippet}
+</Story>

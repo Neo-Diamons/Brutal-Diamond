@@ -95,3 +95,22 @@
 		</div>
 	{/snippet}
 </Story>
+
+<Story
+	name="Invalid"
+	args={{ required: true }}
+	play={async ({ canvasElement }) => {
+		await expect(within(canvasElement).getByRole('combobox')).toBeInvalid();
+	}}
+>
+	{#snippet template(args)}
+		<div style="width: 20rem">
+			<Combobox.Root {...args}>
+				<Combobox.Input aria-invalid="true" />
+				<Combobox.Content>
+					<Combobox.Item value="fr">France</Combobox.Item>
+				</Combobox.Content>
+			</Combobox.Root>
+		</div>
+	{/snippet}
+</Story>

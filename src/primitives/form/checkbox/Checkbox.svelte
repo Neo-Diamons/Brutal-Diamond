@@ -144,6 +144,14 @@
 			box-shadow: var(--shadow-pressed);
 		}
 
+		.box[aria-invalid='true'] {
+			border-color: var(--border-color-invalid);
+		}
+
+		.box[aria-invalid='true']:focus-visible:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
 		.box:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);

@@ -130,6 +130,14 @@
 			box-shadow: var(--shadow-focus);
 		}
 
+		.select[aria-invalid='true'] {
+			border-color: var(--border-color-invalid);
+		}
+
+		.select[aria-invalid='true']:focus:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
 		.select:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);

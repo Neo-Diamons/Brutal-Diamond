@@ -86,4 +86,37 @@
 
 <Story name="Required" args={{ required: true }} />
 
-<Story name="Disabled" args={{ disabled: true, files: sample }} />
+<Story
+	name="Disabled"
+	args={{ disabled: true, files: sample }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByLabelText('Resume')).toBeDisabled();
+		await expect(canvas.getByLabelText('Resume compact')).toBeDisabled();
+	}}
+>
+	{#snippet template(args)}
+		<div style="display: grid; gap: var(--gap-form)">
+			<InputFile {...args} />
+			<InputFile {...args} id="resume-compact" label="Resume compact" variant="compact" />
+		</div>
+	{/snippet}
+</Story>
+
+<Story
+	name="Invalid"
+	args={{ 'aria-invalid': true, required: true }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const inputs = canvas.getAllByLabelText(/Resume/);
+		await expect(inputs).toHaveLength(2);
+		for (const input of inputs) await expect(input).toBeInvalid();
+	}}
+>
+	{#snippet template(args)}
+		<div style="display: grid; gap: var(--gap-form)">
+			<InputFile {...args} />
+			<InputFile {...args} id="resume-compact" label="Resume compact" variant="compact" />
+		</div>
+	{/snippet}
+</Story>

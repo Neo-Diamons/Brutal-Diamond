@@ -39,3 +39,11 @@
 />
 
 <Story name="Disabled" args={{ disabled: true }} />
+
+<Story
+	name="Invalid"
+	args={{ 'aria-invalid': 'true' }}
+	play={async ({ canvasElement }) => {
+		await expect(within(canvasElement).getByRole('textbox')).toBeInvalid();
+	}}
+/>

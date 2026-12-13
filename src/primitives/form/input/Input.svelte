@@ -143,6 +143,14 @@
 			box-shadow: var(--shadow-focus);
 		}
 
+		.input[aria-invalid='true'] {
+			border-color: var(--border-color-invalid);
+		}
+
+		.input[aria-invalid='true']:focus:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
 		.input:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
