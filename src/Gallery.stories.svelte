@@ -11,6 +11,8 @@
 		Combobox,
 		Confirmation,
 		Dialog,
+		Field,
+		Form,
 		H1,
 		H2,
 		H3,
@@ -78,6 +80,19 @@
 	let shellSection = $state('inbox');
 	let tab = $state('overview');
 	let url = $state('');
+	let fieldEmail = $state('');
+	const fieldEmailError = $derived(
+		fieldEmail && !fieldEmail.includes('@') ? 'Enter a valid email.' : undefined
+	);
+	let formSubmitted = $state(false);
+	let formName = $state('');
+	let formMessage = $state('');
+	const formNameError = $derived(
+		formSubmitted && !formName.trim() ? 'Tell us your name.' : undefined
+	);
+	const formMessageError = $derived(
+		formSubmitted && formMessage.trim().length < 10 ? 'Write at least 10 characters.' : undefined
+	);
 	let filtersOpen = $state(false);
 	let tableSort = $state<'ascending' | 'descending'>('ascending');
 	const tableData: { name: string; status: string; variant: BadgeVariant; hours: number }[] = [
@@ -158,7 +173,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(28);
+		await expect(links).toHaveLength(30);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -279,6 +294,52 @@
 				</Tooltip>
 				and a handful of CSS variables.
 			</P>
+		{/snippet}
+
+		{#snippet fields()}
+			<Field label="Email" description="We never share it." error={fieldEmailError} required>
+				{#snippet children(control)}
+					<Input type="email" placeholder="you@example.com" bind:value={fieldEmail} {...control} />
+				{/snippet}
+			</Field>
+		{/snippet}
+
+		{#snippet forms()}
+			<Form
+				aria-label="Contact"
+				bind:submitted={formSubmitted}
+				novalidate
+				onsubmit={(event) => event.preventDefault()}
+			>
+				<Field
+					label="Name"
+					description="As on your invoice."
+					error={formNameError}
+					reserve
+					required
+				>
+					{#snippet children(control)}
+						<Input placeholder="Ada Lovelace" bind:value={formName} {...control} />
+					{/snippet}
+				</Field>
+				<Field
+					label="Message"
+					description="Tell us what you need."
+					error={formMessageError}
+					reserve
+					required
+				>
+					{#snippet children(control)}
+						<Textarea
+							placeholder="How can we help?"
+							rows={3}
+							bind:value={formMessage}
+							{...control}
+						/>
+					{/snippet}
+				</Field>
+				<Button type="submit">Send message</Button>
+			</Form>
 		{/snippet}
 
 		{#snippet inputs()}
@@ -658,6 +719,8 @@
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
 			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
 			{@render showcase('Form/Combobox', 'Primitives/Form/Combobox', comboboxes)}
+			{@render showcase('Form/Field', 'Primitives/Form/Field', fields)}
+			{@render showcase('Form/Form', 'Primitives/Form/Form', forms)}
 			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
 			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}

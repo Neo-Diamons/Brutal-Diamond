@@ -1,0 +1,14 @@
+<script lang="ts">
+	import Button from '../../button/Button.svelte';
+	import Form, { type FormProps } from './Form.svelte';
+
+	let { submitted = $bindable(false), ...props }: Omit<FormProps, 'children'> = $props();
+</script>
+
+<Form bind:submitted {...props}>
+	{#snippet children(state)}
+		<p>{state.submitted ? 'Submitted' : 'Pristine'}</p>
+		<Button type="submit">Send</Button>
+		<Button type="reset">Clear</Button>
+	{/snippet}
+</Form>
