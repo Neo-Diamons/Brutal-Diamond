@@ -93,10 +93,14 @@ describe('floating', () => {
 
 		await view.unmount();
 		document.body.append(element);
+		const toggled = () =>
+			new Promise((resolve) => element.addEventListener('toggle', resolve, { once: true }));
+		const shown = toggled();
 		element.showPopover();
-		await new Promise((resolve) => setTimeout(resolve, 50));
+		await shown;
+		const hidden = toggled();
 		element.hidePopover();
-		await new Promise((resolve) => setTimeout(resolve, 50));
+		await hidden;
 
 		expect(onchange).not.toHaveBeenCalled();
 		expect(document.querySelector('[data-exit-copy]')).toBeNull();

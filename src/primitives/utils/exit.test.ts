@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { parseCssTime, playExit } from './exit';
 
@@ -132,13 +132,17 @@ describe('playExit', () => {
 			expect(copy.style.position).toBe('fixed');
 		});
 
-		it('does not promote a copy that has already been removed', async () => {
+		it('does not promote a copy that has already been removed', () => {
+			vi.useFakeTimers();
+			onTestFinished(() => {
+				vi.useRealTimers();
+			});
 			const { host, original } = makePopover();
 			const show = vi.spyOn(HTMLElement.prototype, 'showPopover');
 
 			playExit(original);
 			copyIn(host)!.remove();
-			await new Promise((resolve) => setTimeout(resolve, 50));
+			vi.runAllTimers();
 
 			expect(show).not.toHaveBeenCalled();
 		});

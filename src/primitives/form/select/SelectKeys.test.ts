@@ -1,7 +1,9 @@
 import '../../../styles/theming/font';
 import '../../../styles/index.css';
 import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
+
+import { TYPEAHEAD_DELAY } from '../../utils/typeahead';
 import { render } from 'vitest-browser-svelte';
 
 import Harness from './SelectKeysHarness.test.svelte';
@@ -306,11 +308,15 @@ describe('Select.Root focus and timing', () => {
 	});
 
 	it('toggles with Space again once the typeahead delay has passed', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		onTestFinished(() => {
+			vi.useRealTimers();
+		});
 		render(Harness);
 		trigger().element().focus();
 		await userEvent.keyboard('b');
 		await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
-		await new Promise((resolve) => setTimeout(resolve, 650));
+		vi.advanceTimersByTime(TYPEAHEAD_DELAY + 1);
 
 		await userEvent.keyboard(' ');
 

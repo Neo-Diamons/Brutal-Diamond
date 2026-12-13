@@ -1,5 +1,5 @@
 import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
@@ -86,10 +86,15 @@ describe('Tooltip', () => {
 	});
 
 	it('does not show when the pointer leaves before the delay', async () => {
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+		onTestFinished(() => {
+			vi.useRealTimers();
+		});
 		render(Tooltip, { delay: 300, trigger, children });
 		await button().hover();
 		await userEvent.unhover(button());
-		await new Promise((resolve) => setTimeout(resolve, 450));
+		await vi.advanceTimersByTimeAsync(300);
+		vi.useRealTimers();
 
 		await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
 	});
