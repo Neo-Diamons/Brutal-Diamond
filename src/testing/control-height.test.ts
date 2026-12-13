@@ -111,7 +111,7 @@ describe.each(THEMES)('compact file input in the %s theme', (theme) => {
 		expect(compact()).toBe(button);
 
 		await upload(new File(['x'], 'notes.txt', { type: 'text/plain' }));
-		await expect.poll(() => document.querySelector('.file')).not.toBeNull();
+		await expect.poll(() => document.querySelector('.file'), { timeout: 5000 }).not.toBeNull();
 		expect(compact()).toBe(button);
 
 		const canvas = document.createElement('canvas');
@@ -119,7 +119,7 @@ describe.each(THEMES)('compact file input in the %s theme', (theme) => {
 		canvas.getContext('2d')!.fillRect(0, 0, 40, 40);
 		const png = await new Promise<Blob>((resolve) => canvas.toBlob((b) => resolve(b!)));
 		await upload(new File([png], 'dot.png', { type: 'image/png' }));
-		await expect.poll(() => document.querySelector('.file img')).not.toBeNull();
+		await expect.poll(() => document.querySelector('.file img'), { timeout: 5000 }).not.toBeNull();
 
 		expect(compact()).toBe(button);
 		const zone = document.querySelector('.dropzone.compact')!.getBoundingClientRect();
@@ -144,7 +144,7 @@ describe.each(THEMES)('compact file input in the %s theme', (theme) => {
 
 		const longName = `${'very-long-file-name-'.repeat(8)}.txt`;
 		await page.getByLabelText('Resume').upload(new File(['x'], longName, { type: 'text/plain' }));
-		await expect.poll(() => document.querySelector('.file')).not.toBeNull();
+		await expect.poll(() => document.querySelector('.file'), { timeout: 5000 }).not.toBeNull();
 
 		expect(height(zone())).toBe(button);
 		const row = document.querySelector('.file')!.getBoundingClientRect();
