@@ -1,0 +1,466 @@
+<script lang="ts" module>
+	import type { HTMLInputAttributes } from 'svelte/elements';
+
+	/**
+	 * Props of `InputNumber`, a labelled number field that only accepts digits, formats them for its
+	 * locale and can show a symbol at its end. Also accepts any `<input>` attribute except `type`.
+	 *
+	 * @example
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { InputNumber } from 'brutal-diamond';
+	 *
+	 * 	let price = $state<number | null>(1234.5);
+	 * <\/script>
+	 *
+	 * <InputNumber label="Price" suffix="€" min={0} step={0.01} bind:value={price} />
+	 * <InputNumber label="Weight" suffix="kg" min={0} decimals={1} />
+	 * <InputNumber label="Seats" stepper={false} />
+	 * ```
+	 */
+	export type InputNumberProps = Omit<HTMLInputAttributes, 'type' | 'value'> & {
+		/** Text of the label shown above the input. */
+		label?: string;
+		/** Symbol or unit shown at the end of the field, such as `€`, `%` or `kg`; read out as part of the field's description. */
+		suffix?: string;
+		/** Current number, or `null` while the field is empty. */
+		value?: number | null;
+		/** Shows buttons to increase and decrease the number, which follow `min`, `max` and `step`; a step of `'any'` moves by 1. Defaults to `true`. */
+		stepper?: boolean;
+		/** BCP 47 locale that decides the decimal separator and the grouping, such as `'fr-FR'`. Defaults to the browser's locale. */
+		locale?: string;
+		/** Number of digits kept after the decimal separator. Defaults to the digits of `step`, so `0` for a step of `1` and `2` for `0.01`. */
+		decimals?: number;
+	};
+</script>
+
+<script lang="ts">
+	import { untrack } from 'svelte';
+
+	import { Label } from '../../typography';
+	import {
+		clamp,
+		decimalSeparator,
+		decimalsOfStep,
+		formatNumber,
+		isAllowedText,
+		parseText,
+		stepNumber,
+		toEditableText
+	} from './number';
+
+	let {
+		label,
+		suffix,
+		stepper = true,
+		locale,
+		decimals,
+		id,
+		required,
+		min,
+		max,
+		step = 1,
+		disabled,
+		readonly,
+		name,
+		value = $bindable(null),
+		'aria-describedby': describedBy,
+		onfocus,
+		onblur,
+		onkeydown,
+		onbeforeinput,
+		oninput,
+		class: className,
+		...rest
+	}: InputNumberProps = $props();
+
+	const generatedId = $props.id();
+	const inputId = $derived(id?.trim() || generatedId);
+	const suffixId = $derived(`${inputId}-suffix`);
+	const describedByIds = $derived(
+		[describedBy, suffix ? suffixId : undefined].filter(Boolean).join(' ') || undefined
+	);
+
+	const minValue = $derived(min === undefined || min === '' ? undefined : Number(min));
+	const maxValue = $derived(max === undefined || max === '' ? undefined : Number(max));
+	const stepSize = $derived(step === 'any' || Number(step) <= 0 ? 1 : Number(step));
+	const maxDecimals = $derived(decimals ?? decimalsOfStep(step));
+	const separator = $derived(decimalSeparator(locale));
+	const rules = $derived({
+		separator,
+		decimals: maxDecimals,
+		allowNegative: minValue === undefined || minValue < 0
+	});
+
+	let input = $state<HTMLInputElement>();
+	let isFocused = $state(false);
+	let text = $state('');
+	let suffixWidth = $state(0);
+	let stepperWidth = $state(0);
+
+	const isLocked = $derived(!!disabled || !!readonly);
+	const canDecrease = $derived(
+		!isLocked && !(minValue !== undefined && value !== null && value <= minValue)
+	);
+	const canIncrease = $derived(
+		!isLocked && !(maxValue !== undefined && value !== null && value >= maxValue)
+	);
+	const readableValue = $derived(
+		value === null ? undefined : formatNumber(value, { locale, decimals: maxDecimals })
+	);
+
+	$effect(() => {
+		const current = value;
+		const written = untrack(() => parseText(text, separator));
+		if (written === current) return;
+
+		const editing = untrack(() => isFocused);
+		text =
+			current === null
+				? ''
+				: editing
+					? toEditableText(current, separator)
+					: formatNumber(current, { locale, decimals: maxDecimals });
+	});
+
+	$effect(() => {
+		if (isFocused) return;
+		text = value === null ? '' : formatNumber(value, { locale, decimals: maxDecimals });
+	});
+
+	/**
+	 * Replaces the text of the field and publishes the number it holds.
+	 *
+	 * @param next - New text of the field.
+	 */
+	function setText(next: string): void {
+		text = next;
+		value = parseText(next, separator);
+	}
+
+	/**
+	 * Keeps the typed character only when the text stays a number, and turns `.` or `,` into the
+	 * locale's decimal separator.
+	 */
+	function handleBeforeInput(event: InputEvent & { currentTarget: HTMLInputElement }): void {
+		onbeforeinput?.(event);
+		if (event.defaultPrevented || event.inputType !== 'insertText' || !event.data) return;
+
+		const field = event.currentTarget;
+		const start = field.selectionStart ?? 0;
+		const end = field.selectionEnd ?? start;
+		const isSeparatorKey = event.data === '.' || event.data === ',';
+		const typed = isSeparatorKey ? separator : event.data;
+		const next = field.value.slice(0, start) + typed + field.value.slice(end);
+
+		if (typed !== event.data) {
+			event.preventDefault();
+			if (isAllowedText(next, rules)) document.execCommand('insertText', false, typed);
+			return;
+		}
+
+		if (!isAllowedText(next, rules)) event.preventDefault();
+	}
+
+	/** Reverts any change that left something other than a number, such as a paste or a drop. */
+	function handleInput(event: Event & { currentTarget: HTMLInputElement }): void {
+		oninput?.(event);
+
+		const field = event.currentTarget;
+		if (!isAllowedText(field.value, rules)) {
+			field.value = text;
+			return;
+		}
+		setText(field.value);
+	}
+
+	function handleFocus(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
+		onfocus?.(event);
+
+		isFocused = true;
+		if (value !== null) text = toEditableText(value, separator);
+	}
+
+	function handleBlur(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
+		onblur?.(event);
+
+		isFocused = false;
+		if (value === null) {
+			text = '';
+			return;
+		}
+		value = clamp(value, minValue, maxValue);
+		text = formatNumber(value, { locale, decimals: maxDecimals });
+	}
+
+	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }): void {
+		onkeydown?.(event);
+		if (event.defaultPrevented || isLocked) return;
+
+		const direction = event.key === 'ArrowUp' ? 1 : event.key === 'ArrowDown' ? -1 : 0;
+		if (direction === 0) return;
+
+		event.preventDefault();
+		stepBy(direction);
+	}
+
+	/**
+	 * Moves the number one step in a direction, inside its bounds.
+	 *
+	 * @param direction - `1` to increase, `-1` to decrease.
+	 */
+	function stepBy(direction: 1 | -1): void {
+		value = stepNumber(value, direction, { step: stepSize, min: minValue, max: maxValue });
+		if (isFocused) text = toEditableText(value, separator);
+	}
+
+	/** Stops a press on a button from taking the focus, and so the editing state, away from the field. */
+	function keepFocus(event: MouseEvent): void {
+		event.preventDefault();
+	}
+
+	/**
+	 * Steps from a button and keeps the focus in the field.
+	 *
+	 * @param direction - `1` to increase, `-1` to decrease.
+	 */
+	function stepFromButton(direction: 1 | -1): void {
+		input?.focus();
+		stepBy(direction);
+	}
+</script>
+
+<div class="field-group">
+	{#if label}
+		<Label for={inputId} required={!!required}>{label}</Label>
+	{/if}
+	<div
+		class="control"
+		style:--suffix-width={suffix ? `${suffixWidth}px` : undefined}
+		style:--stepper-width={stepper ? `${stepperWidth}px` : undefined}
+	>
+		<div class="surface">
+			<input
+				bind:this={input}
+				id={inputId}
+				type="text"
+				role="spinbutton"
+				inputmode={maxDecimals > 0 ? 'decimal' : 'numeric'}
+				autocomplete="off"
+				class={['input', suffix && 'with-suffix', stepper && 'with-stepper', className]}
+				value={text}
+				{required}
+				{disabled}
+				{readonly}
+				aria-valuenow={value ?? undefined}
+				aria-valuemin={minValue}
+				aria-valuemax={maxValue}
+				aria-valuetext={readableValue}
+				aria-describedby={describedByIds}
+				onfocus={handleFocus}
+				onblur={handleBlur}
+				onkeydown={handleKeydown}
+				onbeforeinput={handleBeforeInput}
+				oninput={handleInput}
+				{...rest}
+			/>
+			{#if name}
+				<input type="hidden" {name} value={value ?? ''} {disabled} />
+			{/if}
+			{#if suffix}
+				<span id={suffixId} class="suffix" bind:offsetWidth={suffixWidth}>{suffix}</span>
+			{/if}
+			{#if stepper}
+				<span class="stepper" bind:offsetWidth={stepperWidth}>
+					<button
+						type="button"
+						class="step"
+						tabindex="-1"
+						aria-label="Increase"
+						disabled={!canIncrease}
+						onmousedown={keepFocus}
+						onclick={() => stepFromButton(1)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+					</button>
+					<button
+						type="button"
+						class="step"
+						tabindex="-1"
+						aria-label="Decrease"
+						disabled={!canDecrease}
+						onmousedown={keepFocus}
+						onclick={() => stepFromButton(-1)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+					</button>
+				</span>
+			{/if}
+		</div>
+	</div>
+</div>
+
+<style>
+	@layer bd.components {
+		.field-group {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+			gap: var(--gap-xs);
+		}
+
+		.control {
+			display: flex;
+			margin-bottom: var(--margin-field);
+		}
+
+		.surface {
+			position: relative;
+			display: flex;
+			width: 100%;
+			transition: transform var(--duration-press) ease;
+		}
+
+		.control:hover:not(:has(.input:disabled)) > .surface,
+		.control:has(.input:focus:not(:disabled)) > .surface {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+		}
+
+		.control:hover .input:not(:disabled) {
+			box-shadow: var(--shadow-hover);
+		}
+
+		.control:has(.input:focus) .input:not(:disabled) {
+			box-shadow: var(--shadow-focus);
+		}
+
+		.control:has(.input:focus) .input[aria-invalid='true']:not(:disabled) {
+			box-shadow: var(--shadow-focus-destructive);
+		}
+
+		.stepper {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			display: flex;
+			flex-direction: column;
+			width: calc(var(--input-number-stepper-width) + var(--border-width-thin) * 2);
+			border: var(--border-thin);
+			border-radius: var(--radius-sharp);
+		}
+
+		.input[aria-invalid='true'] ~ .stepper {
+			border-color: var(--border-color-invalid);
+		}
+
+		.input:disabled ~ .stepper {
+			border-color: var(--border-color-disabled);
+		}
+
+		.step {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			justify-content: center;
+			padding: 0;
+			color: var(--color-on-surface);
+			background: none;
+			border: 0;
+			cursor: pointer;
+			transition:
+				color var(--duration-press) ease,
+				background-color var(--duration-press) ease;
+		}
+
+		.step:hover:not(:disabled) {
+			color: var(--input-number-stepper-hover-fg);
+			background-color: var(--input-number-stepper-hover-bg);
+		}
+
+		.step:active:not(:disabled) {
+			background-color: var(--input-number-stepper-active-bg);
+		}
+
+		.step:disabled {
+			color: var(--color-disabled);
+			cursor: not-allowed;
+		}
+
+		.step > svg {
+			width: 1.25em;
+			height: 1.25em;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 3.5;
+			stroke-linecap: square;
+			stroke-linejoin: miter;
+		}
+
+		.suffix {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: calc(var(--space-8) + var(--stepper-width, 0px));
+			display: flex;
+			align-items: center;
+			color: var(--color-muted);
+			font: var(--font-field);
+			pointer-events: none;
+		}
+
+		.input:disabled ~ .suffix {
+			color: var(--color-disabled);
+		}
+
+		.input:hover:not(:disabled),
+		.input:focus:not(:disabled) {
+			transform: none;
+		}
+
+		.input.with-suffix,
+		.input.with-stepper {
+			padding-inline-end: calc(
+				var(--space-8) + var(--stepper-width, 0px) + var(--suffix-width, 0px) + var(--gap-xs)
+			);
+		}
+
+		.input {
+			width: 100%;
+			padding: var(--padding-control);
+
+			font: var(--font-field);
+			font-variant-numeric: tabular-nums;
+
+			color: var(--color-ink);
+			background-color: var(--bg-main);
+			--color-ink: var(--color-on-surface);
+			--color-ink-inverse: var(--color-on-surface-inverse);
+			--color-muted: var(--color-on-surface-muted);
+
+			border: var(--border-thin);
+			border-radius: var(--radius-sharp);
+			box-shadow: var(--shadow-flat);
+
+			outline: var(--border-width-sm) solid transparent;
+			transition:
+				transform var(--duration-press) ease,
+				box-shadow var(--duration-press) ease;
+		}
+
+		.input[aria-invalid='true'] {
+			border-color: var(--border-color-invalid);
+		}
+
+		.input:disabled {
+			background-color: var(--bg-disabled);
+			color: var(--color-disabled);
+			border-color: var(--border-color-disabled);
+			box-shadow: var(--shadow-none);
+			cursor: not-allowed;
+		}
+
+		.input::placeholder {
+			color: var(--color-muted);
+			font-weight: var(--font-weight-regular);
+		}
+	}
+</style>

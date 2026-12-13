@@ -18,6 +18,7 @@
 		H3,
 		Input,
 		InputFile,
+		InputNumber,
 		Label,
 		Rail,
 		Shell,
@@ -80,6 +81,7 @@
 	let shellSection = $state('inbox');
 	let tab = $state('overview');
 	let url = $state('');
+	let price = $state<number | null>(19.9);
 	let fieldEmail = $state('');
 	const fieldEmailError = $derived(
 		fieldEmail && !fieldEmail.includes('@') ? 'Enter a valid email.' : undefined
@@ -173,7 +175,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(30);
+		await expect(links).toHaveLength(31);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -348,6 +350,17 @@
 				bind:value={url}
 				label="Target URL"
 				placeholder="https://svelte.dev"
+			/>
+		{/snippet}
+
+		{#snippet inputNumbers()}
+			<InputNumber
+				id="gallery-price"
+				bind:value={price}
+				label="Price"
+				suffix="€"
+				min={0}
+				step={0.01}
 			/>
 		{/snippet}
 
@@ -722,6 +735,7 @@
 			{@render showcase('Form/Field', 'Primitives/Form/Field', fields)}
 			{@render showcase('Form/Form', 'Primitives/Form/Form', forms)}
 			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
+			{@render showcase('Form/InputNumber', 'Primitives/Form/InputNumber', inputNumbers)}
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
 			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}
 			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}

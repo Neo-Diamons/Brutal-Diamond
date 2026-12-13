@@ -192,6 +192,10 @@
 		--margin-field: var(--margin-button);
 		--border-color-invalid: var(--color-required);
 		--textarea-max-height: 20lh;
+		--input-number-stepper-width: 2.25em;
+		--input-number-stepper-hover-bg: var(--bg-primary);
+		--input-number-stepper-hover-fg: var(--color-on-accent);
+		--input-number-stepper-active-bg: color-mix(in srgb, var(--bg-primary) 75%, var(--color-ink));
 		--select-max-height: 20rem;
 		--select-max-width: 24rem;
 		--select-item-active-bg: var(--bg-surface-muted);
