@@ -80,6 +80,31 @@ describe('CardMedia', () => {
 		await expect.element(page.getByText('📷 Preview')).toBeVisible();
 	});
 
+	it('sizes the media from the ratio', async () => {
+		render(Card.Media, {
+			src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=',
+			alt: 'Preview',
+			ratio: '2 / 1'
+		});
+
+		const img = page.getByRole('img', { name: 'Preview' }).element();
+		const box = img.getBoundingClientRect();
+
+		expect(box.width / box.height).toBeCloseTo(2, 0);
+	});
+
+	it('applies the fit to the image', async () => {
+		render(Card.Media, {
+			src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=',
+			alt: 'Preview',
+			fit: 'contain'
+		});
+
+		await expect
+			.element(page.getByRole('img', { name: 'Preview' }))
+			.toHaveStyle({ objectFit: 'contain' });
+	});
+
 	it('updates the placeholder text when alt changes', async () => {
 		const { rerender } = await render(Card.Media, { alt: 'Preview' });
 

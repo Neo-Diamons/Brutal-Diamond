@@ -17,4 +17,4 @@ export type { CardRootProps } from './CardRoot.svelte';
 export type { CardContentProps } from './CardContent.svelte';
 export type { CardFooterProps } from './CardFooter.svelte';
 export type { CardHeaderProps } from './CardHeader.svelte';
-export type { CardMediaProps } from './CardMedia.svelte';
+export type { CardMediaProps, CardMediaFit } from './CardMedia.svelte';

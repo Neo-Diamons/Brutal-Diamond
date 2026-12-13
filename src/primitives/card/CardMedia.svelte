@@ -1,9 +1,14 @@
 <script lang="ts" module>
 	import type { HTMLImgAttributes } from 'svelte/elements';
 
+	/** How a card image fills its box. */
+	export type CardMediaFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
+
 	/**
 	 * Props of `CardMedia`, the image of a card. Also accepts any `<img>` attribute. A placeholder
-	 * showing `alt` replaces the image when `src` is missing or fails to load.
+	 * showing `alt` replaces the image when `src` is missing or fails to load. Set `ratio` to size
+	 * the media by aspect ratio instead of the default height, and `fit` to choose how the image
+	 * fills it.
 	 *
 	 * @example
 	 * ```svelte
@@ -12,21 +17,38 @@
 	 * <\/script>
 	 *
 	 * <Card.Root>
-	 * 	<Card.Media src="/cover.jpg" alt="Cover" />
+	 * 	<Card.Media src="/cover.jpg" alt="Cover" ratio="16 / 9" fit="cover" />
 	 * </Card.Root>
 	 * ```
 	 */
-	export type CardMediaProps = HTMLImgAttributes;
+	export type CardMediaProps = HTMLImgAttributes & {
+		/** Aspect ratio of the media, like `'16 / 9'` or `1`. Defaults to the card media height. */
+		ratio?: string | number;
+		/** How the image fills its box. Defaults to `'cover'`. */
+		fit?: CardMediaFit;
+	};
 </script>
 
 <script lang="ts">
-	let { class: className, alt = '', onerror, ...rest }: CardMediaProps = $props();
+	let {
+		class: className,
+		alt = '',
+		ratio,
+		fit = 'cover',
+		onerror,
+		...rest
+	}: CardMediaProps = $props();
 
 	let failedSrc = $state<string | null | undefined>();
 	const failed = $derived(failedSrc === rest.src);
 </script>
 
-<div class={['card-media', className]}>
+<div
+	class={['card-media', className]}
+	data-ratio={ratio === undefined ? undefined : ''}
+	style:--card-media-ratio={ratio}
+	style:--card-media-fit={fit}
+>
 	{#if rest.src && !failed}
 		<img
 			{alt}
@@ -49,6 +71,10 @@
 			background-color: var(--bg-canvas);
 		}
 
+		.card-media[data-ratio] {
+			aspect-ratio: var(--card-media-ratio);
+		}
+
 		img,
 		.fallback {
 			display: block;
@@ -56,8 +82,13 @@
 			height: var(--size-media-height);
 		}
 
+		[data-ratio] img,
+		[data-ratio] .fallback {
+			height: 100%;
+		}
+
 		img {
-			object-fit: cover;
+			object-fit: var(--card-media-fit);
 		}
 
 		.fallback {
