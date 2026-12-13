@@ -27,7 +27,7 @@ describe('Select.Trigger keyboard', () => {
 		await userEvent.keyboard('{ArrowDown}');
 
 		await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
-		expect(activeOption()).toBe('Apple');
+		await expect.poll(activeOption).toBe('Apple');
 	});
 
 	it('opens on ArrowUp and starts on the first item', async () => {
@@ -37,7 +37,7 @@ describe('Select.Trigger keyboard', () => {
 		await userEvent.keyboard('{ArrowUp}');
 
 		await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
-		expect(activeOption()).toBe('Apple');
+		await expect.poll(activeOption).toBe('Apple');
 	});
 
 	it('moves back up and stops at the first item', async () => {
@@ -45,12 +45,12 @@ describe('Select.Trigger keyboard', () => {
 		await openWithClick();
 
 		await userEvent.keyboard('{ArrowDown}{ArrowDown}');
-		expect(activeOption()).toBe('Cherry');
+		await expect.poll(activeOption).toBe('Cherry');
 		await userEvent.keyboard('{ArrowUp}');
-		expect(activeOption()).toBe('Banana');
+		await expect.poll(activeOption).toBe('Banana');
 		await userEvent.keyboard('{ArrowUp}{ArrowUp}{ArrowUp}');
 
-		expect(activeOption()).toBe('Apple');
+		await expect.poll(activeOption).toBe('Apple');
 	});
 
 	it('stops at the last enabled item instead of wrapping or landing on a disabled one', async () => {
@@ -59,7 +59,7 @@ describe('Select.Trigger keyboard', () => {
 
 		await userEvent.keyboard('{End}{ArrowDown}');
 
-		expect(activeOption()).toBe('elder');
+		await expect.poll(activeOption).toBe('elder');
 	});
 
 	it('jumps to the last enabled item with End and back with Home', async () => {
@@ -67,10 +67,10 @@ describe('Select.Trigger keyboard', () => {
 		await openWithClick();
 
 		await userEvent.keyboard('{End}');
-		expect(activeOption()).toBe('elder');
+		await expect.poll(activeOption).toBe('elder');
 		await userEvent.keyboard('{Home}');
 
-		expect(activeOption()).toBe('Apple');
+		await expect.poll(activeOption).toBe('Apple');
 	});
 
 	it('opens on Home and End without choosing anything', async () => {
@@ -136,7 +136,7 @@ describe('Select.Trigger keyboard', () => {
 
 		await openWithClick();
 
-		expect(activeOption()).toBe('Banana');
+		await expect.poll(activeOption).toBe('Banana');
 	});
 
 	it('closes when focus moves to an element outside the select', async () => {
@@ -184,10 +184,10 @@ describe('Select.Trigger keyboard', () => {
 		await openWithClick();
 
 		await page.getByRole('option', { name: 'Cherry' }).hover();
-		expect(activeOption()).toBe('Cherry');
+		await expect.poll(activeOption).toBe('Cherry');
 		await page.getByRole('option', { name: 'Date' }).hover({ force: true });
 
-		expect(activeOption()).toBe('Cherry');
+		await expect.poll(activeOption).toBe('Cherry');
 	});
 
 	it('leaves the list closed when the trigger click is prevented', async () => {

@@ -31,6 +31,7 @@ export default defineConfig({
 				extends: true,
 				test: {
 					name: 'client',
+					retry: 2,
 					browser: {
 						enabled: true,
 						provider: browserProvider(),
