@@ -162,9 +162,9 @@
 			background-color: var(--popover-bg);
 			color: var(--popover-fg);
 			border: var(--border-thick);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--popover-shadow);
-			transform-origin: var(--panel-origin);
+			transform-origin: var(--bd-panel-origin);
 		}
 
 		.panel:popover-open {
@@ -204,84 +204,84 @@
 		}
 
 		.top {
-			--panel-origin: bottom center;
+			--bd-panel-origin: bottom center;
 			position-area: top;
 			margin-block-end: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom {
-			--panel-origin: top center;
+			--bd-panel-origin: top center;
 			position-area: bottom;
 			margin-block-start: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.left {
-			--panel-origin: center right;
+			--bd-panel-origin: center right;
 			position-area: left;
 			margin-inline-end: var(--gap-md);
 			position-try-fallbacks: flip-inline;
 		}
 
 		.right {
-			--panel-origin: center left;
+			--bd-panel-origin: center left;
 			position-area: right;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: flip-inline;
 		}
 
 		.bottom-start {
-			--panel-origin: top left;
+			--bd-panel-origin: top left;
 			position-area: bottom span-right;
 			margin-block-start: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom-end {
-			--panel-origin: top right;
+			--bd-panel-origin: top right;
 			position-area: bottom span-left;
 			margin-block-start: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-start {
-			--panel-origin: bottom left;
+			--bd-panel-origin: bottom left;
 			position-area: top span-right;
 			margin-block-end: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-end {
-			--panel-origin: bottom right;
+			--bd-panel-origin: bottom right;
 			position-area: top span-left;
 			margin-block-end: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.right-start {
-			--panel-origin: left top;
+			--bd-panel-origin: left top;
 			position-area: right span-bottom;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: --popover-left-start, --popover-right-end, --popover-left-end;
 		}
 
 		.right-end {
-			--panel-origin: left bottom;
+			--bd-panel-origin: left bottom;
 			position-area: right span-top;
 			margin-inline-start: var(--gap-md);
 			position-try-fallbacks: --popover-left-end, --popover-right-start, --popover-left-start;
 		}
 
 		.left-start {
-			--panel-origin: right top;
+			--bd-panel-origin: right top;
 			position-area: left span-bottom;
 			margin-inline-end: var(--gap-md);
 			position-try-fallbacks: --popover-right-start, --popover-left-end, --popover-right-end;
 		}
 
 		.left-end {
-			--panel-origin: right bottom;
+			--bd-panel-origin: right bottom;
 			position-area: left span-top;
 			margin-inline-end: var(--gap-md);
 			position-try-fallbacks: --popover-right-end, --popover-left-start, --popover-right-start;

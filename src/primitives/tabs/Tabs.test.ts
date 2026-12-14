@@ -101,7 +101,7 @@ afterEach(() => {
 describe('Tabs', () => {
 	it('shows the focus shadow on a keyboard-focused panel with plain content', async () => {
 		const unpin = pinFocusTokens();
-		document.body.style.setProperty('--tabpanel-focus-shadow', 'var(--shadow-focus)');
+		document.body.style.setProperty('--tabs-panel-focus-shadow', 'var(--shadow-focus)');
 		try {
 			renderTabs({ value: 'a' });
 			const panel = page.getByRole('tabpanel').element() as HTMLElement;
@@ -112,7 +112,7 @@ describe('Tabs', () => {
 			await vi.waitFor(() => expect(hasFocusShadow(panel)).toBe(true));
 			expect(hidesDefaultRing(panel)).toBe(true);
 		} finally {
-			document.body.style.removeProperty('--tabpanel-focus-shadow');
+			document.body.style.removeProperty('--tabs-panel-focus-shadow');
 			unpin();
 		}
 	});

@@ -103,7 +103,7 @@
 		.accordion {
 			display: flex;
 			flex-direction: column;
-			gap: var(--gap-accordion);
+			gap: var(--accordion-gap);
 		}
 	}
 </style>

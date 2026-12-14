@@ -33,7 +33,7 @@ describe('Progress', () => {
 		render(Progress, { value: 5, max: 20 });
 
 		await expect.element(bar()).toHaveAttribute('aria-valuemax', '20');
-		expect(getComputedStyle(bar().element()).getPropertyValue('--ratio')).toBe('0.25');
+		expect(getComputedStyle(bar().element()).getPropertyValue('--bd-ratio')).toBe('0.25');
 	});
 
 	it('fills the bar in proportion to its value', async () => {

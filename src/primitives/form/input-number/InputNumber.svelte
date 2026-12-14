@@ -367,8 +367,8 @@
 	{/if}
 	<div
 		class="control"
-		style:--suffix-width={suffix ? `${suffixWidth}px` : undefined}
-		style:--stepper-width={hasEnd ? `${stepperWidth}px` : undefined}
+		style:--bd-suffix-width={suffix ? `${suffixWidth}px` : undefined}
+		style:--bd-stepper-width={hasEnd ? `${stepperWidth}px` : undefined}
 	>
 		<div class="surface" style:anchor-name={slider ? anchorName : undefined}>
 			<input
@@ -524,11 +524,11 @@
 			background-color: var(--bg-main);
 			color: var(--color-on-surface);
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 			transform-origin: top center;
-			--panel-scale-x: 1;
-			--panel-scale-y: 0.94;
+			--bd-panel-scale-x: 1;
+			--bd-panel-scale-y: 0.94;
 		}
 
 		.panel:popover-open {
@@ -538,7 +538,7 @@
 
 			@starting-style {
 				opacity: 0;
-				transform: scale(var(--panel-scale-x), var(--panel-scale-y));
+				transform: scale(var(--bd-panel-scale-x), var(--bd-panel-scale-y));
 			}
 		}
 
@@ -550,15 +550,15 @@
 			flex-direction: column;
 			width: calc(var(--input-number-stepper-width) + var(--border-width-thin) * 2);
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 		}
 
 		.input[aria-invalid='true'] ~ .stepper {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.input:disabled ~ .stepper {
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 		}
 
 		.step {
@@ -603,7 +603,7 @@
 		.suffix {
 			position: absolute;
 			inset-block: 0;
-			inset-inline-end: calc(var(--space-8) + var(--stepper-width, 0px));
+			inset-inline-end: calc(var(--space-8) + var(--bd-stepper-width, 0px));
 			display: flex;
 			align-items: center;
 			color: var(--color-muted);
@@ -623,7 +623,7 @@
 		.input.with-suffix,
 		.input.with-stepper {
 			padding-inline-end: calc(
-				var(--space-8) + var(--stepper-width, 0px) + var(--suffix-width, 0px) + var(--gap-xs)
+				var(--space-8) + var(--bd-stepper-width, 0px) + var(--bd-suffix-width, 0px) + var(--gap-xs)
 			);
 		}
 
@@ -641,7 +641,7 @@
 			--color-muted: var(--color-on-surface-muted);
 
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 
 			outline: var(--outline-hidden);
@@ -651,13 +651,13 @@
 		}
 
 		.input[aria-invalid='true'] {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.input:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

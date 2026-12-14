@@ -41,9 +41,9 @@
 			display: flex;
 			justify-content: flex-end;
 			align-items: stretch;
-			padding: var(--padding-footer);
-			gap: var(--gap-footer);
-			border-top: var(--border-footer);
+			padding: var(--card-footer-padding);
+			gap: var(--card-footer-gap);
+			border-top: var(--card-footer-border);
 		}
 
 		:global(.card-content) + .card-footer {
@@ -51,19 +51,19 @@
 		}
 
 		.card-footer:last-child {
-			padding-bottom: var(--padding-footer-end);
+			padding-bottom: var(--card-footer-padding-end);
 		}
 
 		.card-footer :global(.btn) {
-			flex-grow: var(--footer-button-grow);
+			flex-grow: var(--card-footer-button-grow);
 			width: auto;
-			min-width: var(--size-action-min-width);
-			margin-bottom: var(--margin-footer-button);
-			border: var(--border-footer-button);
+			min-width: var(--button-min-width);
+			margin-bottom: var(--card-footer-button-margin);
+			border: var(--card-footer-button-border);
 		}
 
 		.card-footer :global(.btn + .btn) {
-			border-inline-start: var(--border-footer-divider);
+			border-inline-start: var(--card-footer-divider-border);
 		}
 
 		.card-footer :global(.btn:is(.primary, .destructive)),
@@ -72,14 +72,14 @@
 		}
 
 		.card-footer.flush {
-			--padding-footer: var(--size-none);
-			--padding-footer-end: var(--size-none);
-			--gap-footer: var(--size-none);
-			--margin-footer-button: var(--size-none);
-			--footer-button-grow: 1;
-			--border-footer: var(--border-none);
-			--border-footer-button: var(--border-none);
-			--border-footer-divider: var(--border-thick);
+			--card-footer-padding: var(--size-none);
+			--card-footer-padding-end: var(--size-none);
+			--card-footer-gap: var(--size-none);
+			--card-footer-button-margin: var(--size-none);
+			--card-footer-button-grow: 1;
+			--card-footer-border: var(--border-none);
+			--card-footer-button-border: var(--border-none);
+			--card-footer-divider-border: var(--border-thick);
 			display: grid;
 			grid-auto-flow: column;
 			grid-auto-columns: 1fr;

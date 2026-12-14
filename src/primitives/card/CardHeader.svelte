@@ -38,7 +38,7 @@
 		}
 
 		.card-header {
-			padding: var(--padding-card);
+			padding: var(--card-padding);
 		}
 
 		.card-header:has(+ :global(.card-content)) {
@@ -47,7 +47,7 @@
 
 		.card-header:first-child,
 		:global(.card-media) + .card-header {
-			padding-top: var(--padding-card-edge);
+			padding-top: var(--card-padding-edge);
 		}
 	}
 </style>

@@ -124,7 +124,7 @@
 			text-decoration: none;
 
 			border: var(--list-item-border, var(--border-md));
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 
 			font: var(--font-field);
@@ -215,7 +215,7 @@
 		.item:is(:disabled, [aria-disabled='true']) {
 			background: var(--bg-disabled);
 			color: var(--color-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

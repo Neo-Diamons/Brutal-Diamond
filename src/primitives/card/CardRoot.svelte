@@ -47,9 +47,9 @@
 			--color-muted: var(--color-on-surface-muted);
 			color: var(--color-ink);
 			border: var(--border-thick);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-card);
-			margin-bottom: var(--margin-card);
+			margin-bottom: var(--card-margin);
 		}
 
 		.card:focus-visible,

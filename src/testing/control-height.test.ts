@@ -202,7 +202,7 @@ describe.each(THEMES)('nested colour mode inside the %s theme', (theme) => {
 			for (const name of [
 				'--shadow-offset',
 				'--border-width-thin',
-				'--border-style-alt',
+				'--border-outline-style',
 				'--margin-button',
 				'--font-weight-regular',
 				'--tracking-wide'

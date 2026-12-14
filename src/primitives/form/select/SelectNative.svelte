@@ -110,7 +110,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 
 			outline: var(--outline-hidden);
@@ -131,7 +131,7 @@
 		}
 
 		.select[aria-invalid='true'] {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.select[aria-invalid='true']:focus:not(:disabled) {
@@ -141,7 +141,7 @@
 		.select:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

@@ -49,7 +49,7 @@
 	const current = $derived(Math.min(Math.max(value ?? 0, 0), total));
 	const ratio = $derived(current / total);
 	const percent = $derived(Math.round(ratio * 100));
-	const barStyle = $derived([`--ratio: ${ratio}`, style].filter(Boolean).join('; '));
+	const barStyle = $derived([`--bd-ratio: ${ratio}`, style].filter(Boolean).join('; '));
 </script>
 
 <div class="progress">
@@ -113,12 +113,12 @@
 			overflow: hidden;
 			background: var(--progress-track-bg);
 			border: var(--progress-border);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--progress-shadow);
 		}
 
 		.fill {
-			width: calc(var(--ratio, 0) * 100%);
+			width: calc(var(--bd-ratio, 0) * 100%);
 			height: 100%;
 			background-color: var(--progress-fill-bg);
 			background-image: var(--progress-pattern);

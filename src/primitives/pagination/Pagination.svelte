@@ -186,8 +186,8 @@
 		}
 
 		.pagination svg {
-			width: var(--size-action-icon);
-			height: var(--size-action-icon);
+			width: var(--button-icon-size);
+			height: var(--button-icon-size);
 		}
 
 		.ellipsis {

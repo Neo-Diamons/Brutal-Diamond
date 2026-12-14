@@ -38,8 +38,8 @@ export function floating(options: FloatingOptions): Attachment<HTMLElement> {
 			const isClosing = (event as ToggleEvent).newState === 'closed';
 			if (!isClosing) return;
 			const styles = getComputedStyle(panel);
-			const x = styles.getPropertyValue('--panel-scale-x').trim();
-			const y = styles.getPropertyValue('--panel-scale-y').trim();
+			const x = styles.getPropertyValue('--bd-panel-scale-x').trim();
+			const y = styles.getPropertyValue('--bd-panel-scale-y').trim();
 			playExit(panel, { scale: x && y ? `${x} ${y}` : exitScale });
 		};
 		const report = (event: Event): void => {
@@ -125,8 +125,8 @@ function growFrom(panel: HTMLElement, anchor: HTMLElement, from: number): void {
 	const scaleY = growsOnAxis(vertical, [target.top, target.bottom]) ? from : 1;
 
 	panel.style.transformOrigin = `${x}px ${y}px`;
-	panel.style.setProperty('--panel-scale-x', String(scaleX));
-	panel.style.setProperty('--panel-scale-y', String(scaleY));
+	panel.style.setProperty('--bd-panel-scale-x', String(scaleX));
+	panel.style.setProperty('--bd-panel-scale-y', String(scaleY));
 
 	const styles = getComputedStyle(panel);
 	const duration = parseCssTime(styles.getPropertyValue('--duration-overlay'));

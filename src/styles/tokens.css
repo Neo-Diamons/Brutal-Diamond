@@ -1,9 +1,7 @@
 @layer bd.tokens {
 	:root {
-		--width-text: 640px;
 		--width-form: 450px;
 		--width-container: 1140px;
-		--width-mobile: 320px;
 		--width-sidebar: 280px;
 		--width-rail: 4.5rem;
 		--width-card: 24rem;
@@ -23,12 +21,7 @@
 		--space-8: calc(8 * var(--space-unit));
 		--space-9: calc(9 * var(--space-unit));
 
-		--size-media-height: 140px;
-		--size-action-min-width: 90px;
-		--size-action-icon: 1.5em;
-		--margin-action-icon: calc(var(--size-action-icon) * -0.15);
-
-		--radius-sharp: 0px;
+		--radius: 0px;
 
 		--duration-press: 0.05s;
 		--duration-state: 0.15s;
@@ -41,7 +34,6 @@
 		--font-size-xs: 12px;
 		--font-size-sm: 13px;
 		--font-size-md: 14px;
-		--font-size-base: 16px;
 		--font-size-lg: 18px;
 		--font-size-xl: 24px;
 		--font-size-2xl: 32px;
@@ -77,17 +69,17 @@
 		--border-md: var(--border-width-md) solid var(--color-line);
 		--border-sm: var(--border-width-sm) solid var(--color-line);
 		--border-dashed: var(--border-width-sm) dashed var(--color-line);
-		--border-color-disabled: var(--color-muted);
-		--border-style-alt: solid;
-		--border-outline: var(--border-width-thin) var(--border-style-alt) var(--color-line);
-		--border-color-invalid: var(--color-required);
+		--color-border-disabled: var(--color-muted);
+		--border-outline-style: solid;
+		--border-outline: var(--border-width-thin) var(--border-outline-style) var(--color-line);
+		--color-border-invalid: var(--color-required);
 
 		--color-line: var(--color-ink);
 		--color-disabled: var(--color-muted);
 		--color-on-surface: var(--color-ink);
 		--color-on-surface-inverse: var(--color-ink-inverse);
 		--color-on-surface-muted: var(--color-muted);
-		--color-badge-shadow: color-mix(in srgb, var(--shadow-color) 40%, transparent);
+		--shadow-color-badge: color-mix(in srgb, var(--shadow-color) 40%, transparent);
 
 		--shadow-offset: 0px;
 		--shadow-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
@@ -113,8 +105,6 @@
 		--gap-sm: var(--space-4);
 		--gap-md: var(--space-6);
 		--gap-lg: var(--space-8);
-		--gap-list: var(--gap-md);
-		--gap-form: var(--gap-lg);
 
 		--padding-icon: var(--space-2);
 		--padding-badge: var(--space-1) var(--space-4);
@@ -148,12 +138,15 @@
 
 		--accordion-border: var(--border-thin);
 		--accordion-hover-bg: var(--bg-surface-muted);
-		--duration-accordion: 0.15s;
-		--gap-accordion: var(--gap-md);
+		--accordion-duration: 0.15s;
+		--accordion-gap: var(--gap-md);
 		--accordion-shadow: var(--shadow-flat);
 		--accordion-chevron-size: 0.5em;
 		--accordion-aside-height: 1lh;
 
+		--button-min-width: 90px;
+		--button-icon-size: 1.5em;
+		--button-icon-margin: calc(var(--button-icon-size) * -0.15);
 		--button-primary-bg: var(--bg-primary);
 		--button-primary-fg: var(--color-on-accent);
 		--button-duration-color: 0s;
@@ -165,20 +158,23 @@
 		--button-secondary-fg: var(--color-ink);
 		--button-secondary-hover-bg: var(--bg-surface-muted);
 
-		--padding-footer: var(--padding-card-edge);
-		--padding-footer-end: var(--padding-card-edge);
-		--gap-footer: var(--gap-md);
-		--margin-footer-button: var(--size-none);
-		--footer-button-grow: 0;
-		--border-footer: var(--border-none);
-		--border-footer-button: var(--border-thin);
-		--border-footer-divider: var(--border-thin);
-		--padding-card: var(--space-9);
-		--padding-card-edge: var(--space-9);
-		--padding-card-join: var(--space-4);
-		--margin-card: var(--space-6);
+		--card-footer-padding: var(--card-padding-edge);
+		--card-footer-padding-end: var(--card-padding-edge);
+		--card-footer-gap: var(--gap-md);
+		--card-footer-button-margin: var(--size-none);
+		--card-footer-button-grow: 0;
+		--card-footer-border: var(--border-none);
+		--card-footer-button-border: var(--border-thin);
+		--card-footer-divider-border: var(--border-thin);
+		--card-media-height: 140px;
+		--card-padding: var(--space-9);
+		--card-padding-edge: var(--space-9);
+		--card-padding-join: var(--space-4);
+		--card-margin: var(--space-6);
 
 		--checkbox-size: 1.75em;
+
+		--form-gap: var(--gap-lg);
 
 		--input-file-height: 9em;
 
@@ -190,8 +186,10 @@
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
 		--layout-rail-bg: var(--bg-main);
+		--layout-rail-fg: initial;
+		--layout-rail-hover-bg: initial;
+		--layout-rail-hover-fg: initial;
 		--layout-sidebar-bg: var(--bg-main);
-		--layout-header-bg: var(--bg-main);
 		--layout-border: var(--border-thin);
 		--layout-shadow: none;
 		--layout-gap: var(--gap-md);
@@ -202,6 +200,7 @@
 		--link-primary-fg: color-mix(in srgb, var(--bg-primary) 45%, var(--color-ink));
 		--link-secondary-fg: inherit;
 
+		--list-gap: var(--gap-md);
 		--list-secondary-bg: var(--bg-surface-muted);
 		--list-secondary-item-bg: var(--bg-main);
 		--list-secondary-fg: var(--color-ink);
@@ -230,11 +229,11 @@
 		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
 
-		--pagination-size: calc(var(--size-action-icon) * 2);
+		--pagination-size: calc(var(--button-icon-size) * 2);
 
 		--popover-bg: var(--bg-main);
 		--popover-fg: var(--color-on-surface);
-		--popover-padding: var(--padding-card);
+		--popover-padding: var(--card-padding);
 		--popover-shadow: var(--shadow-flat);
 
 		--progress-height: 0.75em;
@@ -245,7 +244,7 @@
 		--progress-border: var(--border-md);
 		--progress-shadow: var(--shadow-none);
 		--progress-indeterminate-width: 40%;
-		--progress-animation: progress-slide calc(var(--duration-skeleton) * 1.5) ease-in-out infinite;
+		--progress-animation: progress-slide calc(var(--skeleton-duration) * 1.5) ease-in-out infinite;
 
 		--select-max-height: 20rem;
 		--select-max-width: 24rem;
@@ -268,8 +267,8 @@
 		--skeleton-last-line-width: 60%;
 		--skeleton-circle-size: calc(var(--space-9) * 3);
 		--skeleton-rect-height: calc(var(--space-9) * 8);
-		--duration-skeleton: 1s;
-		--skeleton-animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite alternate;
+		--skeleton-duration: 1s;
+		--skeleton-animation: skeleton-pulse var(--skeleton-duration) ease-in-out infinite alternate;
 
 		--slider-track-height: 0.75em;
 		--slider-thumb-size: var(--checkbox-size);
@@ -283,10 +282,10 @@
 		--spinner-thickness: 0.16;
 		--spinner-track: color-mix(in srgb, var(--color-ink) 15%, transparent);
 		--spinner-color: var(--bg-primary);
-		--duration-spinner: 0.8s;
-		--spinner-animation: spinner-rotate var(--duration-spinner) linear infinite;
+		--spinner-duration: 0.8s;
+		--spinner-animation: spinner-rotate var(--spinner-duration) linear infinite;
 
-		--switch-thumb-color: currentColor;
+		--switch-thumb-bg: currentColor;
 		--switch-width: calc(var(--checkbox-size) * 2);
 
 		--table-bg: var(--bg-main);
@@ -304,16 +303,16 @@
 		--table-row-selected-fg: var(--color-ink);
 		--table-row-selected-marker: inset var(--border-width-thick) 0 0 var(--bg-primary);
 
-		--tab-border: var(--border-outline);
-		--tabpanel-focus-shadow: var(--shadow-focus);
-		--tabpanel-focus-outline: var(--outline-hidden);
-		--tabpanel-focus-offset: var(--outline-hidden-offset);
+		--tabs-border: var(--border-outline);
+		--tabs-panel-focus-shadow: var(--shadow-focus);
+		--tabs-panel-focus-outline: var(--outline-hidden);
+		--tabs-panel-focus-offset: var(--outline-hidden-offset);
 
 		--textarea-max-height: 20lh;
 
-		--toast-border: var(--border-width-md) var(--border-style-alt) var(--color-line);
-		--toast-icon-block: 0;
-		--toast-icon-accent: 1;
+		--toast-border: var(--border-width-md) var(--border-outline-style) var(--color-line);
+		--toast-icon-bg-accent: 0;
+		--toast-icon-fg-accent: 1;
 		--toast-icon-border-width: 0px;
 		--toast-timer-height: var(--border-width-sm);
 

@@ -56,9 +56,9 @@
 <style>
 	@layer bd.components {
 		.tabpanel:focus-visible {
-			outline: var(--tabpanel-focus-outline);
-			outline-offset: var(--tabpanel-focus-offset);
-			box-shadow: var(--tabpanel-focus-shadow);
+			outline: var(--tabs-panel-focus-outline);
+			outline-offset: var(--tabs-panel-focus-offset);
+			box-shadow: var(--tabs-panel-focus-shadow);
 		}
 
 		.tabpanel:focus-visible:has(> :global([data-focus-surface])) {

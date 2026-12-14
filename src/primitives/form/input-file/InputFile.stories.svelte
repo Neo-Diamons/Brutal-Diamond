@@ -96,7 +96,7 @@
 	}}
 >
 	{#snippet template(args)}
-		<div style="display: grid; gap: var(--gap-form)">
+		<div style="display: grid; gap: var(--form-gap)">
 			<InputFile {...args} />
 			<InputFile {...args} id="resume-compact" label="Resume compact" variant="compact" />
 		</div>
@@ -114,7 +114,7 @@
 	}}
 >
 	{#snippet template(args)}
-		<div style="display: grid; gap: var(--gap-form)">
+		<div style="display: grid; gap: var(--form-gap)">
 			<InputFile {...args} />
 			<InputFile {...args} id="resume-compact" label="Resume compact" variant="compact" />
 		</div>

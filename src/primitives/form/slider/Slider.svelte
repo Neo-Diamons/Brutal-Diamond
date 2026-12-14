@@ -51,7 +51,7 @@
 	const current = $derived(value ?? low + (high - low) / 2);
 	const span = $derived(high - low);
 	const ratio = $derived(span > 0 ? (current - low) / span : 0);
-	const fillStyle = $derived([`--ratio: ${ratio}`, style].filter(Boolean).join('; '));
+	const fillStyle = $derived([`--bd-ratio: ${ratio}`, style].filter(Boolean).join('; '));
 </script>
 
 <div class="field">
@@ -101,8 +101,8 @@
 		}
 
 		.slider {
-			--fill: calc(
-				var(--slider-thumb-size) / 2 + (100% - var(--slider-thumb-size)) * var(--ratio, 0.5)
+			--bd-slider-fill: calc(
+				var(--slider-thumb-size) / 2 + (100% - var(--slider-thumb-size)) * var(--bd-ratio, 0.5)
 			);
 
 			appearance: none;
@@ -123,22 +123,22 @@
 			height: var(--slider-track-height);
 			background: linear-gradient(
 				var(--slider-direction),
-				var(--slider-fill-bg) var(--fill),
-				var(--slider-track-bg) var(--fill)
+				var(--slider-fill-bg) var(--bd-slider-fill),
+				var(--slider-track-bg) var(--bd-slider-fill)
 			);
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 		}
 
 		.slider::-moz-range-track {
 			height: var(--slider-track-height);
 			background: linear-gradient(
 				var(--slider-direction),
-				var(--slider-fill-bg) var(--fill),
-				var(--slider-track-bg) var(--fill)
+				var(--slider-fill-bg) var(--bd-slider-fill),
+				var(--slider-track-bg) var(--bd-slider-fill)
 			);
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-sizing: border-box;
 		}
 
@@ -150,7 +150,7 @@
 			margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
 			background: var(--slider-thumb-bg);
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-sm);
 		}
 
@@ -160,7 +160,7 @@
 			height: var(--slider-thumb-size);
 			background: var(--slider-thumb-bg);
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-sm);
 		}
 
@@ -198,12 +198,12 @@
 
 		.slider[aria-invalid='true']::-webkit-slider-runnable-track,
 		.slider[aria-invalid='true']::-webkit-slider-thumb {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.slider[aria-invalid='true']::-moz-range-track,
 		.slider[aria-invalid='true']::-moz-range-thumb {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.slider[aria-invalid='true']:focus-visible:not(:disabled)::-webkit-slider-thumb {
@@ -220,23 +220,23 @@
 
 		.slider:disabled::-webkit-slider-runnable-track {
 			background: var(--bg-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 		}
 
 		.slider:disabled::-moz-range-track {
 			background: var(--bg-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 		}
 
 		.slider:disabled::-webkit-slider-thumb {
 			background: var(--bg-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 		}
 
 		.slider:disabled::-moz-range-thumb {
 			background: var(--bg-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 		}
 	}

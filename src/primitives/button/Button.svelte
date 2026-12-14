@@ -11,7 +11,7 @@
 		/** Renders a square button sized for a single icon. Defaults to `false`. */
 		icon?: boolean;
 		/**
-		 * Content of the button. An `<svg>` placed next to the text is sized by `--size-action-icon`
+		 * Content of the button. An `<svg>` placed next to the text is sized by `--button-icon-size`
 		 * without making the button taller.
 		 */
 		children?: Snippet;
@@ -111,7 +111,7 @@
 			text-decoration: none;
 
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--button-shadow, var(--shadow-flat));
 			outline: var(--outline-hidden);
 			transition:
@@ -124,19 +124,19 @@
 
 			&:not(.icon) > :global(svg) {
 				flex-shrink: 0;
-				width: var(--size-action-icon);
-				height: var(--size-action-icon);
-				margin-block: calc((1em - var(--size-action-icon)) / 2);
+				width: var(--button-icon-size);
+				height: var(--button-icon-size);
+				margin-block: calc((1em - var(--button-icon-size)) / 2);
 			}
 
 			&:not(.icon) > :global(svg:first-child) {
-				margin-inline-start: var(--margin-action-icon);
+				margin-inline-start: var(--button-icon-margin);
 			}
 
 			&:is(:disabled, [aria-disabled='true']) {
 				background-color: var(--bg-disabled);
 				color: var(--color-disabled);
-				border-color: var(--border-color-disabled);
+				border-color: var(--color-border-disabled);
 				box-shadow: var(--shadow-none);
 				cursor: not-allowed;
 			}

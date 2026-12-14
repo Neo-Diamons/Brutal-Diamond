@@ -121,12 +121,12 @@
 			background-color: var(--tooltip-bg);
 			color: var(--tooltip-fg);
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 			font: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-body)
 				var(--font-family);
 			pointer-events: none;
-			transform-origin: var(--tip-origin, bottom center);
+			transform-origin: var(--bd-tip-origin, bottom center);
 		}
 
 		.tip:popover-open {
@@ -141,28 +141,28 @@
 		}
 
 		.top {
-			--tip-origin: bottom center;
+			--bd-tip-origin: bottom center;
 			position-area: top;
 			margin-block-end: var(--gap-xs);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom {
-			--tip-origin: top center;
+			--bd-tip-origin: top center;
 			position-area: bottom;
 			margin-block-start: var(--gap-xs);
 			position-try-fallbacks: flip-block;
 		}
 
 		.left {
-			--tip-origin: center right;
+			--bd-tip-origin: center right;
 			position-area: left;
 			margin-inline-end: var(--gap-xs);
 			position-try-fallbacks: flip-inline;
 		}
 
 		.right {
-			--tip-origin: center left;
+			--bd-tip-origin: center left;
 			position-area: right;
 			margin-inline-start: var(--gap-xs);
 			position-try-fallbacks: flip-inline;

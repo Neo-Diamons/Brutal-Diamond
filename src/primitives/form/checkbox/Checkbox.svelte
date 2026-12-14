@@ -89,7 +89,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-sm);
 
 			cursor: pointer;
@@ -145,7 +145,7 @@
 		}
 
 		.box[aria-invalid='true'] {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.box[aria-invalid='true']:focus-visible:not(:disabled) {
@@ -155,7 +155,7 @@
 		.box:disabled {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

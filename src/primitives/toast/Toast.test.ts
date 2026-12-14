@@ -18,8 +18,8 @@ describe('Toast', () => {
 		await expect.element(page.getByRole('status')).toMatchTextContent('Saved');
 	});
 
-	it('takes its corner radius from --radius-sharp', async () => {
-		render(Toast, { duration: 0, children, style: '--radius-sharp: 7px' });
+	it('takes its corner radius from --radius', async () => {
+		render(Toast, { duration: 0, children, style: '--radius: 7px' });
 
 		expect(getComputedStyle(page.getByRole('status').element()).borderTopLeftRadius).toBe('7px');
 	});

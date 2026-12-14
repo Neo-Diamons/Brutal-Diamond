@@ -69,7 +69,9 @@
 		}
 
 		.track {
-			--thumb-size: calc(var(--checkbox-size) - 2 * var(--border-width-md) - 2 * var(--space-1));
+			--bd-switch-thumb-size: calc(
+				var(--checkbox-size) - 2 * var(--border-width-md) - 2 * var(--space-1)
+			);
 
 			appearance: none;
 			position: relative;
@@ -82,7 +84,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-md);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-sm);
 
 			cursor: pointer;
@@ -97,9 +99,9 @@
 			position: absolute;
 			top: var(--space-1);
 			inset-inline-start: var(--space-1);
-			width: var(--thumb-size);
-			height: var(--thumb-size);
-			background-color: var(--switch-thumb-color);
+			width: var(--bd-switch-thumb-size);
+			height: var(--bd-switch-thumb-size);
+			background-color: var(--switch-thumb-bg);
 			transition: inset-inline-start var(--duration-state) var(--ease-pop);
 		}
 
@@ -109,7 +111,7 @@
 		}
 
 		.track[aria-checked='true']::after {
-			inset-inline-start: calc(100% - var(--thumb-size) - var(--space-1));
+			inset-inline-start: calc(100% - var(--bd-switch-thumb-size) - var(--space-1));
 		}
 
 		.track:hover:not(:disabled) {
@@ -129,7 +131,7 @@
 		}
 
 		.track[aria-invalid='true'] {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.track[aria-invalid='true']:focus-visible:not(:disabled) {
@@ -137,10 +139,10 @@
 		}
 
 		.track:disabled {
-			--switch-thumb-color: currentColor;
+			--switch-thumb-bg: currentColor;
 			color: var(--color-disabled);
 			background-color: var(--bg-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

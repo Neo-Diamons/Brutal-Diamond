@@ -50,11 +50,11 @@
 			background-color: var(--bg-main);
 			color: inherit;
 			border: var(--border-thin);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 			transform-origin: top center;
-			--panel-scale-x: 1;
-			--panel-scale-y: 0.94;
+			--bd-panel-scale-x: 1;
+			--bd-panel-scale-y: 0.94;
 		}
 
 		.panel:popover-open {
@@ -64,7 +64,7 @@
 
 			@starting-style {
 				opacity: 0;
-				transform: scale(var(--panel-scale-x), var(--panel-scale-y));
+				transform: scale(var(--bd-panel-scale-x), var(--bd-panel-scale-y));
 			}
 		}
 

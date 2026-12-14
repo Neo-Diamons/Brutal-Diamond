@@ -220,7 +220,7 @@ describe('Button theming', () => {
 			children: label('Save'),
 			disabled: true,
 			style:
-				'--border-color-disabled: rgb(1, 2, 3); --shadow-flat: 4px 4px 0 rgb(9, 9, 9); --shadow-none: 0 0 0 rgb(7, 7, 7)'
+				'--color-border-disabled: rgb(1, 2, 3); --shadow-flat: 4px 4px 0 rgb(9, 9, 9); --shadow-none: 0 0 0 rgb(7, 7, 7)'
 		});
 
 		const style = getComputedStyle(page.getByRole('button').element());

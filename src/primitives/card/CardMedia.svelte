@@ -79,7 +79,7 @@
 		.fallback {
 			display: block;
 			width: 100%;
-			height: var(--size-media-height);
+			height: var(--card-media-height);
 		}
 
 		[data-ratio] img,

@@ -190,7 +190,7 @@
 		color: var(--color-ink);
 		background-color: var(--bg-main);
 		border: var(--border-thin);
-		border-radius: var(--radius-sharp);
+		border-radius: var(--radius);
 		box-shadow: var(--shadow-flat);
 		cursor: pointer;
 	}
@@ -209,7 +209,7 @@
 		color: var(--color-on-accent);
 		background-color: var(--bg-primary);
 		border: var(--border-thin);
-		border-radius: var(--radius-sharp);
+		border-radius: var(--radius);
 	}
 
 	.identity {

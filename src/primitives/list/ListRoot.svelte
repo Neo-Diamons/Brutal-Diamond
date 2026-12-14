@@ -71,7 +71,7 @@
 			flex-direction: column;
 
 			width: 100%;
-			gap: var(--gap-list);
+			gap: var(--list-gap);
 			margin: 0;
 			padding: 0;
 			list-style: none;

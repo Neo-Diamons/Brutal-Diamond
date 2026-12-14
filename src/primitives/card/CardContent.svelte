@@ -36,17 +36,17 @@
 			flex-grow: 1;
 			display: flex;
 			flex-direction: column;
-			padding: var(--padding-card);
+			padding: var(--card-padding);
 			gap: var(--gap-sm);
 		}
 
 		.card-content:first-child,
 		:global(.card-media) + .card-content {
-			padding-top: var(--padding-card-edge);
+			padding-top: var(--card-padding-edge);
 		}
 
 		:global(.card-header) + .card-content {
-			padding-top: var(--padding-card-join);
+			padding-top: var(--card-padding-join);
 		}
 
 		.card-content > :global(*) {
@@ -55,7 +55,7 @@
 
 		.card-content:has(+ :global(.card-footer)),
 		.card-content:last-child {
-			padding-bottom: var(--padding-card-edge);
+			padding-bottom: var(--card-padding-edge);
 		}
 	}
 </style>

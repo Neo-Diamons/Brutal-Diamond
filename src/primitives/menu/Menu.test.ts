@@ -343,8 +343,8 @@ describe('Menu opening animation', () => {
 		await page.getByRole('button', { name: 'Actions' }).click();
 
 		const menu = page.getByRole('menu').element() as HTMLElement;
-		await expect.poll(() => menu.style.getPropertyValue('--panel-scale-y')).not.toBe('1');
-		expect(menu.style.getPropertyValue('--panel-scale-x')).toBe('1');
+		await expect.poll(() => menu.style.getPropertyValue('--bd-panel-scale-y')).not.toBe('1');
+		expect(menu.style.getPropertyValue('--bd-panel-scale-x')).toBe('1');
 	});
 
 	it('grows on both axes when it is taller than a trigger it sits beside', async () => {
@@ -356,7 +356,7 @@ describe('Menu opening animation', () => {
 		await page.getByRole('button', { name: 'Actions' }).click();
 
 		const menu = page.getByRole('menu').element() as HTMLElement;
-		await expect.poll(() => menu.style.getPropertyValue('--panel-scale-x')).not.toBe('1');
-		expect(menu.style.getPropertyValue('--panel-scale-y')).not.toBe('1');
+		await expect.poll(() => menu.style.getPropertyValue('--bd-panel-scale-x')).not.toBe('1');
+		expect(menu.style.getPropertyValue('--bd-panel-scale-y')).not.toBe('1');
 	});
 });

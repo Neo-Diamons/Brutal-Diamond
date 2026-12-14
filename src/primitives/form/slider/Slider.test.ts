@@ -65,7 +65,7 @@ describe('Slider', () => {
 
 	it('tells the track how far to fill', async () => {
 		render(Slider, { label: 'Volume', min: 0, max: 200, value: 50 });
-		expect(slider().element().style.getPropertyValue('--ratio')).toBe('0.25');
+		expect(slider().element().style.getPropertyValue('--bd-ratio')).toBe('0.25');
 	});
 
 	it('keeps the style given by the consumer', async () => {

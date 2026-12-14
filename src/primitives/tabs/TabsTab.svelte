@@ -84,7 +84,7 @@
 <style>
 	@layer bd.components {
 		:global(.btn.tab) {
-			--border-outline: var(--tab-border);
+			--border-outline: var(--tabs-border);
 		}
 	}
 </style>

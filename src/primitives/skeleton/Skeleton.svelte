@@ -139,7 +139,7 @@
 		.skeleton {
 			flex-shrink: 0;
 			border: 0;
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--skeleton-shadow);
 		}
 

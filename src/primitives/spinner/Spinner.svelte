@@ -65,7 +65,7 @@
 
 		@media (prefers-reduced-motion: reduce) {
 			.spinner {
-				animation-duration: calc(var(--duration-spinner) * 4);
+				animation-duration: calc(var(--spinner-duration) * 4);
 			}
 		}
 

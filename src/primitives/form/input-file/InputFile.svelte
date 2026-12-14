@@ -511,7 +511,7 @@
 			--color-muted: var(--color-on-surface-muted);
 
 			border: var(--border-width-thin) dashed var(--color-line);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-flat);
 			transition:
 				transform var(--duration-press) ease,
@@ -551,7 +551,7 @@
 		.dropzone.disabled,
 		.dropzone.disabled:focus-within {
 			background-color: var(--bg-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}
@@ -571,8 +571,8 @@
 
 		.icon {
 			flex-shrink: 0;
-			width: var(--size-action-icon);
-			height: var(--size-action-icon);
+			width: var(--button-icon-size);
+			height: var(--button-icon-size);
 		}
 
 		.prompt {
@@ -627,7 +627,7 @@
 			--offset-press: var(--size-none);
 
 			border: var(--border-width-thin) solid var(--color-line);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-sm);
 		}
 
@@ -801,7 +801,7 @@
 
 		.dropzone.flagged:not(.disabled),
 		.dropzone.compact.flagged:not(.disabled) {
-			border-color: var(--border-color-invalid);
+			border-color: var(--color-border-invalid);
 		}
 
 		.dropzone.flagged:not(.disabled):focus-within,

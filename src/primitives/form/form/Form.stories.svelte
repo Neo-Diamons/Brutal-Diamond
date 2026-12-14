@@ -129,7 +129,7 @@
 	.row {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-		gap: var(--gap-form);
+		gap: var(--form-gap);
 	}
 
 	.actions {

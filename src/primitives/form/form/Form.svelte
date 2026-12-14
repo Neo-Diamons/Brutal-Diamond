@@ -65,7 +65,7 @@
 			display: flex;
 			flex-direction: column;
 			width: 100%;
-			gap: var(--gap-form);
+			gap: var(--form-gap);
 		}
 	}
 </style>

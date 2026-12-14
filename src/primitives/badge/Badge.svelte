@@ -45,7 +45,7 @@
 
 <span
 	class={['badge', variant, { custom: fill }, className]}
-	style={[fill ? `--badge-fill: ${fill}` : '', style].filter(Boolean).join(';') || undefined}
+	style={[fill ? `--bd-badge-fill: ${fill}` : '', style].filter(Boolean).join(';') || undefined}
 	{...rest}
 >
 	{@render children?.()}
@@ -64,7 +64,7 @@
 			letter-spacing: var(--tracking-wide);
 			text-transform: var(--text-transform);
 			border: var(--border-sm);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-badge);
 		}
 
@@ -93,8 +93,8 @@
 		}
 
 		.custom {
-			background-color: var(--badge-fill);
-			color: oklch(from var(--badge-fill) clamp(0, (0.65 - l) * 1000, 1) 0 0);
+			background-color: var(--bd-badge-fill);
+			color: oklch(from var(--bd-badge-fill) clamp(0, (0.65 - l) * 1000, 1) 0 0);
 		}
 	}
 </style>

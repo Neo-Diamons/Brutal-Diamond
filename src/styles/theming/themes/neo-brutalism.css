@@ -13,7 +13,7 @@
 		--shadow-card: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
 			var(--shadow-color);
 		--shadow-badge: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
-			var(--color-badge-shadow);
+			var(--shadow-color-badge);
 		--border-width-thick: 5px;
 		--border-width-thin: 4px;
 		--border-width-md: 3px;
@@ -29,15 +29,15 @@
 			var(--bg-destructive);
 
 		--margin-button: var(--space-3);
-		--tabpanel-focus-shadow: none;
-		--tabpanel-focus-outline: var(--outline-focus);
-		--tabpanel-focus-offset: var(--outline-focus-offset);
+		--tabs-panel-focus-shadow: none;
+		--tabs-panel-focus-outline: var(--outline-focus);
+		--tabs-panel-focus-offset: var(--outline-focus-offset);
 		--layout-shadow: var(--shadow-flat);
 		--table-sort-focus-shadow: none;
 		--table-sort-focus-outline: var(--outline-focus);
 		--table-sort-focus-offset: var(--outline-focus-offset);
-		--padding-card: var(--space-3) var(--space-9);
-		--padding-card-join: var(--space-3);
+		--card-padding: var(--space-3) var(--space-9);
+		--card-padding-join: var(--space-3);
 
 		--progress-height: 1.25em;
 		--progress-border: var(--border-md);
@@ -60,7 +60,7 @@
 			transparent 75%
 		);
 		--skeleton-pattern-size: var(--space-8);
-		--skeleton-animation: skeleton-slide calc(var(--duration-skeleton) * 1.5) linear infinite;
+		--skeleton-animation: skeleton-slide calc(var(--skeleton-duration) * 1.5) linear infinite;
 		--skeleton-border-width: var(--border-width-md);
 		--skeleton-shadow: var(--shadow-sm);
 		--list-badge-order: 0;
@@ -71,7 +71,7 @@
 		--list-badge-active-bg: initial;
 		--list-badge-active-fg: initial;
 
-		--toast-icon-accent: 0;
+		--toast-icon-fg-accent: 0;
 		--toast-icon-border-width: var(--border-width-sm);
 		--toast-timer-height: var(--space-2);
 
@@ -98,14 +98,14 @@
 		--color-ink-inverse: #14141a;
 		--color-muted: #e2e0f0;
 		--color-required: #ff8a80;
-		--border-color-invalid: #ffa79e;
+		--color-border-invalid: #ffa79e;
 		--color-line: #000000;
 		--shadow-color: #000000;
 
 		--color-disabled: #a3a1bd;
-		--border-color-disabled: #7b7996;
+		--color-border-disabled: #7b7996;
 
-		--switch-thumb-color: var(--color-line);
+		--switch-thumb-bg: var(--color-line);
 
 		--bg-main: #5b5b7a;
 		--bg-canvas: #34344a;

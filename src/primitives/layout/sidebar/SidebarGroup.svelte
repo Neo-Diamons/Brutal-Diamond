@@ -100,9 +100,9 @@
 			padding: var(--space-2) 0;
 			background: none;
 			border: 0;
-			color: var(--layout-title-fg, var(--color-ink));
-			font: var(--font-sidebar-title, var(--font-label));
-			letter-spacing: var(--tracking-title, var(--tracking-wide));
+			color: var(--layout-sidebar-title-fg, var(--color-ink));
+			font: var(--layout-sidebar-title-font, var(--font-label));
+			letter-spacing: var(--layout-sidebar-title-tracking, var(--tracking-wide));
 			text-transform: var(--text-transform);
 			cursor: pointer;
 		}

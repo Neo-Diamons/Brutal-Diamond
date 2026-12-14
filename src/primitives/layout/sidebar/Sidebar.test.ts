@@ -116,9 +116,9 @@ describe('sidebar parts', () => {
 	});
 
 	it('styles group titles with the sidebar title tokens', async () => {
-		document.body.style.setProperty('--layout-title-fg', 'rgb(1, 2, 3)');
-		document.body.style.setProperty('--font-sidebar-title', '800 20px serif');
-		document.body.style.setProperty('--tracking-title', '3px');
+		document.body.style.setProperty('--layout-sidebar-title-fg', 'rgb(1, 2, 3)');
+		document.body.style.setProperty('--layout-sidebar-title-font', '800 20px serif');
+		document.body.style.setProperty('--layout-sidebar-title-tracking', '3px');
 		try {
 			render(Harness);
 
@@ -128,7 +128,11 @@ describe('sidebar parts', () => {
 			expect(style.fontWeight).toBe('800');
 			expect(style.letterSpacing).toBe('3px');
 		} finally {
-			for (const name of ['--layout-title-fg', '--font-sidebar-title', '--tracking-title'])
+			for (const name of [
+				'--layout-sidebar-title-fg',
+				'--layout-sidebar-title-font',
+				'--layout-sidebar-title-tracking'
+			])
 				document.body.style.removeProperty(name);
 		}
 	});

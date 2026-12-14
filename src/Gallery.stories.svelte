@@ -825,7 +825,7 @@
 			flex: 1;
 			padding: var(--space-8);
 			border: var(--border-dashed);
-			min-height: var(--size-media-height);
+			min-height: var(--card-media-height);
 		}
 		.row,
 		.col {

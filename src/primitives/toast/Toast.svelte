@@ -143,7 +143,7 @@
 			color: var(--color-ink);
 
 			border: var(--toast-border);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--shadow-card);
 
 			font: var(--font-weight-medium) var(--font-size-md) / var(--line-height-body)
@@ -161,12 +161,16 @@
 			width: calc(8 * var(--space-unit));
 			aspect-ratio: 1 / 1;
 
-			--block: calc(var(--toast-icon-block, 0) * 100%);
-			--accent: calc(var(--toast-icon-accent, 0) * 100%);
-			background: color-mix(in srgb, var(--toast-accent) var(--block), transparent);
-			color: color-mix(in srgb, var(--toast-accent) var(--accent), var(--color-on-accent));
+			--bd-toast-icon-bg: calc(var(--toast-icon-bg-accent, 0) * 100%);
+			--bd-toast-icon-fg: calc(var(--toast-icon-fg-accent, 0) * 100%);
+			background: color-mix(in srgb, var(--toast-accent) var(--bd-toast-icon-bg), transparent);
+			color: color-mix(
+				in srgb,
+				var(--toast-accent) var(--bd-toast-icon-fg),
+				var(--color-on-accent)
+			);
 			border: var(--toast-icon-border-width) solid
-				color-mix(in srgb, var(--toast-accent) var(--accent), var(--color-line));
+				color-mix(in srgb, var(--toast-accent) var(--bd-toast-icon-fg), var(--color-line));
 			font: var(--font-weight-bold) var(--font-size-md) / 1 var(--font-family);
 		}
 

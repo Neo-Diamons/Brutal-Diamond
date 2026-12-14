@@ -104,7 +104,7 @@
 			background-color: var(--bg-main);
 			color: var(--color-on-surface);
 			border: var(--accordion-border);
-			border-radius: var(--radius-sharp);
+			border-radius: var(--radius);
 			box-shadow: var(--accordion-shadow);
 			interpolate-size: allow-keywords;
 			transition:
@@ -118,8 +118,8 @@
 					block-size: 0;
 					overflow: clip;
 					transition:
-						block-size var(--duration-accordion) ease,
-						content-visibility var(--duration-accordion) allow-discrete;
+						block-size var(--accordion-duration) ease,
+						content-visibility var(--accordion-duration) allow-discrete;
 				}
 
 				.item[open]::details-content {
@@ -169,7 +169,7 @@
 		.item:has(> summary[aria-disabled='true']) {
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
-			border-color: var(--border-color-disabled);
+			border-color: var(--color-border-disabled);
 			box-shadow: var(--shadow-none);
 		}
 

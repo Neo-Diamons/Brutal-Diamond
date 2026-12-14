@@ -12,7 +12,7 @@
 
 		--shadow-offset: 0px;
 		--shadow-color: transparent;
-		--border-style-alt: dashed;
+		--border-outline-style: dashed;
 
 		--shadow-pressed: inset 0 0 0 1px var(--color-line);
 		--shadow-hover: inset 0 0 0 1px color-mix(in srgb, var(--color-line) 50%, transparent);
@@ -39,7 +39,7 @@
 		--button-secondary-hover-shadow: none;
 		--button-secondary-pressed-shadow: none;
 		--button-secondary-active-border-color: var(--color-ink);
-		--tab-border: var(--border-width-thin) solid var(--color-line);
+		--tabs-border: var(--border-width-thin) solid var(--color-line);
 		--accordion-shadow: none;
 
 		--shadow-active: var(--shadow-pressed);

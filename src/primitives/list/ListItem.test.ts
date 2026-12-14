@@ -18,14 +18,14 @@ describe('ListItem', () => {
 		await expect.element(page.getByText('Inbox')).toBeInTheDocument();
 	});
 
-	it('takes its corner radius from --radius-sharp', async () => {
-		document.body.style.setProperty('--radius-sharp', '7px');
+	it('takes its corner radius from --radius', async () => {
+		document.body.style.setProperty('--radius', '7px');
 		try {
 			render(ListItem, { children });
 
 			expect(getComputedStyle(page.getByRole('button').element()).borderTopLeftRadius).toBe('7px');
 		} finally {
-			document.body.style.removeProperty('--radius-sharp');
+			document.body.style.removeProperty('--radius');
 		}
 	});
 
@@ -100,7 +100,7 @@ describe('ListItem', () => {
 
 	it('greys a disabled item with the shared disabled tokens', async () => {
 		document.body.style.setProperty('--color-disabled', 'rgb(1, 2, 3)');
-		document.body.style.setProperty('--border-color-disabled', 'rgb(4, 5, 6)');
+		document.body.style.setProperty('--color-border-disabled', 'rgb(4, 5, 6)');
 		try {
 			render(ListItem, { disabled: true, active: true, children });
 
@@ -110,7 +110,7 @@ describe('ListItem', () => {
 			expect(style.cursor).toBe('not-allowed');
 		} finally {
 			document.body.style.removeProperty('--color-disabled');
-			document.body.style.removeProperty('--border-color-disabled');
+			document.body.style.removeProperty('--color-border-disabled');
 		}
 	});
 

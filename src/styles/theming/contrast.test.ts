@@ -34,7 +34,7 @@ describe('colour contrast', () => {
 	];
 	const graphics: [string, string][] = [
 		['--color-line', '--bg-main'],
-		['--border-color-invalid', '--bg-main']
+		['--color-border-invalid', '--bg-main']
 	];
 
 	describe.each(THEMES.flatMap((theme) => MODES.map((mode) => [theme, mode] as const)))(
