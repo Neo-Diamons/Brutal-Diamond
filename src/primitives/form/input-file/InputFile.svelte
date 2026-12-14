@@ -483,7 +483,7 @@
 			display: flex;
 			flex-direction: column;
 			width: 100%;
-			min-width: min(20em, 100vw);
+			min-width: min(var(--input-file-min-width), 100vw);
 			contain: inline-size;
 			gap: var(--gap-xs);
 			margin-bottom: var(--margin-field);
@@ -643,14 +643,14 @@
 		}
 
 		.file :global(.btn svg) {
-			width: 1em;
-			height: 1em;
+			width: var(--input-file-icon-size);
+			height: var(--input-file-icon-size);
 		}
 
 		.thumb {
 			flex-shrink: 0;
-			width: 3em;
-			height: 3em;
+			width: var(--input-file-thumb-size);
+			height: var(--input-file-thumb-size);
 			object-fit: contain;
 			background-color: var(--bg-surface-muted);
 			border: var(--border-sm);
@@ -699,8 +699,8 @@
 
 		.alert {
 			flex-shrink: 0;
-			width: 1em;
-			height: 1em;
+			width: var(--input-file-icon-size);
+			height: var(--input-file-icon-size);
 			color: var(--bg-destructive);
 		}
 
@@ -816,8 +816,8 @@
 		}
 
 		.compact .icon {
-			width: 1em;
-			height: 1em;
+			width: var(--input-file-icon-size);
+			height: var(--input-file-icon-size);
 		}
 
 		.compact :is(.prompt, .hint) {
@@ -844,13 +844,14 @@
 
 		.compact.filled .file {
 			justify-content: flex-start;
+			flex: none;
+			block-size: 1lh;
 		}
 
 		.compact.filled .thumb {
 			align-self: center;
-			width: 2.2em;
-			height: 2.2em;
-			margin-block: -1em;
+			width: var(--input-file-compact-thumb-size);
+			height: var(--input-file-compact-thumb-size);
 		}
 
 		.compact.filled .meta {
@@ -878,14 +879,13 @@
 		}
 
 		.compact.filled .progress {
-			flex: 0 0 6em;
-			width: 6em;
+			flex: 0 0 var(--input-file-compact-progress-width);
+			width: var(--input-file-compact-progress-width);
 		}
 
 		.compact.filled .file :global(.btn) {
 			position: static;
 			align-self: center;
-			margin-block: -2em;
 		}
 
 		.sr-only {

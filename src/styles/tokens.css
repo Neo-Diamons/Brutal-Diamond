@@ -188,6 +188,11 @@
 		--form-gap: var(--gap-lg);
 
 		--input-file-height: 9em;
+		--input-file-min-width: 20em;
+		--input-file-icon-size: 1em;
+		--input-file-thumb-size: 3em;
+		--input-file-compact-thumb-size: 2.2em;
+		--input-file-compact-progress-width: 6em;
 
 		--input-number-stepper-width: 2.25em;
 		--input-number-stepper-hover-bg: var(--bg-primary);

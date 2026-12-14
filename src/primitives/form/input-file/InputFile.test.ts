@@ -3,6 +3,7 @@ import { mount, tick, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
+import '../../../styles/index.css';
 import InputFile from './InputFile.svelte';
 
 const text = (name: string, content = 'hello') => new File([content], name, { type: 'text/plain' });
