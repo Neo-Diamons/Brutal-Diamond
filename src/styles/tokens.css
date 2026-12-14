@@ -65,6 +65,9 @@
 		--border-width-thin: 1px;
 		--border-width-md: 1px;
 		--border-width-sm: 1px;
+		--size-none: 0px;
+		--size-hidden: 1px;
+		--border-none: 0px none;
 
 		--offset-hover: calc(var(--shadow-offset) / -4);
 		--offset-press-sm: calc(var(--shadow-offset) / 2);
@@ -97,7 +100,7 @@
 		--skeleton-bg: color-mix(in srgb, var(--color-ink) 20%, var(--bg-main));
 		--skeleton-pattern: none;
 		--skeleton-pattern-size: auto;
-		--skeleton-border-width: 0px;
+		--skeleton-border-width: var(--size-none);
 		--skeleton-shadow: var(--shadow-none);
 		--skeleton-gap: var(--gap-xs);
 		--skeleton-last-line-width: 60%;
@@ -181,7 +184,7 @@
 		--list-badge-order: 1;
 		--list-badge-bg: transparent;
 		--list-badge-fg: var(--color-muted);
-		--list-badge-border: 0px none;
+		--list-badge-border: var(--border-none);
 		--list-badge-padding: 0px;
 		--list-badge-active-bg: transparent;
 		--list-badge-active-fg: currentColor;
@@ -202,9 +205,9 @@
 		--padding-footer: var(--padding-card-edge);
 		--padding-footer-end: var(--padding-card-edge);
 		--gap-footer: var(--gap-md);
-		--margin-footer-button: 0px;
+		--margin-footer-button: var(--size-none);
 		--footer-button-grow: 0;
-		--border-footer: 0px none;
+		--border-footer: var(--border-none);
 		--border-footer-button: var(--border-thin);
 		--border-footer-divider: var(--border-thin);
 

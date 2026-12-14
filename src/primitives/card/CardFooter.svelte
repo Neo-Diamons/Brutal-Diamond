@@ -72,13 +72,13 @@
 		}
 
 		.card-footer.flush {
-			--padding-footer: 0px;
-			--padding-footer-end: 0px;
-			--gap-footer: 0px;
-			--margin-footer-button: 0px;
+			--padding-footer: var(--size-none);
+			--padding-footer-end: var(--size-none);
+			--gap-footer: var(--size-none);
+			--margin-footer-button: var(--size-none);
 			--footer-button-grow: 1;
-			--border-footer: 0px none;
-			--border-footer-button: 0px none;
+			--border-footer: var(--border-none);
+			--border-footer-button: var(--border-none);
 			--border-footer-divider: var(--border-thick);
 			display: grid;
 			grid-auto-flow: column;

@@ -623,8 +623,8 @@
 			--shadow-flat: var(--shadow-none);
 			--shadow-hover: var(--shadow-none);
 			--shadow-pressed: var(--shadow-none);
-			--offset-hover: 0px;
-			--offset-press: 0px;
+			--offset-hover: var(--size-none);
+			--offset-press: var(--size-none);
 
 			border: var(--border-width-thin) solid var(--color-line);
 			border-radius: var(--radius-sharp);
@@ -890,8 +890,8 @@
 
 		.sr-only {
 			position: absolute;
-			width: 1px;
-			height: 1px;
+			width: var(--size-hidden);
+			height: var(--size-hidden);
 			overflow: hidden;
 			clip-path: inset(50%);
 			white-space: nowrap;
