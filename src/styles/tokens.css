@@ -37,7 +37,6 @@
 		--motion-slide: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
 		--font-family: 'Karla Variable', 'Karla', system-ui, sans-serif;
-
 		--font-size-2xs: 11px;
 		--font-size-xs: 12px;
 		--font-size-sm: 13px;
@@ -46,10 +45,8 @@
 		--font-size-lg: 18px;
 		--font-size-xl: 24px;
 		--font-size-2xl: 32px;
-
 		--line-height-normal: normal;
 		--line-height-body: 1.6;
-
 		--tracking-tight: -0.03em;
 		--tracking-snug: -0.02em;
 	}
@@ -61,10 +58,12 @@
 		--font-weight-black: 700;
 		--tracking-wide: 0.05em;
 		--text-transform: uppercase;
+
 		--border-width-thick: 1px;
 		--border-width-thin: 1px;
 		--border-width-md: 1px;
 		--border-width-sm: 1px;
+
 		--size-none: 0px;
 		--size-hidden: 1px;
 		--border-none: 0px none;
@@ -78,70 +77,17 @@
 		--border-md: var(--border-width-md) solid var(--color-line);
 		--border-sm: var(--border-width-sm) solid var(--color-line);
 		--border-dashed: var(--border-width-sm) dashed var(--color-line);
+		--border-color-disabled: var(--color-muted);
+		--border-style-alt: solid;
+		--border-outline: var(--border-width-thin) var(--border-style-alt) var(--color-line);
+		--border-color-invalid: var(--color-required);
 
 		--color-line: var(--color-ink);
 		--color-disabled: var(--color-muted);
-		--border-color-disabled: var(--color-muted);
 		--color-on-surface: var(--color-ink);
 		--color-on-surface-inverse: var(--color-ink-inverse);
 		--color-on-surface-muted: var(--color-muted);
 		--color-badge-shadow: color-mix(in srgb, var(--shadow-color) 40%, transparent);
-
-		--border-style-alt: solid;
-		--border-outline: var(--border-width-thin) var(--border-style-alt) var(--color-line);
-		--tab-border: var(--border-outline);
-		--tabpanel-focus-shadow: var(--shadow-focus);
-		--tabpanel-focus-outline: var(--outline-hidden);
-		--tabpanel-focus-offset: var(--outline-hidden-offset);
-		--accordion-border: var(--border-thin);
-		--separator-color: var(--color-line);
-		--separator-border: var(--border-width-thin) solid var(--separator-color);
-		--separator-margin: 0;
-		--skeleton-bg: color-mix(in srgb, var(--color-ink) 20%, var(--bg-main));
-		--skeleton-pattern: none;
-		--skeleton-pattern-size: auto;
-		--skeleton-border-width: var(--size-none);
-		--skeleton-shadow: var(--shadow-none);
-		--skeleton-gap: var(--gap-xs);
-		--skeleton-last-line-width: 60%;
-		--skeleton-circle-size: calc(var(--space-9) * 3);
-		--skeleton-rect-height: calc(var(--space-9) * 8);
-		--duration-skeleton: 1s;
-		--skeleton-animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite alternate;
-		--progress-height: 0.75em;
-		--progress-track-bg: var(--bg-main);
-		--progress-fill-bg: var(--bg-primary);
-		--progress-pattern: none;
-		--progress-pattern-size: auto;
-		--progress-border: var(--border-md);
-		--progress-shadow: var(--shadow-none);
-		--progress-indeterminate-width: 40%;
-		--progress-animation: progress-slide calc(var(--duration-skeleton) * 1.5) ease-in-out infinite;
-		--spinner-size-sm: 1em;
-		--spinner-size-md: 2em;
-		--spinner-size-lg: 3.5em;
-		--spinner-thickness: 0.16;
-		--spinner-track: color-mix(in srgb, var(--color-ink) 15%, transparent);
-		--spinner-color: var(--bg-primary);
-		--duration-spinner: 0.8s;
-		--spinner-animation: spinner-rotate var(--duration-spinner) linear infinite;
-		--layout-bg: var(--bg-canvas);
-		--layout-main-bg: transparent;
-		--layout-rail-bg: var(--bg-main);
-		--layout-sidebar-bg: var(--bg-main);
-		--layout-header-bg: var(--bg-main);
-		--layout-border: var(--border-thin);
-		--layout-shadow: none;
-		--layout-gap: var(--gap-md);
-		--layout-padding: var(--space-6);
-		--layout-icon-size: var(--font-size-lg);
-		--layout-icon-padding: var(--space-3);
-		--accordion-hover-bg: var(--bg-surface-muted);
-		--duration-accordion: 0.15s;
-		--gap-accordion: var(--gap-md);
-		--accordion-shadow: var(--shadow-flat);
-		--accordion-chevron-size: 0.5em;
-		--accordion-aside-height: 1lh;
 
 		--shadow-offset: 0px;
 		--shadow-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
@@ -157,43 +103,11 @@
 		--shadow-pressed: var(--shadow-none);
 		--shadow-active: var(--shadow-sm);
 
-		--margin-button: 0px;
-
-		--button-primary-bg: var(--bg-primary);
-		--button-primary-fg: var(--color-on-accent);
-		--button-duration-color: 0s;
-		--button-hover-filter: none;
-		--button-pressed-filter: none;
-		--button-min-height: 0px;
-		--button-white-space: normal;
-		--button-secondary-bg: var(--bg-main);
-		--button-secondary-fg: var(--color-ink);
-		--button-secondary-hover-bg: var(--bg-surface-muted);
-
-		--link-primary-fg: color-mix(in srgb, var(--bg-primary) 45%, var(--color-ink));
-		--link-secondary-fg: inherit;
-
-		--pagination-size: calc(var(--size-action-icon) * 2);
-		--list-secondary-bg: var(--bg-surface-muted);
-		--list-secondary-item-bg: var(--bg-main);
-		--list-secondary-fg: var(--color-ink);
-		--list-secondary-border: var(--border-md);
-		--list-content-display: inline;
-		--list-content-align: normal;
-		--list-content-gap: normal;
-		--list-badge-order: 1;
-		--list-badge-bg: transparent;
-		--list-badge-fg: var(--color-muted);
-		--list-badge-border: var(--border-none);
-		--list-badge-padding: 0px;
-		--list-badge-active-bg: transparent;
-		--list-badge-active-fg: currentColor;
-
-		--toast-border: var(--border-width-md) var(--border-style-alt) var(--color-line);
-		--toast-icon-block: 0;
-		--toast-icon-accent: 1;
-		--toast-icon-border-width: 0px;
-		--toast-timer-height: var(--border-width-sm);
+		--outline-hidden: var(--border-width-sm) solid transparent;
+		--outline-hidden-offset: 0px;
+		--outline-inset-offset: calc(var(--border-width-sm) * -1);
+		--outline-focus: var(--border-width-sm) solid var(--bg-primary);
+		--outline-focus-offset: var(--border-width-sm);
 
 		--gap-xs: var(--space-3);
 		--gap-sm: var(--space-4);
@@ -202,87 +116,15 @@
 		--gap-list: var(--gap-md);
 		--gap-form: var(--gap-lg);
 
-		--padding-footer: var(--padding-card-edge);
-		--padding-footer-end: var(--padding-card-edge);
-		--gap-footer: var(--gap-md);
-		--margin-footer-button: var(--size-none);
-		--footer-button-grow: 0;
-		--border-footer: var(--border-none);
-		--border-footer-button: var(--border-thin);
-		--border-footer-divider: var(--border-thin);
-
 		--padding-icon: var(--space-2);
 		--padding-badge: var(--space-1) var(--space-4);
 		--padding-action-block: var(--space-5);
 		--padding-action: var(--padding-action-block) var(--space-8);
 		--padding-item: var(--space-5) var(--space-7);
 		--padding-control: var(--padding-action);
-		--padding-card: var(--space-9);
-		--padding-card-edge: var(--space-9);
-		--padding-card-join: var(--space-4);
 
+		--margin-button: 0px;
 		--margin-field: var(--margin-button);
-		--border-color-invalid: var(--color-required);
-		--textarea-max-height: 20lh;
-		--input-number-stepper-width: 2.25em;
-		--input-number-stepper-hover-bg: var(--bg-primary);
-		--input-number-stepper-hover-fg: var(--color-on-accent);
-		--input-number-stepper-active-bg: color-mix(in srgb, var(--bg-primary) 75%, var(--color-ink));
-		--select-max-height: 20rem;
-		--select-max-width: 24rem;
-		--select-item-active-bg: var(--bg-surface-muted);
-		--select-item-active-fg: var(--color-ink);
-		--select-item-active-shadow: none;
-		--select-item-active-outline-color: transparent;
-		--select-item-pressed-shadow: none;
-		--tooltip-bg: var(--bg-main);
-		--tooltip-fg: var(--color-on-surface);
-		--tooltip-max-width: 20rem;
-		--popover-bg: var(--bg-main);
-		--popover-fg: var(--color-on-surface);
-		--popover-padding: var(--padding-card);
-		--popover-shadow: var(--shadow-flat);
-		--table-bg: var(--bg-main);
-		--table-border: var(--border-thin);
-		--table-row-border: var(--border-width-thin) solid var(--color-line);
-		--table-shadow: var(--shadow-flat);
-		--outline-hidden: var(--border-width-sm) solid transparent;
-		--outline-hidden-offset: 0px;
-		--outline-inset-offset: calc(var(--border-width-sm) * -1);
-		--outline-focus: var(--border-width-sm) solid var(--bg-primary);
-		--outline-focus-offset: var(--border-width-sm);
-		--table-sort-focus-shadow: var(--shadow-focus);
-		--table-sort-focus-outline: var(--outline-hidden);
-		--table-sort-focus-offset: var(--outline-hidden-offset);
-		--table-head-bg: var(--bg-surface-muted);
-		--table-head-fg: var(--color-ink);
-		--table-cell-padding: var(--padding-item);
-		--table-row-hover-bg: var(--bg-surface-muted);
-		--table-row-selected-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
-		--table-row-selected-fg: var(--color-ink);
-		--table-row-selected-marker: inset var(--border-width-thick) 0 0 var(--bg-primary);
-		--menu-bg: var(--bg-main);
-		--menu-fg: var(--color-on-surface);
-		--menu-shadow: var(--shadow-flat);
-		--menu-min-width: 12rem;
-		--menu-max-height: var(--select-max-height);
-		--menu-item-fg: var(--color-ink);
-		--menu-item-active-bg: var(--select-item-active-bg);
-		--menu-item-active-fg: var(--select-item-active-fg);
-		--menu-item-active-shadow: var(--select-item-active-shadow);
-		--menu-item-active-outline-color: var(--select-item-active-outline-color);
-		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
-		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
-		--input-file-height: 9em;
-		--checkbox-size: 1.75em;
-		--switch-thumb-color: currentColor;
-		--slider-track-height: 0.75em;
-		--slider-thumb-size: var(--checkbox-size);
-		--slider-track-bg: var(--bg-main);
-		--slider-fill-bg: var(--bg-primary);
-		--slider-thumb-bg: var(--bg-surface-muted);
-		--switch-width: calc(var(--checkbox-size) * 2);
-		--margin-card: var(--space-6);
 		--margin-text-sm: var(--space-4);
 		--margin-text-md: var(--space-6);
 		--margin-text-lg: var(--space-8);
@@ -303,6 +145,181 @@
 			var(--font-family);
 		--font-caption: var(--font-weight-black) var(--font-size-2xs) / var(--line-height-normal)
 			var(--font-family);
+
+		--accordion-border: var(--border-thin);
+		--accordion-hover-bg: var(--bg-surface-muted);
+		--duration-accordion: 0.15s;
+		--gap-accordion: var(--gap-md);
+		--accordion-shadow: var(--shadow-flat);
+		--accordion-chevron-size: 0.5em;
+		--accordion-aside-height: 1lh;
+
+		--button-primary-bg: var(--bg-primary);
+		--button-primary-fg: var(--color-on-accent);
+		--button-duration-color: 0s;
+		--button-hover-filter: none;
+		--button-pressed-filter: none;
+		--button-min-height: 0px;
+		--button-white-space: normal;
+		--button-secondary-bg: var(--bg-main);
+		--button-secondary-fg: var(--color-ink);
+		--button-secondary-hover-bg: var(--bg-surface-muted);
+
+		--padding-footer: var(--padding-card-edge);
+		--padding-footer-end: var(--padding-card-edge);
+		--gap-footer: var(--gap-md);
+		--margin-footer-button: var(--size-none);
+		--footer-button-grow: 0;
+		--border-footer: var(--border-none);
+		--border-footer-button: var(--border-thin);
+		--border-footer-divider: var(--border-thin);
+		--padding-card: var(--space-9);
+		--padding-card-edge: var(--space-9);
+		--padding-card-join: var(--space-4);
+		--margin-card: var(--space-6);
+
+		--checkbox-size: 1.75em;
+
+		--input-file-height: 9em;
+
+		--input-number-stepper-width: 2.25em;
+		--input-number-stepper-hover-bg: var(--bg-primary);
+		--input-number-stepper-hover-fg: var(--color-on-accent);
+		--input-number-stepper-active-bg: color-mix(in srgb, var(--bg-primary) 75%, var(--color-ink));
+
+		--layout-bg: var(--bg-canvas);
+		--layout-main-bg: transparent;
+		--layout-rail-bg: var(--bg-main);
+		--layout-sidebar-bg: var(--bg-main);
+		--layout-header-bg: var(--bg-main);
+		--layout-border: var(--border-thin);
+		--layout-shadow: none;
+		--layout-gap: var(--gap-md);
+		--layout-padding: var(--space-6);
+		--layout-icon-size: var(--font-size-lg);
+		--layout-icon-padding: var(--space-3);
+
+		--link-primary-fg: color-mix(in srgb, var(--bg-primary) 45%, var(--color-ink));
+		--link-secondary-fg: inherit;
+
+		--list-secondary-bg: var(--bg-surface-muted);
+		--list-secondary-item-bg: var(--bg-main);
+		--list-secondary-fg: var(--color-ink);
+		--list-secondary-border: var(--border-md);
+		--list-content-display: inline;
+		--list-content-align: normal;
+		--list-content-gap: normal;
+		--list-badge-order: 1;
+		--list-badge-bg: transparent;
+		--list-badge-fg: var(--color-muted);
+		--list-badge-border: var(--border-none);
+		--list-badge-padding: 0px;
+		--list-badge-active-bg: transparent;
+		--list-badge-active-fg: currentColor;
+
+		--menu-bg: var(--bg-main);
+		--menu-fg: var(--color-on-surface);
+		--menu-shadow: var(--shadow-flat);
+		--menu-min-width: 12rem;
+		--menu-max-height: var(--select-max-height);
+		--menu-item-fg: var(--color-ink);
+		--menu-item-active-bg: var(--select-item-active-bg);
+		--menu-item-active-fg: var(--select-item-active-fg);
+		--menu-item-active-shadow: var(--select-item-active-shadow);
+		--menu-item-active-outline-color: var(--select-item-active-outline-color);
+		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
+		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
+
+		--pagination-size: calc(var(--size-action-icon) * 2);
+
+		--popover-bg: var(--bg-main);
+		--popover-fg: var(--color-on-surface);
+		--popover-padding: var(--padding-card);
+		--popover-shadow: var(--shadow-flat);
+
+		--progress-height: 0.75em;
+		--progress-track-bg: var(--bg-main);
+		--progress-fill-bg: var(--bg-primary);
+		--progress-pattern: none;
+		--progress-pattern-size: auto;
+		--progress-border: var(--border-md);
+		--progress-shadow: var(--shadow-none);
+		--progress-indeterminate-width: 40%;
+		--progress-animation: progress-slide calc(var(--duration-skeleton) * 1.5) ease-in-out infinite;
+
+		--select-max-height: 20rem;
+		--select-max-width: 24rem;
+		--select-item-active-bg: var(--bg-surface-muted);
+		--select-item-active-fg: var(--color-ink);
+		--select-item-active-shadow: none;
+		--select-item-active-outline-color: transparent;
+		--select-item-pressed-shadow: none;
+
+		--separator-color: var(--color-line);
+		--separator-border: var(--border-width-thin) solid var(--separator-color);
+		--separator-margin: 0;
+
+		--skeleton-bg: color-mix(in srgb, var(--color-ink) 20%, var(--bg-main));
+		--skeleton-pattern: none;
+		--skeleton-pattern-size: auto;
+		--skeleton-border-width: var(--size-none);
+		--skeleton-shadow: var(--shadow-none);
+		--skeleton-gap: var(--gap-xs);
+		--skeleton-last-line-width: 60%;
+		--skeleton-circle-size: calc(var(--space-9) * 3);
+		--skeleton-rect-height: calc(var(--space-9) * 8);
+		--duration-skeleton: 1s;
+		--skeleton-animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite alternate;
+
+		--slider-track-height: 0.75em;
+		--slider-thumb-size: var(--checkbox-size);
+		--slider-track-bg: var(--bg-main);
+		--slider-fill-bg: var(--bg-primary);
+		--slider-thumb-bg: var(--bg-surface-muted);
+
+		--spinner-size-sm: 1em;
+		--spinner-size-md: 2em;
+		--spinner-size-lg: 3.5em;
+		--spinner-thickness: 0.16;
+		--spinner-track: color-mix(in srgb, var(--color-ink) 15%, transparent);
+		--spinner-color: var(--bg-primary);
+		--duration-spinner: 0.8s;
+		--spinner-animation: spinner-rotate var(--duration-spinner) linear infinite;
+
+		--switch-thumb-color: currentColor;
+		--switch-width: calc(var(--checkbox-size) * 2);
+
+		--table-bg: var(--bg-main);
+		--table-border: var(--border-thin);
+		--table-row-border: var(--border-width-thin) solid var(--color-line);
+		--table-shadow: var(--shadow-flat);
+		--table-sort-focus-shadow: var(--shadow-focus);
+		--table-sort-focus-outline: var(--outline-hidden);
+		--table-sort-focus-offset: var(--outline-hidden-offset);
+		--table-head-bg: var(--bg-surface-muted);
+		--table-head-fg: var(--color-ink);
+		--table-cell-padding: var(--padding-item);
+		--table-row-hover-bg: var(--bg-surface-muted);
+		--table-row-selected-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
+		--table-row-selected-fg: var(--color-ink);
+		--table-row-selected-marker: inset var(--border-width-thick) 0 0 var(--bg-primary);
+
+		--tab-border: var(--border-outline);
+		--tabpanel-focus-shadow: var(--shadow-focus);
+		--tabpanel-focus-outline: var(--outline-hidden);
+		--tabpanel-focus-offset: var(--outline-hidden-offset);
+
+		--textarea-max-height: 20lh;
+
+		--toast-border: var(--border-width-md) var(--border-style-alt) var(--color-line);
+		--toast-icon-block: 0;
+		--toast-icon-accent: 1;
+		--toast-icon-border-width: 0px;
+		--toast-timer-height: var(--border-width-sm);
+
+		--tooltip-bg: var(--bg-main);
+		--tooltip-fg: var(--color-on-surface);
+		--tooltip-max-width: 20rem;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

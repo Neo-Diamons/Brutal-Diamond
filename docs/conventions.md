@@ -87,6 +87,12 @@ Wrap everything in the component layer, and only use tokens:
 - **Where they live:** layout, derived tokens (shadows, composite borders) and the default value of
   every component token in `src/styles/tokens.css`; per-theme primitives in
   `src/styles/theming/themes/`; neutrals per colour mode in `src/styles/theming/modes/`.
+- **Order in `tokens.css`:** tokens are grouped by family, one group per blank line, with no comments.
+  The `:root` block holds the scales (widths, spacing, motion, type) that themes don't override.
+  The `:where(:root, [data-theme], [data-mode])` block holds the defaults that themes and modes
+  override: shared families first (borders, colours, shadows, outlines, gaps, paddings, margins,
+  fonts), then component tokens in alphabetical order. Add a token to its family's group, or start a
+  new group in its place, and keep each component's tokens together.
 - **Theme files:** a theme starts from the primitives (accent palette, `--shadow-offset`, font
   weights, tracking) and the shadows and composite borders derived from them. It may override any
   token when its design calls for it (`--shadow-pressed`, `--border-style-alt`, a component token).

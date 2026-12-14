@@ -31,7 +31,8 @@ to CI.
 
 - `src/primitives/<name>/`: one folder per component with `<Name>.svelte`, `<Name>.stories.svelte`,
   `<Name>.test.ts` and `index.ts`. Each folder is re-exported from `src/primitives/index.ts`.
-- `src/styles/tokens.css`: layout, derived tokens and default component tokens.
+- `src/styles/tokens.css`: layout, derived tokens and default component tokens, grouped by family
+  (see [docs/conventions.md](docs/conventions.md)).
 - `src/styles/theming/themes/` and `src/styles/theming/modes/`: per-theme primitives and per-mode
   neutrals.
 - `scripts/`: build helpers (`generate-llms.ts`, `check-examples.ts`).
