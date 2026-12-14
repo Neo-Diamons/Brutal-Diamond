@@ -66,8 +66,7 @@ describe('Textarea', () => {
 
 		await screen.rerender({ label: 'Name', 'aria-invalid': 'true' });
 
-		const invalid = getComputedStyle(control);
-		expect(invalid.borderColor).not.toBe(validBorder);
-		expect(invalid.boxShadow).not.toBe(validShadow);
+		await expect.poll(() => getComputedStyle(control).borderColor).not.toBe(validBorder);
+		await expect.poll(() => getComputedStyle(control).boxShadow).not.toBe(validShadow);
 	});
 });
