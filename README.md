@@ -25,12 +25,15 @@ Requires `svelte@^5.29`. The default font, Karla, is an optional peer dependency
 
 ## Documentation
 
+Browse every component live in the [Storybook](https://brutal-diamond.diamons.fr/).
+
 | Page                                       | Content                                           |
 | ------------------------------------------ | ------------------------------------------------- |
 | [Getting started](docs/getting-started.md) | Setup and first components                        |
 | [Components](docs/components.md)           | Every component, by group                         |
 | [Styling](docs/styling.md)                 | Tokens, overrides, scoping and custom themes      |
 | [Theming](docs/theming.md)                 | Themes, colour modes and their helpers            |
+| [Upgrading](docs/upgrading.md)             | Versioning, changelog and breaking changes        |
 | [Contributing](docs/contributing.md)       | Commands, checks and commit rules                 |
 | [Conventions](docs/conventions.md)         | Structure, props, styles, tests, JSDoc and naming |
 
