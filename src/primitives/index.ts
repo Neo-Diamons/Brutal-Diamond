@@ -14,6 +14,7 @@ export * from './popover';
 export * from './progress';
 export * from './separator';
 export * from './skeleton';
+export * from './spinner';
 export * from './table';
 export * from './tabs';
 export * from './toast';

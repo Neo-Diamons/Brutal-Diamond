@@ -1,0 +1,125 @@
+import { cdp, page } from 'vitest/browser';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+
+import '../../styles/index.css';
+import '../../styles/theming/themes/neo-brutalism.css';
+import '../../styles/theming/themes/outline.css';
+import '../../styles/theming/modes/dark.css';
+import { MODES, THEMES, setMode, setTheme } from '../../styles/theming/theme';
+import { contrast, token } from '../../testing/contrast';
+import Spinner from './Spinner.svelte';
+
+const spinner = () => page.getByRole('status');
+
+afterEach(async () => {
+	delete document.documentElement.dataset.theme;
+	delete document.documentElement.dataset.mode;
+	await cdp().send('Emulation.setEmulatedMedia', { features: [] });
+});
+
+describe('Spinner', () => {
+	it('announces itself as loading by default', async () => {
+		render(Spinner);
+
+		await expect.element(page.getByRole('status', { name: 'Loading' })).toBeVisible();
+	});
+
+	it('takes a custom accessible name', async () => {
+		render(Spinner, { label: 'Saving' });
+
+		await expect.element(page.getByRole('status', { name: 'Saving' })).toBeVisible();
+	});
+
+	it('is square and grows with its size', async () => {
+		const screen = await render(Spinner, { size: 'sm' });
+		const small = spinner().element().getBoundingClientRect();
+
+		await screen.rerender({ size: 'lg' });
+		const large = spinner().element().getBoundingClientRect();
+
+		expect(small.width).toBe(small.height);
+		expect(large.width).toBeGreaterThan(small.width);
+	});
+
+	it('is round', async () => {
+		render(Spinner);
+
+		expect(getComputedStyle(spinner().element()).borderTopLeftRadius).toBe('50%');
+	});
+
+	it('merges a custom class and native attributes', async () => {
+		render(Spinner, { class: 'extra', id: 'busy' });
+
+		await expect.element(spinner()).toHaveClass('extra', 'spinner');
+		await expect.element(spinner()).toHaveAttribute('id', 'busy');
+	});
+
+	it('lets a consumer restyle it through its tokens', async () => {
+		render(Spinner, { style: '--spinner-color: rgb(255, 0, 0)' });
+
+		expect(getComputedStyle(spinner().element()).borderTopColor).toBe('rgb(255, 0, 0)');
+	});
+});
+
+describe('Spinner in a button', () => {
+	it('is as tall as the text at the small size', async () => {
+		render(Spinner, { size: 'sm' });
+		const box = spinner().element().getBoundingClientRect();
+		const fontSize = parseFloat(getComputedStyle(spinner().element()).fontSize);
+
+		expect(box.height).toBe(fontSize);
+	});
+});
+
+describe('Spinner colour', () => {
+	it('is coloured, not the ink colour', async () => {
+		render(Spinner);
+
+		expect(getComputedStyle(spinner().element()).borderTopColor).toBe(token('--bg-primary'));
+	});
+});
+
+describe('Spinner motion', () => {
+	const setMotion = (value: 'reduce' | 'no-preference') =>
+		cdp().send('Emulation.setEmulatedMedia', {
+			features: [{ name: 'prefers-reduced-motion', value }]
+		});
+
+	const duration = () => parseFloat(getComputedStyle(spinner().element()).animationDuration);
+
+	it('rotates', async () => {
+		await setMotion('no-preference');
+		render(Spinner);
+
+		expect(getComputedStyle(spinner().element()).animationName).toBe('spinner-rotate');
+	});
+
+	it('turns more slowly when the user prefers reduced motion', async () => {
+		await setMotion('no-preference');
+		const screen = await render(Spinner);
+		const normal = duration();
+		screen.unmount();
+
+		await setMotion('reduce');
+		render(Spinner);
+
+		expect(duration()).toBeGreaterThan(normal);
+	});
+});
+
+describe.each(THEMES)('Spinner in the %s theme', (theme) => {
+	describe.each(MODES)('and the %s mode', (mode) => {
+		beforeEach(async () => {
+			await setTheme(theme);
+			await setMode(mode);
+		});
+
+		it('keeps its arc visible against the surface', async () => {
+			render(Spinner);
+			const arc = getComputedStyle(spinner().element()).borderTopColor;
+
+			expect(contrast(arc, token('--bg-main'))).toBeGreaterThanOrEqual(1.5);
+		});
+	});
+});

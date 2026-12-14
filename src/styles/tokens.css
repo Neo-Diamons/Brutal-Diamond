@@ -114,6 +114,14 @@
 		--progress-shadow: var(--shadow-none);
 		--progress-indeterminate-width: 40%;
 		--progress-animation: progress-slide calc(var(--duration-skeleton) * 1.5) ease-in-out infinite;
+		--spinner-size-sm: 1em;
+		--spinner-size-md: 2em;
+		--spinner-size-lg: 3.5em;
+		--spinner-thickness: 0.16;
+		--spinner-track: color-mix(in srgb, var(--color-ink) 15%, transparent);
+		--spinner-color: var(--bg-primary);
+		--duration-spinner: 0.8s;
+		--spinner-animation: spinner-rotate var(--duration-spinner) linear infinite;
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
 		--layout-rail-bg: var(--bg-main);
