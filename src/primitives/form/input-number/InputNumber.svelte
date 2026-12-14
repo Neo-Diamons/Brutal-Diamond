@@ -603,7 +603,7 @@
 		.suffix {
 			position: absolute;
 			inset-block: 0;
-			inset-inline-end: calc(var(--space-8) + var(--bd-stepper-width, 0px));
+			inset-inline-end: calc(var(--space-8) + var(--bd-stepper-width, var(--size-none)));
 			display: flex;
 			align-items: center;
 			color: var(--color-muted);
@@ -623,7 +623,8 @@
 		.input.with-suffix,
 		.input.with-stepper {
 			padding-inline-end: calc(
-				var(--space-8) + var(--bd-stepper-width, 0px) + var(--bd-suffix-width, 0px) + var(--gap-xs)
+				var(--space-8) + var(--bd-stepper-width, var(--size-none)) +
+					var(--bd-suffix-width, var(--size-none)) + var(--gap-xs)
 			);
 		}
 

@@ -193,6 +193,7 @@
 		.chevron {
 			width: var(--accordion-chevron-size);
 			height: var(--accordion-chevron-size);
+			/* stylelint-disable-next-line property-disallowed-list -- rotated corner, must not flip in rtl */
 			border-right: var(--border-md);
 			border-bottom: var(--border-md);
 			border-color: var(--accordion-chevron-color, var(--color-line));

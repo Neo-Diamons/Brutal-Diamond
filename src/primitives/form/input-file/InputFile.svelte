@@ -585,9 +585,8 @@
 
 		.caption {
 			position: absolute;
-			right: 0;
+			inset-inline: 0;
 			bottom: var(--gap-xs);
-			left: 0;
 			font-size: var(--font-size-xs);
 			text-align: center;
 		}
@@ -710,9 +709,8 @@
 
 		.files:not(.single) .progress {
 			position: absolute;
-			right: 0;
+			inset-inline: 0;
 			bottom: 0;
-			left: 0;
 			width: auto;
 			height: var(--space-2);
 			border-width: var(--border-width-sm) 0 0;

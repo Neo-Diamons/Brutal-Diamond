@@ -146,6 +146,7 @@
 		:global([data-skeleton][data-skeleton][data-skeleton]) {
 			color: transparent;
 			text-shadow: none;
+			/* stylelint-disable-next-line declaration-no-important -- beats the pressed-state border rules */
 			border-color: transparent !important;
 			pointer-events: none;
 		}
