@@ -35,6 +35,7 @@
 		Select,
 		Separator,
 		Skeleton,
+		Spinner,
 		skeleton,
 		Slider,
 		Switch,
@@ -182,7 +183,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(35);
+		await expect(links).toHaveLength(36);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -569,6 +570,14 @@
 			</div>
 		{/snippet}
 
+		{#snippet spinners()}
+			<div class="row">
+				<Spinner size="sm" />
+				<Spinner />
+				<Spinner size="lg" />
+			</div>
+		{/snippet}
+
 		{#snippet skeletons()}
 			<div class="col" aria-busy="true">
 				<Skeleton width="40%" />
@@ -763,6 +772,7 @@
 			{@render showcase('Progress', 'Primitives/Progress', progresses)}
 			{@render showcase('Separator', 'Primitives/Separator', separators)}
 			{@render showcase('Skeleton', 'Primitives/Skeleton', skeletons)}
+			{@render showcase('Spinner', 'Primitives/Spinner', spinners)}
 			{@render showcase('Table', 'Primitives/Table', tables)}
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
