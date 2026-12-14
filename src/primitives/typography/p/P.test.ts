@@ -8,10 +8,10 @@ import P from './P.svelte';
 const children = createRawSnippet(() => ({ render: () => '<span>Body copy</span>' }));
 
 describe('P', () => {
-	it('renders its content as a <p>', async () => {
-		render(P, { children, 'data-testid': 'node' });
-		const node = page.getByTestId('node');
-		await expect.element(node).toHaveTextContent('Body copy');
-		expect(node.element().tagName).toBe('P');
+	it('renders its content as a paragraph', async () => {
+		render(P, { children });
+		await expect
+			.element(page.getByRole('paragraph').filter({ hasText: 'Body copy' }))
+			.toBeInTheDocument();
 	});
 });

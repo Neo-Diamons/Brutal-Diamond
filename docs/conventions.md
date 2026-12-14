@@ -132,6 +132,8 @@ Wrap everything in the component layer, and only use tokens:
 | Cover   | default, each variant/prop, events, ARIA | one story per variant, `argTypes` for controls |
 | Extra   | assert behaviour, not markup             | `play` functions run as tests                  |
 
+Use `getByText` only for an element with no ARIA role (`Label`, `Caption`), and `getByTestId` for decorations hidden from assistive technology.
+
 ## Comments & JSDoc
 
 - **Exports:** every exported type, prop and function gets a one-sentence `/** */`, capitalised,

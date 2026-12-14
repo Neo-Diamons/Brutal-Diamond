@@ -8,10 +8,10 @@ import H1 from './H1.svelte';
 const children = createRawSnippet(() => ({ render: () => '<span>Heading 1</span>' }));
 
 describe('H1', () => {
-	it('renders its content as a <h1>', async () => {
-		render(H1, { children, 'data-testid': 'node' });
-		const node = page.getByTestId('node');
-		await expect.element(node).toHaveTextContent('Heading 1');
-		expect(node.element().tagName).toBe('H1');
+	it('renders its content as a level 1 heading', async () => {
+		render(H1, { children });
+		await expect
+			.element(page.getByRole('heading', { level: 1, name: 'Heading 1' }))
+			.toBeInTheDocument();
 	});
 });

@@ -8,10 +8,8 @@ import Caption from './Caption.svelte';
 const children = createRawSnippet(() => ({ render: () => '<span>Caption</span>' }));
 
 describe('Caption', () => {
-	it('renders its content as a <span>', async () => {
-		render(Caption, { children, 'data-testid': 'node' });
-		const node = page.getByTestId('node');
-		await expect.element(node).toHaveTextContent('Caption');
-		expect(node.element().tagName).toBe('SPAN');
+	it('renders its content', async () => {
+		render(Caption, { children });
+		await expect.element(page.getByText('Caption')).toBeVisible();
 	});
 });

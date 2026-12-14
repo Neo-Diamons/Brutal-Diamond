@@ -13,7 +13,7 @@ describe('Input', () => {
 		const unpin = pinFocusTokens();
 		try {
 			render(Input, { label: 'Name' });
-			const input = page.getByLabelText('Name').element();
+			const input = page.getByRole('textbox', { name: 'Name' }).element();
 			expect(hasFocusShadow(input)).toBe(false);
 
 			await tabTo(input);
@@ -27,31 +27,31 @@ describe('Input', () => {
 
 	it('associates the label with the input through id', async () => {
 		render(Input, { id: 'url', label: 'Target URL' });
-		await expect.element(page.getByLabelText(/Target URL/)).toBeInTheDocument();
+		await expect.element(page.getByRole('textbox', { name: /Target URL/ })).toBeInTheDocument();
 	});
 
 	it('labels the input without an id', async () => {
 		render(Input, { label: 'Name' });
-		await expect.element(page.getByLabelText('Name')).toBeInTheDocument();
+		await expect.element(page.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
 	});
 
 	it('replaces a blank id with a generated one', async () => {
 		render(Input, { id: '  ', label: 'Name' });
-		await expect.element(page.getByLabelText('Name')).toBeInTheDocument();
+		await expect.element(page.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
 	});
 
 	it('gives each unlabelled-id input its own id', async () => {
 		render(Input, { label: 'First' });
 		render(Input, { label: 'Second' });
-		const first = page.getByLabelText('First').element().id;
-		const second = page.getByLabelText('Second').element().id;
+		const first = page.getByRole('textbox', { name: 'First' }).element().id;
+		const second = page.getByRole('textbox', { name: 'Second' }).element().id;
 		expect(first).not.toBe('');
 		expect(first).not.toBe(second);
 	});
 
 	it('reflects typed text in its value', async () => {
 		render(Input, { placeholder: 'name' });
-		const input = page.getByPlaceholder('name');
+		const input = page.getByRole('textbox');
 
 		await input.fill('diamond');
 
@@ -61,14 +61,14 @@ describe('Input', () => {
 	it('marks a required input and its label', async () => {
 		render(Input, { id: 'url', label: 'Target URL', required: true });
 
-		await expect.element(page.getByLabelText(/Target URL/)).toBeRequired();
+		await expect.element(page.getByRole('textbox', { name: /Target URL/ })).toBeRequired();
 		expect(document.querySelector('label[for="url"] .required')).not.toBeNull();
 	});
 
 	it('does not mark an optional input', async () => {
 		render(Input, { id: 'note', label: 'Note' });
 
-		await expect.element(page.getByLabelText('Note')).not.toBeRequired();
+		await expect.element(page.getByRole('textbox', { name: 'Note' })).not.toBeRequired();
 		expect(document.querySelector('label[for="note"] .required')).toBeNull();
 	});
 
@@ -79,7 +79,7 @@ describe('Input', () => {
 			style: '--color-border-disabled: rgb(1, 2, 3); --shadow-none: 0 0 0 rgb(7, 7, 7)'
 		});
 
-		const style = getComputedStyle(page.getByPlaceholder('x').element());
+		const style = getComputedStyle(page.getByRole('textbox').element());
 		expect(style.borderTopColor).toBe('rgb(1, 2, 3)');
 		expect(style.boxShadow).toBe('rgb(7, 7, 7) 0px 0px 0px 0px');
 	});
@@ -95,13 +95,13 @@ describe('Input', () => {
 			const glyph = page.getByTestId('glyph').element();
 
 			expect(glyph.closest('[aria-hidden="true"]')).not.toBeNull();
-			await expect.element(page.getByLabelText('Search')).toBeVisible();
+			await expect.element(page.getByRole('textbox', { name: 'Search' })).toBeVisible();
 		});
 
 		it('keeps the text clear of the icon', async () => {
 			render(Input, { label: 'Search', icon });
 
-			const input = page.getByLabelText('Search').element();
+			const input = page.getByRole('textbox', { name: 'Search' }).element();
 			const glyph = page.getByTestId('glyph').element();
 			const textStart =
 				input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft);
@@ -112,7 +112,7 @@ describe('Input', () => {
 		it('centres the icon vertically in the field', async () => {
 			render(Input, { label: 'Search', icon });
 
-			const input = page.getByLabelText('Search').element().getBoundingClientRect();
+			const input = page.getByRole('textbox', { name: 'Search' }).element().getBoundingClientRect();
 			const glyph = page.getByTestId('glyph').element().getBoundingClientRect();
 
 			expect(Math.abs(glyph.top + glyph.height / 2 - (input.top + input.height / 2))).toBeLessThan(
@@ -125,7 +125,7 @@ describe('Input', () => {
 			async (action) => {
 				await setTheme('neo-brutalism');
 				render(Input, { label: 'Search', icon });
-				const input = page.getByLabelText('Search');
+				const input = page.getByRole('textbox', { name: 'Search' });
 				const glyph = page.getByTestId('glyph').element();
 				const inputBefore = input.element().getBoundingClientRect();
 				const glyphBefore = glyph.getBoundingClientRect();
@@ -147,13 +147,15 @@ describe('Input', () => {
 		it('leaves a field without icon untouched', async () => {
 			render(Input, { label: 'Name' });
 
-			await expect.element(page.getByLabelText('Name')).not.toHaveClass('with-icon');
+			await expect
+				.element(page.getByRole('textbox', { name: 'Name' }))
+				.not.toHaveClass('with-icon');
 		});
 	});
 
 	it('shows a distinct border and focus shadow while invalid', async () => {
 		const screen = await render(Input, { label: 'Name' });
-		const control = page.getByLabelText('Name').element() as HTMLElement;
+		const control = page.getByRole('textbox', { name: 'Name' }).element() as HTMLElement;
 		control.focus();
 		const valid = getComputedStyle(control);
 		const validBorder = valid.borderColor;
