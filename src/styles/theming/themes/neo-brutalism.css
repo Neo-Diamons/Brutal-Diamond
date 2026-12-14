@@ -48,6 +48,18 @@
 		--border-footer-button: var(--border-thin);
 		--border-footer-divider: var(--border-thin);
 
+		--skeleton-bg: var(--bg-secondary);
+		--skeleton-pattern: linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--color-on-accent) 18%, transparent) 25%,
+			transparent 25% 50%,
+			color-mix(in srgb, var(--color-on-accent) 18%, transparent) 50% 75%,
+			transparent 75%
+		);
+		--skeleton-pattern-size: var(--space-8);
+		--skeleton-animation: skeleton-slide calc(var(--duration-skeleton) * 1.5) linear infinite;
+		--skeleton-border-width: var(--border-width-md);
+		--skeleton-shadow: var(--shadow-sm);
 		--list-badge-order: 0;
 		--list-badge-bg: var(--color-ink);
 		--list-badge-fg: var(--color-ink-inverse);
