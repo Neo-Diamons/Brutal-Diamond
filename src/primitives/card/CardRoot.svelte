@@ -48,14 +48,14 @@
 			color: var(--color-ink);
 			border: var(--border-thick);
 			border-radius: var(--radius);
-			box-shadow: var(--shadow-card);
+			box-shadow: var(--shadow-raised);
 			margin-bottom: var(--card-margin);
 		}
 
 		.card:focus-visible,
 		:global([role='tabpanel']:focus-visible) > .card {
 			outline: var(--outline-hidden);
-			box-shadow: var(--shadow-card-focus);
+			box-shadow: var(--card-focus-shadow);
 		}
 	}
 </style>

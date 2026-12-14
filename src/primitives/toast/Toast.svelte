@@ -144,7 +144,7 @@
 
 			border: var(--toast-border);
 			border-radius: var(--radius);
-			box-shadow: var(--shadow-card);
+			box-shadow: var(--shadow-raised);
 
 			font: var(--font-weight-medium) var(--font-size-md) / var(--line-height-body)
 				var(--font-family);

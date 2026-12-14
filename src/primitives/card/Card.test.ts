@@ -31,7 +31,7 @@ describe('Card', () => {
 	});
 
 	it('replaces its shadow with the focus shadow when its tab panel has keyboard focus', async () => {
-		document.body.style.setProperty('--shadow-card-focus', '6px 6px 0 rgb(1, 2, 3)');
+		document.body.style.setProperty('--card-focus-shadow', '6px 6px 0 rgb(1, 2, 3)');
 		try {
 			render(PanelHarness);
 			const card = page.getByTestId('card').element();
@@ -41,7 +41,7 @@ describe('Card', () => {
 
 			await vi.waitFor(() => expect(getComputedStyle(card).boxShadow).toContain('rgb(1, 2, 3)'));
 		} finally {
-			document.body.style.removeProperty('--shadow-card-focus');
+			document.body.style.removeProperty('--card-focus-shadow');
 		}
 	});
 });

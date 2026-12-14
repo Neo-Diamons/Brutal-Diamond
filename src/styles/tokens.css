@@ -84,16 +84,15 @@
 		--shadow-offset: 0px;
 		--shadow-color: color-mix(in srgb, var(--color-ink) 28%, transparent);
 		--shadow-none: 0 0 0 0 transparent;
-		--shadow-sm: 0 1px 2px var(--shadow-color);
+		--shadow-control: 0 1px 2px var(--shadow-color);
 		--shadow-flat: 0 2px 6px var(--shadow-color);
 		--shadow-hover: 0 4px 12px var(--shadow-color);
-		--shadow-card: 0 8px 24px var(--shadow-color);
+		--shadow-raised: 0 8px 24px var(--shadow-color);
 		--shadow-focus: 0 0 0 2px var(--bg-main), 0 0 0 4px var(--bg-primary);
 		--shadow-focus-destructive: 0 0 0 2px var(--bg-main), 0 0 0 4px var(--bg-destructive);
-		--shadow-card-focus: var(--shadow-focus);
 		--shadow-badge: var(--shadow-none);
 		--shadow-pressed: var(--shadow-none);
-		--shadow-active: var(--shadow-sm);
+		--shadow-active: var(--shadow-control);
 
 		--outline-hidden: var(--border-width-sm) solid transparent;
 		--outline-hidden-offset: 0px;
@@ -177,6 +176,7 @@
 		--card-footer-border: var(--border-none);
 		--card-footer-button-border: var(--border-thin);
 		--card-footer-divider-border: var(--border-thin);
+		--card-focus-shadow: var(--shadow-focus);
 		--card-media-height: 140px;
 		--card-padding: var(--space-9);
 		--card-padding-edge: var(--space-9);

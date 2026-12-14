@@ -87,7 +87,7 @@
 
 			border: var(--border-md);
 			border-radius: var(--radio-radius, var(--radius));
-			box-shadow: var(--shadow-sm);
+			box-shadow: var(--shadow-control);
 
 			cursor: pointer;
 			transition:

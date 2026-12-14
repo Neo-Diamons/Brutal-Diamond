@@ -151,7 +151,7 @@
 			background: var(--slider-thumb-bg);
 			border: var(--border-md);
 			border-radius: var(--radius);
-			box-shadow: var(--shadow-sm);
+			box-shadow: var(--shadow-control);
 		}
 
 		.slider::-moz-range-thumb {
@@ -161,7 +161,7 @@
 			background: var(--slider-thumb-bg);
 			border: var(--border-md);
 			border-radius: var(--radius);
-			box-shadow: var(--shadow-sm);
+			box-shadow: var(--shadow-control);
 		}
 
 		.slider:hover:not(:disabled)::-webkit-slider-thumb {

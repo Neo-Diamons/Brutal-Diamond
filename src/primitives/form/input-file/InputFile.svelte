@@ -628,7 +628,7 @@
 
 			border: var(--border-width-thin) solid var(--color-line);
 			border-radius: var(--radius);
-			box-shadow: var(--shadow-sm);
+			box-shadow: var(--shadow-control);
 		}
 
 		.file.failed {

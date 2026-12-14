@@ -201,7 +201,7 @@
 
 		.item:not(:is(:disabled, [aria-disabled='true'])):active {
 			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
-			box-shadow: var(--shadow-sm);
+			box-shadow: var(--shadow-control);
 		}
 
 		.item.active {

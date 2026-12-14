@@ -8,9 +8,10 @@
 
 		--shadow-offset: 4px;
 		--shadow-color: var(--color-ink);
-		--shadow-sm: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0 var(--shadow-color);
+		--shadow-control: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
+			var(--shadow-color);
 		--shadow-flat: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
-		--shadow-card: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
+		--shadow-raised: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
 			var(--shadow-color);
 		--shadow-badge: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
 			var(--shadow-color-badge);
@@ -23,7 +24,7 @@
 			var(--shadow-color);
 		--shadow-focus: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
 			var(--bg-primary);
-		--shadow-card-focus: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
+		--card-focus-shadow: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
 			var(--bg-primary);
 		--shadow-focus-destructive: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
 			var(--bg-destructive);
@@ -41,7 +42,7 @@
 
 		--progress-height: 1.25em;
 		--progress-border: var(--border-md);
-		--progress-shadow: var(--shadow-sm);
+		--progress-shadow: var(--shadow-control);
 		--progress-pattern: linear-gradient(
 			135deg,
 			color-mix(in srgb, var(--color-on-accent) 18%, transparent) 25%,
@@ -62,7 +63,7 @@
 		--skeleton-pattern-size: var(--space-8);
 		--skeleton-animation: skeleton-slide calc(var(--skeleton-duration) * 1.5) linear infinite;
 		--skeleton-border-width: var(--border-width-md);
-		--skeleton-shadow: var(--shadow-sm);
+		--skeleton-shadow: var(--shadow-control);
 		--list-badge-order: 0;
 		--list-badge-bg: var(--color-ink);
 		--list-badge-fg: var(--color-ink-inverse);
