@@ -73,6 +73,18 @@ describe('floating', () => {
 		}
 	});
 
+	it('grows only along the axis where the panel is beyond its anchor', async () => {
+		document.documentElement.style.setProperty('--duration-overlay', '100ms');
+		try {
+			render(FloatingHarness, { open: true, beside: true, exitScale: 0.5 });
+
+			await expect.poll(() => panel().style.getPropertyValue('--bd-panel-scale-x')).toBe('0.5');
+			expect(panel().style.getPropertyValue('--bd-panel-scale-y')).toBe('1');
+		} finally {
+			document.documentElement.style.removeProperty('--duration-overlay');
+		}
+	});
+
 	it('leaves no copy when motion is reduced', () => {
 		document.documentElement.style.setProperty('--duration-overlay', '0s');
 		try {
