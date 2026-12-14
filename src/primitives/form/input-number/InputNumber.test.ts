@@ -116,20 +116,20 @@ describe('InputNumber', () => {
 			const input = page.getByRole('spinbutton', { name: 'Price' });
 
 			await userEvent.type(input, '1234.5');
-			await expect.element(input).toHaveValue('1234.5');
+			await expect.element(input).toHaveValue('1,234.5');
 			await userEvent.tab();
 
 			await expect.element(input).toHaveValue('1,234.50');
 		});
 
-		it('shows the plain number again while editing', async () => {
+		it('shows the number without trailing zeros while editing', async () => {
 			render(InputNumber, { label: 'Price', locale: 'en-US', value: 1234.5, step: 0.01 });
 			const input = page.getByRole('spinbutton', { name: 'Price' });
 			await expect.element(input).toHaveValue('1,234.50');
 
 			await input.click();
 
-			await expect.element(input).toHaveValue('1234.5');
+			await expect.element(input).toHaveValue('1,234.5');
 		});
 
 		it('uses the separator of the locale and turns a typed dot into it', async () => {
@@ -282,7 +282,7 @@ describe('InputNumber', () => {
 
 			await page.getByRole('button', { name: 'Increase' }).click();
 
-			await expect.element(input).toHaveValue('1234.01');
+			await expect.element(input).toHaveValue('1,234.01');
 			expect(document.activeElement).toBe(input.element());
 		});
 

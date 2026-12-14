@@ -4,9 +4,15 @@ import {
 	clamp,
 	decimalSeparator,
 	decimalsOfStep,
+	caretAfterGrouping,
+	fitToRules,
 	formatNumber,
+	groupSeparator,
+	groupText,
 	isAllowedText,
+	normalizePasted,
 	parseText,
+	stripGrouping,
 	stepNumber,
 	toEditableText
 } from './number';
@@ -79,5 +85,94 @@ describe('number helpers', () => {
 		expect(stepNumber(null, 1, { step: 1 })).toBe(1);
 		expect(stepNumber(null, 1, { step: 1, min: 5 })).toBe(6);
 		expect(stepNumber(9, 1, { step: 5, max: 10 })).toBe(10);
+	});
+
+	it.each([
+		['en-US', ','],
+		['de-DE', '.'],
+		['fr-FR', '\u202f']
+	])('gives the grouping of %s', (locale, expected) => {
+		expect(groupSeparator(locale)).toBe(expected);
+	});
+
+	it.each([
+		['1,234,567', ',', '1234567'],
+		['1\u202f234', '\u202f', '1234'],
+		['1 234', '\u202f', '1234'],
+		['1\u00a0234', '\u202f', '1234'],
+		['1.234', '.', '1234'],
+		['1,5', '', '1,5']
+	])('strips the grouping of %s', (text, group, expected) => {
+		expect(stripGrouping(text, group)).toBe(expected);
+	});
+
+	it.each([
+		['', ''],
+		['-', '-'],
+		['1', '1'],
+		['1234', '1,234'],
+		['-1234567', '-1,234,567'],
+		['1234.', '1,234.'],
+		['1234.50', '1,234.50'],
+		['.5', '.5'],
+		['12345678901234567890', '12,345,678,901,234,567,890']
+	])('groups %s as %s', (text, expected) => {
+		expect(groupText(text, '.', 'en-US')).toBe(expected);
+	});
+
+	it('groups with the separator of the locale', () => {
+		expect(groupText('1234,5', ',', 'de-DE')).toBe('1.234,5');
+	});
+
+	it.each([
+		['1,234', 0, 0],
+		['1,234', 1, 1],
+		['1,234', 2, 3],
+		['1,234', 4, 5],
+		['1,234', 9, 5],
+		['-1,234', 1, 1]
+	])('puts the caret of %s after %s characters at %s', (grouped, significant, expected) => {
+		expect(caretAfterGrouping(grouped, significant, ',')).toBe(expected);
+	});
+
+	it.each([
+		['1,234.5', '.', ',', '1234.5'],
+		['1.234,5', '.', ',', '1234.5'],
+		['1.234,5', ',', '.', '1234,5'],
+		['1,234', '.', ',', '1234'],
+		['1.234', ',', '.', '1234'],
+		['1.5', ',', '.', '1,5'],
+		['1,5', '.', ',', '1.5'],
+		['1,234,567', '.', ',', '1234567'],
+		['1 234 567', '.', ',', '1234567'],
+		['1\u202f234,5', ',', '\u202f', '1234,5'],
+		['-12.5', '.', ',', '-12.5'],
+		['  -12', '.', ',', '-12'],
+		['€ 12.50', '.', ',', '12.50'],
+		['7.5 kg', '.', ',', '7.5'],
+		['12%', '.', ',', '12'],
+		['abc', '.', ',', ''],
+		['', '.', ',', ''],
+		['1\n2', '.', ',', '12']
+	])('cleans the pasted %j for %j', (text, separator, group, expected) => {
+		expect(normalizePasted(text, separator, group)).toBe(expected);
+	});
+
+	it.each([
+		['12', 0, true, '12'],
+		['1234.5', 0, true, '1235'],
+		['1.239', 2, true, '1.24'],
+		['1.2', 2, true, '1.2'],
+		['-1.5', 0, true, '-2'],
+		['-5', 2, false, '5'],
+		['', 2, true, ''],
+		['-', 2, true, '-'],
+		['.', 0, true, '.']
+	])('fits %s to %s decimals (negative: %s) as %s', (text, decimals, allowNegative, expected) => {
+		expect(fitToRules(text, { separator: '.', decimals, allowNegative })).toBe(expected);
+	});
+
+	it('keeps the locale separator when rounding', () => {
+		expect(fitToRules('1,239', { separator: ',', decimals: 2, allowNegative: true })).toBe('1,24');
 	});
 });

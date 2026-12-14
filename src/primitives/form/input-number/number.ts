@@ -4,6 +4,8 @@ export type NumberFormatOptions = {
 	locale?: string;
 	/** Maximum number of digits after the decimal separator. */
 	decimals: number;
+	/** Extra `Intl.NumberFormat` options that override the defaults, such as `{ useGrouping: false }`. */
+	intl?: Intl.NumberFormatOptions;
 };
 
 const MAX_DECIMALS = 20;
@@ -38,18 +40,74 @@ export function decimalSeparator(locale?: string): string {
 }
 
 /**
+ * Gives the character a locale writes between groups of digits, or an empty string when it has none.
+ *
+ * @param locale - BCP 47 locale; defaults to the browser's.
+ */
+export function groupSeparator(locale?: string): string {
+	const parts = new Intl.NumberFormat(locale, { useGrouping: true }).formatToParts(1234567);
+	return parts.find((part) => part.type === 'group')?.value ?? '';
+}
+
+/**
+ * Removes the grouping characters, whatever space the locale uses, from a text.
+ *
+ * @param text - Text of the field.
+ * @param group - Grouping character of the locale.
+ */
+export function stripGrouping(text: string, group: string): string {
+	if (!group) return text;
+	const spaces = /\s/.test(group) ? /[\s\u00a0\u202f]/g : undefined;
+	return spaces ? text.replace(spaces, '') : text.split(group).join('');
+}
+
+/**
+ * Groups the whole part of an editable text, keeping its sign, separator and fraction as typed.
+ *
+ * @param text - Text without grouping, such as `-1234,5`.
+ * @param separator - Decimal separator used in the text.
+ * @param locale - BCP 47 locale that decides the grouping.
+ */
+export function groupText(text: string, separator: string, locale?: string): string {
+	const match = /^(-?)(\d*)(.*)$/.exec(text);
+	if (!match || !match[2]) return text;
+
+	const [, sign, whole, rest] = match;
+	const grouped = new Intl.NumberFormat(locale, { useGrouping: true }).format(BigInt(whole));
+	return `${sign}${grouped}${rest}`;
+}
+
+/**
+ * Finds where the caret belongs after a text was regrouped, so that it stays after the same
+ * number of digits, signs and separators.
+ *
+ * @param grouped - Regrouped text.
+ * @param significant - Count of characters, grouping aside, that were before the caret.
+ * @param group - Grouping character of the locale.
+ */
+export function caretAfterGrouping(grouped: string, significant: number, group: string): number {
+	let seen = 0;
+	for (let index = 0; index < grouped.length; index++) {
+		if (seen === significant) return index;
+		if (stripGrouping(grouped[index], group) !== '') seen++;
+	}
+	return grouped.length;
+}
+
+/**
  * Writes a number for reading, with grouping and a fixed count of decimals.
  *
  * @param value - Number to write.
  * @param options - Locale and decimals to use.
  */
 export function formatNumber(value: number, options: NumberFormatOptions): string {
-	const { locale, decimals } = options;
+	const { locale, decimals, intl } = options;
 	const fixed = decimals < UNBOUNDED_DECIMALS;
 	const formatter = new Intl.NumberFormat(locale, {
 		useGrouping: true,
 		minimumFractionDigits: fixed ? decimals : 0,
-		maximumFractionDigits: decimals
+		maximumFractionDigits: decimals,
+		...intl
 	});
 	return formatter.format(value);
 }
@@ -140,4 +198,55 @@ export function stepNumber(value: number | null, direction: 1 | -1, options: Ste
 	const precision = Math.max(decimalsOfStep(step), decimalsOfStep(start));
 	const moved = Number((start + direction * step).toFixed(precision));
 	return clamp(moved, min, max);
+}
+
+/**
+ * Cleans a pasted text into the plain number the field accepts: drops symbols, units and spaces,
+ * drops the grouping and turns the decimal mark, whichever convention the text follows, into the
+ * locale's separator.
+ *
+ * @param text - Pasted text, such as `1,234.50`, `1 234,5 €` or `-12`.
+ * @param separator - Decimal separator of the locale.
+ * @param group - Grouping character of the locale.
+ */
+export function normalizePasted(text: string, separator: string, group: string): string {
+	const negative = /^\s*-/.test(text);
+	const body = text.replace(/[^\d.,]/g, '');
+	const marks = [...body.matchAll(/[.,]/g)].map((match) => match.index);
+
+	let decimalAt = -1;
+	if (marks.length > 0) {
+		const last = marks[marks.length - 1];
+		const mark = body[last];
+		const digitsAfter = body.length - last - 1;
+		const mixed = new Set(body.match(/[.,]/g)).size > 1;
+		const repeated = marks.length > 1;
+		if (mixed) decimalAt = last;
+		else if (!repeated && (mark === separator || mark !== group || digitsAfter !== 3)) {
+			decimalAt = last;
+		}
+	}
+
+	const digits = body.split('').reduce((out, char, index) => {
+		if (/\d/.test(char)) return out + char;
+		return index === decimalAt ? out + separator : out;
+	}, '');
+	return negative ? `-${digits}` : digits;
+}
+
+/**
+ * Fits a cleaned number to what a field accepts: rounds it to the allowed decimals and drops its
+ * minus sign when negatives are refused.
+ *
+ * @param text - Cleaned number, such as `-1234,56`.
+ * @param rules - Separator, decimals and sign to follow.
+ */
+export function fitToRules(text: string, rules: TextRules): string {
+	const { separator, decimals, allowNegative } = rules;
+	const unsigned = allowNegative ? text : text.replace('-', '');
+	const [, sign = '', whole = '', fraction = ''] = /^(-?)(\d*)(?:\D(\d*))?$/.exec(unsigned) ?? [];
+	if (fraction.length <= decimals || !whole) return unsigned;
+
+	const rounded = Number(`${whole}.${fraction}`).toFixed(decimals);
+	return sign + (decimals > 0 ? rounded.replace('.', separator) : rounded);
 }

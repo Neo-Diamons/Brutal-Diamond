@@ -17,6 +17,14 @@
 	 * <InputNumber label="Weight" suffix="kg" min={0} decimals={1} />
 	 * <InputNumber label="Seats" stepper={false} />
 	 * <InputNumber label="Volume" suffix="%" slider min={0} max={100} />
+	 * <InputNumber label="Prix" locale="fr-FR" decimals={2} value={1234.5} />
+	 * <InputNumber
+	 * 	label="Budget"
+	 * 	locale="en-US"
+	 * 	decimals={2}
+	 * 	formatOptions={{ style: 'currency', currency: 'USD' }}
+	 * />
+	 * <InputNumber label="Year" formatOptions={{ useGrouping: false }} />
 	 * ```
 	 */
 	export type InputNumberProps = Omit<HTMLInputAttributes, 'type' | 'value'> & {
@@ -30,10 +38,12 @@
 		stepper?: boolean;
 		/** Replaces the buttons with one that opens a dropdown holding a slider to pick the number by dragging; it spans `min` to `max`, which default to 0 and 100. Defaults to `false`. */
 		slider?: boolean;
-		/** BCP 47 locale that decides the decimal separator and the grouping, such as `'fr-FR'`. Defaults to the browser's locale. */
+		/** BCP 47 locale that decides the decimal separator and the grouping, such as `'fr-FR'`. Defaults to the locale set with `setLocale`, then to the browser's. */
 		locale?: string;
 		/** Number of digits kept after the decimal separator. Defaults to the digits of `step`, so `0` for a step of `1` and `2` for `0.01`. */
 		decimals?: number;
+		/** `Intl.NumberFormat` options that override how the number is shown when the field is not focused, such as `{ style: 'currency', currency: 'EUR' }`; `{ useGrouping: false }` also turns off the grouping while typing. */
+		formatOptions?: Intl.NumberFormatOptions;
 	};
 </script>
 
@@ -42,15 +52,22 @@
 
 	import { Label } from '../../typography';
 	import { floating } from '../../utils/floating.svelte';
+	import { getLocale } from '../../utils/locale.svelte';
 	import { Slider } from '../slider';
 	import {
+		caretAfterGrouping,
 		clamp,
 		decimalSeparator,
 		decimalsOfStep,
 		formatNumber,
+		groupSeparator,
+		groupText,
+		fitToRules,
 		isAllowedText,
+		normalizePasted,
 		parseText,
 		stepNumber,
+		stripGrouping,
 		toEditableText
 	} from './number';
 
@@ -59,8 +76,9 @@
 		suffix,
 		stepper = true,
 		slider = false,
-		locale,
+		locale: localeProp,
 		decimals,
+		formatOptions,
 		id,
 		required,
 		min,
@@ -96,12 +114,34 @@
 	const maxValue = $derived(max === undefined || max === '' ? undefined : Number(max));
 	const stepSize = $derived(step === 'any' || Number(step) <= 0 ? 1 : Number(step));
 	const maxDecimals = $derived(decimals ?? decimalsOfStep(step));
+	const locale = $derived(localeProp ?? getLocale());
 	const separator = $derived(decimalSeparator(locale));
+	const localeGroup = $derived(groupSeparator(locale));
+	const group = $derived(formatOptions?.useGrouping === false ? '' : localeGroup);
 	const rules = $derived({
 		separator,
 		decimals: maxDecimals,
 		allowNegative: minValue === undefined || minValue < 0
 	});
+
+	/**
+	 * Writes a number as it is shown while editing: grouped, with the locale's decimal separator.
+	 *
+	 * @param current - Number to write.
+	 */
+	function toTypingText(current: number): string {
+		const plain = toEditableText(current, separator);
+		return group ? groupText(plain, separator, locale) : plain;
+	}
+
+	/**
+	 * Reads the number held by the text of the field, ignoring its grouping.
+	 *
+	 * @param written - Text of the field.
+	 */
+	function read(written: string): number | null {
+		return parseText(stripGrouping(written, group), separator);
+	}
 
 	let input = $state<HTMLInputElement>();
 	let isFocused = $state(false);
@@ -118,12 +158,14 @@
 		!isLocked && !(maxValue !== undefined && value !== null && value >= maxValue)
 	);
 	const readableValue = $derived(
-		value === null ? undefined : formatNumber(value, { locale, decimals: maxDecimals })
+		value === null
+			? undefined
+			: formatNumber(value, { locale, decimals: maxDecimals, intl: formatOptions })
 	);
 
 	$effect(() => {
 		const current = value;
-		const written = untrack(() => parseText(text, separator));
+		const written = untrack(() => read(text));
 		if (written === current) return;
 
 		const editing = untrack(() => isFocused);
@@ -131,13 +173,16 @@
 			current === null
 				? ''
 				: editing
-					? toEditableText(current, separator)
-					: formatNumber(current, { locale, decimals: maxDecimals });
+					? toTypingText(current)
+					: formatNumber(current, { locale, decimals: maxDecimals, intl: formatOptions });
 	});
 
 	$effect(() => {
 		if (isFocused) return;
-		text = value === null ? '' : formatNumber(value, { locale, decimals: maxDecimals });
+		text =
+			value === null
+				? ''
+				: formatNumber(value, { locale, decimals: maxDecimals, intl: formatOptions });
 	});
 
 	/**
@@ -147,7 +192,34 @@
 	 */
 	function setText(next: string): void {
 		text = next;
-		value = parseText(next, separator);
+		value = read(next);
+	}
+
+	/**
+	 * Replaces a range of the field with text, groups the result and publishes the number, unless
+	 * the result is not a number the field accepts.
+	 *
+	 * @param field - Input to change.
+	 * @param start - Start of the range to replace.
+	 * @param end - End of the range to replace.
+	 * @param inserted - Text to put in place of the range.
+	 */
+	function replaceRange(
+		field: HTMLInputElement,
+		start: number,
+		end: number,
+		inserted: string
+	): void {
+		const before = stripGrouping(field.value.slice(0, start) + inserted, group);
+		const plain = before + stripGrouping(field.value.slice(end), group);
+		if (!isAllowedText(plain, rules)) return;
+
+		const grouped = group ? groupText(plain, separator, locale) : plain;
+		field.value = grouped;
+		setText(grouped);
+
+		const caret = caretAfterGrouping(grouped, before.length, group);
+		field.setSelectionRange(caret, caret);
 	}
 
 	/**
@@ -156,41 +228,82 @@
 	 */
 	function handleBeforeInput(event: InputEvent & { currentTarget: HTMLInputElement }): void {
 		onbeforeinput?.(event);
-		if (event.defaultPrevented || event.inputType !== 'insertText' || !event.data) return;
+		if (event.defaultPrevented) return;
 
 		const field = event.currentTarget;
 		const start = field.selectionStart ?? 0;
 		const end = field.selectionEnd ?? start;
+
+		const deletesBackward = event.inputType === 'deleteContentBackward';
+		if (group && start === end && (deletesBackward || event.inputType === 'deleteContentForward')) {
+			const next = deletesBackward ? start - 1 : start;
+			if (field.value[next] === group) {
+				event.preventDefault();
+				if (deletesBackward) replaceRange(field, Math.max(next - 1, 0), start, '');
+				else replaceRange(field, start, Math.min(start + 2, field.value.length), '');
+			}
+			return;
+		}
+
+		if (!event.data) return;
+
+		if (event.inputType === 'insertFromPaste') {
+			event.preventDefault();
+			const cleaned = fitToRules(normalizePasted(event.data, separator, localeGroup), rules);
+			if (cleaned) replaceRange(field, start, end, cleaned);
+			return;
+		}
+		if (event.inputType !== 'insertText') return;
+
 		const isSeparatorKey = event.data === '.' || event.data === ',';
 		const typed = isSeparatorKey ? separator : event.data;
-		const next = field.value.slice(0, start) + typed + field.value.slice(end);
+		const next = stripGrouping(field.value.slice(0, start) + typed + field.value.slice(end), group);
+
+		if (group && stripGrouping(typed, group) === '') {
+			event.preventDefault();
+			return;
+		}
 
 		if (typed !== event.data) {
 			event.preventDefault();
-			if (isAllowedText(next, rules)) document.execCommand('insertText', false, typed);
+			if (!isAllowedText(next, rules)) return;
+			if (!document.execCommand('insertText', false, typed)) replaceRange(field, start, end, typed);
 			return;
 		}
 
 		if (!isAllowedText(next, rules)) event.preventDefault();
 	}
 
-	/** Reverts any change that left something other than a number, such as a paste or a drop. */
+	/**
+	 * Reverts any change that left something other than a number, such as a paste or a drop, and
+	 * regroups the digits of the others while keeping the caret next to the same digit.
+	 */
 	function handleInput(event: Event & { currentTarget: HTMLInputElement }): void {
 		oninput?.(event);
 
 		const field = event.currentTarget;
-		if (!isAllowedText(field.value, rules)) {
+		const plain = stripGrouping(field.value, group);
+		if (!isAllowedText(plain, rules)) {
 			field.value = text;
 			return;
 		}
-		setText(field.value);
+
+		const caret = field.selectionStart ?? field.value.length;
+		const significant = stripGrouping(field.value.slice(0, caret), group).length;
+		const grouped = group ? groupText(plain, separator, locale) : plain;
+		setText(grouped);
+		if (field.value === grouped) return;
+
+		field.value = grouped;
+		const next = caretAfterGrouping(grouped, significant, group);
+		field.setSelectionRange(next, next);
 	}
 
 	function handleFocus(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
 		onfocus?.(event);
 
 		isFocused = true;
-		if (value !== null) text = toEditableText(value, separator);
+		if (value !== null) text = toTypingText(value);
 	}
 
 	function handleBlur(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
@@ -202,7 +315,7 @@
 			return;
 		}
 		value = clamp(value, minValue, maxValue);
-		text = formatNumber(value, { locale, decimals: maxDecimals });
+		text = formatNumber(value, { locale, decimals: maxDecimals, intl: formatOptions });
 	}
 
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }): void {
@@ -223,7 +336,7 @@
 	 */
 	function stepBy(direction: 1 | -1): void {
 		value = stepNumber(value, direction, { step: stepSize, min: minValue, max: maxValue });
-		if (isFocused) text = toEditableText(value, separator);
+		if (isFocused) text = toTypingText(value);
 	}
 
 	/** Publishes the number picked on the slider, rounded to the digits the field keeps. */

@@ -43,6 +43,24 @@
 	}}
 />
 
+<Story name="French format" args={{ label: 'Prix', locale: 'fr-FR', decimals: 2, value: 1234.5 }} />
+
+<Story
+	name="Currency format"
+	args={{
+		label: 'Budget',
+		locale: 'en-US',
+		decimals: 2,
+		value: 1234.5,
+		formatOptions: { style: 'currency', currency: 'USD' }
+	}}
+/>
+
+<Story
+	name="Without grouping"
+	args={{ label: 'Year', value: 2026, formatOptions: { useGrouping: false } }}
+/>
+
 <Story name="Unit" args={{ id: 'weight', label: 'Weight', suffix: 'kg', min: 0 }} />
 
 <Story name="Percentage" args={{ id: 'rate', label: 'Rate', suffix: '%', min: 0, max: 100 }} />
