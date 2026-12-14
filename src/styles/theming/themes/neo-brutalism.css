@@ -39,6 +39,17 @@
 		--padding-card: var(--space-3) var(--space-9);
 		--padding-card-join: var(--space-3);
 
+		--progress-height: 1.25em;
+		--progress-border: var(--border-md);
+		--progress-shadow: var(--shadow-sm);
+		--progress-pattern: linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--color-on-accent) 18%, transparent) 25%,
+			transparent 25% 50%,
+			color-mix(in srgb, var(--color-on-accent) 18%, transparent) 50% 75%,
+			transparent 75%
+		);
+		--progress-pattern-size: var(--space-8);
 		--skeleton-bg: var(--bg-secondary);
 		--skeleton-pattern: linear-gradient(
 			135deg,
