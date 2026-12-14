@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
 	clamp,
@@ -29,6 +29,30 @@ describe('number helpers', () => {
 		[undefined, 0]
 	])('counts the decimals of step %s as %s', (step, expected) => {
 		expect(decimalsOfStep(step)).toBe(expected);
+	});
+
+	it('falls back to a dot and to no group when a locale describes neither', () => {
+		const spy = vi.spyOn(Intl, 'NumberFormat').mockImplementation(function () {
+			return {
+				formatToParts: () => [{ type: 'integer', value: '1' }]
+			} as unknown as Intl.NumberFormat;
+		} as unknown as typeof Intl.NumberFormat);
+
+		try {
+			expect(decimalSeparator('en-US')).toBe('.');
+			expect(groupSeparator('en-US')).toBe('');
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
+	it('keeps every decimal up to the limit, without padding, when none are fixed', () => {
+		expect(formatNumber(0.1 + 0.2, { locale: 'en-US', decimals: 12 })).toBe('0.3');
+		expect(formatNumber(1234.5, { locale: 'en-US', decimals: 12 })).toBe('1,234.5');
+	});
+
+	it('leaves a text that is not a number untouched', () => {
+		expect(fitToRules('1.2.3', rules)).toBe('1.2.3');
 	});
 
 	it('finds the decimal separator of a locale', () => {

@@ -473,3 +473,66 @@ describe('InputNumber editing', () => {
 		await expect.element(input).toHaveValue('3.5');
 	});
 });
+
+describe('InputNumber stepping and outside changes', () => {
+	it('steps by one with the arrow keys when the step is any', async () => {
+		render(InputNumber, { label: 'Qty', value: 5, step: 'any' });
+		await page.getByRole('spinbutton', { name: 'Qty' }).click();
+
+		await userEvent.keyboard('{ArrowUp}');
+		expect(field('Qty').value).toBe('6');
+
+		await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+		expect(field('Qty').value).toBe('4');
+	});
+
+	it('shows the stepped number without grouping when grouping is turned off', async () => {
+		render(InputNumber, {
+			label: 'Qty',
+			locale: 'en-US',
+			value: 1234,
+			formatOptions: { useGrouping: false }
+		});
+		await page.getByRole('spinbutton', { name: 'Qty' }).click();
+
+		await userEvent.keyboard('{ArrowUp}');
+
+		expect(field('Qty').value).toBe('1235');
+	});
+
+	it('empties the field when the value is cleared from outside', async () => {
+		const screen = await render(InputNumber, { label: 'Qty', value: 5 });
+
+		await screen.rerender({ value: null });
+
+		expect(field('Qty').value).toBe('');
+	});
+
+	it('refuses a paste that would make the whole text invalid', async () => {
+		render(InputNumber, { label: 'Qty', locale: 'en-US', value: 12 });
+		const input = field('Qty');
+		input.focus();
+		input.setSelectionRange(1, 1);
+
+		paste(input, '-5');
+
+		expect(input.value).toBe('12');
+	});
+
+	it('leaves alone an edit that is neither a typed character nor a paste', async () => {
+		render(InputNumber, { label: 'Qty', value: 12 });
+		const input = field('Qty');
+
+		const accepted = input.dispatchEvent(
+			new InputEvent('beforeinput', {
+				inputType: 'insertReplacementText',
+				data: '5',
+				cancelable: true,
+				bubbles: true
+			})
+		);
+
+		expect(accepted).toBe(true);
+		expect(input.value).toBe('12');
+	});
+});

@@ -115,3 +115,14 @@ describe('InputNumber slider', () => {
 		await expect.element(slider()).toBeInvalid();
 	});
 });
+
+describe('InputNumber slider without a label', () => {
+	it('still names the panel and the slider', async () => {
+		render(InputNumber, { slider: true, value: 30 });
+
+		await page.getByRole('button', { name: 'Show slider' }).click();
+
+		await expect.element(page.getByRole('dialog', { name: 'Slider' })).toBeVisible();
+		await expect.element(page.getByRole('slider', { name: 'Value' })).toBeVisible();
+	});
+});

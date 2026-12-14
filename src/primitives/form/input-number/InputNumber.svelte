@@ -231,8 +231,8 @@
 		if (event.defaultPrevented) return;
 
 		const field = event.currentTarget;
-		const start = field.selectionStart ?? 0;
-		const end = field.selectionEnd ?? start;
+		const start = field.selectionStart as number;
+		const end = field.selectionEnd as number;
 
 		const deletesBackward = event.inputType === 'deleteContentBackward';
 		if (group && start === end && (deletesBackward || event.inputType === 'deleteContentForward')) {
@@ -288,7 +288,7 @@
 			return;
 		}
 
-		const caret = field.selectionStart ?? field.value.length;
+		const caret = field.selectionStart as number;
 		const significant = stripGrouping(field.value.slice(0, caret), group).length;
 		const grouped = group ? groupText(plain, separator, locale) : plain;
 		setText(grouped);
@@ -336,7 +336,7 @@
 	 */
 	function stepBy(direction: 1 | -1): void {
 		value = stepNumber(value, direction, { step: stepSize, min: minValue, max: maxValue });
-		if (isFocused) text = toTypingText(value);
+		text = toTypingText(value);
 	}
 
 	/** Publishes the number picked on the slider, rounded to the digits the field keeps. */
