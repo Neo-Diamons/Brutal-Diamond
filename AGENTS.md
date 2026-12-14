@@ -14,15 +14,18 @@ through CSS custom properties. Published from `dist/`, documented in Storybook.
 Requires Node 24 and npm 11.
 
 ```sh
-npm run storybook      # component explorer on http://localhost:6006
-npm test               # vitest, browser tests via Playwright (real Chromium)
-npm run check          # svelte-check + compile every JSDoc @example
-npm run lint           # prettier --check + eslint
-npm run format         # prettier --write
-npm run build          # svelte-package, dist/llms-full.txt, publint
+npm run storybook                       # component explorer on http://localhost:6006
+npm test                                # vitest, browser tests via Playwright (real Chromium), full suite
+npx vitest --run src/primitives/<name>  # only the tests of one folder or file
+npm run check                           # svelte-check + compile every JSDoc @example
+npm run lint                            # prettier --check + eslint
+npm run format                          # prettier --write
+npm run build                           # svelte-package, dist/llms-full.txt, publint
 ```
 
-Before finishing a change, run `npm run format`, `npm run lint`, `npm run check` and `npm test`.
+Before finishing a change, run `npm run format`, `npm run lint` and `npm run check`, then only the
+tests of what you touched (`npx vitest --run src/primitives/card`). The full suite is slow: leave it
+to CI.
 
 ## Layout
 
@@ -52,3 +55,8 @@ Before finishing a change, run `npm run format`, `npm run lint`, `npm run check`
 Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`). Releases are automated by
 release-please; don't edit `CHANGELOG.md`, `.release-please-manifest.json` or the version in
 `package.json` by hand.
+
+A breaking change (a removed or renamed export, prop or CSS token, or a changed default) is marked
+with `!` after the type (`feat(card)!:`) and a `BREAKING CHANGE:` footer saying what to change. Add
+it to the matching release in [docs/upgrading.md](docs/upgrading.md) in the same change. Pre-1.0,
+breaking changes ship in a minor release.
