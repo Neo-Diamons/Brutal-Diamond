@@ -83,7 +83,12 @@ Wrap everything in the component layer, and only use tokens:
 - **Layer:** `@layer bd.components` lets consumers override with plain CSS, without `!important`.
 - **Tokens:** no literal colour, spacing, border, shadow, font or duration. Layout values
   (`width: 100%`, `aspect-ratio`, `z-index`) can stay literal.
-  Families: `--color-*`, `--gap-*`, `--padding-*`, `--border-*`, `--radius-*`, `--shadow-*`, `--font-*`.
+  Families: `--bg-*`, `--color-*`, `--gap-*`, `--padding-*`, `--border-*`, `--radius`, `--shadow-*`, `--font-*`.
+- **Token names:** a token shared by several components puts the property first (`--gap-md`,
+  `--shadow-flat`); a token of one component puts the component first (`--card-footer-gap`,
+  `--table-bg`). End a colour token with `-bg` (background), `-fg` (text and icons) or `-color` (any
+  other colour: line, outline, chevron), and a composite one with `-border` or `-shadow`. A variable
+  a component sets for its own use, not for consumers, starts with `--bd-` (`--bd-ratio`).
 - **Where they live:** layout, derived tokens (shadows, composite borders) and the default value of
   every component token in `src/styles/tokens.css`; per-theme primitives in
   `src/styles/theming/themes/`; neutrals per colour mode in `src/styles/theming/modes/`.
@@ -95,7 +100,7 @@ Wrap everything in the component layer, and only use tokens:
   new group in its place, and keep each component's tokens together.
 - **Theme files:** a theme starts from the primitives (accent palette, `--shadow-offset`, font
   weights, tracking) and the shadows and composite borders derived from them. It may override any
-  token when its design calls for it (`--shadow-pressed`, `--border-style-alt`, a component token).
+  token when its design calls for it (`--shadow-pressed`, `--border-outline-style`, a component token).
 - **Theme differences:** add a component token (`--button-filled-shadow`) with its default in
   `tokens.css` (or a `var()` fallback in the component) and override it per theme. Components stay
   theme-agnostic.
@@ -190,5 +195,6 @@ function isBackdropClick(event: MouseEvent): boolean {
 | Folder, plain `.ts` | `kebab-case`     | `control-height.test.ts` |
 | CSS class           | short, lowercase | `btn`, `primary`         |
 | Token               | `--family-name`  | `--shadow-flat`          |
+| Component token     | `--component-…`  | `--card-footer-gap`      |
 
 Formatting is Prettier's job (tabs, single quotes, 100 cols).

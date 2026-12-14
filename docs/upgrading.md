@@ -22,6 +22,34 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 - **Card and Confirmation:** the `split` prop of `Card.Footer` and `Confirmation` is renamed
   `flush`. Replace `split` with `flush`.
 
+- **Token names:** tokens now follow one naming rule (see [Styling](styling.md)), so override the new
+  names. Search your styles for the old ones.
+
+  | Old                                                                                              | New                                                                                                                |
+  | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+  | `--radius-sharp`                                                                                 | `--radius`                                                                                                         |
+  | `--size-action-min-width`, `--size-action-icon`, `--margin-action-icon`                          | `--button-min-width`, `--button-icon-size`, `--button-icon-margin`                                                 |
+  | `--size-media-height`                                                                            | `--card-media-height`                                                                                              |
+  | `--padding-card`, `--padding-card-edge`, `--padding-card-join`, `--margin-card`                  | `--card-padding`, `--card-padding-edge`, `--card-padding-join`, `--card-margin`                                    |
+  | `--padding-footer`, `--padding-footer-end`, `--gap-footer`, `--margin-footer-button`             | `--card-footer-padding`, `--card-footer-padding-end`, `--card-footer-gap`, `--card-footer-button-margin`           |
+  | `--footer-button-grow`, `--border-footer`, `--border-footer-button`, `--border-footer-divider`   | `--card-footer-button-grow`, `--card-footer-border`, `--card-footer-button-border`, `--card-footer-divider-border` |
+  | `--gap-accordion`, `--duration-accordion`                                                        | `--accordion-gap`, `--accordion-duration`                                                                          |
+  | `--duration-skeleton`, `--duration-spinner`                                                      | `--skeleton-duration`, `--spinner-duration`                                                                        |
+  | `--gap-list`, `--gap-form`                                                                       | `--list-gap`, `--form-gap`                                                                                         |
+  | `--tab-border`, `--tabpanel-focus-shadow`, `--tabpanel-focus-outline`, `--tabpanel-focus-offset` | `--tabs-border`, `--tabs-panel-focus-shadow`, `--tabs-panel-focus-outline`, `--tabs-panel-focus-offset`            |
+  | `--border-style-alt`                                                                             | `--border-outline-style`                                                                                           |
+  | `--border-color-disabled`, `--border-color-invalid`                                              | `--color-border-disabled`, `--color-border-invalid`                                                                |
+  | `--color-badge-shadow`                                                                           | `--shadow-color-badge`                                                                                             |
+  | `--switch-thumb-color`                                                                           | `--switch-thumb-bg`                                                                                                |
+  | `--toast-icon-block`, `--toast-icon-accent`                                                      | `--toast-icon-bg-accent`, `--toast-icon-fg-accent`                                                                 |
+  | `--layout-title-fg`, `--font-sidebar-title`, `--tracking-title`                                  | `--layout-sidebar-title-fg`, `--layout-sidebar-title-font`, `--layout-sidebar-title-tracking`                      |
+
+- **Removed tokens:** `--width-text`, `--width-mobile`, `--font-size-base` and `--layout-header-bg`
+  were never used by a component.
+- **Private variables:** the variables a component sets for itself (`--fill`, `--ratio`, `--block`,
+  `--accent`, `--thumb-size`, `--badge-fill`, `--panel-*`, `--tip-origin`, `--stepper-width`,
+  `--suffix-width`) now start with `--bd-`. They were never meant to be set.
+
 ### 0.3.0
 
 - **Default theme:** `styles.css` no longer bundles Neo-Brutalism, and the default theme is now

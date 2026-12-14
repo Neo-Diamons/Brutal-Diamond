@@ -55,7 +55,7 @@ the app:
 | ---------------------------------------------- | ------------------------- | ---------------------------------------------- |
 | `--bg-*`                                       | Fills                     | `--bg-primary`, `--bg-main`, `--bg-canvas`     |
 | `--color-*`                                    | Text and lines            | `--color-ink`, `--color-muted`, `--color-line` |
-| `--border-*`, `--radius-*`                     | Borders and corners       | `--border-width-thin`, `--radius-sharp`        |
+| `--border-*`, `--radius`                       | Borders and corners       | `--border-width-thin`, `--radius`              |
 | `--shadow-*`                                   | Elevation and focus rings | `--shadow-offset`, `--shadow-flat`             |
 | `--space-*`, `--gap-*`, `--padding-*`          | Spacing                   | `--space-unit`, `--gap-md`, `--padding-action` |
 | `--font-*`, `--tracking-*`, `--text-transform` | Typography                | `--font-size-md`, `--tracking-wide`            |
