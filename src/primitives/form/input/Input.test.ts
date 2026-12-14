@@ -35,6 +35,14 @@ describe('Input', () => {
 		await expect.element(page.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
 	});
 
+	it('renders a bare input without a label or an icon', async () => {
+		render(Input, { 'aria-label': 'Bare' });
+
+		await expect.element(page.getByRole('textbox', { name: 'Bare' })).toBeVisible();
+		expect(document.querySelector('label')).toBeNull();
+		expect(document.querySelector('.control')).toBeNull();
+	});
+
 	it('replaces a blank id with a generated one', async () => {
 		render(Input, { id: '  ', label: 'Name' });
 		await expect.element(page.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();

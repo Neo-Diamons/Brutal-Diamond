@@ -98,6 +98,17 @@ describe('Slider', () => {
 	});
 });
 
+describe('Slider range', () => {
+	it('keeps the fill empty when min and max are equal', async () => {
+		render(Slider, { label: 'Fixed', min: 5, max: 5, value: 5 });
+
+		await expect.element(page.getByRole('slider', { name: 'Fixed' })).toHaveValue('5');
+		expect(document.querySelector('[style*="--bd-ratio"]')?.getAttribute('style')).toContain(
+			'--bd-ratio: 0'
+		);
+	});
+});
+
 describe('Slider layout', () => {
 	it('keeps the track in place whether or not the value is shown', async () => {
 		const screen = await render(Slider, { label: 'Volume', value: 40 });

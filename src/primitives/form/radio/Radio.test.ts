@@ -1,13 +1,21 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { mount } from 'svelte';
 
 import '#lib/styles/index.css';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
+import RadioItem from './RadioItem.svelte';
 import RadioBareHarness from './RadioBareHarness.test.svelte';
 import RadioHarness from './RadioHarness.test.svelte';
 
 describe('Radio', () => {
+	it('names the missing root when an item is mounted alone', () => {
+		expect(() => mount(RadioItem, { target: document.body, props: { value: 'a' } })).toThrow(
+			'Radio.Item must be used inside Radio.Root'
+		);
+	});
+
 	it('shapes the mark with --radio-radius and --radio-dot', async () => {
 		document.body.style.setProperty('--radio-radius', '50%');
 		document.body.style.setProperty('--radio-dot', 'circle(30%)');

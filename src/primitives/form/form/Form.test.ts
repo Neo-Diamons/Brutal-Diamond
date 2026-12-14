@@ -3,10 +3,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
+import BareForm from './Form.svelte';
 import Form from './FormHarness.test.svelte';
 import BoundForm from './FormBindHarness.test.svelte';
 
 describe('Form', () => {
+	it('renders an empty form without children', async () => {
+		render(BareForm, { 'aria-label': 'Empty' });
+
+		await expect.element(page.getByRole('form', { name: 'Empty' })).toBeEmptyDOMElement();
+	});
+
 	it('exposes a named form landmark', async () => {
 		render(Form, { 'aria-label': 'Newsletter' });
 		await expect.element(page.getByRole('form', { name: 'Newsletter' })).toBeInTheDocument();

@@ -69,6 +69,18 @@ describe('Progress', () => {
 		await expect.element(page.getByText('%')).not.toBeInTheDocument();
 	});
 
+	it('shows the percentage without a label', async () => {
+		render(Progress, { value: 20, showValue: true, 'aria-label': 'Upload' });
+
+		await expect.element(page.getByText('20%')).toBeVisible();
+	});
+
+	it('falls back to 100 when max is not positive', async () => {
+		render(Progress, { value: 25, max: 0, label: 'Upload' });
+
+		await expect.element(bar()).toHaveAttribute('aria-valuemax', '100');
+	});
+
 	it('merges a custom class and native attributes', async () => {
 		render(Progress, { value: 1, class: 'extra', id: 'task' });
 

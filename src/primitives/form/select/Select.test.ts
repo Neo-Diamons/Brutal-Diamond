@@ -1,6 +1,7 @@
 import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { mount } from 'svelte';
 
 import { Select } from '.';
 
@@ -11,6 +12,12 @@ const options = [
 ];
 
 describe('Select', () => {
+	it('names the missing root when a part is mounted alone', () => {
+		expect(() => mount(Select.Item, { target: document.body, props: { value: 'a' } })).toThrow(
+			'Select.Item must be used inside Select.Root'
+		);
+	});
+
 	it('labels the select without an id', async () => {
 		render(Select.Root, { label: 'Column', options });
 		await expect.element(page.getByLabelText(/Column/)).toBeInTheDocument();
@@ -82,5 +89,21 @@ describe('Select', () => {
 
 		expect(document.querySelector('optgroup')?.label).toBe('Fruits');
 		expect(document.querySelector('optgroup option')?.getAttribute('value')).toBe('apple');
+	});
+
+	it('updates a grouped option and renders one without a value as empty', async () => {
+		const group = (label: string, value: string, disabled = false) => [
+			{ label: 'Fruits', options: [{ value, label, disabled }] }
+		];
+		const { rerender } = await render(Select.Root, {
+			label: 'Column',
+			options: group('Apple', null as unknown as string)
+		});
+
+		await expect.element(page.getByRole('option', { name: 'Apple' })).toHaveValue('');
+
+		await rerender({ options: group('Apple pie', null as unknown as string, true) });
+
+		await expect.element(page.getByRole('option', { name: 'Apple pie' })).toBeDisabled();
 	});
 });
