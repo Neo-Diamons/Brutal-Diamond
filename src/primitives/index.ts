@@ -11,6 +11,7 @@ export * from './menu';
 export * from './notice';
 export * from './pagination';
 export * from './popover';
+export * from './progress';
 export * from './separator';
 export * from './skeleton';
 export * from './table';

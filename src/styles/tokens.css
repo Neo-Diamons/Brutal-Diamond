@@ -105,6 +105,15 @@
 		--skeleton-rect-height: calc(var(--space-9) * 8);
 		--duration-skeleton: 1s;
 		--skeleton-animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite alternate;
+		--progress-height: 0.75em;
+		--progress-track-bg: var(--bg-main);
+		--progress-fill-bg: var(--bg-primary);
+		--progress-pattern: none;
+		--progress-pattern-size: auto;
+		--progress-border: var(--border-md);
+		--progress-shadow: var(--shadow-none);
+		--progress-indeterminate-width: 40%;
+		--progress-animation: progress-slide calc(var(--duration-skeleton) * 1.5) ease-in-out infinite;
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
 		--layout-rail-bg: var(--bg-main);
