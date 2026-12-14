@@ -18,7 +18,7 @@ npm run storybook                       # component explorer on http://localhost
 npm test                                # vitest, browser tests via Playwright (real Chromium), full suite
 npx vitest --run src/primitives/<name>  # only the tests of one folder or file
 npm run check                           # svelte-check + compile every JSDoc @example
-npm run lint                            # prettier --check + eslint
+npm run lint                            # prettier --check + eslint + stylelint
 npm run format                          # prettier --write
 npm run build                           # svelte-package, dist/llms-full.txt, publint
 ```

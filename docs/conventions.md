@@ -85,7 +85,11 @@ Wrap everything in the component layer, and only use tokens:
 ```
 
 - **Layer:** `@layer bd.components` lets consumers override with plain CSS, without `!important`.
-- **Tokens:** no literal colour, spacing, border, shadow, font or duration. Layout values
+- **Tokens:** no literal colour, spacing, border, shadow, font or duration. Stylelint
+  (`npm run lint`) rejects hex, `rgb()` and named colours, `px` and `rem` lengths, literal durations,
+  `!important` and physical properties (`margin-left`, `right`, `text-align: left`); use logical ones
+  (`margin-inline-start`, `inset-inline`). When one is unavoidable, add a narrow
+  `/* stylelint-disable-next-line <rule> -- <why> */` above it, with a short reason. Layout values
   (`width: 100%`, `aspect-ratio`, `z-index`) can stay literal.
   Families: `--bg-*`, `--color-*`, `--gap-*`, `--padding-*`, `--border-*`, `--radius`, `--shadow-*`, `--font-*`.
 - **Token names:** a token shared by several components puts the property first (`--gap-md`,

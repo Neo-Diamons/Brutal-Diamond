@@ -8,7 +8,7 @@ npm run storybook      # component explorer on http://localhost:6006
 npm test               # vitest (browser tests, via Playwright)
 npm run test:coverage  # with coverage
 npm run check          # svelte-check + compile every JSDoc @example
-npm run lint           # prettier + eslint
+npm run lint           # prettier + eslint + stylelint
 npm run format         # prettier --write
 npm run build          # package to dist/ and run publint
 ```
