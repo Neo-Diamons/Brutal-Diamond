@@ -49,6 +49,8 @@
 		--list-secondary-border: var(--border-width-md) dotted var(--color-line);
 
 		--toast-border: var(--border-width-md) solid var(--color-line);
+
+		--spinner-thickness: 0.1;
 	}
 
 	@media (prefers-contrast: more) {

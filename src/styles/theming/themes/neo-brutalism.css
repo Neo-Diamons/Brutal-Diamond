@@ -50,6 +50,7 @@
 			transparent 75%
 		);
 		--progress-pattern-size: var(--space-8);
+		--spinner-thickness: 0.24;
 		--skeleton-bg: var(--bg-secondary);
 		--skeleton-pattern: linear-gradient(
 			135deg,
