@@ -14,6 +14,9 @@
 <div data-case="button-secondary">
 	<Button variant="secondary" {@attach skeleton(loading)}>Save</Button>
 </div>
+<div data-case="button-pressed">
+	<Button variant="secondary" aria-pressed="true" {@attach skeleton(loading)}>Save</Button>
+</div>
 <div data-case="button-outline">
 	<Button variant="outline" {@attach skeleton(loading)}>Save</Button>
 </div>

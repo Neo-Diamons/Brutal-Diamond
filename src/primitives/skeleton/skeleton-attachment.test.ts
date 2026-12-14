@@ -12,6 +12,7 @@ import Cases from './SkeletonCases.test.svelte';
 const cases = [
 	'button-primary',
 	'button-secondary',
+	'button-pressed',
 	'button-outline',
 	'button-destructive',
 	'badge',
@@ -54,6 +55,22 @@ describe.each(THEMES)('skeleton attachment in the %s theme', (theme) => {
 			expect(loading.top).toBe(loaded.top);
 		});
 	});
+});
+
+describe('skeleton attachment border', () => {
+	it.each(THEMES)(
+		'hides the border of a pressed secondary button in the %s theme',
+		async (theme) => {
+			await setTheme(theme);
+			render(Cases, { loading: true });
+			const style = getComputedStyle(slot('button-pressed').querySelector('[data-skeleton]')!);
+
+			expect(style.borderTopWidth).not.toBe('0px');
+			for (const side of ['Top', 'Right', 'Bottom', 'Left'] as const) {
+				expect(style[`border${side}Color`]).toBe('rgba(0, 0, 0, 0)');
+			}
+		}
+	);
 });
 
 describe('skeleton attachment accessibility', () => {
