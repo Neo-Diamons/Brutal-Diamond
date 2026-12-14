@@ -15,6 +15,7 @@ export default defineConfig({
 	plugins: [svelte({ configFile: false })],
 	optimizeDeps: { include: ['axe-core'], exclude: ['phosphor-svelte'] },
 	test: {
+		maxWorkers: 4,
 		coverage: {
 			provider: 'v8',
 			reporter: ['text-summary', 'html', 'json-summary'],
