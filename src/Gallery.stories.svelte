@@ -30,6 +30,7 @@
 		P,
 		Pagination,
 		Popover,
+		Progress,
 		Radio,
 		Select,
 		Separator,
@@ -181,7 +182,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(34);
+		await expect(links).toHaveLength(35);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -561,6 +562,13 @@
 			</div>
 		{/snippet}
 
+		{#snippet progresses()}
+			<div class="col">
+				<Progress label="Upload" value={64} showValue />
+				<Progress label="Syncing" />
+			</div>
+		{/snippet}
+
 		{#snippet skeletons()}
 			<div class="col" aria-busy="true">
 				<Skeleton width="40%" />
@@ -752,6 +760,7 @@
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Pagination', 'Primitives/Pagination', paginations)}
 			{@render showcase('Popover', 'Primitives/Popover', popovers)}
+			{@render showcase('Progress', 'Primitives/Progress', progresses)}
 			{@render showcase('Separator', 'Primitives/Separator', separators)}
 			{@render showcase('Skeleton', 'Primitives/Skeleton', skeletons)}
 			{@render showcase('Table', 'Primitives/Table', tables)}
