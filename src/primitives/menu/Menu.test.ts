@@ -1,10 +1,13 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { mount } from 'svelte';
 
 import '#lib/styles/index.css';
 import MenuCustomTrigger from './MenuCustomTrigger.test.svelte';
 import MenuHarness from './MenuHarness.test.svelte';
+import MenuOptions from './MenuOptionsHarness.test.svelte';
+import MenuItem from './MenuItem.svelte';
 
 const trigger = () => page.getByRole('button', { name: 'Actions' });
 
@@ -358,5 +361,144 @@ describe('Menu opening animation', () => {
 		const menu = page.getByRole('menu').element() as HTMLElement;
 		await expect.poll(() => menu.style.getPropertyValue('--bd-panel-scale-x')).not.toBe('1');
 		expect(menu.style.getPropertyValue('--bd-panel-scale-y')).not.toBe('1');
+	});
+});
+
+describe('Menu keyboard and focus details', () => {
+	it('is named by its trigger when it has no label', async () => {
+		render(MenuOptions, { contentProps: { label: undefined } });
+		await trigger().click();
+
+		const menu = page.getByRole('menu', { name: 'Actions' });
+		await expect.element(menu).toBeVisible();
+		await expect.element(menu).not.toHaveAttribute('aria-label');
+	});
+
+	it('focuses the first match when a letter is typed with no item focused', async () => {
+		render(MenuOptions);
+		await trigger().click();
+
+		await userEvent.keyboard('d');
+
+		await expect.element(page.getByRole('menuitem', { name: 'Duplicate' })).toHaveFocus();
+	});
+
+	it('keeps the focus when the typed letters match no item', async () => {
+		render(MenuOptions);
+		(trigger().element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowDown}');
+
+		await userEvent.keyboard('z');
+
+		await expect.element(page.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
+	});
+
+	it('chooses the focused item with Space instead of typing it', async () => {
+		const onselect = vi.fn();
+		render(MenuOptions, { itemProps: { onselect } });
+		(trigger().element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowDown}');
+
+		await userEvent.keyboard(' ');
+
+		expect(onselect).toHaveBeenCalledOnce();
+		await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+	});
+
+	it('leaves a key that the page already handled alone', async () => {
+		const onkeydown = vi.fn((event: KeyboardEvent) => event.preventDefault());
+		render(MenuOptions, { contentProps: { onkeydown } });
+		(trigger().element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowDown}');
+
+		await userEvent.keyboard('{ArrowDown}');
+
+		expect(onkeydown).toHaveBeenCalled();
+		await expect.element(page.getByRole('menuitem', { name: 'Edit' })).toHaveFocus();
+	});
+
+	it('gives the focus back to the trigger when it was lost while open', async () => {
+		const screen = await render(MenuOptions, { open: true });
+		await expect.element(page.getByRole('menu')).toBeVisible();
+		(document.activeElement as HTMLElement).blur();
+
+		await screen.rerender({ open: false });
+
+		await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+		await expect.element(trigger()).toHaveFocus();
+	});
+});
+
+describe('Menu callbacks that cancel the default', () => {
+	it('stays open when the item click is cancelled', async () => {
+		const onselect = vi.fn();
+		render(MenuOptions, {
+			itemProps: { onclick: (event) => event.preventDefault(), onselect }
+		});
+		await trigger().click();
+
+		await page.getByRole('menuitem', { name: 'Edit' }).click();
+
+		expect(onselect).not.toHaveBeenCalled();
+		await expect.element(page.getByRole('menu')).toBeVisible();
+	});
+
+	it('stays open when the selection is cancelled', async () => {
+		render(MenuOptions, {
+			itemProps: { onselect: (event) => event.preventDefault() }
+		});
+		await trigger().click();
+
+		await page.getByRole('menuitem', { name: 'Edit' }).click();
+
+		await expect.element(page.getByRole('menu')).toBeVisible();
+	});
+
+	it('does not move the focus again when the pointer moves over the focused item', async () => {
+		render(MenuOptions);
+		(trigger().element() as HTMLElement).focus();
+		await userEvent.keyboard('{ArrowDown}');
+		const edit = page.getByRole('menuitem', { name: 'Edit' });
+
+		await edit.hover();
+
+		await expect.element(edit).toHaveFocus();
+	});
+
+	it('does not open from the arrow keys when the trigger keydown is cancelled', async () => {
+		render(MenuOptions, {
+			triggerProps: { onkeydown: (event) => event.preventDefault() }
+		});
+		(trigger().element() as HTMLElement).focus();
+
+		await userEvent.keyboard('{ArrowDown}');
+
+		await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+	});
+
+	it('does not focus the first item when the trigger click is cancelled', async () => {
+		render(MenuOptions, {
+			triggerProps: { onclick: (event) => event.preventDefault() }
+		});
+
+		await trigger().click();
+
+		await expect.element(trigger()).toBeInTheDocument();
+	});
+
+	it('keeps its own style next to the anchor name', async () => {
+		render(MenuOptions, { triggerProps: { style: 'margin-left: 3px' } });
+
+		await expect.element(trigger()).toHaveStyle({ marginLeft: '3px' });
+	});
+});
+
+describe('Menu.Item outside a menu', () => {
+	it('explains that it needs Menu.Root', () => {
+		const target = document.createElement('div');
+
+		expect(() => mount(MenuItem, { target, props: {} })).toThrow(
+			'Menu.Item must be used inside Menu.Root'
+		);
 	});
 });

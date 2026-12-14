@@ -77,7 +77,7 @@
 		const items = enabledItems(panel);
 		const entries = items.map((item, index) => ({
 			value: String(index),
-			label: item.textContent?.trim() ?? ''
+			label: item.textContent.trim()
 		}));
 		const current = items.indexOf(document.activeElement as HTMLElement);
 		const match = typeahead.type(char, entries, current < 0 ? undefined : String(current));
