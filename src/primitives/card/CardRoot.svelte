@@ -15,7 +15,7 @@
 	 * 	<Card.Media src="/cover.jpg" alt="Cover" />
 	 * 	<Card.Header><H3>Title</H3></Card.Header>
 	 * 	<Card.Content><P>Body text.</P></Card.Content>
-	 * 	<Card.Footer split>
+	 * 	<Card.Footer flush>
 	 * 		<Button variant="outline">Cancel</Button>
 	 * 		<Button>Save</Button>
 	 * 	</Card.Footer>

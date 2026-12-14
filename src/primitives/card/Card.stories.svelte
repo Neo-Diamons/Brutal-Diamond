@@ -24,12 +24,14 @@
 	{/snippet}
 </Story>
 
-<Story name="Split footer">
+<Story name="Flush footer">
 	{#snippet template()}
 		<div style="width: 24rem">
 			<Card.Root>
-				<Card.Content><P>Buttons share the footer 50/50.</P></Card.Content>
-				<Card.Footer split>
+				<Card.Content>
+					<P>Buttons share the footer 50/50, flush with the card edges.</P>
+				</Card.Content>
+				<Card.Footer flush>
 					<Button variant="outline">Cancel</Button>
 					<Button>Save</Button>
 				</Card.Footer>

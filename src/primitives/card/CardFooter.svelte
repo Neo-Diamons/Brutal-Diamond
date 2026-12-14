@@ -12,7 +12,7 @@
 	 * <\/script>
 	 *
 	 * <Card.Root>
-	 * 	<Card.Footer split>
+	 * 	<Card.Footer flush>
 	 * 		<Button variant="outline">Cancel</Button>
 	 * 		<Button>Save</Button>
 	 * 	</Card.Footer>
@@ -20,18 +20,18 @@
 	 * ```
 	 */
 	export type CardFooterProps = HTMLAttributes<HTMLDivElement> & {
-		/** Gives every button an equal share of the row. Defaults to `false`. */
-		split?: boolean;
+		/** Gives every button an equal share of the row, flush with the card edges. Defaults to `false`. */
+		flush?: boolean;
 		/** Content of the footer, typically `Button`s. */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
-	let { split = false, class: className, children, ...rest }: CardFooterProps = $props();
+	let { flush = false, class: className, children, ...rest }: CardFooterProps = $props();
 </script>
 
-<div class={['card-footer', split && 'split', className]} {...rest}>
+<div class={['card-footer', flush && 'flush', className]} {...rest}>
 	{@render children?.()}
 </div>
 
@@ -44,6 +44,10 @@
 			padding: var(--padding-footer);
 			gap: var(--gap-footer);
 			border-top: var(--border-footer);
+		}
+
+		:global(.card-content) + .card-footer {
+			padding-top: 0;
 		}
 
 		.card-footer:last-child {
@@ -67,15 +71,51 @@
 			border-inline-start-color: var(--button-filled-border-color, var(--color-line));
 		}
 
-		.card-footer.split {
+		.card-footer.flush {
+			--padding-footer: 0px;
+			--padding-footer-end: 0px;
+			--gap-footer: 0px;
+			--margin-footer-button: 0px;
+			--footer-button-grow: 1;
+			--border-footer: 0px none;
+			--border-footer-button: 0px none;
+			--border-footer-divider: var(--border-thick);
 			display: grid;
 			grid-auto-flow: column;
 			grid-auto-columns: 1fr;
 		}
 
-		.card-footer.split :global(.btn) {
-			width: 100%;
+		.card-footer.flush :global(.btn) {
 			min-width: 0;
+			width: calc(100% + var(--border-width-thick));
+			margin-inline-start: calc(var(--border-width-thick) * -1);
+			border-top: var(--border-thick);
+			border-inline: var(--border-thick);
+			box-shadow: var(--shadow-none);
+			outline-offset: calc(var(--border-width-thin) * -1);
+		}
+
+		.card-footer.flush :global(.btn:last-child) {
+			width: calc(100% + var(--border-width-thick) * 2);
+		}
+
+		.card-footer.flush
+			:global(.btn:not(:is(:disabled, [aria-disabled='true'])):is(:hover, :focus-visible)) {
+			transform: translateY(calc(var(--shadow-offset) * -1));
+			box-shadow: 0 var(--shadow-offset) 0 var(--color-line);
+		}
+
+		.card-footer.flush
+			:global(
+				.btn:not(:is(:disabled, [aria-disabled='true'])):is(
+						:active,
+						[aria-pressed='true'],
+						[aria-selected='true'],
+						[aria-current='page']
+					)
+			) {
+			transform: none;
+			box-shadow: var(--shadow-none);
 		}
 	}
 </style>

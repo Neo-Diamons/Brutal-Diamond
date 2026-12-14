@@ -47,19 +47,19 @@ describe('Card', () => {
 });
 
 describe('CardFooter', () => {
-	it('is not split by default', async () => {
+	it('is not flush by default', async () => {
 		render(Card.Footer, { 'data-testid': 'footer', children: text('x') });
-		await expect.element(page.getByTestId('footer')).not.toHaveClass('split');
+		await expect.element(page.getByTestId('footer')).not.toHaveClass('flush');
 	});
 
-	it('splits the width equally between its buttons', async () => {
+	it('shares the width equally between its buttons', async () => {
 		const buttons = createRawSnippet(() => ({
 			render: () =>
 				'<span><button type="button" class="btn">One</button><button type="button" class="btn">Two</button></span>'
 		}));
-		render(Card.Footer, { split: true, 'data-testid': 'footer', children: buttons });
+		render(Card.Footer, { flush: true, 'data-testid': 'footer', children: buttons });
 
-		await expect.element(page.getByTestId('footer')).toHaveClass('split');
+		await expect.element(page.getByTestId('footer')).toHaveClass('flush');
 		await expect.element(page.getByTestId('footer')).toHaveStyle({ display: 'grid' });
 	});
 });

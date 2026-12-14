@@ -23,8 +23,8 @@
 	{/snippet}
 </Story>
 
-<Story name="Split">
+<Story name="Flush">
 	{#snippet template()}
-		<Confirmation itemName="Item" split {onconfirm} />
+		<Confirmation itemName="Item" flush {onconfirm} />
 	{/snippet}
 </Story>

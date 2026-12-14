@@ -39,15 +39,6 @@
 		--padding-card: var(--space-3) var(--space-9);
 		--padding-card-join: var(--space-3);
 
-		--padding-footer: var(--padding-card);
-		--padding-footer-end: var(--padding-card-edge);
-		--gap-footer: var(--gap-md);
-		--margin-footer-button: var(--margin-button);
-		--footer-button-grow: 0;
-		--border-footer: 0px none;
-		--border-footer-button: var(--border-thin);
-		--border-footer-divider: var(--border-thin);
-
 		--skeleton-bg: var(--bg-secondary);
 		--skeleton-pattern: linear-gradient(
 			135deg,

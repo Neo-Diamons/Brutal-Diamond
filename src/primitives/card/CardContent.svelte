@@ -53,6 +53,7 @@
 			margin-bottom: 0;
 		}
 
+		.card-content:has(+ :global(.card-footer)),
 		.card-content:last-child {
 			padding-bottom: var(--padding-card-edge);
 		}

@@ -62,21 +62,21 @@ describe('Confirmation', () => {
 		await expect.element(page.getByRole('button', { name: 'Non' })).toBeVisible();
 	});
 
-	describe('split', () => {
+	describe('flush', () => {
 		const footer = () => document.querySelector('dialog .card-footer');
 
 		it('right-aligns the buttons by default', async () => {
 			render(Confirmation, { itemName: 'Item', onconfirm: () => {} });
 			await page.getByRole('button', { name: 'Delete' }).click();
 
-			expect(footer()).not.toHaveClass('split');
+			expect(footer()).not.toHaveClass('flush');
 		});
 
-		it('shares the width between the buttons when split', async () => {
-			render(Confirmation, { itemName: 'Item', split: true, onconfirm: () => {} });
+		it('shares the width between the buttons when flush', async () => {
+			render(Confirmation, { itemName: 'Item', flush: true, onconfirm: () => {} });
 			await page.getByRole('button', { name: 'Delete' }).click();
 
-			expect(footer()).toHaveClass('split');
+			expect(footer()).toHaveClass('flush');
 		});
 	});
 });

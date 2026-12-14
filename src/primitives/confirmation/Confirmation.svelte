@@ -28,8 +28,8 @@
 		confirmLabel?: string;
 		/** Text of the button that cancels. Defaults to `'Cancel'`. */
 		cancelLabel?: string;
-		/** Gives both dialog buttons an equal share of the row. Defaults to `false`. */
-		split?: boolean;
+		/** Gives both dialog buttons an equal share of the row, flush with the card edges. Defaults to `false`. */
+		flush?: boolean;
 		/** Called when the user confirms; the dialog then closes. */
 		onconfirm: () => void;
 	};
@@ -48,7 +48,7 @@
 		description = 'Are you absolutely sure? This action cannot be undone.',
 		confirmLabel = 'Confirm',
 		cancelLabel = 'Cancel',
-		split = false,
+		flush = false,
 		onconfirm
 	}: ConfirmationProps = $props();
 
@@ -64,7 +64,7 @@
 		<Card.Root>
 			<Card.Header><H3 id={titleId}>{title ?? `Delete ${itemName}?`}</H3></Card.Header>
 			<Card.Content><P>{description}</P></Card.Content>
-			<Card.Footer {split}>
+			<Card.Footer {flush}>
 				<Button variant="outline" onclick={() => (open = false)}>{cancelLabel}</Button>
 				<Button
 					variant="destructive"

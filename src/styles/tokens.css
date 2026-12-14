@@ -182,14 +182,14 @@
 		--gap-list: var(--gap-md);
 		--gap-form: var(--gap-lg);
 
-		--padding-footer: 0px;
-		--padding-footer-end: 0px;
-		--gap-footer: 0px;
+		--padding-footer: var(--padding-card-edge);
+		--padding-footer-end: var(--padding-card-edge);
+		--gap-footer: var(--gap-md);
 		--margin-footer-button: 0px;
-		--footer-button-grow: 1;
-		--border-footer: var(--border-sm);
-		--border-footer-button: 0px none;
-		--border-footer-divider: var(--border-sm);
+		--footer-button-grow: 0;
+		--border-footer: 0px none;
+		--border-footer-button: var(--border-thin);
+		--border-footer-divider: var(--border-thin);
 
 		--padding-icon: var(--space-2);
 		--padding-badge: var(--space-1) var(--space-4);
