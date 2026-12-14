@@ -72,7 +72,7 @@
 
 	$effect(() => group?.setVisible(value, matches));
 
-	$effect(() => select.register(value, label ?? element?.textContent?.trim() ?? value));
+	$effect(() => select.register(value, label ?? (element as HTMLLIElement).textContent.trim()));
 
 	function handleClick(event: MouseEvent & { currentTarget: HTMLLIElement }): void {
 		if (disabled) return;

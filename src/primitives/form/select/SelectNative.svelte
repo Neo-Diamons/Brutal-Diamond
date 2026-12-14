@@ -43,8 +43,7 @@
 		...rest
 	}: SelectNativeProps = $props();
 
-	const generatedId = $props.id();
-	const selectId = $derived(id?.trim() || generatedId);
+	const selectId = $derived(id as string);
 </script>
 
 <div class="field-group">

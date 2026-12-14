@@ -52,13 +52,11 @@
 	let overflowing = $state(false);
 
 	$effect(() => {
-		if (!scroll || !table) return;
-
-		const element = scroll;
+		const element = scroll as HTMLDivElement;
 		const measure = () => (overflowing = element.scrollWidth > element.clientWidth);
 		const observer = new ResizeObserver(measure);
 		observer.observe(element);
-		observer.observe(table);
+		observer.observe(table as HTMLTableElement);
 		measure();
 
 		return () => observer.disconnect();
