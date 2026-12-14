@@ -137,6 +137,9 @@
 			var(--font-family);
 
 		--accordion-border: var(--border-thin);
+		--accordion-chevron-color: initial;
+		--accordion-hover-shadow: initial;
+		--accordion-pressed-shadow: initial;
 		--accordion-hover-bg: var(--bg-surface-muted);
 		--accordion-duration: 0.15s;
 		--accordion-gap: var(--gap-md);
@@ -147,6 +150,14 @@
 		--button-min-width: 90px;
 		--button-icon-size: 1.5em;
 		--button-icon-margin: calc(var(--button-icon-size) * -0.15);
+		--button-shadow: initial;
+		--button-outline-bg: initial;
+		--button-outline-fg: initial;
+		--button-outline-border-color: initial;
+		--button-outline-hover-bg: initial;
+		--button-outline-hover-fg: initial;
+		--button-secondary-hover-fg: initial;
+		--button-secondary-hover-border-color: initial;
 		--button-primary-bg: var(--bg-primary);
 		--button-primary-fg: var(--color-on-accent);
 		--button-duration-color: 0s;
@@ -189,6 +200,11 @@
 		--layout-rail-fg: initial;
 		--layout-rail-hover-bg: initial;
 		--layout-rail-hover-fg: initial;
+		--layout-rail-current-bg: initial;
+		--layout-rail-current-fg: initial;
+		--layout-sidebar-title-fg: initial;
+		--layout-sidebar-title-font: initial;
+		--layout-sidebar-title-tracking: initial;
 		--layout-sidebar-bg: var(--bg-main);
 		--layout-border: var(--border-thin);
 		--layout-shadow: none;
@@ -201,6 +217,7 @@
 		--link-secondary-fg: inherit;
 
 		--list-gap: var(--gap-md);
+		--list-current-border: initial;
 		--list-secondary-bg: var(--bg-surface-muted);
 		--list-secondary-item-bg: var(--bg-main);
 		--list-secondary-fg: var(--color-ink);
@@ -245,6 +262,9 @@
 		--progress-shadow: var(--shadow-none);
 		--progress-indeterminate-width: 40%;
 		--progress-animation: progress-slide calc(var(--skeleton-duration) * 1.5) ease-in-out infinite;
+
+		--radio-dot: initial;
+		--radio-radius: initial;
 
 		--select-max-height: 20rem;
 		--select-max-width: 24rem;
