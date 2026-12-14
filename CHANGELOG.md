@@ -1,5 +1,47 @@
 # Changelog
 
+## [0.5.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.4.0...v0.5.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* **styles:** --shadow-sm, --shadow-card and --shadow-card-focus are renamed --shadow-control, --shadow-raised and --card-focus-shadow. Rename the tokens you override, see docs/upgrading.md.
+* **styles:** many CSS custom properties are renamed and four unused ones are removed, for example --radius-sharp is now --radius, --padding-card is now --card-padding and --gap-form is now --form-gap. Rename the tokens you override using the table in docs/upgrading.md.
+* **card:** the split prop of Card.Footer and Confirmation is now flush. Replace split with flush.
+
+### Features
+
+* **card:** add ratio and fit props to Card.Media ([77f511c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/77f511c7212a23f277b190c95915ba4d9f2782a2))
+* **feedback:** add Progress ([a9db54a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/a9db54a848ddb77aa131835c227494700bd70cc8))
+* **feedback:** add Skeleton ([ebcfa8a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/ebcfa8ac7067fdcf1dc8c6b7073772dd4c0a91f5))
+* **feedback:** add Spinner ([e198022](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e198022a587fc52cc7c9565eab34bc5b7b927c51))
+* **form:** add a slider dropdown to InputNumber ([fec301e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/fec301eaba751247fb073fdce86e7791090ea3ec))
+* **form:** add Field and Form ([a4ca2eb](https://github.com/Neo-Diamons/Brutal-Diamond/commit/a4ca2eb37f2ef567e4d28ef19cb5ce73d6a2a00e))
+* **form:** add InputNumber ([3ffa00c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3ffa00ca2b5acbf4763f8724b3c58f453ea2d6c9))
+* **form:** add Slider ([c82f591](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c82f5914500965046a4a888daf5c1477c65a854b))
+* **form:** group InputNumber digits while typing and clean pastes ([4adc0df](https://github.com/Neo-Diamons/Brutal-Diamond/commit/4adc0df5242ae146314a9d8b8c52463f367523d4))
+* **form:** style the invalid state of every control ([d4e7566](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d4e75661d35bc8a3f0a9fa1efefdc12709a2f98e))
+* **navigation:** add Pagination ([b23d2fc](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b23d2fc3ec7d0f3ffb387ab6db95c6bf6f12e142))
+* **table:** add Table component ([06b1fb4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/06b1fb4dd489ed8487f058c336b4c5e5e0e01b4f))
+* **theming:** set the Spinner thickness per theme ([e02b890](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e02b890da2471b1285a4f4b61878db713372f650))
+* **theming:** style Progress in neo-brutalism ([857cd28](https://github.com/Neo-Diamons/Brutal-Diamond/commit/857cd28bb91f89787d8706e17300c96fe1c8ebcc))
+* **theming:** style Skeleton in neo-brutalism ([92a4877](https://github.com/Neo-Diamons/Brutal-Diamond/commit/92a4877bcfd212cca23460c512b59ed464a70055))
+* **utils:** add setLocale and getLocale for a default number locale ([1fa8639](https://github.com/Neo-Diamons/Brutal-Diamond/commit/1fa8639182a57939da40e1139bfac2a199c6598f))
+
+
+### Bug Fixes
+
+* **card:** rename split to flush and fix footer layout across themes ([6d695e1](https://github.com/Neo-Diamons/Brutal-Diamond/commit/6d695e1a19c1f9ca5849dc7912f4d90c70a461da))
+* **pagination:** skip the current page when tabbing ([26181e8](https://github.com/Neo-Diamons/Brutal-Diamond/commit/26181e8735f54fc8b2d39c0bcc729204233b4ad2))
+* **slider:** keep the track in place when the value is shown ([fbe38c4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/fbe38c4ee9e206dca8387363899f84814557ce7c))
+* **theming:** drop the active item outline in neo-brutalism ([a85c546](https://github.com/Neo-Diamons/Brutal-Diamond/commit/a85c5467574c5a1b8d9d1bf608507906819f5d43))
+
+
+### Code Refactoring
+
+* **styles:** rename the shadow tokens by role ([3191f89](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3191f8921edbbdb25ef37844c61ddda1491d9188))
+* **styles:** rename tokens to one naming rule and drop unused ones ([8603e1e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/8603e1e2e90bed388d4127c32d1a2e48d3d5c109))
+
 ## [0.4.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.3.0...v0.4.0) (2026-12-12)
 
 
