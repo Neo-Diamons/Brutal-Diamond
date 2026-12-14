@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../testing/focus';
-import '../../styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
+import '#lib/styles/index.css';
 import { LIST } from './context';
 import ListItem from './ListItem.svelte';
 

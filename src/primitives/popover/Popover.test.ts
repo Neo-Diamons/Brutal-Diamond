@@ -1,14 +1,14 @@
-import '../../styles/index.css';
+import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import { isDev } from '../utils/dev';
+import { isDev } from '#lib/primitives/utils/dev';
 import Popover, { type PopoverPlacement } from './Popover.svelte';
 import PlacementHarness from './PopoverPlacementHarness.test.svelte';
 
-vi.mock('../utils/dev', { spy: true });
+vi.mock('#lib/primitives/utils/dev', { spy: true });
 
 const trigger = createRawSnippet<[{ popovertarget: string; 'aria-expanded': boolean }]>((args) => ({
 	render: () =>

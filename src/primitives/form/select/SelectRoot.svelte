@@ -89,10 +89,10 @@
 <script lang="ts">
 	import { setContext, tick } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
-	import { Label } from '../../typography';
+	import { Label } from '#lib/primitives/typography';
 	import SelectNative from './SelectNative.svelte';
 	import { SELECT, type SelectContext } from './context';
-	import { createTypeahead } from '../../utils/typeahead';
+	import { createTypeahead } from '#lib/primitives/utils/typeahead';
 	import { matchesQuery } from './search';
 
 	let {

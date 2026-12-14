@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { SelectGroupProps } from '../select/SelectGroup.svelte';
+	import type { SelectGroupProps } from '#lib/primitives/form/select/SelectGroup.svelte';
 
 	/**
 	 * Props of `Combobox.Group`, a titled set of `Combobox.Item`s. Also accepts any `<li>` attribute.
@@ -24,8 +24,8 @@
 </script>
 
 <script lang="ts">
-	import { getSelect } from '../select/context';
-	import SelectGroup from '../select/SelectGroup.svelte';
+	import { getSelect } from '#lib/primitives/form/select/context';
+	import SelectGroup from '#lib/primitives/form/select/SelectGroup.svelte';
 
 	let props: ComboboxGroupProps = $props();
 

@@ -4,6 +4,7 @@
 		"module": "ESNext",
 		"moduleResolution": "bundler",
 		"verbatimModuleSyntax": true,
+		"paths": { "#lib/*": ["./src/*"] },
 		"allowImportingTsExtensions": true,
 		"noEmit": true,
 		"isolatedModules": true,

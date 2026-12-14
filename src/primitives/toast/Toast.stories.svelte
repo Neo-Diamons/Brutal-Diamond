@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-	import Button from '../button/Button.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
 	import Toast from './Toast.svelte';
 	import Toaster from './Toaster.svelte';
 	import { toaster } from './toaster.svelte';

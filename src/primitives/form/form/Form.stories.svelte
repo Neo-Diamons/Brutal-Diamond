@@ -2,10 +2,10 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, fn, userEvent, within } from 'storybook/test';
 
-	import Button from '../../button/Button.svelte';
-	import Field from '../field/Field.svelte';
-	import Input from '../input/Input.svelte';
-	import Textarea from '../textarea/Textarea.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
+	import Field from '#lib/primitives/form/field/Field.svelte';
+	import Input from '#lib/primitives/form/input/Input.svelte';
+	import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
 	import Form from './Form.svelte';
 
 	const { Story } = defineMeta({

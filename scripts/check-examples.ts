@@ -15,7 +15,7 @@ const WORKSPACE = join(ROOT, '.examples');
 const TSCONFIG_PATH = join(WORKSPACE, 'tsconfig.json');
 const TSCONFIG = {
 	extends: '../tsconfig.json',
-	compilerOptions: { paths: { 'brutal-diamond': ['../src/index.ts'] } },
+	compilerOptions: { paths: { 'brutal-diamond': ['../src/index.ts'], '#lib/*': ['../src/*'] } },
 	include: ['./*.svelte']
 };
 

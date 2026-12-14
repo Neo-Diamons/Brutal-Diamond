@@ -2,7 +2,7 @@ import { page as screen, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../styles/index.css';
+import '#lib/styles/index.css';
 import Pagination from './Pagination.svelte';
 
 const pageButton = (n: number) => screen.getByRole('button', { name: `Page ${n}`, exact: true });

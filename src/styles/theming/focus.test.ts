@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import '../index.css';
+import '#lib/styles/index.css';
 import './themes/neo-brutalism.css';
 import './themes/outline.css';
 import './modes/dark.css';

@@ -31,8 +31,8 @@
 </script>
 
 <script lang="ts">
-	import { Button } from '../../button';
-	import { getLayout } from '../context';
+	import { Button } from '#lib/primitives/button';
+	import { getLayout } from '#lib/primitives/layout/context';
 
 	let {
 		label = 'Toggle navigation',

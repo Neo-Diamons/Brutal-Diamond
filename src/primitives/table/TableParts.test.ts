@@ -2,7 +2,7 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../styles/index.css';
+import '#lib/styles/index.css';
 import TableFullHarness from './TableFullHarness.test.svelte';
 
 const heading = () => page.getByRole('columnheader', { name: /Name/ });

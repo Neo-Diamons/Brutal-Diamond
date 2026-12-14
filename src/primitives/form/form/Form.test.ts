@@ -2,7 +2,7 @@ import { page } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../../styles/index.css';
+import '#lib/styles/index.css';
 import Form from './FormHarness.test.svelte';
 import BoundForm from './FormBindHarness.test.svelte';
 

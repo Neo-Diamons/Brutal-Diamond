@@ -6,7 +6,7 @@
 	import ListBulletsIcon from 'phosphor-svelte/lib/ListBulletsIcon';
 	import PauseIcon from 'phosphor-svelte/lib/PauseIcon';
 
-	import { Badge } from '../../badge';
+	import { Badge } from '#lib/primitives/badge';
 	import { Select } from '.';
 	import SelectRoot from './SelectRoot.svelte';
 

@@ -122,9 +122,9 @@
 	import { tick, untrack } from 'svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
-	import { Button } from '../../button';
-	import { Notice } from '../../notice';
-	import { Label } from '../../typography';
+	import { Button } from '#lib/primitives/button';
+	import { Notice } from '#lib/primitives/notice';
+	import { Label } from '#lib/primitives/typography';
 	import {
 		createThumbnail,
 		extensionOf,

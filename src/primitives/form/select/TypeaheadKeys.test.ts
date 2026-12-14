@@ -1,4 +1,4 @@
-import '../../../styles/index.css';
+import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';

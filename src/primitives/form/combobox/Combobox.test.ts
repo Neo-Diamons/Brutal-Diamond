@@ -1,5 +1,5 @@
-import '../../../styles/theming/font';
-import '../../../styles/index.css';
+import '#lib/styles/theming/font';
+import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';

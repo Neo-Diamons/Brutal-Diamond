@@ -2,8 +2,8 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-	import Caption from '../typography/caption/Caption.svelte';
-	import Checkbox from '../form/checkbox/Checkbox.svelte';
+	import Caption from '#lib/primitives/typography/caption/Caption.svelte';
+	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import { Table, type TableSort } from '.';
 
 	const { Story } = defineMeta({

@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 
-	import type { ButtonElementProps } from '../button/Button.svelte';
+	import type { ButtonElementProps } from '#lib/primitives/button/Button.svelte';
 
 	/** Attributes to spread on a custom element that opens the menu. */
 	export type MenuTriggerAttributes = {
@@ -64,7 +64,7 @@
 </script>
 
 <script lang="ts">
-	import Button from '../button/Button.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
 	import { getMenu } from './context';
 
 	let {

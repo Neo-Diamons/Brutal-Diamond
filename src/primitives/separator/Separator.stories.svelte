@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, within } from 'storybook/test';
 
-	import { P } from '../typography';
+	import { P } from '#lib/primitives/typography';
 	import Separator from './Separator.svelte';
 
 	const { Story } = defineMeta({

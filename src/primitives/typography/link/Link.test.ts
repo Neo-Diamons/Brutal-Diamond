@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import '../../../styles/index.css';
-import { tabTo } from '../../../testing/focus';
+import '#lib/styles/index.css';
+import { tabTo } from '#lib/testing/focus';
 import Link from './Link.svelte';
 
 const children = createRawSnippet(() => ({ render: () => '<span>Docs</span>' }));

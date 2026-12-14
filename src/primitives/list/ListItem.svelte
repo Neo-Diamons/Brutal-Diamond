@@ -44,7 +44,7 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 
-	import { Caption } from '../typography';
+	import { Caption } from '#lib/primitives/typography';
 	import { LIST, type ListContext } from './context';
 
 	let {

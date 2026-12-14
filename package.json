@@ -43,6 +43,9 @@
 		"**/*.css",
 		"./dist/styles/theming/font.js"
 	],
+	"imports": {
+		"#lib/*": "./src/*"
+	},
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"exports": {

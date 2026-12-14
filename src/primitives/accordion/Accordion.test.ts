@@ -3,18 +3,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import '../../styles/index.css';
-import '../../styles/theming/themes/outline.css';
-import '../../styles/theming/modes/dark.css';
-import { THEMES, setTheme } from '../../styles/theming/theme';
-import { contrast } from '../../testing/contrast';
-import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../testing/focus';
-import { isDev } from '../utils/dev';
+import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/modes/dark.css';
+import { THEMES, setTheme } from '#lib/styles/theming/theme';
+import { contrast } from '#lib/testing/contrast';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
+import { isDev } from '#lib/primitives/utils/dev';
 import Accordion from './AccordionRoot.svelte';
 import AccordionHarness from './AccordionHarness.test.svelte';
 import AccordionItem from './AccordionItem.svelte';
 
-vi.mock('../utils/dev', { spy: true });
+vi.mock('#lib/primitives/utils/dev', { spy: true });
 
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 

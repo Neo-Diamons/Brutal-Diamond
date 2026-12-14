@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, within } from 'storybook/test';
 
-	import { Button } from '../button';
+	import { Button } from '#lib/primitives/button';
 	import Spinner from './Spinner.svelte';
 
 	const { Story } = defineMeta({

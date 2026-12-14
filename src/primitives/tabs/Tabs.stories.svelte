@@ -6,8 +6,8 @@
 	import TabList from './TabsList.svelte';
 	import Tab from './TabsTab.svelte';
 	import TabPanel from './TabsPanel.svelte';
-	import { Card } from '../card';
-	import { H3, P } from '../typography';
+	import { Card } from '#lib/primitives/card';
+	import { H3, P } from '#lib/primitives/typography';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Tabs',

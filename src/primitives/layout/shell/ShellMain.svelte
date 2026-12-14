@@ -27,7 +27,7 @@
 </script>
 
 <script lang="ts">
-	import { getLayout } from '../context';
+	import { getLayout } from '#lib/primitives/layout/context';
 
 	let { class: className, children, ...rest }: ShellMainProps = $props();
 

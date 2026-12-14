@@ -4,15 +4,15 @@
 	import { expect, userEvent, within } from 'storybook/test';
 
 	import { Shell } from './index';
-	import { Rail } from '../rail';
-	import { Sidebar } from '../sidebar';
-	import { Badge, type BadgeVariant } from '../../badge';
-	import { Button } from '../../button';
-	import { Card } from '../../card';
-	import { Input } from '../../form';
-	import { List } from '../../list';
-	import { Notice } from '../../notice';
-	import { Caption, H1, H2 } from '../../typography';
+	import { Rail } from '#lib/primitives/layout/rail';
+	import { Sidebar } from '#lib/primitives/layout/sidebar';
+	import { Badge, type BadgeVariant } from '#lib/primitives/badge';
+	import { Button } from '#lib/primitives/button';
+	import { Card } from '#lib/primitives/card';
+	import { Input } from '#lib/primitives/form';
+	import { List } from '#lib/primitives/list';
+	import { Notice } from '#lib/primitives/notice';
+	import { Caption, H1, H2 } from '#lib/primitives/typography';
 	import CalendarBlankIcon from 'phosphor-svelte/lib/CalendarBlankIcon';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';

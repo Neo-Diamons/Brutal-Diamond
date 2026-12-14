@@ -47,7 +47,7 @@
 </script>
 
 <script lang="ts">
-	import { isDev } from '../utils/dev';
+	import { isDev } from '#lib/primitives/utils/dev';
 
 	let {
 		open = $bindable(false),

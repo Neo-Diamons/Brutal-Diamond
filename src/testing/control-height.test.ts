@@ -4,20 +4,20 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createRawSnippet } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 
-import '../styles/theming/font';
-import '../styles/index.css';
-import '../styles/theming/themes/neo-brutalism.css';
-import '../styles/theming/themes/outline.css';
-import '../styles/theming/modes/dark.css';
-import { THEMES, setTheme } from '../styles/theming/theme';
-import AccordionItem from '../primitives/accordion/AccordionItem.svelte';
-import AccordionBadgeHarness from '../primitives/accordion/AccordionBadgeHarness.test.svelte';
-import Button from '../primitives/button/Button.svelte';
-import Input from '../primitives/form/input/Input.svelte';
-import Select from '../primitives/form/select/SelectNative.svelte';
-import SelectParts from '../primitives/form/select/SelectSizeHarness.test.svelte';
-import Textarea from '../primitives/form/textarea/Textarea.svelte';
-import InputFile from '../primitives/form/input-file/InputFile.svelte';
+import '#lib/styles/theming/font';
+import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/neo-brutalism.css';
+import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/modes/dark.css';
+import { THEMES, setTheme } from '#lib/styles/theming/theme';
+import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
+import AccordionBadgeHarness from '#lib/primitives/accordion/AccordionBadgeHarness.test.svelte';
+import Button from '#lib/primitives/button/Button.svelte';
+import Input from '#lib/primitives/form/input/Input.svelte';
+import Select from '#lib/primitives/form/select/SelectNative.svelte';
+import SelectParts from '#lib/primitives/form/select/SelectSizeHarness.test.svelte';
+import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
+import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
 
 const height = (el: Element) => el.getBoundingClientRect().height;
 

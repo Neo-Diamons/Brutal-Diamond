@@ -36,10 +36,10 @@
 </script>
 
 <script lang="ts">
-	import { floating } from '../utils/floating.svelte';
+	import { floating } from '#lib/primitives/utils/floating.svelte';
 	import { getMenu } from './context';
-	import { isCharacterKey, moveFocus } from '../utils/keys';
-	import { createTypeahead } from '../utils/typeahead';
+	import { isCharacterKey, moveFocus } from '#lib/primitives/utils/keys';
+	import { createTypeahead } from '#lib/primitives/utils/typeahead';
 
 	const ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
 

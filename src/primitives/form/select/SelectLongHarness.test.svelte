@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Combobox } from '../combobox';
+	import { Combobox } from '#lib/primitives/form/combobox';
 	import { Select } from '.';
 
 	let { kind }: { kind: 'custom' | 'native' | 'combobox' } = $props();

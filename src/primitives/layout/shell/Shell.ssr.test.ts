@@ -1,16 +1,16 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 
-import Harness from '../LayoutHarness.test.svelte';
-import RailFooter from '../rail/RailFooter.svelte';
-import RailHeader from '../rail/RailHeader.svelte';
-import RailItem from '../rail/RailItem.svelte';
-import RailRoot from '../rail/RailRoot.svelte';
+import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import RailFooter from '#lib/primitives/layout/rail/RailFooter.svelte';
+import RailHeader from '#lib/primitives/layout/rail/RailHeader.svelte';
+import RailItem from '#lib/primitives/layout/rail/RailItem.svelte';
+import RailRoot from '#lib/primitives/layout/rail/RailRoot.svelte';
 import ShellMain from './ShellMain.svelte';
-import SidebarContent from '../sidebar/SidebarContent.svelte';
-import SidebarSection from '../sidebar/SidebarSection.svelte';
-import SidebarRoot from '../sidebar/SidebarRoot.svelte';
-import SidebarToggle from '../sidebar/SidebarToggle.svelte';
+import SidebarContent from '#lib/primitives/layout/sidebar/SidebarContent.svelte';
+import SidebarSection from '#lib/primitives/layout/sidebar/SidebarSection.svelte';
+import SidebarRoot from '#lib/primitives/layout/sidebar/SidebarRoot.svelte';
+import SidebarToggle from '#lib/primitives/layout/sidebar/SidebarToggle.svelte';
 
 describe('layout parts on the server', () => {
 	it.each([

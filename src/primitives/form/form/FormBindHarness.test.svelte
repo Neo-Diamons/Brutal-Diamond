@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '../../button/Button.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
 	import Form from './Form.svelte';
 
 	let submitted = $state(false);

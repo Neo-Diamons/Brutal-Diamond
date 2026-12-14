@@ -3,15 +3,15 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { mount, type Component } from 'svelte';
 
-import '../../../styles/index.css';
-import { MODES, THEMES, setMode, setTheme } from '../../../styles/theming/theme';
-import Harness from '../LayoutHarness.test.svelte';
+import '#lib/styles/index.css';
+import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
+import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
 import ShellMain from './ShellMain.svelte';
-import RailRoot from '../rail/RailRoot.svelte';
-import RailItem from '../rail/RailItem.svelte';
-import SidebarRoot from '../sidebar/SidebarRoot.svelte';
-import SidebarSection from '../sidebar/SidebarSection.svelte';
-import SidebarToggle from '../sidebar/SidebarToggle.svelte';
+import RailRoot from '#lib/primitives/layout/rail/RailRoot.svelte';
+import RailItem from '#lib/primitives/layout/rail/RailItem.svelte';
+import SidebarRoot from '#lib/primitives/layout/sidebar/SidebarRoot.svelte';
+import SidebarSection from '#lib/primitives/layout/sidebar/SidebarSection.svelte';
+import SidebarToggle from '#lib/primitives/layout/sidebar/SidebarToggle.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });

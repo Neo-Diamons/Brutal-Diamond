@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Dialog } from '../primitives';
+	import { Dialog } from '#lib/primitives';
 
 	let open = $state(true);
 </script>

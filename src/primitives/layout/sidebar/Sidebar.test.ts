@@ -2,10 +2,10 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../../styles/index.css';
-import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '../../../testing/focus';
-import Harness from '../LayoutHarness.test.svelte';
-import ScrollHarness from '../LayoutScrollHarness.test.svelte';
+import '#lib/styles/index.css';
+import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
+import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import ScrollHarness from '#lib/primitives/layout/LayoutScrollHarness.test.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });

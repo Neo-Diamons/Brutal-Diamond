@@ -3,11 +3,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import '../../styles/index.css';
-import '../../styles/theming/themes/outline.css';
-import '../../styles/theming/modes/dark.css';
-import { THEMES, setTheme } from '../../styles/theming/theme';
-import { contrast } from '../../testing/contrast';
+import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/modes/dark.css';
+import { THEMES, setTheme } from '#lib/styles/theming/theme';
+import { contrast } from '#lib/testing/contrast';
 import Badge from './Badge.svelte';
 
 const children = createRawSnippet(() => ({ render: () => '<span>New</span>' }));

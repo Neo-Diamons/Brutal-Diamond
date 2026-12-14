@@ -2,8 +2,8 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
-	import Badge from '../badge/Badge.svelte';
-	import Button from '../button/Button.svelte';
+	import Badge from '#lib/primitives/badge/Badge.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
 	import Accordion from './AccordionRoot.svelte';
 	import AccordionItem from './AccordionItem.svelte';
 

@@ -12,7 +12,7 @@
 	import SidebarGroup from './sidebar/SidebarGroup.svelte';
 	import SidebarFooter from './sidebar/SidebarFooter.svelte';
 	import SidebarToggle from './sidebar/SidebarToggle.svelte';
-	import Input from '../form/input/Input.svelte';
+	import Input from '#lib/primitives/form/input/Input.svelte';
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import QuestionIcon from 'phosphor-svelte/lib/QuestionIcon';
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';

@@ -2,8 +2,8 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-	import Link from '../typography/link/Link.svelte';
-	import P from '../typography/p/P.svelte';
+	import Link from '#lib/primitives/typography/link/Link.svelte';
+	import P from '#lib/primitives/typography/p/P.svelte';
 	import Tooltip from './Tooltip.svelte';
 
 	const { Story } = defineMeta({

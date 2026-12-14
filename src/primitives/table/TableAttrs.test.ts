@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import '../../styles/index.css';
-import { pinFocusTokens, tabTo } from '../../testing/focus';
+import '#lib/styles/index.css';
+import { pinFocusTokens, tabTo } from '#lib/testing/focus';
 import AttrsHarness from './TableAttrsHarness.test.svelte';
 import TableHarness from './TableHarness.test.svelte';
 import { Table } from '.';

@@ -2,10 +2,10 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-	import Button from '../button/Button.svelte';
-	import { Card } from '../card';
-	import H3 from '../typography/h3/H3.svelte';
-	import P from '../typography/p/P.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
+	import { Card } from '#lib/primitives/card';
+	import H3 from '#lib/primitives/typography/h3/H3.svelte';
+	import P from '#lib/primitives/typography/p/P.svelte';
 	import Dialog from './Dialog.svelte';
 
 	const { Story } = defineMeta({ title: 'Primitives/Dialog', component: Dialog });

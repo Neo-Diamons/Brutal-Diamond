@@ -2,10 +2,10 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, within } from 'storybook/test';
 
-	import { Button } from '../button';
-	import { Card } from '../card';
-	import { Switch } from '../form';
-	import { H3, P } from '../typography';
+	import { Button } from '#lib/primitives/button';
+	import { Card } from '#lib/primitives/card';
+	import { Switch } from '#lib/primitives/form';
+	import { H3, P } from '#lib/primitives/typography';
 	import Skeleton, { skeleton } from './Skeleton.svelte';
 
 	const { Story } = defineMeta({

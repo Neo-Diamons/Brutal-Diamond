@@ -26,8 +26,8 @@
 </script>
 
 <script lang="ts">
-	import { getSelect } from '../select/context';
-	import { navigate } from '../select/navigate';
+	import { getSelect } from '#lib/primitives/form/select/context';
+	import { navigate } from '#lib/primitives/form/select/navigate';
 
 	const INPUT_KEYS = ['ArrowDown', 'ArrowUp', 'Escape', 'Tab'];
 

@@ -1,5 +1,8 @@
 <script lang="ts" module>
-	import type { SelectItemProps, SelectItemState } from '../select/SelectItem.svelte';
+	import type {
+		SelectItemProps,
+		SelectItemState
+	} from '#lib/primitives/form/select/SelectItem.svelte';
 
 	/** What `Combobox.Item` hands to its `children` snippet. */
 	export type ComboboxItemState = SelectItemState;
@@ -29,8 +32,8 @@
 </script>
 
 <script lang="ts">
-	import { getSelect } from '../select/context';
-	import SelectItem from '../select/SelectItem.svelte';
+	import { getSelect } from '#lib/primitives/form/select/context';
+	import SelectItem from '#lib/primitives/form/select/SelectItem.svelte';
 
 	let props: ComboboxItemProps = $props();
 

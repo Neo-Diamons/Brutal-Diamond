@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Checkbox from '../checkbox/Checkbox.svelte';
-	import { Combobox } from '../combobox';
-	import { Select } from '../select';
+	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
+	import { Combobox } from '#lib/primitives/form/combobox';
+	import { Select } from '#lib/primitives/form/select';
 	import Field, { type FieldProps } from './Field.svelte';
 
 	let {

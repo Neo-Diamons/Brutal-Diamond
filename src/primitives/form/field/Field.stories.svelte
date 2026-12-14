@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, within } from 'storybook/test';
 
-	import Input from '../input/Input.svelte';
+	import Input from '#lib/primitives/form/input/Input.svelte';
 	import Field from './Field.svelte';
 
 	const { Story } = defineMeta({

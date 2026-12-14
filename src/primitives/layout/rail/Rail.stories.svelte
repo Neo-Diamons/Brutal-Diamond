@@ -6,8 +6,8 @@
 	import RailItem from './RailItem.svelte';
 	import RailFooter from './RailFooter.svelte';
 	import { Rail } from './index';
-	import { Shell } from '../shell';
-	import { Sidebar } from '../sidebar';
+	import { Shell } from '#lib/primitives/layout/shell';
+	import { Sidebar } from '#lib/primitives/layout/sidebar';
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import PaperPlaneIcon from 'phosphor-svelte/lib/PaperPlaneIcon';
 	import UsersIcon from 'phosphor-svelte/lib/UsersIcon';
@@ -16,7 +16,7 @@
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 	import UserIcon from 'phosphor-svelte/lib/UserIcon';
 
-	import { Notice } from '../../notice';
+	import { Notice } from '#lib/primitives/notice';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Layout/Rail',

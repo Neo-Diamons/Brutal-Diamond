@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
-	import type { SelectContentProps } from '../select/SelectContent.svelte';
+	import type { SelectContentProps } from '#lib/primitives/form/select/SelectContent.svelte';
 
 	/**
 	 * Props of `Combobox.Content`, the framed panel that holds the items the typed text leaves.
@@ -30,8 +30,8 @@
 </script>
 
 <script lang="ts">
-	import SelectPanel from '../select/SelectPanel.svelte';
-	import { getSelect } from '../select/context';
+	import SelectPanel from '#lib/primitives/form/select/SelectPanel.svelte';
+	import { getSelect } from '#lib/primitives/form/select/context';
 
 	let { emptyMessage = 'No results', children, ...rest }: ComboboxContentProps = $props();
 

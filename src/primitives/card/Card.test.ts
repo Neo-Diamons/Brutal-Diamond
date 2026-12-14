@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import '../../styles/index.css';
-import { tabTo } from '../../testing/focus';
+import '#lib/styles/index.css';
+import { tabTo } from '#lib/testing/focus';
 import { Card } from '.';
 import PanelHarness from './CardPanelHarness.test.svelte';
 

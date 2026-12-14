@@ -43,7 +43,7 @@
 <script lang="ts">
 	import { setContext, untrack } from 'svelte';
 
-	import { LAYOUT, type LayoutContext, type LayoutRegion } from '../context';
+	import { LAYOUT, type LayoutContext, type LayoutRegion } from '#lib/primitives/layout/context';
 
 	let { class: className, children, ...rest }: ShellRootProps = $props();
 

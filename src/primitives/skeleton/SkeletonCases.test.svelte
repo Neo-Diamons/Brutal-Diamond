@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Badge } from '../badge';
-	import { Button } from '../button';
-	import { Card } from '../card';
-	import { Input, Textarea } from '../form';
-	import { Notice } from '../notice';
-	import { Caption, H1, H2, H3, Label, Link, P } from '../typography';
+	import { Badge } from '#lib/primitives/badge';
+	import { Button } from '#lib/primitives/button';
+	import { Card } from '#lib/primitives/card';
+	import { Input, Textarea } from '#lib/primitives/form';
+	import { Notice } from '#lib/primitives/notice';
+	import { Caption, H1, H2, H3, Label, Link, P } from '#lib/primitives/typography';
 	import { skeleton } from './Skeleton.svelte';
 
 	let { loading = true }: { loading?: boolean } = $props();

@@ -1,14 +1,14 @@
-import '../styles/index.css';
+import '#lib/styles/index.css';
 import { cdp, page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import { Tooltip } from '../primitives';
+import { Tooltip } from '#lib/primitives';
 import ToggleHarness from './DialogToggleHarness.test.svelte';
-import SelectHarness from '../primitives/form/select/SelectCustomHarness.test.svelte';
+import SelectHarness from '#lib/primitives/form/select/SelectCustomHarness.test.svelte';
 import Harness from './ExitHarness.test.svelte';
-import MenuHarness from '../primitives/menu/MenuHarness.test.svelte';
+import MenuHarness from '#lib/primitives/menu/MenuHarness.test.svelte';
 
 const copies = () => document.querySelectorAll('[data-exit-copy]');
 const settled = (element: Element) => element.getAnimations({ subtree: true }).length === 0;

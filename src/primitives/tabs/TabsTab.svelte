@@ -33,7 +33,7 @@
 </script>
 
 <script lang="ts">
-	import { Button } from '../button';
+	import { Button } from '#lib/primitives/button';
 	import { getTabs } from './context';
 
 	let {

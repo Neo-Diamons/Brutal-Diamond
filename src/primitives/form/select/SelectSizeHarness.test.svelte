@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Badge } from '../../badge';
+	import { Badge } from '#lib/primitives/badge';
 	import { Select } from '.';
 </script>
 

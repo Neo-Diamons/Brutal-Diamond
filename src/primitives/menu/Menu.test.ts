@@ -2,7 +2,7 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../styles/index.css';
+import '#lib/styles/index.css';
 import MenuCustomTrigger from './MenuCustomTrigger.test.svelte';
 import MenuHarness from './MenuHarness.test.svelte';
 

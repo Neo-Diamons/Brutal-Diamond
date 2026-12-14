@@ -45,9 +45,9 @@
 </script>
 
 <script lang="ts">
-	import { Button } from '../../button';
-	import { Tooltip } from '../../tooltip';
-	import { getLayout } from '../context';
+	import { Button } from '#lib/primitives/button';
+	import { Tooltip } from '#lib/primitives/tooltip';
+	import { getLayout } from '#lib/primitives/layout/context';
 
 	let {
 		label,

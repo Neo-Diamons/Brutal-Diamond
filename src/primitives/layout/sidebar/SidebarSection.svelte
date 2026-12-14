@@ -33,7 +33,7 @@
 </script>
 
 <script lang="ts">
-	import { getLayout } from '../context';
+	import { getLayout } from '#lib/primitives/layout/context';
 
 	let { value, class: className, children, ...rest }: SidebarSectionProps = $props();
 

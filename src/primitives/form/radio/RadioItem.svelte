@@ -14,7 +14,7 @@
 </script>
 
 <script lang="ts">
-	import { Label } from '../../typography';
+	import { Label } from '#lib/primitives/typography';
 	import { getRadio } from './context';
 
 	let {

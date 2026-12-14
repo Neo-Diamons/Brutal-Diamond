@@ -2,11 +2,11 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../../styles/index.css';
-import '../../../styles/theming/themes/outline.css';
-import '../../../styles/theming/modes/dark.css';
-import { MODES, THEMES, setMode, setTheme } from '../../../styles/theming/theme';
-import Input from '../input/Input.svelte';
+import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/modes/dark.css';
+import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
+import Input from '#lib/primitives/form/input/Input.svelte';
 import InputFile from './InputFile.svelte';
 
 const text = (name: string, content = 'hello') => new File([content], name, { type: 'text/plain' });

@@ -2,9 +2,9 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-	import Button from '../button/Button.svelte';
-	import Checkbox from '../form/checkbox/Checkbox.svelte';
-	import H3 from '../typography/h3/H3.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
+	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
+	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import Popover from './Popover.svelte';
 
 	const { Story } = defineMeta({

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { contrast, token } from '../../testing/contrast';
-import '../index.css';
+import { contrast, token } from '#lib/testing/contrast';
+import '#lib/styles/index.css';
 import './themes/neo-brutalism.css';
 import './themes/outline.css';
 import './modes/dark.css';

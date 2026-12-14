@@ -2,8 +2,8 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../../styles/index.css';
-import { MODES, THEMES, setMode, setTheme } from '../../../styles/theming/theme';
+import '#lib/styles/index.css';
+import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import InputNumber from './InputNumber.svelte';
 import FieldHarness from './InputNumberFieldHarness.test.svelte';
 

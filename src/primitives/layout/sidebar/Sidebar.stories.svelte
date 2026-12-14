@@ -6,13 +6,13 @@
 	import SidebarHeader from './SidebarHeader.svelte';
 	import SidebarContent from './SidebarContent.svelte';
 	import SidebarGroup from './SidebarGroup.svelte';
-	import { Shell } from '../shell';
+	import { Shell } from '#lib/primitives/layout/shell';
 	import SidebarToggle from './SidebarToggle.svelte';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
-	import { Input } from '../../form';
-	import { List } from '../../list';
+	import { Input } from '#lib/primitives/form';
+	import { List } from '#lib/primitives/list';
 
-	import { Notice } from '../../notice';
+	import { Notice } from '#lib/primitives/notice';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Layout/Sidebar',

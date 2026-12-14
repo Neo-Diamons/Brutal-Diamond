@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { SelectRootCustomProps } from '../select/SelectRoot.svelte';
+	import type { SelectRootCustomProps } from '#lib/primitives/form/select/SelectRoot.svelte';
 
 	/**
 	 * Props of `Combobox.Root`, a labelled field whose input and items are yours to compose.
@@ -28,7 +28,7 @@
 </script>
 
 <script lang="ts">
-	import SelectRoot from '../select/SelectRoot.svelte';
+	import SelectRoot from '#lib/primitives/form/select/SelectRoot.svelte';
 
 	let { value = $bindable(), children, ...rest }: ComboboxRootProps = $props();
 </script>

@@ -4,7 +4,7 @@ import { createRawSnippet } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../styles/index.css';
+import '#lib/styles/index.css';
 import {
 	Accordion,
 	Button,
@@ -20,7 +20,7 @@ import {
 	Toast,
 	Toaster,
 	toaster
-} from '../primitives';
+} from '#lib/primitives';
 
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 

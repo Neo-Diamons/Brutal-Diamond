@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Field, { type FieldProps } from '../field/Field.svelte';
+	import Field, { type FieldProps } from '#lib/primitives/form/field/Field.svelte';
 	import InputNumber from './InputNumber.svelte';
 
 	let props: Omit<FieldProps, 'children'> = $props();

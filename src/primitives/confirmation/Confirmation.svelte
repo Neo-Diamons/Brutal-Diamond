@@ -36,10 +36,10 @@
 </script>
 
 <script lang="ts">
-	import Button from '../button/Button.svelte';
-	import { Card } from '../card';
-	import Dialog from '../dialog/Dialog.svelte';
-	import { H3, P } from '../typography';
+	import Button from '#lib/primitives/button/Button.svelte';
+	import { Card } from '#lib/primitives/card';
+	import Dialog from '#lib/primitives/dialog/Dialog.svelte';
+	import { H3, P } from '#lib/primitives/typography';
 
 	let {
 		itemName,

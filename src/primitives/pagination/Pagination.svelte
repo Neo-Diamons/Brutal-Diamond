@@ -50,7 +50,7 @@
 </script>
 
 <script lang="ts">
-	import Button from '../button/Button.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
 	import { getPageItems } from './pages';
 
 	let {

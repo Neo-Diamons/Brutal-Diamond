@@ -50,10 +50,10 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
-	import { Label } from '../../typography';
-	import { floating } from '../../utils/floating.svelte';
-	import { getLocale } from '../../utils/locale.svelte';
-	import { Slider } from '../slider';
+	import { Label } from '#lib/primitives/typography';
+	import { floating } from '#lib/primitives/utils/floating.svelte';
+	import { getLocale } from '#lib/primitives/utils/locale.svelte';
+	import { Slider } from '#lib/primitives/form/slider';
 	import {
 		caretAfterGrouping,
 		clamp,

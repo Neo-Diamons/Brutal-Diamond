@@ -1,9 +1,9 @@
-import '../../../styles/theming/font';
-import '../../../styles/index.css';
+import '#lib/styles/theming/font';
+import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
-import { TYPEAHEAD_DELAY } from '../../utils/typeahead';
+import { TYPEAHEAD_DELAY } from '#lib/primitives/utils/typeahead';
 import { render } from 'vitest-browser-svelte';
 
 import Harness from './SelectKeysHarness.test.svelte';

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Dialog, Popover } from '../primitives';
+	import { Button, Dialog, Popover } from '#lib/primitives';
 
 	let popoverOpen = $state(false);
 	let dialogOpen = $state(false);

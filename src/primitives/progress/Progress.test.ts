@@ -2,13 +2,13 @@ import { cdp, page } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import '../../styles/index.css';
-import '../../styles/theming/themes/neo-brutalism.css';
-import '../../styles/theming/themes/outline.css';
-import '../../styles/theming/modes/dark.css';
-import { MODES, THEMES, setMode, setTheme } from '../../styles/theming/theme';
-import { contrast, token } from '../../testing/contrast';
-import { Input } from '../form';
+import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/neo-brutalism.css';
+import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/modes/dark.css';
+import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
+import { contrast, token } from '#lib/testing/contrast';
+import { Input } from '#lib/primitives/form';
 import Progress from './Progress.svelte';
 
 const bar = () => page.getByRole('progressbar');

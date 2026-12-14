@@ -69,8 +69,8 @@
 </script>
 
 <script lang="ts">
-	import { isDev } from '../utils/dev';
-	import { floating } from '../utils/floating.svelte';
+	import { isDev } from '#lib/primitives/utils/dev';
+	import { floating } from '#lib/primitives/utils/floating.svelte';
 
 	let {
 		open = $bindable(false),

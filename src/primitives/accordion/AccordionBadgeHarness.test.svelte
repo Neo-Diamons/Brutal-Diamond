@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Badge from '../badge/Badge.svelte';
+	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import AccordionItem from './AccordionItem.svelte';
 </script>
 

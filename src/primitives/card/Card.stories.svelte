@@ -1,9 +1,9 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 
-	import Button from '../button/Button.svelte';
-	import H3 from '../typography/h3/H3.svelte';
-	import P from '../typography/p/P.svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
+	import H3 from '#lib/primitives/typography/h3/H3.svelte';
+	import P from '#lib/primitives/typography/p/P.svelte';
 	import { Card } from '.';
 
 	const { Story } = defineMeta({ title: 'Primitives/Card', component: Card.Root });

@@ -3,7 +3,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, fn, userEvent, within } from 'storybook/test';
 
-	import { P } from '../p';
+	import { P } from '#lib/primitives/typography/p';
 	import Link from './Link.svelte';
 
 	const label = (text: string) =>

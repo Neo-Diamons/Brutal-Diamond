@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Button } from '../button';
-	import { Card } from '../card';
-	import { H3, P } from '../typography';
+	import { Button } from '#lib/primitives/button';
+	import { Card } from '#lib/primitives/card';
+	import { H3, P } from '#lib/primitives/typography';
 	import { skeleton } from './Skeleton.svelte';
 
 	let { loading = true }: { loading?: boolean } = $props();
