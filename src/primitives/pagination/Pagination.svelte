@@ -126,6 +126,7 @@
 						variant={item === current ? 'primary' : 'outline'}
 						aria-label={`Page ${item}`}
 						aria-current={item === current ? 'page' : undefined}
+						tabindex={item === current ? -1 : undefined}
 						{disabled}
 						onclick={() => goTo(item)}
 					>

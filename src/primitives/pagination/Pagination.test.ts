@@ -90,11 +90,20 @@ describe('Pagination', () => {
 		render(Pagination, { pageCount: 5, page: 1, onpagechange });
 
 		await userEvent.tab();
-		await expect.element(pageButton(1)).toHaveFocus();
-		await userEvent.tab();
+		await expect.element(pageButton(2)).toHaveFocus();
 		await userEvent.keyboard('{Enter}');
 
 		expect(onpagechange).toHaveBeenCalledWith(2);
+	});
+
+	it('skips the current page when tabbing', async () => {
+		render(Pagination, { pageCount: 5, page: 2 });
+
+		await userEvent.tab();
+		await userEvent.tab();
+		await userEvent.tab();
+		await expect.element(pageButton(2)).not.toHaveFocus();
+		await expect.element(pageButton(3)).toHaveFocus();
 	});
 
 	it('lets the consumer rename the landmark', async () => {
