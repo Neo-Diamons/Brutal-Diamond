@@ -42,6 +42,7 @@ to CI.
 
 - Styles go inside `@layer bd.components` and use tokens only; no literal colour, spacing, border,
   shadow, font or duration.
+- Import siblings in the same folder with `./`, everything else with `#lib/` (maps to `src/`); no `../`.
 - Components stay theme-agnostic. Theme differences are component tokens overridden per theme.
 - Only JSDoc, lint suppressions and TypeScript directives are allowed as comments. Every exported
   type and prop gets a one-sentence JSDoc, and each component's main props type has a complete

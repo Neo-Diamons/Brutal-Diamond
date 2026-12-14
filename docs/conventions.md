@@ -17,6 +17,10 @@ src/primitives/<name>/
 - Stories of a group component are titled `Primitives/<Group>/<Name>`, e.g.
   `Primitives/Typography/Link`.
 - Export every public type of the component (props, variants) next to it.
+- **Imports:** a file in the same folder is imported relatively (`./Button.svelte`); anything outside
+  it uses `#lib/`, which maps to `src/` (`#lib/styles/index.css`, `#lib/primitives/button`). No
+  `../` paths. The alias is declared in `package.json` (`imports`, which `svelte-package` rewrites to
+  relative paths in `dist`) and in `tsconfig.json` (`paths`, for the type checker).
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
 - **Every public component is listed** in the `docs/components.md` components table (each part of a compound
