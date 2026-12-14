@@ -75,8 +75,9 @@
 			cursor: pointer;
 		}
 		.sort:focus-visible {
-			outline: var(--border-width-sm) solid transparent;
-			box-shadow: var(--shadow-focus);
+			outline: var(--table-sort-focus-outline);
+			outline-offset: var(--table-sort-focus-offset);
+			box-shadow: var(--table-sort-focus-shadow);
 		}
 		.indicator {
 			color: var(--color-muted);

@@ -46,8 +46,8 @@
 		}
 		.link:focus-visible {
 			text-decoration-color: currentColor;
-			outline: var(--border-thin);
-			outline-offset: var(--border-width-thin);
+			outline: var(--border-width-sm) solid currentColor;
+			outline-offset: var(--outline-focus-offset);
 		}
 		.primary {
 			color: var(--link-primary-fg);

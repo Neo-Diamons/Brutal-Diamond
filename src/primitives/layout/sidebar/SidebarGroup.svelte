@@ -108,8 +108,8 @@
 		}
 
 		.title:focus-visible {
-			outline: var(--border-thin);
-			outline-offset: var(--border-width-thin);
+			outline: var(--outline-focus);
+			outline-offset: var(--outline-focus-offset);
 		}
 
 		.label {

@@ -62,8 +62,8 @@
 		}
 
 		.tabpanel:focus-visible:has(> :global([data-focus-surface])) {
-			outline: var(--border-width-sm) solid transparent;
-			outline-offset: 0;
+			outline: var(--outline-hidden);
+			outline-offset: var(--outline-hidden-offset);
 			box-shadow: none;
 		}
 

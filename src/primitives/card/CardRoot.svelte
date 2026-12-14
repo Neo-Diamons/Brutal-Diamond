@@ -54,7 +54,7 @@
 
 		.card:focus-visible,
 		:global([role='tabpanel']:focus-visible) > .card {
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 			box-shadow: var(--shadow-card-focus);
 		}
 	}

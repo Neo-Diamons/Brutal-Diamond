@@ -198,7 +198,7 @@
 			z-index: 1;
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 		}
 
 		.item:not(:is(:disabled, [aria-disabled='true'])):active {

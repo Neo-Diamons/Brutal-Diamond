@@ -107,8 +107,8 @@
 			border: 0;
 			border-block-end: var(--border-width-thin) solid transparent;
 			border-radius: 0;
-			outline: var(--border-width-sm) solid transparent;
-			outline-offset: calc(var(--border-width-sm) * -1);
+			outline: var(--outline-hidden);
+			outline-offset: var(--outline-inset-offset);
 			cursor: pointer;
 			transition:
 				background-color var(--duration-press) ease,
@@ -124,6 +124,7 @@
 			background-color: var(--menu-item-active-bg);
 			color: var(--menu-item-active-fg);
 			box-shadow: var(--menu-item-active-shadow);
+			outline-color: var(--menu-item-active-outline-color);
 		}
 
 		.item:active:not([aria-disabled='true']) {

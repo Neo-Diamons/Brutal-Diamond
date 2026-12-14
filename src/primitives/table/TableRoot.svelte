@@ -96,7 +96,7 @@
 			box-shadow: var(--table-shadow);
 		}
 		.scroll:focus-visible {
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 			box-shadow: var(--shadow-focus);
 		}
 		.table {

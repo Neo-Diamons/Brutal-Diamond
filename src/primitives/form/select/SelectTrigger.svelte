@@ -141,7 +141,7 @@
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--shadow-flat);
 
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 			cursor: pointer;
 			transition:
 				transform var(--duration-press) ease,

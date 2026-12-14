@@ -118,7 +118,7 @@
 		}
 
 		.track:focus-visible:not(:disabled) {
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
 		}

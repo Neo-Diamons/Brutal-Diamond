@@ -127,7 +127,7 @@
 		}
 
 		.inner:focus-visible {
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 		}
 
 		.sidebar:has(.inner:focus-visible) {

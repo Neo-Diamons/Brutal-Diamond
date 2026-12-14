@@ -126,8 +126,8 @@
 			color: var(--color-ink);
 			background-color: var(--bg-main);
 			border-block-end: var(--border-width-thin) solid transparent;
-			outline: var(--border-width-sm) solid transparent;
-			outline-offset: calc(var(--border-width-sm) * -1);
+			outline: var(--outline-hidden);
+			outline-offset: var(--outline-inset-offset);
 			cursor: pointer;
 			transition:
 				background-color var(--duration-press) ease,
@@ -147,6 +147,7 @@
 			background-color: var(--select-item-active-bg);
 			color: var(--select-item-active-fg);
 			box-shadow: var(--select-item-active-shadow);
+			outline-color: var(--select-item-active-outline-color);
 		}
 
 		.item[aria-selected='true'] {

@@ -115,7 +115,7 @@
 			border: var(--border-thin);
 			border-radius: var(--radius-sharp);
 			box-shadow: var(--button-shadow, var(--shadow-flat));
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 			transition:
 				transform var(--duration-press) ease,
 				box-shadow var(--duration-press) ease,

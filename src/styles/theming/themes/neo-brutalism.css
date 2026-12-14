@@ -30,9 +30,12 @@
 
 		--margin-button: var(--space-3);
 		--tabpanel-focus-shadow: none;
-		--tabpanel-focus-outline: var(--border-thin);
-		--tabpanel-focus-offset: var(--border-width-thin);
+		--tabpanel-focus-outline: var(--outline-focus);
+		--tabpanel-focus-offset: var(--outline-focus-offset);
 		--layout-shadow: var(--shadow-flat);
+		--table-sort-focus-shadow: none;
+		--table-sort-focus-outline: var(--outline-focus);
+		--table-sort-focus-offset: var(--outline-focus-offset);
 		--padding-card: var(--space-3) var(--space-9);
 		--padding-card-join: var(--space-3);
 
@@ -59,6 +62,7 @@
 
 		--select-item-active-bg: var(--bg-secondary);
 		--select-item-active-fg: var(--color-on-accent);
+		--select-item-active-outline-color: var(--bg-primary);
 		--select-item-active-shadow: inset var(--shadow-offset) 0 0 var(--color-line);
 		--select-item-pressed-shadow: inset calc(var(--shadow-offset) * 2) 0 0 var(--color-line);
 

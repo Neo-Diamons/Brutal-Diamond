@@ -144,7 +144,7 @@
 		}
 
 		summary:focus-visible {
-			outline: var(--border-width-sm) solid transparent;
+			outline: var(--outline-hidden);
 		}
 
 		.item:not(:has(> summary[aria-disabled='true'])) > summary:hover {

@@ -88,8 +88,8 @@
 		--border-outline: var(--border-width-thin) var(--border-style-alt) var(--color-line);
 		--tab-border: var(--border-outline);
 		--tabpanel-focus-shadow: var(--shadow-focus);
-		--tabpanel-focus-outline: var(--border-width-sm) solid transparent;
-		--tabpanel-focus-offset: 0px;
+		--tabpanel-focus-outline: var(--outline-hidden);
+		--tabpanel-focus-offset: var(--outline-hidden-offset);
 		--accordion-border: var(--border-thin);
 		--separator-color: var(--color-line);
 		--separator-border: var(--border-width-thin) solid var(--separator-color);
@@ -201,6 +201,7 @@
 		--select-item-active-bg: var(--bg-surface-muted);
 		--select-item-active-fg: var(--color-ink);
 		--select-item-active-shadow: none;
+		--select-item-active-outline-color: transparent;
 		--select-item-pressed-shadow: none;
 		--tooltip-bg: var(--bg-main);
 		--tooltip-fg: var(--color-on-surface);
@@ -213,6 +214,14 @@
 		--table-border: var(--border-thin);
 		--table-row-border: var(--border-width-thin) solid var(--color-line);
 		--table-shadow: var(--shadow-flat);
+		--outline-hidden: var(--border-width-sm) solid transparent;
+		--outline-hidden-offset: 0px;
+		--outline-inset-offset: calc(var(--border-width-sm) * -1);
+		--outline-focus: var(--border-width-sm) solid var(--bg-primary);
+		--outline-focus-offset: var(--border-width-sm);
+		--table-sort-focus-shadow: var(--shadow-focus);
+		--table-sort-focus-outline: var(--outline-hidden);
+		--table-sort-focus-offset: var(--outline-hidden-offset);
 		--table-head-bg: var(--bg-surface-muted);
 		--table-head-fg: var(--color-ink);
 		--table-cell-padding: var(--padding-item);
@@ -229,6 +238,7 @@
 		--menu-item-active-bg: var(--select-item-active-bg);
 		--menu-item-active-fg: var(--select-item-active-fg);
 		--menu-item-active-shadow: var(--select-item-active-shadow);
+		--menu-item-active-outline-color: var(--select-item-active-outline-color);
 		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
 		--input-file-height: 9em;

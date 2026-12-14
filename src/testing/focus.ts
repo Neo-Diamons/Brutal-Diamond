@@ -3,6 +3,8 @@ import { userEvent } from 'vitest/browser';
 const TOKENS = {
 	'--shadow-focus': '6px 6px 0 rgb(1, 2, 3)',
 	'--shadow-focus-destructive': '6px 6px 0 rgb(4, 5, 6)',
+	'--outline-hidden': '2px solid transparent',
+	'--table-sort-focus-shadow': 'var(--shadow-focus)',
 	'--offset-hover': '-2px',
 	'--border-width-sm': '2px'
 };
