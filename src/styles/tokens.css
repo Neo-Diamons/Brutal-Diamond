@@ -94,6 +94,17 @@
 		--separator-color: var(--color-line);
 		--separator-border: var(--border-width-thin) solid var(--separator-color);
 		--separator-margin: 0;
+		--skeleton-bg: color-mix(in srgb, var(--color-ink) 20%, var(--bg-main));
+		--skeleton-pattern: none;
+		--skeleton-pattern-size: auto;
+		--skeleton-border-width: 0px;
+		--skeleton-shadow: var(--shadow-none);
+		--skeleton-gap: var(--gap-xs);
+		--skeleton-last-line-width: 60%;
+		--skeleton-circle-size: calc(var(--space-9) * 3);
+		--skeleton-rect-height: calc(var(--space-9) * 8);
+		--duration-skeleton: 1s;
+		--skeleton-animation: skeleton-pulse var(--duration-skeleton) ease-in-out infinite alternate;
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
 		--layout-rail-bg: var(--bg-main);

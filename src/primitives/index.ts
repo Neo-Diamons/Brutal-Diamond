@@ -12,6 +12,7 @@ export * from './notice';
 export * from './pagination';
 export * from './popover';
 export * from './separator';
+export * from './skeleton';
 export * from './table';
 export * from './tabs';
 export * from './toast';
