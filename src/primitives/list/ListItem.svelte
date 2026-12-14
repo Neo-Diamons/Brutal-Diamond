@@ -85,7 +85,6 @@
 
 <li class:numbered>
 	{#if href}
-		<!-- eslint-disable svelte/no-navigation-without-resolve -->
 		<a
 			{href}
 			{target}
@@ -100,7 +99,6 @@
 		>
 			{@render body()}
 		</a>
-		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	{:else}
 		<button type="button" class="item" class:active aria-pressed={active} {disabled} {onclick}>
 			{@render body()}

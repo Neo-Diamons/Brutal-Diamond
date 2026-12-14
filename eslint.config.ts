@@ -57,6 +57,10 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['src/primitives/**/*.svelte'],
+		rules: { 'svelte/no-navigation-without-resolve': 'off' }
+	},
+	{
 		files: ['**/*.{ts,svelte}'],
 		plugins: { local: { rules: { 'jsdoc-only': jsdocOnly } } },
 		rules: { 'local/jsdoc-only': 'error' }

@@ -29,7 +29,6 @@
 	let { variant = 'primary', class: className, children, ...rest }: LinkProps = $props();
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <a class={['link', variant, className]} {...rest}>{@render children?.()}</a>
 
 <style>

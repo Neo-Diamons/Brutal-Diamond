@@ -129,6 +129,9 @@ Wrap everything in the component layer, and only use tokens:
   Write the closing tag as `<\/script>`, or the Svelte parser ends the module script there.
   `npm run check` compiles every example, and `npm run build` publishes them in `dist/llms-full.txt`.
 - **Lint suppressions** stay narrow and close right after the line they cover.
+  The exception is `svelte/no-navigation-without-resolve`: components render a consumer-supplied
+  `href`, so the library cannot resolve it through a router. The rule is turned off for
+  `src/primitives` in `eslint.config.ts`, not with an inline comment.
 
 ```ts
 /** Renders an `<a>` pointing to this URL instead of a `<button>`. */

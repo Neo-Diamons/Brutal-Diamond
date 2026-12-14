@@ -76,7 +76,6 @@
 </script>
 
 {#if href !== undefined}
-	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a
 		{href}
 		class={classes}
@@ -87,7 +86,6 @@
 	>
 		{@render children?.()}
 	</a>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button type="button" class={classes} {disabled} {...rest as HTMLButtonAttributes}>
 		{@render children?.()}
