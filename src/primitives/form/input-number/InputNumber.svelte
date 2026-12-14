@@ -16,6 +16,7 @@
 	 * <InputNumber label="Price" suffix="€" min={0} step={0.01} bind:value={price} />
 	 * <InputNumber label="Weight" suffix="kg" min={0} decimals={1} />
 	 * <InputNumber label="Seats" stepper={false} />
+	 * <InputNumber label="Volume" suffix="%" slider min={0} max={100} />
 	 * ```
 	 */
 	export type InputNumberProps = Omit<HTMLInputAttributes, 'type' | 'value'> & {
@@ -25,8 +26,10 @@
 		suffix?: string;
 		/** Current number, or `null` while the field is empty. */
 		value?: number | null;
-		/** Shows buttons to increase and decrease the number, which follow `min`, `max` and `step`; a step of `'any'` moves by 1. Defaults to `true`. */
+		/** Shows buttons to increase and decrease the number, which follow `min`, `max` and `step`; a step of `'any'` moves by 1. Defaults to `true`; always hidden with `slider`. */
 		stepper?: boolean;
+		/** Replaces the buttons with one that opens a dropdown holding a slider to pick the number by dragging; it spans `min` to `max`, which default to 0 and 100. Defaults to `false`. */
+		slider?: boolean;
 		/** BCP 47 locale that decides the decimal separator and the grouping, such as `'fr-FR'`. Defaults to the browser's locale. */
 		locale?: string;
 		/** Number of digits kept after the decimal separator. Defaults to the digits of `step`, so `0` for a step of `1` and `2` for `0.01`. */
@@ -38,6 +41,8 @@
 	import { untrack } from 'svelte';
 
 	import { Label } from '../../typography';
+	import { floating } from '../../utils/floating.svelte';
+	import { Slider } from '../slider';
 	import {
 		clamp,
 		decimalSeparator,
@@ -53,6 +58,7 @@
 		label,
 		suffix,
 		stepper = true,
+		slider = false,
 		locale,
 		decimals,
 		id,
@@ -65,6 +71,7 @@
 		name,
 		value = $bindable(null),
 		'aria-describedby': describedBy,
+		'aria-invalid': invalid,
 		onfocus,
 		onblur,
 		onkeydown,
@@ -76,11 +83,15 @@
 
 	const generatedId = $props.id();
 	const inputId = $derived(id?.trim() || generatedId);
+	const sliderId = $derived(`${inputId}-slider`);
+	const anchorName = $derived(`--bd-input-number-${inputId}`);
 	const suffixId = $derived(`${inputId}-suffix`);
 	const describedByIds = $derived(
 		[describedBy, suffix ? suffixId : undefined].filter(Boolean).join(' ') || undefined
 	);
 
+	const hasStepper = $derived(stepper && !slider);
+	const hasEnd = $derived(hasStepper || slider);
 	const minValue = $derived(min === undefined || min === '' ? undefined : Number(min));
 	const maxValue = $derived(max === undefined || max === '' ? undefined : Number(max));
 	const stepSize = $derived(step === 'any' || Number(step) <= 0 ? 1 : Number(step));
@@ -97,6 +108,7 @@
 	let text = $state('');
 	let suffixWidth = $state(0);
 	let stepperWidth = $state(0);
+	let sliderOpen = $state(false);
 
 	const isLocked = $derived(!!disabled || !!readonly);
 	const canDecrease = $derived(
@@ -214,6 +226,12 @@
 		if (isFocused) text = toEditableText(value, separator);
 	}
 
+	/** Publishes the number picked on the slider, rounded to the digits the field keeps. */
+	function handleSlide(event: Event & { currentTarget: HTMLInputElement }): void {
+		const picked = Number(event.currentTarget.value);
+		value = Number(picked.toFixed(maxDecimals));
+	}
+
 	/** Stops a press on a button from taking the focus, and so the editing state, away from the field. */
 	function keepFocus(event: MouseEvent): void {
 		event.preventDefault();
@@ -237,9 +255,9 @@
 	<div
 		class="control"
 		style:--suffix-width={suffix ? `${suffixWidth}px` : undefined}
-		style:--stepper-width={stepper ? `${stepperWidth}px` : undefined}
+		style:--stepper-width={hasEnd ? `${stepperWidth}px` : undefined}
 	>
-		<div class="surface">
+		<div class="surface" style:anchor-name={slider ? anchorName : undefined}>
 			<input
 				bind:this={input}
 				id={inputId}
@@ -247,7 +265,7 @@
 				role="spinbutton"
 				inputmode={maxDecimals > 0 ? 'decimal' : 'numeric'}
 				autocomplete="off"
-				class={['input', suffix && 'with-suffix', stepper && 'with-stepper', className]}
+				class={['input', suffix && 'with-suffix', hasEnd && 'with-stepper', className]}
 				value={text}
 				{required}
 				{disabled}
@@ -257,6 +275,7 @@
 				aria-valuemax={maxValue}
 				aria-valuetext={readableValue}
 				aria-describedby={describedByIds}
+				aria-invalid={invalid}
 				onfocus={handleFocus}
 				onblur={handleBlur}
 				onkeydown={handleKeydown}
@@ -270,7 +289,7 @@
 			{#if suffix}
 				<span id={suffixId} class="suffix" bind:offsetWidth={suffixWidth}>{suffix}</span>
 			{/if}
-			{#if stepper}
+			{#if hasStepper}
 				<span class="stepper" bind:offsetWidth={stepperWidth}>
 					<button
 						type="button"
@@ -295,8 +314,50 @@
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 					</button>
 				</span>
+			{:else if slider}
+				<span class="stepper" bind:offsetWidth={stepperWidth}>
+					<button
+						type="button"
+						class="step"
+						aria-label="Show slider"
+						aria-expanded={sliderOpen}
+						aria-controls={sliderId}
+						popovertarget={sliderId}
+						disabled={isLocked}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M4 8h16M4 16h16" />
+							<path d="M9 5v6M15 13v6" />
+						</svg>
+					</button>
+				</span>
 			{/if}
 		</div>
+		{#if slider}
+			<div
+				{@attach floating({
+					open: () => sliderOpen,
+					anchor: () => input?.closest('.surface') as HTMLElement | null,
+					onchange: (isOpen) => (sliderOpen = isOpen)
+				})}
+				id={sliderId}
+				class="panel"
+				style:position-anchor={anchorName}
+				popover="auto"
+				role="dialog"
+				aria-label={label ? `${label} slider` : 'Slider'}
+			>
+				<Slider
+					aria-label={label ? `${label} value` : 'Value'}
+					aria-invalid={invalid}
+					min={minValue}
+					max={maxValue}
+					{step}
+					value={value ?? undefined}
+					oninput={handleSlide}
+				/>
+			</div>
+		{/if}
 	</div>
 </div>
 
@@ -336,6 +397,36 @@
 
 		.control:has(.input:focus) .input[aria-invalid='true']:not(:disabled) {
 			box-shadow: var(--shadow-focus-destructive);
+		}
+
+		.panel {
+			inset: auto;
+			position-area: bottom;
+			position-try-fallbacks: flip-block;
+			width: anchor-size(width);
+			margin: 0;
+			margin-block: var(--gap-xs);
+			padding: var(--padding-control);
+			--margin-field: 0;
+			background-color: var(--bg-main);
+			color: var(--color-on-surface);
+			border: var(--border-thin);
+			border-radius: var(--radius-sharp);
+			box-shadow: var(--shadow-flat);
+			transform-origin: top center;
+			--panel-scale-x: 1;
+			--panel-scale-y: 0.94;
+		}
+
+		.panel:popover-open {
+			transition:
+				opacity var(--duration-overlay) ease,
+				transform var(--duration-overlay) var(--ease-pop);
+
+			@starting-style {
+				opacity: 0;
+				transform: scale(var(--panel-scale-x), var(--panel-scale-y));
+			}
 		}
 
 		.stepper {

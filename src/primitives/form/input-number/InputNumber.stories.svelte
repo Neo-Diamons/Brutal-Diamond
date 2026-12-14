@@ -58,3 +58,13 @@
 		await expect(within(canvasElement).getByRole('spinbutton')).toBeInvalid();
 	}}
 />
+
+<Story
+	name="With slider"
+	args={{ id: 'volume', label: 'Volume', suffix: '%', slider: true, min: 0, max: 100, value: 40 }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(canvas.getByRole('button', { name: 'Show slider' }));
+		await expect(await canvas.findByRole('slider', { name: 'Volume value' })).toHaveValue('40');
+	}}
+/>
