@@ -28,6 +28,7 @@
 		Menu,
 		Notice,
 		P,
+		Pagination,
 		Popover,
 		Radio,
 		Select,
@@ -113,6 +114,7 @@
 	let plan = $state('free');
 	let notifications = $state(true);
 	let volume = $state(40);
+	let currentPage = $state(5);
 	let channels = $state({ email: true, sms: false, push: false });
 
 	const channelCount = $derived(Object.values(channels).filter(Boolean).length);
@@ -177,7 +179,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(32);
+		await expect(links).toHaveLength(33);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -652,6 +654,12 @@
 			</Accordion.Root>
 		{/snippet}
 
+		{#snippet paginations()}
+			<div class="centered">
+				<Pagination bind:page={currentPage} pageCount={20} />
+			</div>
+		{/snippet}
+
 		{#snippet tabsDemo()}
 			<Tabs.Root bind:value={tab}>
 				<Tabs.List aria-label="Project sections">
@@ -730,6 +738,7 @@
 			{@render showcase('List', 'Primitives/List', lists)}
 			{@render showcase('Menu', 'Primitives/Menu', menus)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
+			{@render showcase('Pagination', 'Primitives/Pagination', paginations)}
 			{@render showcase('Popover', 'Primitives/Popover', popovers)}
 			{@render showcase('Separator', 'Primitives/Separator', separators)}
 			{@render showcase('Table', 'Primitives/Table', tables)}
@@ -797,6 +806,10 @@
 		}
 		.col {
 			flex-direction: column;
+		}
+		.centered {
+			display: flex;
+			justify-content: center;
 		}
 		.separated {
 			align-items: center;

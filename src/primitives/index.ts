@@ -9,6 +9,7 @@ export * from './layout';
 export * from './list';
 export * from './menu';
 export * from './notice';
+export * from './pagination';
 export * from './popover';
 export * from './separator';
 export * from './table';

@@ -142,6 +142,7 @@
 		--link-primary-fg: color-mix(in srgb, var(--bg-primary) 45%, var(--color-ink));
 		--link-secondary-fg: inherit;
 
+		--pagination-size: calc(var(--size-action-icon) * 2);
 		--list-secondary-bg: var(--bg-surface-muted);
 		--list-secondary-item-bg: var(--bg-main);
 		--list-secondary-fg: var(--color-ink);
