@@ -134,8 +134,8 @@
 
 		.chevron {
 			flex-shrink: 0;
-			width: 1em;
-			height: 1em;
+			width: var(--icon-size-sm);
+			height: var(--icon-size-sm);
 			transition: transform var(--duration-state) ease;
 		}
 

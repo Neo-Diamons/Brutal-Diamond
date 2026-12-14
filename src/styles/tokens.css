@@ -60,6 +60,9 @@
 		--size-hidden: 1px;
 		--border-none: 0px none;
 
+		--icon-size-sm: 1em;
+		--icon-size-md: 1.25em;
+
 		--offset-hover: calc(var(--shadow-offset) / -4);
 		--offset-press-sm: calc(var(--shadow-offset) / 2);
 		--offset-press: var(--shadow-offset);
@@ -189,7 +192,6 @@
 
 		--input-file-height: 9em;
 		--input-file-min-width: 20em;
-		--input-file-icon-size: 1em;
 		--input-file-thumb-size: 3em;
 		--input-file-compact-thumb-size: 2.2em;
 		--input-file-compact-progress-width: 6em;

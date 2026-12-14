@@ -643,8 +643,8 @@
 		}
 
 		.file :global(.btn svg) {
-			width: var(--input-file-icon-size);
-			height: var(--input-file-icon-size);
+			width: var(--icon-size-sm);
+			height: var(--icon-size-sm);
 		}
 
 		.thumb {
@@ -699,8 +699,8 @@
 
 		.alert {
 			flex-shrink: 0;
-			width: var(--input-file-icon-size);
-			height: var(--input-file-icon-size);
+			width: var(--icon-size-sm);
+			height: var(--icon-size-sm);
 			color: var(--bg-destructive);
 		}
 
@@ -816,8 +816,8 @@
 		}
 
 		.compact .icon {
-			width: var(--input-file-icon-size);
-			height: var(--input-file-icon-size);
+			width: var(--icon-size-sm);
+			height: var(--icon-size-sm);
 		}
 
 		.compact :is(.prompt, .hint) {

@@ -97,8 +97,8 @@
 		}
 
 		.icon > :global(svg) {
-			width: 1.25em;
-			height: 1.25em;
+			width: var(--icon-size-md);
+			height: var(--icon-size-md);
 		}
 
 		.input.with-icon:hover:not(:disabled),
