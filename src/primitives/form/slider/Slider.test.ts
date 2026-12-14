@@ -97,3 +97,15 @@ describe('Slider', () => {
 		}
 	});
 });
+
+describe('Slider layout', () => {
+	it('keeps the track in place whether or not the value is shown', async () => {
+		const screen = await render(Slider, { label: 'Volume', value: 40 });
+		const before = page.getByRole('slider').element().getBoundingClientRect().top;
+
+		await screen.rerender({ showValue: true });
+		const after = page.getByRole('slider').element().getBoundingClientRect().top;
+
+		expect(after).toBe(before);
+	});
+});

@@ -83,19 +83,20 @@
 		.field {
 			display: flex;
 			flex-direction: column;
-			gap: var(--gap-sm);
+			gap: var(--gap-xs);
 			margin-bottom: var(--margin-field);
 		}
 
 		.head {
 			display: flex;
-			align-items: baseline;
+			align-items: center;
 			justify-content: space-between;
 			gap: var(--gap-sm);
 		}
 
 		.value {
 			font: var(--font-body);
+			line-height: 1;
 			color: var(--color-ink);
 		}
 
