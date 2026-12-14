@@ -7,5 +7,6 @@ export * from './input-file';
 export * from './input-number';
 export * from './radio';
 export * from './select';
+export * from './slider';
 export * from './switch';
 export * from './textarea';

@@ -244,6 +244,11 @@
 		--input-file-height: 9em;
 		--checkbox-size: 1.75em;
 		--switch-thumb-color: currentColor;
+		--slider-track-height: 0.75em;
+		--slider-thumb-size: var(--checkbox-size);
+		--slider-track-bg: var(--bg-main);
+		--slider-fill-bg: var(--bg-primary);
+		--slider-thumb-bg: var(--bg-surface-muted);
 		--switch-width: calc(var(--checkbox-size) * 2);
 		--margin-card: var(--space-6);
 		--margin-text-sm: var(--space-4);

@@ -32,6 +32,7 @@
 		Radio,
 		Select,
 		Separator,
+		Slider,
 		Switch,
 		Table,
 		Tabs,
@@ -111,6 +112,7 @@
 	let notes = $state('');
 	let plan = $state('free');
 	let notifications = $state(true);
+	let volume = $state(40);
 	let channels = $state({ email: true, sms: false, push: false });
 
 	const channelCount = $derived(Object.values(channels).filter(Boolean).length);
@@ -175,7 +177,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(31);
+		await expect(links).toHaveLength(32);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -615,6 +617,10 @@
 			</Radio.Root>
 		{/snippet}
 
+		{#snippet sliders()}
+			<Slider label="Volume" showValue bind:value={volume} />
+		{/snippet}
+
 		{#snippet switches()}
 			<div class="col">
 				<Switch label="Notifications" bind:checked={notifications} />
@@ -739,6 +745,7 @@
 			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
 			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}
 			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}
+			{@render showcase('Form/Slider', 'Primitives/Form/Slider', sliders)}
 			{@render showcase('Form/Switch', 'Primitives/Form/Switch', switches)}
 			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
 			{@render showcase('Layout/Rail', 'Primitives/Layout/Rail', rails)}
