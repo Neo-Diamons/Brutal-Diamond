@@ -11,8 +11,10 @@
 - **Svelte 5** components, individually exported and tree-shakeable
 - **Design tokens** as CSS custom properties, scoped in CSS cascade layers (`bd.tokens`, `bd.base`, `bd.components`), see [Styling](docs/styling.md)
 - **Themes and colour modes**: Base (default), Neo-Brutalism and Outline; light and dark
-- **Accessible**: axe checks and WCAG contrast tests on the tokens
+- **Accessible**: ARIA-driven states, axe checks and WCAG contrast tests on the tokens, `prefers-reduced-motion` and right-to-left layouts respected
 - **Typed**: every component exports its props and variant types
+- **SvelteKit and SSR ready**, see [Getting started](docs/getting-started.md#server-rendering-and-sveltekit)
+- **AI friendly**: `llms.txt` and `llms-full.txt` ship in the package with every component's props and examples
 
 ## Installation
 
