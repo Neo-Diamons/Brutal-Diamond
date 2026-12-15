@@ -54,6 +54,13 @@
 
 	let open = $state(false);
 	const titleId = $props.id();
+
+	/** Closes the dialog and calls `onconfirm` once, even if clicked again during the exit. */
+	function confirm(): void {
+		if (!open) return;
+		open = false;
+		onconfirm();
+	}
 </script>
 
 <Dialog bind:open labelledby={titleId}>
@@ -66,15 +73,7 @@
 			<Card.Content><P>{description}</P></Card.Content>
 			<Card.Footer {flush}>
 				<Button variant="outline" onclick={() => (open = false)}>{cancelLabel}</Button>
-				<Button
-					variant="destructive"
-					onclick={() => {
-						open = false;
-						onconfirm();
-					}}
-				>
-					{confirmLabel}
-				</Button>
+				<Button variant="destructive" onclick={confirm}>{confirmLabel}</Button>
 			</Card.Footer>
 		</Card.Root>
 	</div>

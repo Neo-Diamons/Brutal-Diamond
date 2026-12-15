@@ -29,6 +29,20 @@ describe('Confirmation', () => {
 		await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
 	});
 
+	it('calls onconfirm once when confirm is clicked repeatedly', async () => {
+		let confirmed = 0;
+		render(Confirmation, { itemName: 'Item', onconfirm: () => confirmed++ });
+		await page.getByRole('button', { name: 'Delete' }).click();
+		const button = document.querySelector<HTMLButtonElement>(
+			'dialog .card-footer button:last-child'
+		)!;
+		button.click();
+		button.click();
+		button.click();
+
+		expect(confirmed).toBe(1);
+	});
+
 	it('does not call onconfirm when cancelled', async () => {
 		let confirmed = 0;
 		render(Confirmation, { itemName: 'Item', onconfirm: () => confirmed++ });
