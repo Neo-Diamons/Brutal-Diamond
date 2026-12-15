@@ -6,6 +6,16 @@
 		--bg-secondary: #ffde59;
 		--bg-destructive: #ff4a4a;
 
+		--font-weight-regular: 500;
+		--font-weight-medium: 700;
+		--font-weight-bold: 800;
+		--font-weight-black: 900;
+
+		--border-width-thick: 5px;
+		--border-width-thin: 4px;
+		--border-width-md: 3px;
+		--border-width-sm: 2px;
+
 		--shadow-offset: 4px;
 		--shadow-color: var(--color-ink);
 		--shadow-control: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
@@ -15,30 +25,35 @@
 			var(--shadow-color);
 		--shadow-badge: calc(var(--shadow-offset) / 2) calc(var(--shadow-offset) / 2) 0
 			var(--shadow-color-badge);
-		--border-width-thick: 5px;
-		--border-width-thin: 4px;
-		--border-width-md: 3px;
-		--border-width-sm: 2px;
-
 		--shadow-hover: calc(var(--shadow-offset) + 1px) calc(var(--shadow-offset) + 1px) 0
 			var(--shadow-color);
 		--shadow-focus: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
-			var(--bg-primary);
-		--card-focus-shadow: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
 			var(--bg-primary);
 		--shadow-focus-destructive: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
 			var(--bg-destructive);
 
 		--margin-button: var(--space-3);
-		--tabs-panel-focus-shadow: none;
-		--tabs-panel-focus-outline: var(--outline-focus);
-		--tabs-panel-focus-offset: var(--outline-focus-offset);
-		--layout-shadow: var(--shadow-flat);
-		--table-sort-focus-shadow: none;
-		--table-sort-focus-outline: var(--outline-focus);
-		--table-sort-focus-offset: var(--outline-focus-offset);
+
+		--button-secondary-bg: var(--bg-secondary);
+		--button-secondary-fg: var(--color-on-accent);
+		--button-secondary-hover-bg: var(--bg-secondary);
+
+		--card-focus-shadow: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
+			var(--bg-primary);
 		--card-padding: var(--space-3) var(--space-9);
 		--card-padding-join: var(--space-3);
+
+		--layout-shadow: var(--shadow-flat);
+
+		--list-badge-order: 0;
+		--list-badge-bg: var(--color-ink);
+		--list-badge-fg: var(--color-ink-inverse);
+		--list-badge-border: var(--border-sm);
+		--list-badge-padding: var(--padding-badge);
+		--list-badge-active-bg: initial;
+		--list-badge-active-fg: initial;
+		--list-secondary-bg: var(--bg-secondary);
+		--list-secondary-fg: var(--color-on-accent);
 
 		--progress-height: 1.25em;
 		--progress-border: var(--border-md);
@@ -51,7 +66,12 @@
 			transparent 75%
 		);
 		--progress-pattern-size: var(--space-8);
-		--spinner-thickness: 0.24;
+
+		--select-item-active-bg: var(--bg-secondary);
+		--select-item-active-fg: var(--color-on-accent);
+		--select-item-active-shadow: inset var(--shadow-offset) 0 0 var(--color-line);
+		--select-item-pressed-shadow: inset calc(var(--shadow-offset) * 2) 0 0 var(--color-line);
+
 		--skeleton-bg: var(--bg-secondary);
 		--skeleton-pattern: linear-gradient(
 			135deg,
@@ -64,33 +84,20 @@
 		--skeleton-animation: skeleton-slide calc(var(--skeleton-duration) * 1.5) linear infinite;
 		--skeleton-border-width: var(--border-width-md);
 		--skeleton-shadow: var(--shadow-control);
-		--list-badge-order: 0;
-		--list-badge-bg: var(--color-ink);
-		--list-badge-fg: var(--color-ink-inverse);
-		--list-badge-border: var(--border-sm);
-		--list-badge-padding: var(--padding-badge);
-		--list-badge-active-bg: initial;
-		--list-badge-active-fg: initial;
+
+		--spinner-thickness: 0.24;
+
+		--table-sort-focus-shadow: none;
+		--table-sort-focus-outline: var(--outline-focus);
+		--table-sort-focus-offset: var(--outline-focus-offset);
+
+		--tabs-panel-focus-shadow: none;
+		--tabs-panel-focus-outline: var(--outline-focus);
+		--tabs-panel-focus-offset: var(--outline-focus-offset);
 
 		--toast-icon-fg-accent: 0;
 		--toast-icon-border-width: var(--border-width-sm);
 		--toast-timer-height: var(--space-2);
-
-		--select-item-active-bg: var(--bg-secondary);
-		--select-item-active-fg: var(--color-on-accent);
-		--select-item-active-shadow: inset var(--shadow-offset) 0 0 var(--color-line);
-		--select-item-pressed-shadow: inset calc(var(--shadow-offset) * 2) 0 0 var(--color-line);
-
-		--button-secondary-bg: var(--bg-secondary);
-		--button-secondary-fg: var(--color-on-accent);
-		--button-secondary-hover-bg: var(--bg-secondary);
-		--list-secondary-bg: var(--bg-secondary);
-		--list-secondary-fg: var(--color-on-accent);
-
-		--font-weight-regular: 500;
-		--font-weight-medium: 700;
-		--font-weight-bold: 800;
-		--font-weight-black: 900;
 	}
 
 	[data-theme='neo-brutalism'][data-mode='dark'],
@@ -101,12 +108,10 @@
 		--color-required: #ff8a80;
 		--color-border-invalid: #ffa79e;
 		--color-line: #000000;
-		--shadow-color: #000000;
-
 		--color-disabled: #a3a1bd;
 		--color-border-disabled: #7b7996;
 
-		--switch-thumb-bg: var(--color-line);
+		--shadow-color: #000000;
 
 		--bg-main: #5b5b7a;
 		--bg-canvas: #34344a;
@@ -117,5 +122,7 @@
 		--bg-overlay: rgba(0, 0, 0, 0.7);
 
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 20%, var(--color-ink));
+
+		--switch-thumb-bg: var(--color-line);
 	}
 }
