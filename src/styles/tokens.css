@@ -188,6 +188,8 @@
 		--card-footer-border: var(--border-none);
 		--card-footer-button-border: var(--border-thin);
 		--card-footer-divider-border: var(--border-thin);
+		--card-footer-divider-overlap: var(--border-width-thick);
+		--card-footer-divider-start-border: var(--border-thick);
 		--card-focus-shadow: var(--shadow-focus);
 		--card-media-height: 140px;
 		--card-padding: var(--space-9);

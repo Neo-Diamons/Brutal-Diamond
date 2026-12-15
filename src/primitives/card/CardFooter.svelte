@@ -87,16 +87,21 @@
 
 		.card-footer.flush :global(.btn) {
 			min-width: 0;
-			width: calc(100% + var(--border-width-thick));
-			margin-inline-start: calc(var(--border-width-thick) * -1);
+			width: auto;
 			border-top: var(--border-thick);
-			border-inline: var(--border-thick);
+			border-inline: none;
 			box-shadow: var(--shadow-none);
 			outline-offset: calc(var(--border-width-thin) * -1);
 		}
 
-		.card-footer.flush :global(.btn:last-child) {
-			width: calc(100% + var(--border-width-thick) * 2);
+		.card-footer.flush :global(.btn + .btn) {
+			width: calc(100% + var(--card-footer-divider-overlap));
+			margin-inline-start: calc(var(--card-footer-divider-overlap) * -1);
+			border-inline-start: var(--card-footer-divider-start-border);
+		}
+
+		.card-footer.flush :global(.btn:not(:last-child)) {
+			border-inline-end: var(--card-footer-divider-border);
 		}
 
 		.card-footer.flush

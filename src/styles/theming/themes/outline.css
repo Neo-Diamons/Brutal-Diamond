@@ -39,6 +39,8 @@
 		--button-secondary-hover-shadow: none;
 		--button-secondary-pressed-shadow: none;
 		--button-secondary-active-border-color: var(--color-ink);
+		--card-footer-divider-overlap: 0px;
+		--card-footer-divider-start-border: var(--border-none);
 		--avatar-image-border: var(--border-none);
 		--tabs-border: var(--border-width-thin) solid var(--color-line);
 		--accordion-shadow: none;

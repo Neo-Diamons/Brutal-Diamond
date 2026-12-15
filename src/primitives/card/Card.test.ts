@@ -1,10 +1,13 @@
 import { page } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/outline.css';
+import { setTheme } from '#lib/styles/theming/theme';
 import { tabTo } from '#lib/testing/focus';
+import FlushHarness from './CardFooterFlushHarness.test.svelte';
 import { Card } from '.';
 import PanelHarness from './CardPanelHarness.test.svelte';
 
@@ -61,6 +64,50 @@ describe('CardFooter', () => {
 
 		await expect.element(page.getByTestId('footer')).toHaveClass('flush');
 		await expect.element(page.getByTestId('footer')).toHaveStyle({ display: 'grid' });
+	});
+
+	it('keeps its buttons inside the footer, overlapping only on their shared divider', async () => {
+		render(FlushHarness);
+
+		const footer = page.getByTestId('footer').element().getBoundingClientRect();
+		const [first, second] = [...document.querySelectorAll('.btn')].map((button) =>
+			button.getBoundingClientRect()
+		);
+
+		expect(first.left).toBeCloseTo(footer.left, 1);
+		expect(first.right - second.left).toBeCloseTo(
+			parseFloat(getComputedStyle(document.querySelector('.btn')!).borderRightWidth),
+			1
+		);
+		expect(second.right).toBeCloseTo(footer.right, 1);
+	});
+
+	it('gives each button its own side of the divider, so it moves with the hovered one', async () => {
+		render(FlushHarness);
+
+		const [first, second] = [...document.querySelectorAll('.btn')].map((button) =>
+			getComputedStyle(button)
+		);
+
+		expect(parseFloat(first.borderRightWidth)).toBeGreaterThan(0);
+		expect(parseFloat(second.borderLeftWidth)).toBeGreaterThan(0);
+	});
+});
+
+describe('CardFooter flush in the outline theme', () => {
+	it('draws one divider, without overlapping its buttons', async () => {
+		await setTheme('outline');
+		onTestFinished(() => {
+			delete document.documentElement.dataset.theme;
+		});
+		render(FlushHarness);
+
+		const buttons = [...document.querySelectorAll('.btn')];
+		const [first, second] = buttons.map((button) => button.getBoundingClientRect());
+
+		expect(first.right).toBeCloseTo(second.left, 1);
+		expect(parseFloat(getComputedStyle(buttons[1]).borderLeftWidth)).toBe(0);
+		expect(parseFloat(getComputedStyle(buttons[0]).borderRightWidth)).toBeGreaterThan(0);
 	});
 });
 
