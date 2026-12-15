@@ -4,9 +4,15 @@
 	import Button from '#lib/primitives/button/Button.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
+	import { primaryImage } from '#lib/testing/primary-image.svelte';
 	import { Card } from '.';
 
 	const { Story } = defineMeta({ title: 'Primitives/Card', component: Card.Root });
+</script>
+
+<script lang="ts">
+	const wide = primaryImage(400, 140);
+	const square = primaryImage(400, 400);
 </script>
 
 <Story name="Basic">
@@ -44,10 +50,7 @@
 	{#snippet template()}
 		<div style="width: 24rem">
 			<Card.Root>
-				<Card.Media
-					src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='140'><rect width='400' height='140' fill='%23a855f7'/></svg>"
-					alt="Preview"
-				/>
+				<Card.Media src={wide.src} alt="Preview" />
 				<Card.Content><P>Media sits flush at the top of the card.</P></Card.Content>
 			</Card.Root>
 		</div>
@@ -59,11 +62,7 @@
 		<div style="column-count: 2; column-gap: 1rem; width: 32rem">
 			{#each ['1 / 1', '16 / 9', '4 / 3', '3 / 4'] as ratio (ratio)}
 				<Card.Root style="break-inside: avoid; margin-bottom: 1rem">
-					<Card.Media
-						src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='400' height='400' fill='%23a855f7'/></svg>"
-						alt="Ratio {ratio}"
-						{ratio}
-					/>
+					<Card.Media src={square.src} alt="Ratio {ratio}" {ratio} />
 					<Card.Content><P>{ratio}</P></Card.Content>
 				</Card.Root>
 			{/each}
