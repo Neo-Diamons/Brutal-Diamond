@@ -190,7 +190,7 @@
 			font: var(--font-weight-bold) var(--font-size-lg) / 1 var(--font-family);
 
 			&:hover {
-				background: var(--bg-surface-muted);
+				background: var(--button-outline-hover-bg);
 			}
 			&:focus-visible {
 				outline: var(--border-width-sm) solid var(--toast-accent);

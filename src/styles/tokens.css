@@ -142,7 +142,7 @@
 		--accordion-chevron-color: initial;
 		--accordion-hover-shadow: initial;
 		--accordion-pressed-shadow: initial;
-		--accordion-hover-bg: var(--bg-surface-muted);
+		--accordion-hover-bg: var(--button-outline-hover-bg);
 		--accordion-duration: 0.15s;
 		--accordion-gap: var(--gap-md);
 		--accordion-shadow: var(--shadow-flat);
@@ -287,7 +287,7 @@
 
 		--select-max-height: 20rem;
 		--select-max-width: 24rem;
-		--select-item-active-bg: var(--bg-surface-muted);
+		--select-item-active-bg: var(--button-outline-hover-bg);
 		--select-item-active-fg: var(--color-ink);
 		--select-item-active-shadow: none;
 		--select-item-active-outline-color: transparent;
@@ -337,7 +337,7 @@
 		--table-head-bg: var(--bg-surface-muted);
 		--table-head-fg: var(--color-ink);
 		--table-cell-padding: var(--padding-item);
-		--table-row-hover-bg: var(--bg-surface-muted);
+		--table-row-hover-bg: var(--button-outline-hover-bg);
 		--table-row-selected-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
 		--table-row-selected-fg: var(--color-ink);
 		--table-row-selected-marker: inset var(--border-width-thick) 0 0 var(--bg-primary);
