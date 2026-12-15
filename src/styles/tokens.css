@@ -156,7 +156,8 @@
 		--button-outline-bg: initial;
 		--button-outline-fg: initial;
 		--button-outline-border-color: initial;
-		--button-outline-hover-bg: initial;
+		--button-outline-hover-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
+		--button-outline-pressed-bg: color-mix(in srgb, var(--color-ink) 20%, var(--bg-main));
 		--avatar-size-sm: 2em;
 		--avatar-size-md: 3em;
 		--avatar-size-lg: 4.5em;
@@ -172,13 +173,13 @@
 		--button-primary-bg: var(--bg-primary);
 		--button-primary-fg: var(--color-on-accent);
 		--button-duration-color: 0s;
-		--button-hover-filter: none;
-		--button-pressed-filter: none;
+		--button-hover-filter: brightness(0.9);
+		--button-pressed-filter: brightness(0.8);
 		--button-min-height: 0px;
 		--button-white-space: normal;
 		--button-secondary-bg: var(--bg-main);
 		--button-secondary-fg: var(--color-ink);
-		--button-secondary-hover-bg: var(--bg-surface-muted);
+		--button-secondary-hover-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
 
 		--card-footer-padding: var(--card-padding-edge);
 		--card-footer-padding-end: var(--card-padding-edge);

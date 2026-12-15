@@ -35,12 +35,13 @@
 
 		--button-primary-bg: var(--color-ink);
 		--button-primary-fg: var(--color-ink-inverse);
-		--button-pressed-filter: brightness(0.75);
+		--button-hover-filter: brightness(0.85);
+		--button-pressed-filter: brightness(0.7);
 		--button-filled-border-color: transparent;
 		--button-filled-shadow: none;
 		--button-secondary-bg: var(--bg-main);
 		--button-secondary-fg: var(--color-ink);
-		--button-secondary-hover-bg: var(--bg-surface-muted);
+		--button-secondary-hover-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
 		--button-secondary-hover-shadow: none;
 		--button-secondary-pressed-shadow: none;
 		--button-secondary-active-border-color: var(--color-ink);

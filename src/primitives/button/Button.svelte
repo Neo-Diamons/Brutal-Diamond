@@ -172,9 +172,15 @@
 						box-shadow: var(--button-secondary-pressed-shadow, var(--shadow-pressed));
 					}
 				}
-				&.outline:hover {
-					background-color: var(--button-outline-hover-bg, var(--bg-surface-muted));
-					color: var(--button-outline-hover-fg, var(--button-outline-fg, var(--color-ink)));
+				&.outline {
+					&:hover {
+						background-color: var(--button-outline-hover-bg);
+						color: var(--button-outline-hover-fg, var(--button-outline-fg, var(--color-ink)));
+					}
+					&:active,
+					&:is([aria-current='page'], [aria-selected='true'], [aria-pressed='true']) {
+						background-color: var(--button-outline-pressed-bg);
+					}
 				}
 
 				&:is(.primary, .secondary, .outline, .destructive):focus-visible:not(:active) {

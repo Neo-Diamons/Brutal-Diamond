@@ -34,6 +34,10 @@
 
 		--margin-button: var(--space-3);
 
+		--button-hover-filter: none;
+		--button-pressed-filter: none;
+		--button-outline-hover-bg: var(--bg-surface-muted);
+		--button-outline-pressed-bg: var(--button-outline-hover-bg);
 		--button-secondary-bg: var(--bg-secondary);
 		--button-secondary-fg: var(--color-on-accent);
 		--button-secondary-hover-bg: var(--bg-secondary);
