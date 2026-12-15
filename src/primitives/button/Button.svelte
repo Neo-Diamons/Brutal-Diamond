@@ -99,11 +99,9 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			width: 100%;
 			font: var(--font-action);
 			text-transform: var(--text-transform);
 			padding: var(--padding-action);
-			margin-bottom: var(--margin-button);
 			gap: var(--gap-xs);
 			min-height: var(--button-min-height);
 			white-space: var(--button-white-space);

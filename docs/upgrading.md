@@ -17,6 +17,14 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ## Breaking changes by release
 
+### 0.6.0
+
+- **Button:** a `Button` is now sized by its content and no longer carries a `margin-bottom`. It used to
+  fill the width of its container (`width: 100%`) and reserve `--margin-button` below it. To keep the
+  old layout, set `width: 100%` and `margin-bottom: var(--margin-button)` on it, for example
+  `<Button class="wide">` with a rule of your own. `Card.Footer` and `Pagination` size their buttons
+  themselves and are unchanged.
+
 ### 0.5.0
 
 - **Card and Confirmation:** the `split` prop of `Card.Footer` and `Confirmation` is renamed

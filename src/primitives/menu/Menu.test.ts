@@ -29,7 +29,7 @@ describe('Menu', () => {
 		onTestFinished(() => {
 			document.body.style.removeProperty('width');
 		});
-		render(MenuHarness, { open: true });
+		render(MenuHarness, { open: true, wide: true });
 
 		const triggerWidth = (trigger().element() as HTMLElement).offsetWidth;
 		const menuWidth = (page.getByRole('menu').element() as HTMLElement).offsetWidth;
@@ -342,7 +342,7 @@ describe('Menu with a custom trigger', () => {
 
 describe('Menu opening animation', () => {
 	it('grows only vertically below a trigger as wide as the menu', async () => {
-		render(MenuHarness);
+		render(MenuHarness, { wide: true });
 		await page.getByRole('button', { name: 'Actions' }).click();
 
 		const menu = page.getByRole('menu').element() as HTMLElement;

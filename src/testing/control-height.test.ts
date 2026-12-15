@@ -51,7 +51,7 @@ describe.each(THEMES)('control height in the %s theme', (theme) => {
 });
 
 describe.each(THEMES)('composed select trigger in the %s theme', (theme) => {
-	it('is as tall as a button and leaves the same room below, icon and badge included', async () => {
+	it('is as tall as a button and leaves the same room below as a field, icon and badge included', async () => {
 		await setTheme(theme);
 		await renderControls();
 		render(SelectParts);
@@ -61,7 +61,7 @@ describe.each(THEMES)('composed select trigger in the %s theme', (theme) => {
 
 		expect(height(trigger)).toBe(height(button));
 		expect(getComputedStyle(trigger.parentElement!).marginBottom).toBe(
-			getComputedStyle(button).marginBottom
+			getComputedStyle(page.getByLabelText('Text').element()).marginBottom
 		);
 	});
 });
@@ -182,11 +182,11 @@ describe.each(THEMES)('control spacing in the %s theme', (theme) => {
 		await renderControls();
 
 		const below = (el: Element) => getComputedStyle(el).marginBottom;
-		const button = below(page.getByRole('button', { name: 'Go' }).element());
+		const field = below(page.getByLabelText('Text').element());
 
-		expect(below(page.getByLabelText('Text').element())).toBe(button);
-		expect(below(page.getByLabelText('Choice').element().parentElement!)).toBe(button);
-		expect(below(page.getByLabelText('Notes').element())).toBe(button);
+		expect(below(page.getByRole('button', { name: 'Go' }).element())).toBe('0px');
+		expect(below(page.getByLabelText('Choice').element().parentElement!)).toBe(field);
+		expect(below(page.getByLabelText('Notes').element())).toBe(field);
 	});
 });
 

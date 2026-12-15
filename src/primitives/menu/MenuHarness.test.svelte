@@ -5,17 +5,19 @@
 	let {
 		onselect,
 		placement = 'bottom-start',
-		open = $bindable(false)
+		open = $bindable(false),
+		wide = false
 	}: {
 		onselect?: (name: string) => void;
 		placement?: MenuPlacement;
 		open?: boolean;
+		wide?: boolean;
 	} = $props();
 </script>
 
 <button type="button">Before</button>
 <Menu.Root bind:open {placement}>
-	<Menu.Trigger>Actions</Menu.Trigger>
+	<Menu.Trigger style={wide ? 'width: 100%' : undefined}>Actions</Menu.Trigger>
 	<Menu.Content label="Actions">
 		<Menu.Item onselect={() => onselect?.('Edit')}>Edit</Menu.Item>
 		<Menu.Item disabled onselect={() => onselect?.('Archive')}>Archive</Menu.Item>
