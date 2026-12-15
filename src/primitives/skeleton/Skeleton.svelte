@@ -146,6 +146,7 @@
 		:global([data-skeleton][data-skeleton][data-skeleton]) {
 			color: transparent;
 			text-shadow: none;
+			resize: none;
 			/* stylelint-disable-next-line declaration-no-important -- beats the pressed-state border rules */
 			border-color: transparent !important;
 			pointer-events: none;
@@ -159,6 +160,28 @@
 		:global([data-skeleton]::before),
 		:global([data-skeleton]::after) {
 			visibility: hidden;
+		}
+
+		:global([data-skeleton][data-skeleton][data-skeleton]::-webkit-slider-runnable-track) {
+			background: none;
+			border-color: transparent;
+		}
+
+		:global([data-skeleton][data-skeleton][data-skeleton]::-moz-range-track) {
+			background: none;
+			border-color: transparent;
+		}
+
+		:global([data-skeleton][data-skeleton][data-skeleton]::-webkit-slider-thumb) {
+			background: none;
+			border-color: transparent;
+			box-shadow: none;
+		}
+
+		:global([data-skeleton][data-skeleton][data-skeleton]::-moz-range-thumb) {
+			background: none;
+			border-color: transparent;
+			box-shadow: none;
 		}
 
 		.text {

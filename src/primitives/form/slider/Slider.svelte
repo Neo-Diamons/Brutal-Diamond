@@ -100,6 +100,10 @@
 			color: var(--color-ink);
 		}
 
+		.field:has(> :global([data-skeleton])) .value {
+			visibility: hidden;
+		}
+
 		.slider {
 			--bd-slider-fill: calc(
 				var(--slider-thumb-size) / 2 + (100% - var(--slider-thumb-size)) * var(--bd-ratio, 0.5)

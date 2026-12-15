@@ -106,6 +106,10 @@
 			color: var(--color-ink);
 		}
 
+		.progress:has(> :global([data-skeleton])) .value {
+			visibility: hidden;
+		}
+
 		.bar {
 			box-sizing: border-box;
 			width: 100%;
