@@ -157,6 +157,15 @@
 		--button-outline-fg: initial;
 		--button-outline-border-color: initial;
 		--button-outline-hover-bg: initial;
+		--avatar-size-sm: 2em;
+		--avatar-size-md: 3em;
+		--avatar-size-lg: 4.5em;
+		--avatar-bg: var(--button-primary-bg);
+		--avatar-fg: var(--button-primary-fg);
+		--avatar-border: var(--border-thin);
+		--avatar-image-border: var(--avatar-border);
+		--avatar-shadow: var(--shadow-control);
+
 		--button-outline-hover-fg: initial;
 		--button-secondary-hover-fg: initial;
 		--button-secondary-hover-border-color: initial;

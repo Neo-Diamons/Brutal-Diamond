@@ -10,6 +10,7 @@
 	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 
+	import { Avatar } from '#lib/primitives/avatar';
 	import { Menu } from './index';
 
 	const { Story } = defineMeta({
@@ -148,7 +149,7 @@
 				<Menu.Trigger>
 					{#snippet trigger(props)}
 						<button type="button" class="account" {...props}>
-							<span class="avatar" aria-hidden="true">AL</span>
+							<Avatar name="Ada Lovelace" alt="" size="sm" />
 							<span class="identity">
 								<span class="name">Ada Lovelace</span>
 								<span class="role">Admin</span>
@@ -198,18 +199,6 @@
 	.account:focus-visible {
 		outline: var(--border-thin);
 		outline-offset: var(--gap-xs);
-	}
-
-	.avatar {
-		display: grid;
-		place-items: center;
-		inline-size: 2rem;
-		block-size: 2rem;
-		font: var(--font-action);
-		color: var(--color-on-accent);
-		background-color: var(--bg-primary);
-		border: var(--border-thin);
-		border-radius: var(--radius);
 	}
 
 	.identity {

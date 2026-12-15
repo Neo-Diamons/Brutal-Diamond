@@ -3,6 +3,7 @@
 
 	import {
 		Accordion,
+		Avatar,
 		Badge,
 		Button,
 		Caption,
@@ -183,7 +184,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(36);
+		await expect(links).toHaveLength(37);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -536,6 +537,14 @@
 			</Table.Root>
 		{/snippet}
 
+		{#snippet avatars()}
+			<div class="row">
+				<Avatar name="Ada Lovelace" size="sm" />
+				<Avatar name="Ada Lovelace" />
+				<Avatar name="Grace Hopper" size="lg" />
+			</div>
+		{/snippet}
+
 		{#snippet badges()}
 			<div class="row">
 				<Badge>Primary</Badge>
@@ -759,6 +768,7 @@
 
 		<div class="grid">
 			{@render showcase('Accordion', 'Primitives/Accordion', accordions)}
+			{@render showcase('Avatar', 'Primitives/Avatar', avatars)}
 			{@render showcase('Badge', 'Primitives/Badge', badges)}
 			{@render showcase('Button', 'Primitives/Button', buttons)}
 			{@render showcase('Card', 'Primitives/Card', cards)}
