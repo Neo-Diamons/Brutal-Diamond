@@ -44,6 +44,7 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 
+	import { Button } from '#lib/primitives/button';
 	import { Caption } from '#lib/primitives/typography';
 	import { LIST, type ListContext } from './context';
 
@@ -61,12 +62,6 @@
 
 	const list = getContext<ListContext | undefined>(LIST);
 	const numbered = $derived(list?.ordered ?? false);
-
-	/** Stops a disabled link from navigating or reaching the consumer's `onclick`. */
-	function blockWhenDisabled(event: MouseEvent): void {
-		event.preventDefault();
-		event.stopImmediatePropagation();
-	}
 </script>
 
 {#snippet body()}
@@ -85,55 +80,56 @@
 
 <li class:numbered>
 	{#if href}
-		<a
+		<Button
+			variant="outline"
+			class={['item', { active }]}
 			{href}
 			{target}
 			{rel}
-			class="item"
-			class:active
+			{disabled}
 			aria-current={active ? 'page' : undefined}
-			aria-disabled={disabled ? 'true' : undefined}
-			tabindex={disabled ? -1 : undefined}
-			onclickcapture={disabled ? blockWhenDisabled : undefined}
 			{onclick}
 		>
 			{@render body()}
-		</a>
+		</Button>
 	{:else}
-		<button type="button" class="item" class:active aria-pressed={active} {disabled} {onclick}>
+		<Button
+			variant="outline"
+			class={['item', { active }]}
+			aria-pressed={active}
+			{disabled}
+			{onclick}
+		>
 			{@render body()}
-		</button>
+		</Button>
 	{/if}
 </li>
 
 <style>
 	@layer bd.components {
-		.item {
+		li > :global(.item) {
+			--button-outline-bg: var(--list-item-bg, var(--bg-main));
 			display: flex;
-			align-items: center;
 			gap: var(--gap-md);
+			justify-content: flex-start;
 			width: 100%;
 			padding: var(--padding-item);
-
-			background: var(--list-item-bg, var(--bg-main));
-			--color-ink: var(--color-on-surface);
-			--color-ink-inverse: var(--color-on-surface-inverse);
-			--color-muted: var(--color-on-surface-muted);
-			color: var(--color-ink);
-			text-align: start;
-			text-decoration: none;
-
-			border: var(--list-item-border, var(--border-md));
-			border-radius: var(--radius);
-			box-shadow: var(--shadow-flat);
-
 			font: var(--font-field);
+			text-align: start;
+			text-transform: none;
+			border: var(--list-item-border, var(--border-md));
+		}
 
-			cursor: pointer;
-			transition:
-				transform var(--duration-press) ease,
-				box-shadow var(--duration-press) ease,
-				background-color var(--duration-press) ease;
+		li > :global(.item.active) {
+			--button-outline-hover-bg: var(--list-current, var(--bg-primary));
+			--button-outline-pressed-bg: var(--list-current, var(--bg-primary));
+			--button-outline-fg: var(--list-current-fg, var(--color-on-accent));
+			--button-outline-hover-fg: var(--list-current-fg, var(--color-on-accent));
+		}
+
+		li > :global(.item.active:not(:is(:disabled, [aria-disabled='true']))) {
+			background: var(--list-current, var(--bg-primary));
+			border: var(--list-current-border, var(--list-item-border, var(--border-md)));
 		}
 
 		.badge {
@@ -183,44 +179,7 @@
 			font-size: var(--font-size-xs);
 		}
 
-		.item {
-			position: relative;
-		}
-		.item:not(:is(:disabled, [aria-disabled='true'])):hover {
-			z-index: 1;
-			transform: translate(var(--offset-hover), var(--offset-hover));
-			box-shadow: var(--shadow-hover);
-		}
-
-		.item:not(:is(:disabled, [aria-disabled='true'])):focus-visible {
-			z-index: 1;
-			transform: translate(var(--offset-hover), var(--offset-hover));
-			box-shadow: var(--shadow-focus);
-			outline: var(--outline-hidden);
-		}
-
-		.item:not(:is(:disabled, [aria-disabled='true'])):active {
-			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
-			box-shadow: var(--shadow-control);
-		}
-
-		.item.active {
-			background: var(--list-current, var(--bg-primary));
-			color: var(--list-current-fg, var(--color-on-accent));
-			border: var(--list-current-border, var(--list-item-border, var(--border-md)));
-			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
-			box-shadow: var(--shadow-active);
-		}
-
-		.item:is(:disabled, [aria-disabled='true']) {
-			background: var(--bg-disabled);
-			color: var(--color-disabled);
-			border-color: var(--color-border-disabled);
-			box-shadow: var(--shadow-none);
-			cursor: not-allowed;
-		}
-
-		.item.active .badge {
+		:global(.item.active) .badge {
 			background: var(--list-badge-active-bg, var(--color-ink));
 			color: var(--list-badge-active-fg, var(--list-current, var(--bg-primary)));
 		}
