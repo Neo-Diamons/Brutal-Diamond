@@ -213,6 +213,11 @@
 		--input-number-stepper-hover-fg: var(--color-on-accent);
 		--input-number-stepper-active-bg: color-mix(in srgb, var(--bg-primary) 75%, var(--color-ink));
 
+		--kbd-bg: var(--bg-surface-muted);
+		--kbd-fg: var(--color-ink);
+		--kbd-border: var(--border-sm);
+		--kbd-shadow: var(--shadow-control);
+
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
 		--layout-rail-bg: var(--bg-main);

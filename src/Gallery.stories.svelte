@@ -20,6 +20,7 @@
 		Input,
 		InputFile,
 		InputNumber,
+		Kbd,
 		Label,
 		Rail,
 		Shell,
@@ -184,7 +185,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(37);
+		await expect(links).toHaveLength(38);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -555,6 +556,14 @@
 			</div>
 		{/snippet}
 
+		{#snippet kbds()}
+			<div class="col">
+				<span>Search with <Kbd>⌘</Kbd> + <Kbd>K</Kbd></span>
+				<span>Save with <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></span>
+				<span>Plain hint: <Kbd variant="plain">⇧⌘Z</Kbd></span>
+			</div>
+		{/snippet}
+
 		{#snippet separators()}
 			<div class="col">
 				<div>
@@ -774,6 +783,7 @@
 			{@render showcase('Card', 'Primitives/Card', cards)}
 			{@render showcase('Confirmation', 'Primitives/Confirmation', confirmations)}
 			{@render showcase('Dialog', 'Primitives/Dialog', dialogs)}
+			{@render showcase('Kbd', 'Primitives/Kbd', kbds)}
 			{@render showcase('List', 'Primitives/List', lists)}
 			{@render showcase('Menu', 'Primitives/Menu', menus)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
