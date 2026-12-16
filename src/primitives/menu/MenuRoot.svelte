@@ -36,7 +36,7 @@
 
 <script lang="ts">
 	import { setContext } from 'svelte';
-	import { MENU, type MenuContext, type MenuEntry } from './context';
+	import { MENU, type MenuContext, type MenuEntry, type PointerArea } from './context';
 
 	let { open = $bindable(false), placement = 'bottom-start', children }: MenuRootProps = $props();
 
@@ -45,6 +45,7 @@
 	const menuId = `bd-menu-${uid}`;
 	const anchorName = `--bd-menu-${uid}`;
 	let entry: MenuEntry = 'pointer';
+	let grace: PointerArea | undefined;
 
 	setContext<MenuContext>(MENU, {
 		get open() {
@@ -74,6 +75,18 @@
 			const taken = entry;
 			entry = 'pointer';
 			return taken;
+		},
+		parent: undefined,
+		rtl: false,
+		dismiss() {
+			open = false;
+			document.getElementById(triggerId)?.focus();
+		},
+		setGrace(area) {
+			grace = area;
+		},
+		isGraced(x, y) {
+			return grace?.(x, y) ?? false;
 		}
 	});
 </script>

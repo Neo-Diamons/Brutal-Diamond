@@ -40,21 +40,19 @@
 	import { getMenu } from './context';
 	import { isCharacterKey, moveFocus } from '#lib/primitives/utils/keys';
 	import { createTypeahead } from '#lib/primitives/utils/typeahead';
-
-	const ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
+	import { itemText, ownItems } from './items';
 
 	let { label, class: className, children, onkeydown, ...rest }: MenuContentProps = $props();
 
 	const menu = getMenu('Menu.Content');
 	const typeahead = createTypeahead();
 
-	function enabledItems(panel: HTMLElement): HTMLElement[] {
-		return Array.from(panel.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
-	}
-
 	function focusEntry(panel: HTMLElement): void {
-		const items = enabledItems(panel);
+		const items = ownItems(panel);
 		const entry = menu.takeEntry();
+		const isHoverOpened = menu.parent && entry === 'pointer';
+		if (isHoverOpened) return;
+
 		const target = entry === 'last' ? items.at(-1) : entry === 'first' ? items[0] : undefined;
 
 		(target ?? panel).focus();
@@ -74,10 +72,10 @@
 	}
 
 	function jumpToTyped(panel: HTMLElement, char: string): void {
-		const items = enabledItems(panel);
+		const items = ownItems(panel);
 		const entries = items.map((item, index) => ({
 			value: String(index),
-			label: item.textContent.trim()
+			label: itemText(item)
 		}));
 		const current = items.indexOf(document.activeElement as HTMLElement);
 		const match = typeahead.type(char, entries, current < 0 ? undefined : String(current));
@@ -87,7 +85,8 @@
 	}
 
 	function isTypeable(event: KeyboardEvent): boolean {
-		const isSpaceOnItem = event.key === ' ' && (event.target as HTMLElement).role === 'menuitem';
+		const isSpaceOnItem =
+			event.key === ' ' && (event.target as HTMLElement).role?.startsWith('menuitem');
 		const isSpaceStartingNothing = event.key === ' ' && !typeahead.isTyping;
 
 		return isCharacterKey(event) && !(isSpaceOnItem && isSpaceStartingNothing);
@@ -98,7 +97,17 @@
 		if (event.defaultPrevented) return;
 
 		const panel = event.currentTarget;
+		const isFromSubMenu = (event.target as HTMLElement).closest('[role="menu"]') !== panel;
+		if (isFromSubMenu) return;
+
 		if (event.key === 'Tab') {
+			menu.dismiss();
+			return;
+		}
+
+		const closeKey = getComputedStyle(panel).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+		if (menu.parent && event.key === closeKey) {
+			event.preventDefault();
 			menu.hide();
 			return;
 		}
@@ -109,7 +118,7 @@
 			return;
 		}
 
-		const items = enabledItems(panel);
+		const items = ownItems(panel);
 		const current = items.indexOf(document.activeElement as HTMLElement);
 		moveFocus(event, items, current);
 	}
@@ -139,22 +148,22 @@
 	@layer bd.components {
 		@position-try --menu-right-start {
 			position-area: right span-bottom;
-			margin-inline: var(--gap-xs) 0;
+			margin-inline: var(--menu-side-gap) 0;
 		}
 
 		@position-try --menu-right-end {
 			position-area: right span-top;
-			margin-inline: var(--gap-xs) 0;
+			margin-inline: var(--menu-side-gap) 0;
 		}
 
 		@position-try --menu-left-start {
 			position-area: left span-bottom;
-			margin-inline: 0 var(--gap-xs);
+			margin-inline: 0 var(--menu-side-gap);
 		}
 
 		@position-try --menu-left-end {
 			position-area: left span-top;
-			margin-inline: 0 var(--gap-xs);
+			margin-inline: 0 var(--menu-side-gap);
 		}
 
 		.panel {
@@ -223,7 +232,7 @@
 			--bd-panel-scale-y: 1;
 			--bd-panel-origin: left top;
 			position-area: right span-bottom;
-			margin-inline-start: var(--gap-xs);
+			margin-inline-start: var(--menu-side-gap);
 			position-try-fallbacks: --menu-left-start, --menu-right-end, --menu-left-end;
 		}
 
@@ -232,7 +241,7 @@
 			--bd-panel-scale-y: 1;
 			--bd-panel-origin: left bottom;
 			position-area: right span-top;
-			margin-inline-start: var(--gap-xs);
+			margin-inline-start: var(--menu-side-gap);
 			position-try-fallbacks: --menu-left-end, --menu-right-start, --menu-left-start;
 		}
 
@@ -241,7 +250,7 @@
 			--bd-panel-scale-y: 1;
 			--bd-panel-origin: right top;
 			position-area: left span-bottom;
-			margin-inline-end: var(--gap-xs);
+			margin-inline-end: var(--menu-side-gap);
 			position-try-fallbacks: --menu-right-start, --menu-left-end, --menu-right-end;
 		}
 
@@ -250,7 +259,7 @@
 			--bd-panel-scale-y: 1;
 			--bd-panel-origin: right bottom;
 			position-area: left span-top;
-			margin-inline-end: var(--gap-xs);
+			margin-inline-end: var(--menu-side-gap);
 			position-try-fallbacks: --menu-right-end, --menu-left-start, --menu-right-start;
 		}
 	}

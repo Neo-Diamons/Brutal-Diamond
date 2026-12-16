@@ -269,6 +269,8 @@
 		--menu-item-active-outline-color: var(--select-item-active-outline-color);
 		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
+		--menu-indicator-size: 1em;
+		--menu-side-gap: calc(var(--gap-xs) + var(--shadow-offset));
 
 		--pagination-size: calc(var(--button-icon-size) * 2);
 

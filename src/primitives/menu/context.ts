@@ -37,7 +37,20 @@ export type MenuContext = {
 	hide: () => void;
 	/** Returns the entry requested by the last `show` and resets it to `'pointer'`. */
 	takeEntry: () => MenuEntry;
+	/** The menu this one opens from, or `undefined` for the root menu. */
+	readonly parent: MenuContext | undefined;
+	/** Whether the text direction is right to left, which mirrors the side a sub-menu opens on. */
+	rtl: boolean;
+	/** Closes this menu and every menu it opens from, then puts focus back on the root trigger. */
+	dismiss: () => void;
+	/** Sets the area the pointer may cross toward an open sub-menu without leaving its trigger. */
+	setGrace: (area: PointerArea | undefined) => void;
+	/** Tells whether the pointer is on its way to an open sub-menu. */
+	isGraced: (x: number, y: number) => boolean;
 };
+
+/** Tells whether a point, in viewport pixels, lies inside an area. */
+export type PointerArea = (x: number, y: number) => boolean;
 
 /**
  * Reads the state of the enclosing `Menu.Root`.
@@ -50,3 +63,14 @@ export function getMenu(part: string): MenuContext {
 	if (!menu) throw new Error(`${part} must be used inside Menu.Root`);
 	return menu;
 }
+
+/** Context key under which `Menu.RadioGroup` shares its choice with its radio items. */
+export const MENU_RADIO = Symbol.for('bd-menu-radio');
+
+/** State `Menu.RadioGroup` shares with its `Menu.RadioItem`s. */
+export type MenuRadioContext = {
+	/** Value of the chosen radio item. */
+	readonly value: string | undefined;
+	/** Chooses the radio item with this value. */
+	choose: (value: string) => void;
+};

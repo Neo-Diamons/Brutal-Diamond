@@ -58,6 +58,10 @@
 	import FunnelIcon from 'phosphor-svelte/lib/FunnelIcon';
 	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
+	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
+	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
+	import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
+	import ShareNetworkIcon from 'phosphor-svelte/lib/ShareNetworkIcon';
 	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
@@ -104,6 +108,8 @@
 		formSubmitted && formMessage.trim().length < 10 ? 'Write at least 10 characters.' : undefined
 	);
 	let filtersOpen = $state(false);
+	let menuGrid = $state(true);
+	let menuSort = $state('name');
 	let tableSort = $state<'ascending' | 'descending'>('ascending');
 	const tableData: { name: string; status: string; variant: BadgeVariant; hours: number }[] = [
 		{ name: 'Ada Lovelace', status: 'Active', variant: 'primary', hours: 42 },
@@ -263,16 +269,62 @@
 					Actions
 				</Menu.Trigger>
 				<Menu.Content label="Actions">
-					<Menu.Item onselect={() => toaster.push('Edit')}>
-						<PencilSimpleIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
-						Edit
-					</Menu.Item>
-					<Menu.Item disabled>
-						<ArchiveIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
-						Archive
-					</Menu.Item>
-					<Menu.Item variant="destructive" onselect={() => toaster.push('Deleted')}>
-						<TrashIcon weight="bold" aria-hidden="true" style="flex-shrink: 0" />
+					<Menu.Label>ada@example.com</Menu.Label>
+					<Menu.Group label="Document">
+						<Menu.Item shortcut="⌘E" onselect={() => toaster.push('Edit')}>
+							<PencilSimpleIcon weight="bold" aria-hidden="true" />
+							Edit
+						</Menu.Item>
+						<Menu.Item shortcut="⌘D" onselect={() => toaster.push('Duplicated')}>
+							<CopyIcon weight="bold" aria-hidden="true" />
+							Duplicate
+						</Menu.Item>
+						<Menu.Item disabled>
+							<ArchiveIcon weight="bold" aria-hidden="true" />
+							Archive
+						</Menu.Item>
+						<Menu.Sub>
+							<Menu.SubTrigger>
+								<ShareNetworkIcon weight="bold" aria-hidden="true" />
+								Share
+							</Menu.SubTrigger>
+							<Menu.SubContent label="Share">
+								<Menu.Item onselect={() => toaster.push('Mail')}>
+									<EnvelopeSimpleIcon weight="bold" aria-hidden="true" />
+									Mail
+								</Menu.Item>
+								<Menu.Item onselect={() => toaster.push('Chat')}>
+									<ChatCircleIcon weight="bold" aria-hidden="true" />
+									Chat
+								</Menu.Item>
+								<Menu.Sub>
+									<Menu.SubTrigger>
+										<UsersIcon weight="bold" aria-hidden="true" />
+										Social
+									</Menu.SubTrigger>
+									<Menu.SubContent label="Social">
+										<Menu.Item onselect={() => toaster.push('Team')}>Team</Menu.Item>
+										<Menu.Item onselect={() => toaster.push('Community')}>Community</Menu.Item>
+									</Menu.SubContent>
+								</Menu.Sub>
+							</Menu.SubContent>
+						</Menu.Sub>
+					</Menu.Group>
+					<Menu.Group label="View">
+						<Menu.CheckboxItem bind:checked={menuGrid} onselect={(e) => e.preventDefault()}>
+							Show grid
+						</Menu.CheckboxItem>
+						<Menu.RadioGroup label="Sort by" bind:value={menuSort}>
+							<Menu.RadioItem value="name" onselect={(e) => e.preventDefault()}>
+								Name
+							</Menu.RadioItem>
+							<Menu.RadioItem value="date" onselect={(e) => e.preventDefault()}>
+								Date
+							</Menu.RadioItem>
+						</Menu.RadioGroup>
+					</Menu.Group>
+					<Menu.Item variant="destructive" shortcut="⌫" onselect={() => toaster.push('Deleted')}>
+						<TrashIcon weight="bold" aria-hidden="true" />
 						Delete
 					</Menu.Item>
 				</Menu.Content>
