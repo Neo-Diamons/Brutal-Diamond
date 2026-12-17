@@ -24,9 +24,12 @@ import {
 
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 
-/** Waits for running animations, runs axe on the rendered page and returns a readable list of violations. */
+/** Waits for running animations, skipping paused ones that never end, runs axe on the rendered page and returns a readable list of violations. */
 async function violations(): Promise<string[]> {
-	const running = document.getAnimations().map((animation) => animation.finished.catch(() => {}));
+	const running = document
+		.getAnimations()
+		.filter((animation) => animation.playState === 'running')
+		.map((animation) => animation.finished.catch(() => {}));
 	await Promise.all(running);
 
 	const results = await axe.run(document.body, { rules: { region: { enabled: false } } });
@@ -116,7 +119,7 @@ describe('accessibility', () => {
 	});
 
 	it('has no violations for a toast', async () => {
-		render(Toast, { children: text('Saved') });
+		render(Toast, { children: text('Saved'), duration: 0 });
 
 		expect(await violations()).toEqual([]);
 	});
