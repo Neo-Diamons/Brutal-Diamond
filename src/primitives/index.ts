@@ -5,6 +5,7 @@ export * from './button';
 export * from './card';
 export * from './confirmation';
 export * from './dialog';
+export * from './drawer';
 export * from './form';
 export * from './kbd';
 export * from './layout';

@@ -10,6 +10,7 @@
 		Card,
 		Checkbox,
 		Combobox,
+		Drawer,
 		Confirmation,
 		Dialog,
 		Field,
@@ -191,7 +192,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(38);
+		await expect(links).toHaveLength(39);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -753,6 +754,15 @@
 			</Accordion.Root>
 		{/snippet}
 
+		{#snippet drawers()}
+			<div class="drawer-stage">
+				<Drawer.Root open>
+					<Drawer.Trigger>Filters</Drawer.Trigger>
+					<Drawer.Content><P>Only show failed steps.</P></Drawer.Content>
+				</Drawer.Root>
+			</div>
+		{/snippet}
+
 		{#snippet paginations()}
 			<div class="centered">
 				<Pagination bind:page={currentPage} pageCount={20} />
@@ -832,6 +842,7 @@
 			{@render showcase('Avatar', 'Primitives/Avatar', avatars)}
 			{@render showcase('Badge', 'Primitives/Badge', badges)}
 			{@render showcase('Button', 'Primitives/Button', buttons)}
+			{@render showcase('Drawer', 'Primitives/Drawer', drawers)}
 			{@render showcase('Card', 'Primitives/Card', cards)}
 			{@render showcase('Confirmation', 'Primitives/Confirmation', confirmations)}
 			{@render showcase('Dialog', 'Primitives/Dialog', dialogs)}
@@ -910,6 +921,12 @@
 		}
 		.col {
 			flex-direction: column;
+		}
+		.drawer-stage {
+			position: relative;
+			block-size: 16em;
+			overflow: clip;
+			transform: translate(0);
 		}
 		.centered {
 			display: flex;

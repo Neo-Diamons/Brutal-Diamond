@@ -200,6 +200,19 @@
 
 		--checkbox-size: 1.75em;
 
+		--drawer-inset-start: 0;
+		--drawer-inset-end: 0;
+		--drawer-width: min(var(--width-form), 85vw);
+		--drawer-border: var(--border-thin);
+		--drawer-shadow: var(--shadow-flat);
+		--drawer-trigger-bg: var(--bg-main);
+		--drawer-hover-bg: var(--button-outline-hover-bg);
+		--drawer-pressed-bg: var(--button-outline-pressed-bg);
+		--drawer-chevron-size: 0.5em;
+		--drawer-chevron-color: initial;
+		--drawer-duration: var(--duration-overlay);
+		--drawer-z-index: 20;
+
 		--form-gap: var(--gap-lg);
 
 		--input-file-height: 9em;
