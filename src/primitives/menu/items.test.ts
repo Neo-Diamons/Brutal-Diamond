@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { shortcutText } from './items';
+import { itemText, shortcutText } from './items';
 
 describe('shortcutText', () => {
 	it('puts a plus between the characters of a shortcut written without one', () => {
@@ -14,5 +14,14 @@ describe('shortcutText', () => {
 
 	it('keeps a lone key', () => {
 		expect(shortcutText('⌫')).toBe('⌫');
+	});
+});
+
+describe('itemText', () => {
+	it('reads the text of an item without a text wrapper', () => {
+		const item = document.createElement('button');
+		item.textContent = ' Plain ';
+
+		expect(itemText(item)).toBe('Plain');
 	});
 });
