@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.6.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.5.0...v0.6.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **button:** Button no longer fills the width of its container and no longer sets margin-bottom: var(--margin-button). To keep the old layout, set width: 100% and margin-bottom: var(--margin-button) on it with your own class. See docs/upgrading.md.
+
+### Features
+
+* **avatar:** add Avatar component ([2a25a53](https://github.com/Neo-Diamons/Brutal-Diamond/commit/2a25a5312455e2c208e1bc237e4914411966ced6))
+* **button:** size buttons by their content ([85f0a2a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/85f0a2a757feb36634bf1eed44438ee770cbf027))
+* **drawer:** add Drawer primitive ([978cc5a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/978cc5ad2c6bee1e378b78c712ca2c287d40dd59))
+* **kbd:** add Kbd component ([3cfdda4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3cfdda4f0052ba8314183249eb38d3f7de0c157a))
+* **menu:** add labels, checkbox and radio items and sub-menus ([65a7c8c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/65a7c8cca70ca4fc0f37d3f3d58d2367ece50699))
+* **video:** add Video, VideoPlayer and VideoMenu primitives ([b57ec82](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b57ec8283bf9aadb52e31c6aa324c1b3fecc1713))
+
+
+### Bug Fixes
+
+* **button:** make hover and press visible in base and outline themes ([c681b30](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c681b309e87ee240f0f5cd9bd95085d1fa010282))
+* **card:** keep flush footer buttons inside the card border ([63e523f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/63e523f9bfbad115963c2ab13fa55a822dde162e))
+* **confirmation:** call onconfirm once on repeated clicks ([625d39e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/625d39e0a7dde9c2e0036f981eb27124dd034ac8))
+* **skeleton:** hide the parts a skeleton left visible ([d465829](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d465829f46b2d9d66e1799b590ed5b243213af83))
+* **theme:** follow the button hover colour in accordion, select, table and toast ([9fc9377](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9fc9377650c041834cd5800a6ff357c1fe8dd535))
+
 ## [0.5.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.4.0...v0.5.0) (2026-12-14)
 
 
