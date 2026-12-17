@@ -368,11 +368,11 @@
 							stroke-linecap="square"
 						/>
 					</svg>
-					{state.error}
+					{`${state.error}`}
 				</span>
 			{:else}
 				<span class="size">
-					{formatSize(file.size)}{#if state?.done}&nbsp;· {text.uploaded}{/if}
+					{formatSize(file.size)}{#if state?.done}&nbsp;· {`${text.uploaded}`}{/if}
 				</span>
 			{/if}
 			{#if !state?.error && state?.progress !== undefined && !state.done}

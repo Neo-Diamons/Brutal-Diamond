@@ -54,6 +54,19 @@ describe('Progress', () => {
 		await expect.element(bar()).toHaveAttribute('aria-valuenow', '0');
 	});
 
+	it('shows the percentage without a label', async () => {
+		render(Progress, { value: 30, showValue: true, 'aria-label': 'Upload' });
+
+		await expect.element(page.getByText('30%')).toBeVisible();
+	});
+
+	it('shows a label without a percentage while indeterminate', async () => {
+		render(Progress, { label: 'Syncing', showValue: true });
+
+		await expect.element(page.getByText('Syncing')).toBeVisible();
+		await expect.element(page.getByText('%')).not.toBeInTheDocument();
+	});
+
 	it('shows the percentage only when asked', async () => {
 		const screen = await render(Progress, { value: 42, label: 'Upload' });
 		await expect.element(page.getByText('42%')).not.toBeInTheDocument();

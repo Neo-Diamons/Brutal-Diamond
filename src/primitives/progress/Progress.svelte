@@ -59,7 +59,7 @@
 				<span id={labelId} class="label">{label}</span>
 			{/if}
 			{#if showValue && !isIndeterminate}
-				<span class="value" aria-hidden="true">{percent}%</span>
+				<span class="value" aria-hidden="true">{`${percent}%`}</span>
 			{/if}
 		</div>
 	{/if}
