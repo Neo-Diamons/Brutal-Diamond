@@ -762,9 +762,20 @@
 
 		{#snippet drawers()}
 			<div class="drawer-stage">
+				<div class="drawer-page">
+					<H3>Build #4821</H3>
+					<P>12 steps, 2 failed. Open the drawer to filter them.</P>
+				</div>
 				<Drawer.Root open>
 					<Drawer.Trigger>Filters</Drawer.Trigger>
-					<Drawer.Content><P>Only show failed steps.</P></Drawer.Content>
+					<Drawer.Content>
+						<div class="col">
+							<Checkbox label="Failed steps only" />
+							<Checkbox label="Hide skipped" />
+							<Checkbox label="Show durations" checked />
+							<Button variant="outline">Reset</Button>
+						</div>
+					</Drawer.Content>
 				</Drawer.Root>
 			</div>
 		{/snippet}
@@ -932,8 +943,14 @@
 		.drawer-stage {
 			position: relative;
 			block-size: 16em;
+			border: var(--border-sm);
 			overflow: clip;
 			transform: translate(0);
+		}
+		.drawer-page {
+			display: grid;
+			gap: var(--layout-gap);
+			padding: var(--layout-padding);
 		}
 		.centered {
 			display: flex;
