@@ -15,9 +15,17 @@
 		"url": "https://github.com/Neo-Diamons/Brutal-Diamond/issues"
 	},
 	"type": "module",
-	"engines": {
-		"node": "24.x",
-		"npm": ">=11"
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "24.x",
+			"onFail": "error"
+		},
+		"packageManager": {
+			"name": "npm",
+			"version": ">=11",
+			"onFail": "error"
+		}
 	},
 	"scripts": {
 		"build": "svelte-package -i src && npm run remove-dev-files && npm run llms && publint",
