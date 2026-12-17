@@ -47,7 +47,8 @@
 		Textarea,
 		Toaster,
 		toaster,
-		Tooltip
+		Tooltip,
+		Video
 	} from './primitives';
 
 	import PaperPlaneIcon from 'phosphor-svelte/lib/PaperPlaneIcon';
@@ -67,6 +68,7 @@
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
 	import { expect, within } from 'storybook/test';
+	import sampleVideo from '#lib/primitives/video/testing/sample-clip.webm?url';
 
 	const { Story } = defineMeta({
 		title: 'Overview/Gallery',
@@ -192,7 +194,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(39);
+		await expect(links).toHaveLength(40);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -591,6 +593,10 @@
 			</Table.Root>
 		{/snippet}
 
+		{#snippet videos()}
+			<Video src={sampleVideo} muted aria-label="Sample clip" />
+		{/snippet}
+
 		{#snippet avatars()}
 			<div class="row">
 				<Avatar name="Ada Lovelace" size="sm" />
@@ -860,6 +866,7 @@
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
+			{@render showcase('Video', 'Primitives/Video', videos)}
 			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
 			{@render showcase('Form/Combobox', 'Primitives/Form/Combobox', comboboxes)}
 			{@render showcase('Form/Field', 'Primitives/Form/Field', fields)}

@@ -378,6 +378,36 @@
 		--tooltip-bg: var(--bg-main);
 		--tooltip-fg: var(--color-on-surface);
 		--tooltip-max-width: 20rem;
+
+		--video-bg: #000000;
+		--video-border: var(--border-thick);
+		--video-controls-fg: #ffffff;
+		--video-controls-gap: var(--gap-xs);
+		--video-controls-hover-bg: color-mix(in srgb, currentColor 20%, transparent);
+		--video-controls-icon-size: 1.5em;
+		--video-controls-inset: var(--space-6);
+		--video-controls-padding: var(--space-3);
+		--video-controls-scrim: color-mix(in srgb, #000000 65%, transparent);
+		--video-feedback-duration: 0.5s;
+		--video-feedback-padding: var(--space-6);
+		--video-feedback-size: 2em;
+		--video-menu-bg: color-mix(in srgb, #000000 85%, transparent);
+		--video-menu-edge: var(--video-controls-inset);
+		--video-menu-gap: var(--gap-xs);
+		--video-menu-icon-size: 1.25em;
+		--video-menu-item-padding: var(--space-4) var(--space-5);
+		--video-menu-max-height: 20rem;
+		--video-menu-padding: var(--space-3);
+		--video-menu-width: 16rem;
+		--video-progress-bg: color-mix(in srgb, currentColor 30%, transparent);
+		--video-progress-fill-bg: var(--bg-primary);
+		--video-progress-height: 0.25em;
+		--video-progress-hit: 1em;
+		--video-progress-hover-height: 0.4em;
+		--video-progress-thumb-bg: currentColor;
+		--video-progress-thumb-size: 0.8em;
+		--video-shadow: var(--shadow-flat);
+		--video-volume-width: 6rem;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

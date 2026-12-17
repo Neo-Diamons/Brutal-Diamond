@@ -23,3 +23,4 @@ export * from './tabs';
 export * from './toast';
 export * from './tooltip';
 export * from './typography';
+export * from './video';

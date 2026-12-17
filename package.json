@@ -31,13 +31,15 @@
 		"format": "prettier --write .",
 		"remove-dev-files": "node scripts/remove-dev-files.ts",
 		"llms": "node scripts/generate-llms.ts",
+		"sample-clip": "node scripts/generate-sample-clip.ts",
 		"cover": "node scripts/screenshot-cover.ts"
 	},
 	"files": [
 		"dist",
 		"!dist/**/*.test.*",
 		"!dist/**/*.stories.*",
-		"!dist/testing"
+		"!dist/testing",
+		"!dist/**/testing"
 	],
 	"sideEffects": [
 		"**/*.css",
