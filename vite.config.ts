@@ -8,6 +8,17 @@ process.setMaxListeners(20);
 
 const browserProvider = () => playwright({ contextOptions: { reducedMotion: 'reduce' } });
 
+const logicProject = 'storybook-neo-brutalism-light';
+
+const withoutPlay = () => ({
+	name: 'bd-without-play',
+	enforce: 'pre' as const,
+	transform(code: string, id: string) {
+		if (!id.endsWith('.stories.svelte')) return;
+		return code.replace(/(\s)play=\{/g, '$1data-without-play={');
+	}
+});
+
 const serialTests = ['src/primitives/toast/Toast.test.ts'];
 
 export default defineConfig({
@@ -69,29 +80,30 @@ export default defineConfig({
 					include: ['src/**/*.ssr.test.ts']
 				}
 			},
-			{
-				extends: true,
-				plugins: [
-					storybookTest({
-						configDir: path.join(import.meta.dirname, '.storybook')
-					})
-				],
-				test: {
-					name: 'storybook',
-					browser: {
-						enabled: true,
-						headless: true,
-						provider: browserProvider(),
-						instances: [
-							{
-								browser: 'chromium'
-							}
-						]
-					}
-				}
-			},
 			...(process.env.VITEST_STORYBOOK
-				? []
+				? ([
+						{
+							extends: true,
+							plugins: [
+								storybookTest({
+									configDir: path.join(import.meta.dirname, '.storybook')
+								})
+							],
+							test: {
+								name: 'storybook',
+								browser: {
+									enabled: true,
+									headless: true,
+									provider: browserProvider(),
+									instances: [
+										{
+											browser: 'chromium'
+										}
+									]
+								}
+							}
+						}
+					] satisfies TestProjectConfiguration[])
 				: (['base', 'neo-brutalism', 'outline'].flatMap((theme) =>
 						['light', 'dark'].map((mode) => ({
 							extends: true,
@@ -100,6 +112,7 @@ export default defineConfig({
 								'import.meta.env.VITE_STORYBOOK_MODE': JSON.stringify(mode)
 							},
 							plugins: [
+								...(`storybook-${theme}-${mode}` === logicProject ? [] : [withoutPlay()]),
 								storybookTest({
 									configDir: path.join(import.meta.dirname, '.storybook')
 								})
