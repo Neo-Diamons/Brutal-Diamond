@@ -39,6 +39,12 @@ Browse every component live in the [Storybook](https://brutal-diamond.diamons.fr
 | [Contributing](docs/contributing.md)       | Commands, checks and commit rules                 |
 | [Conventions](docs/conventions.md)         | Structure, props, styles, tests, JSDoc and naming |
 
+## Changelog
+
+Release notes are generated at each release: see [CHANGELOG.md](CHANGELOG.md) and the
+[GitHub releases](https://github.com/Neo-Diamons/Brutal-Diamond/releases). Breaking changes and how
+to migrate are in [Upgrading](docs/upgrading.md).
+
 ## License
 
 [MIT](LICENSE.md) © [Diamons](https://github.com/Neo-Diamons)
