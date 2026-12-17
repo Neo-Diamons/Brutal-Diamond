@@ -245,11 +245,13 @@ describe('InputNumber', () => {
 			await expect
 				.poll(() => Math.round(control.getBoundingClientRect().left - before))
 				.not.toBe(0);
+			await expect.poll(() => control.getAnimations().length).toBe(0);
 			const raised = control.getBoundingClientRect().left;
 
 			await page.getByRole('button', { name: 'Increase' }).hover();
+			await expect.poll(() => control.getAnimations().length).toBe(0);
 
-			await expect.poll(() => control.getBoundingClientRect().left).toBe(raised);
+			expect(control.getBoundingClientRect().left).toBe(raised);
 		});
 
 		it('reacts to the pointer only over the field itself', async () => {
