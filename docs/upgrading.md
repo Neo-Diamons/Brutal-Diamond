@@ -19,6 +19,11 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ### 0.6.0
 
+- **Shell:** on a shell narrower than `40rem`, `Sidebar.Root` now floats over the main content,
+  next to the rail, instead of sitting beside it, and a scrim closes it when clicked. To keep the
+  sidebar beside the content, make the shell at least `40rem` wide. Override the scrim with
+  `--layout-scrim-bg`.
+
 - **Button:** a `Button` is now sized by its content and no longer carries a `margin-bottom`. It used to
   fill the width of its container (`width: 100%`) and reserve `--margin-button` below it. To keep the
   old layout, set `width: 100%` and `margin-bottom: var(--margin-button)` on it, for example

@@ -86,11 +86,20 @@
 
 <div class={['layout', className]} {...rest}>
 	{@render children?.()}
+	<button
+		type="button"
+		class="scrim"
+		tabindex="-1"
+		aria-hidden="true"
+		onclick={() => (sidebarOpen = false)}
+	></button>
 </div>
 
 <style>
 	@layer bd.components {
 		.layout {
+			container: bd-shell / inline-size;
+			position: relative;
 			display: grid;
 			grid-template-columns: auto auto minmax(0, 1fr);
 			grid-template-rows: minmax(0, 1fr);
@@ -99,6 +108,25 @@
 			background: var(--layout-bg);
 			color: var(--color-ink);
 			font: var(--font-body);
+		}
+
+		.scrim {
+			display: none;
+			grid-column: 2 / -1;
+			grid-row: 1;
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			padding: 0;
+			border: 0;
+			background: var(--layout-scrim-bg);
+			cursor: default;
+		}
+
+		@container bd-shell (width < 40rem) {
+			.layout:has(:global(.sidebar[data-state='open'])) .scrim {
+				display: block;
+			}
 		}
 
 		:global(.btn.icon.bd-layout-icon) {

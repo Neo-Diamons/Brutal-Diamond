@@ -4,7 +4,8 @@
 
 	/**
 	 * Props of `Sidebar.Root`, the wide `<nav>` panel. Next to a `Rail.Root` it shows only the
-	 * `Sidebar.Section` that matches the rail's value; alone it shows its content.  Also accepts any `<nav>` attribute.
+	 * `Sidebar.Section` that matches the rail's value; alone it shows its content. On a shell narrower
+	 * than `40rem` it floats over the main content, next to the rail, instead of pushing it aside.  Also accepts any `<nav>` attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -92,7 +93,8 @@
 <style>
 	@layer bd.components {
 		.sidebar {
-			--layout-sidebar-width: var(--width-sidebar);
+			--layout-sidebar-full: var(--width-sidebar);
+			--layout-sidebar-width: var(--layout-sidebar-full);
 
 			grid-column: 2;
 			position: relative;
@@ -109,6 +111,20 @@
 				visibility var(--motion-slide);
 		}
 
+		@container bd-shell (width < 40rem) {
+			.sidebar {
+				--layout-sidebar-full: min(var(--width-sidebar), 100cqi);
+
+				grid-column: 2 / -1;
+				grid-row: 1;
+				position: absolute;
+				inset-block: 0;
+				inset-inline-start: 0;
+				z-index: 2;
+				max-inline-size: calc(100% - 3 * var(--space-7));
+			}
+		}
+
 		.sidebar[data-state='closed'] {
 			--layout-sidebar-width: 0;
 
@@ -121,7 +137,7 @@
 			display: flex;
 			flex-direction: column;
 			box-sizing: border-box;
-			inline-size: var(--width-sidebar);
+			inline-size: var(--layout-sidebar-full);
 			height: 100%;
 			overflow-y: auto;
 		}

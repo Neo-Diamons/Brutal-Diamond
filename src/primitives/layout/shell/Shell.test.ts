@@ -182,3 +182,68 @@ describe.each(THEMES)('layout in the %s theme', (theme) => {
 		else expect(shadow).toBe('none');
 	});
 });
+
+describe('narrow shell', () => {
+	it('keeps the rail at the side and floats the open sidebar after it', async () => {
+		render(Harness, { width: '24rem' });
+
+		await expect.element(sidebar()).toBeVisible();
+		const side = sidebar().element().getBoundingClientRect();
+		const railBox = rail().element().getBoundingClientRect();
+		const main = page.getByRole('main').element().getBoundingClientRect();
+
+		expect(railBox.height).toBeGreaterThan(railBox.width);
+		expect(Math.round(side.top)).toBe(Math.round(main.top));
+		expect(side.left).toBeGreaterThanOrEqual(railBox.right - 1);
+		expect(main.left).toBeLessThanOrEqual(railBox.right + 1);
+	});
+
+	it('still collapses and expands the sidebar with the toggle', async () => {
+		render(Harness, { width: '24rem', railToggle: true });
+
+		await toggle().click();
+		await expect.element(collapsedSidebar()).not.toBeVisible();
+		await toggle().click();
+
+		await expect.element(sidebar()).toBeVisible();
+	});
+
+	it('closes the floating sidebar when the content beside it is clicked', async () => {
+		render(Harness, { width: '24rem', railToggle: true });
+		await expect.element(sidebar()).toBeVisible();
+
+		const panel = sidebar().element().getBoundingClientRect();
+		const scrim = document.querySelector<HTMLElement>('.scrim')!;
+		const box = scrim.getBoundingClientRect();
+		expect(box.right).toBeGreaterThan(panel.right);
+		scrim.click();
+
+		await expect.element(toggle()).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	it('has no scrim on a wide shell', async () => {
+		render(Harness, { width: '64rem' });
+		const scrim = document.querySelector<HTMLElement>('.scrim')!;
+		expect(getComputedStyle(scrim).display).toBe('none');
+	});
+
+	it('floats the sidebar over the main content instead of squeezing it', async () => {
+		render(Harness, { width: '30rem' });
+
+		const main = page.getByRole('main').element().getBoundingClientRect();
+		const panel = sidebar().element().getBoundingClientRect();
+
+		expect(panel.width).toBeGreaterThan(0);
+		expect(Math.round(main.width)).toBeGreaterThan(Math.round(panel.width));
+	});
+
+	it('keeps the sidebar inside a shell narrower than its width', async () => {
+		render(Harness, { width: '18rem' });
+
+		const shell = page.getByRole('main').element().parentElement!.getBoundingClientRect();
+		const panel = sidebar().element().getBoundingClientRect();
+
+		expect(panel.left).toBeGreaterThanOrEqual(shell.left);
+		expect(panel.right).toBeLessThanOrEqual(shell.right + 1);
+	});
+});
