@@ -38,6 +38,7 @@
 		Radio,
 		Select,
 		Separator,
+		Sheet,
 		Skeleton,
 		Spinner,
 		skeleton,
@@ -132,6 +133,7 @@
 	let notifications = $state(true);
 	let volume = $state(40);
 	let navSection = $state('home');
+	let sheetOpen = $state(false);
 	let currentPage = $state(5);
 	let channels = $state({ email: true, sms: false, push: false });
 
@@ -197,7 +199,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(41);
+		await expect(links).toHaveLength(42);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -783,6 +785,19 @@
 			</div>
 		{/snippet}
 
+		{#snippet sheets()}
+			<div class="sheet-stage">
+				<Button onclick={() => (sheetOpen = true)}>Open sheet</Button>
+				<Sheet label="Example sheet" bind:open={sheetOpen}>
+					<div class="col sheet-body">
+						<H3>Hello</H3>
+						<P>Press Escape or click the backdrop to dismiss.</P>
+						<Button onclick={() => (sheetOpen = false)}>Close</Button>
+					</div>
+				</Sheet>
+			</div>
+		{/snippet}
+
 		{#snippet navbars()}
 			<div class="layout-frame navbar-frame">
 				<Navbar.Root label="Gallery" bind:value={navSection}>
@@ -893,6 +908,7 @@
 			{@render showcase('Popover', 'Primitives/Popover', popovers)}
 			{@render showcase('Progress', 'Primitives/Progress', progresses)}
 			{@render showcase('Separator', 'Primitives/Separator', separators)}
+			{@render showcase('Sheet', 'Primitives/Sheet', sheets)}
 			{@render showcase('Skeleton', 'Primitives/Skeleton', skeletons)}
 			{@render showcase('Spinner', 'Primitives/Spinner', spinners)}
 			{@render showcase('Table', 'Primitives/Table', tables)}
@@ -969,6 +985,18 @@
 			border: var(--border-sm);
 			overflow: clip;
 			transform: translate(0);
+		}
+		.sheet-stage {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			block-size: 16em;
+			border: var(--border-sm);
+			overflow: clip;
+		}
+		.sheet-body {
+			padding: var(--layout-padding);
 		}
 		.drawer-page {
 			display: grid;
