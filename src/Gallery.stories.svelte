@@ -31,6 +31,7 @@
 		Menu,
 		Notice,
 		P,
+		Navbar,
 		Pagination,
 		Popover,
 		Progress,
@@ -55,6 +56,7 @@
 	import UsersIcon from 'phosphor-svelte/lib/UsersIcon';
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
+	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
 	import FunnelIcon from 'phosphor-svelte/lib/FunnelIcon';
@@ -129,6 +131,7 @@
 	let plan = $state('free');
 	let notifications = $state(true);
 	let volume = $state(40);
+	let navSection = $state('home');
 	let currentPage = $state(5);
 	let channels = $state({ email: true, sms: false, push: false });
 
@@ -194,7 +197,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(40);
+		await expect(links).toHaveLength(41);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -780,6 +783,25 @@
 			</div>
 		{/snippet}
 
+		{#snippet navbars()}
+			<div class="layout-frame navbar-frame">
+				<Navbar.Root label="Gallery" bind:value={navSection}>
+					<Navbar.Item href="#gallery" value="home">
+						{#snippet icon()}<HouseIcon />{/snippet}
+						Home
+					</Navbar.Item>
+					<Navbar.Item href="#gallery" value="search">
+						{#snippet icon()}<MagnifyingGlassIcon />{/snippet}
+						Search
+					</Navbar.Item>
+					<Navbar.Item href="#gallery" value="inbox" disabled>
+						{#snippet icon()}<ChatCircleIcon />{/snippet}
+						Inbox
+					</Navbar.Item>
+				</Navbar.Root>
+			</div>
+		{/snippet}
+
 		{#snippet paginations()}
 			<div class="centered">
 				<Pagination bind:page={currentPage} pageCount={20} />
@@ -890,6 +912,7 @@
 			{@render showcase('Form/Slider', 'Primitives/Form/Slider', sliders)}
 			{@render showcase('Form/Switch', 'Primitives/Form/Switch', switches)}
 			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
+			{@render showcase('Layout/Navbar', 'Primitives/Layout/Navbar', navbars)}
 			{@render showcase('Layout/Rail', 'Primitives/Layout/Rail', rails)}
 			{@render showcase('Layout/Shell', 'Primitives/Layout/Shell', shells)}
 			{@render showcase('Layout/Sidebar', 'Primitives/Layout/Sidebar', sidebars)}
@@ -964,6 +987,11 @@
 
 			height: 16rem;
 			border: var(--border-sm);
+		}
+		.navbar-frame {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
 		}
 		.shell-frame {
 			--width-sidebar: 9rem;
