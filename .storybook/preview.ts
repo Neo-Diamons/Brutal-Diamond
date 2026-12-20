@@ -15,6 +15,11 @@ import {
 } from '../src/styles/theming/theme';
 import type { Preview } from '@storybook/svelte-vite';
 
+document.addEventListener('click', (event) => {
+	const link = (event.target as Element).closest('a[href^="#"]');
+	if (link) event.preventDefault();
+});
+
 const preview: Preview = {
 	tags: ['autodocs'],
 	parameters: {
@@ -22,6 +27,17 @@ const preview: Preview = {
 		options: {
 			storySort: { method: 'alphabetical', order: ['Overview'] },
 			showPanel: true
+		},
+		viewport: {
+			options: {
+				phone: { name: 'Phone', styles: { width: '390px', height: '844px' }, type: 'mobile' },
+				tablet: { name: 'Tablet', styles: { width: '834px', height: '1112px' }, type: 'tablet' },
+				desktop: {
+					name: 'Desktop',
+					styles: { width: '1280px', height: '800px' },
+					type: 'desktop'
+				}
+			}
 		},
 		a11y: {
 			test: 'error'
