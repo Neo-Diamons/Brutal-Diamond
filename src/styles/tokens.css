@@ -285,6 +285,24 @@
 		--menu-indicator-size: 1em;
 		--menu-side-gap: calc(var(--gap-xs) + var(--shadow-offset));
 
+		--navbar-bg: var(--bg-main);
+		--navbar-fg: var(--color-ink);
+		--navbar-border: var(--border-thick);
+		--navbar-shadow: none;
+		--navbar-item-fg: var(--color-ink);
+		--navbar-item-font: var(--font-action);
+		--navbar-item-font-size: var(--font-size-xs);
+		--navbar-item-border: var(--border-width-thin) solid transparent;
+		--navbar-item-padding: var(--space-3) var(--space-2);
+		--navbar-item-gap: var(--space-1);
+		--navbar-item-min-height: calc(26 * var(--space-unit));
+		--navbar-item-icon-size: calc(var(--layout-icon-size) * 1.25);
+		--navbar-item-icon-only-min-height: calc(20 * var(--space-unit));
+		--navbar-item-hover-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
+		--navbar-item-current-bg: var(--bg-primary);
+		--navbar-item-current-fg: var(--color-on-accent);
+		--navbar-item-current-border: var(--border-thin);
+
 		--pagination-size: calc(var(--button-icon-size) * 2);
 
 		--popover-bg: var(--bg-main);
