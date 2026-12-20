@@ -16,6 +16,7 @@ export * from './pagination';
 export * from './popover';
 export * from './progress';
 export * from './separator';
+export * from './sheet';
 export * from './skeleton';
 export * from './spinner';
 export * from './table';

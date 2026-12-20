@@ -335,6 +335,16 @@
 		--separator-border: var(--border-width-thin) solid var(--separator-color);
 		--separator-margin: 0;
 
+		--sheet-bg: var(--bg-main);
+		--sheet-fg: var(--color-ink);
+		--sheet-border: var(--border-thick);
+		--sheet-shadow: none;
+		--sheet-scrim-bg: color-mix(in srgb, var(--color-ink) 45%, transparent);
+		--sheet-height: auto;
+		--sheet-max-height: 80%;
+		--sheet-z-index: 30;
+		--sheet-visibility-duration: 0s;
+
 		--skeleton-bg: color-mix(in srgb, var(--color-ink) 20%, var(--bg-main));
 		--skeleton-pattern: none;
 		--skeleton-pattern-size: auto;
