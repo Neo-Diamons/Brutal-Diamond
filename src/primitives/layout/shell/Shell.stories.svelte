@@ -9,7 +9,7 @@
 	import { Badge, type BadgeVariant } from '#lib/primitives/badge';
 	import { Button } from '#lib/primitives/button';
 	import { Card } from '#lib/primitives/card';
-	import { Input } from '#lib/primitives/form';
+	import { Input, Switch } from '#lib/primitives/form';
 	import { List } from '#lib/primitives/list';
 	import { Notice } from '#lib/primitives/notice';
 	import { Caption, H1, H2 } from '#lib/primitives/typography';
@@ -58,15 +58,36 @@
 
 	const switchSection = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 		const canvas = within(canvasElement);
-		const projects = canvas.getByRole('button', { name: 'Projects' });
+		const rail = within(canvas.getByRole('navigation', { name: 'Sections' }));
+		const dashboard = rail.getByRole('link', { name: 'Dashboard' });
+		const projects = rail.getByRole('button', { name: 'Projects' });
+		const settings = rail.getByRole('link', { name: 'Settings' });
+		const toggle = canvas.getByRole('button', { name: 'Toggle navigation' });
 
-		await expect(canvas.getByRole('button', { name: 'Overview' })).toHaveAttribute(
-			'aria-current',
-			'true'
-		);
+		await expect(dashboard).toHaveAttribute('aria-current', 'page');
+		await expect(dashboard).toHaveAttribute('aria-expanded', 'true');
+
 		await userEvent.click(projects);
-		await expect(projects).toHaveAttribute('aria-current', 'true');
+		await expect(projects).toHaveAttribute('aria-pressed', 'true');
 		await expect(canvas.getByRole('link', { name: 'Checkout redesign' })).toBeVisible();
+		await expect(dashboard).toHaveAttribute('aria-current', 'page');
+		await expect(dashboard).toHaveAttribute('aria-expanded', 'false');
+
+		await userEvent.click(settings);
+		await expect(canvas.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+		await expect(settings).toHaveAttribute('aria-current', 'page');
+		await expect(dashboard).not.toHaveAttribute('aria-current');
+
+		await userEvent.click(dashboard);
+		await expect(canvas.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible();
+		await expect(dashboard).toHaveAttribute('aria-current', 'page');
+		await expect(dashboard).toHaveAttribute('aria-expanded', 'true');
+
+		await userEvent.click(toggle);
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await userEvent.click(dashboard);
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await expect(dashboard).toHaveAttribute('aria-expanded', 'false');
 	};
 
 	const expand = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
@@ -83,6 +104,15 @@
 
 <script lang="ts">
 	let section = $state('overview');
+	let page = $state<'dashboard' | 'settings'>('dashboard');
+	let emailAlerts = $state(true);
+	let weeklyDigest = $state(false);
+	let compactLists = $state(false);
+
+	const goTo = (next: 'dashboard' | 'settings') => (event: MouseEvent) => {
+		event.preventDefault();
+		page = next;
+	};
 	let query = $state('');
 
 	const stats: {
@@ -149,7 +179,13 @@
 			<Shell.Root>
 				<Rail.Root bind:value={section} label="Sections">
 					<Rail.Header><Sidebar.Toggle /></Rail.Header>
-					<Rail.Item value="overview" label="Overview">
+					<Rail.Item
+						href="#dashboard"
+						value="overview"
+						label="Dashboard"
+						active={page === 'dashboard'}
+						onclick={goTo('dashboard')}
+					>
 						<SquaresFourIcon weight="bold" aria-hidden="true" />
 					</Rail.Item>
 					<Rail.Item value="projects" label="Projects">
@@ -159,7 +195,12 @@
 						<RocketLaunchIcon weight="bold" aria-hidden="true" />
 					</Rail.Item>
 					<Rail.Footer>
-						<Rail.Item href="#settings" label="Settings">
+						<Rail.Item
+							href="#settings"
+							label="Settings"
+							active={page === 'settings'}
+							onclick={goTo('settings')}
+						>
 							<GearIcon weight="bold" aria-hidden="true" />
 						</Rail.Item>
 					</Rail.Footer>
@@ -174,7 +215,13 @@
 						<Sidebar.Section value="overview">
 							<Sidebar.Group title="Workspace">
 								<List.Root variant="secondary">
-									<List.Item href="#dashboard" active>Dashboard</List.Item>
+									<List.Item
+										href="#dashboard"
+										active={page === 'dashboard'}
+										onclick={goTo('dashboard')}
+									>
+										Dashboard
+									</List.Item>
 									<List.Item href="#activity">Activity</List.Item>
 									<List.Item href="#reports">Reports</List.Item>
 								</List.Root>
@@ -212,49 +259,70 @@
 					</Sidebar.Content>
 				</Sidebar.Root>
 				<Shell.Main>
-					<div class="page">
-						<div class="page-title">
-							<H1>Dashboard</H1>
-							<Button>
-								<PlusIcon weight="bold" aria-hidden="true" />
-								New project
-							</Button>
+					{#if page === 'settings'}
+						<div class="page">
+							<div class="page-title">
+								<H1>Settings</H1>
+								<Button variant="outline" onclick={() => (page = 'dashboard')}>
+									Back to dashboard
+								</Button>
+							</div>
+							<Card.Root>
+								<Card.Header><H2>Notifications</H2></Card.Header>
+								<Card.Content>
+									<div class="settings">
+										<Switch label="Email alerts" bind:checked={emailAlerts} />
+										<Switch label="Weekly digest" bind:checked={weeklyDigest} />
+										<Switch label="Compact lists" bind:checked={compactLists} />
+									</div>
+								</Card.Content>
+							</Card.Root>
 						</div>
+					{:else}
+						<div class="page">
+							<div class="page-title">
+								<H1>Dashboard</H1>
+								<Button>
+									<PlusIcon weight="bold" aria-hidden="true" />
+									New project
+								</Button>
+							</div>
 
-						<div class="stats">
-							{#each stats as stat (stat.label)}
-								<Card.Root>
-									<Card.Content>
-										<div class="stat-label">
-											<stat.icon weight="bold" aria-hidden="true" />
-											<Caption>{stat.label}</Caption>
-										</div>
-										<H2>{stat.value}</H2>
-										<Badge variant={stat.variant}>{stat.trend}</Badge>
-									</Card.Content>
-								</Card.Root>
-							{/each}
+							<div class="stats">
+								{#each stats as stat (stat.label)}
+									<Card.Root>
+										<Card.Content>
+											<div class="stat-label">
+												<stat.icon weight="bold" aria-hidden="true" />
+												<Caption>{stat.label}</Caption>
+											</div>
+											<H2>{stat.value}</H2>
+											<Badge variant={stat.variant}>{stat.trend}</Badge>
+										</Card.Content>
+									</Card.Root>
+								{/each}
+							</div>
+
+							<Notice>
+								<span class="notice-text">
+									<WarningIcon weight="bold" aria-hidden="true" />
+									Deployments are paused until 18:00 for maintenance.
+								</span>
+							</Notice>
+
+							<H2>Recent activity</H2>
+							<List.Root variant="secondary">
+								{#each activity as entry (entry.title)}
+									<List.Item badge={entry.badge} description={entry.when}>
+										<span class="entry">
+											<entry.icon weight="bold" aria-hidden="true" />
+											{entry.title}
+										</span>
+									</List.Item>
+								{/each}
+							</List.Root>
 						</div>
-
-						<Notice>
-							<span class="notice-text">
-								<WarningIcon weight="bold" aria-hidden="true" />
-								Deployments are paused until 18:00 for maintenance.
-							</span>
-						</Notice>
-
-						<H2>Recent activity</H2>
-						<List.Root variant="secondary">
-							{#each activity as entry (entry.title)}
-								<List.Item badge={entry.badge} description={entry.when}>
-									<span class="entry">
-										<entry.icon weight="bold" aria-hidden="true" />
-										{entry.title}
-									</span>
-								</List.Item>
-							{/each}
-						</List.Root>
-					</div>
+					{/if}
 				</Shell.Main>
 			</Shell.Root>
 		</div>
@@ -334,6 +402,11 @@
 			display: flex;
 			align-items: center;
 			gap: var(--gap-sm);
+		}
+		.settings {
+			display: flex;
+			flex-direction: column;
+			gap: var(--gap-md);
 		}
 		.stats {
 			display: grid;

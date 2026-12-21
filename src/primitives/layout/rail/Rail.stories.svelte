@@ -37,7 +37,7 @@
 		await userEvent.click(canvas.getByRole('button', { name: 'Projects' }));
 
 		await expect(canvas.getByRole('button', { name: 'Projects' })).toHaveAttribute(
-			'aria-current',
+			'aria-pressed',
 			'true'
 		);
 	}}

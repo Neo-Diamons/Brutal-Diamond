@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 
 import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import Combined from '#lib/primitives/layout/rail/RailCombined.test.svelte';
 import RailFooter from '#lib/primitives/layout/rail/RailFooter.svelte';
 import RailHeader from '#lib/primitives/layout/rail/RailHeader.svelte';
 import RailItem from '#lib/primitives/layout/rail/RailItem.svelte';
@@ -54,12 +55,52 @@ describe('a whole layout on the server', () => {
 	it('renders the toggle as expanded and the active rail item as current', () => {
 		expect(body).toContain('aria-expanded="true"');
 		expect(body).toMatch(
-			/aria-label="Inbox"[^>]*aria-current="true"|aria-current="true"[^>]*aria-label="Inbox"/
+			/aria-label="Inbox"[^>]*aria-pressed="true"|aria-pressed="true"[^>]*aria-label="Inbox"/
 		);
 	});
 
 	it('renders the sidebar open', () => {
 		expect(body).toContain('data-state="open"');
 		expect(body).not.toContain('inert');
+	});
+});
+
+describe('a rail item with a page and a section on the server', () => {
+	const { body } = render(Combined, { props: {} });
+
+	it('renders the current page and the expanded section', () => {
+		expect(body).toMatch(/<a[^>]*aria-label="Dashboard"[^>]*>/);
+		expect(body).toContain('aria-current="page"');
+		expect(body).toContain('aria-expanded="true"');
+	});
+
+	it('renders only the section of the active item', () => {
+		expect(body).toContain('Overview links');
+		expect(body).not.toContain('Project links');
+	});
+});
+
+describe('a closed layout on the server', () => {
+	const { body } = render(Harness, { props: { open: false } });
+
+	it('renders the sidebar closed and inert', () => {
+		expect(body).toContain('data-state="closed"');
+		expect(body).toContain('inert');
+	});
+
+	it('renders a toggle placed after the sidebar as collapsed', () => {
+		expect(body).toContain('aria-expanded="false"');
+	});
+});
+
+describe('a layout closed from its shell on the server', () => {
+	const { body } = render(Harness, { props: { shellOpen: false, open: false, railToggle: true } });
+
+	it('renders no rail item as pressed and the toggle in the rail as collapsed', () => {
+		expect(body).not.toContain('aria-pressed="true"');
+		expect(body).toMatch(
+			/aria-label="Toggle navigation"[^>]*aria-expanded="false"|aria-expanded="false"[^>]*aria-label="Toggle navigation"/
+		);
+		expect(body).toContain('data-state="closed"');
 	});
 });

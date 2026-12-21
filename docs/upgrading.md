@@ -19,10 +19,25 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ### 0.6.0
 
+- **Rail:** a `Rail.Item` with a `value` now reports the section on display with
+  `aria-pressed="true"` (and `aria-controls` pointing at the sidebar) instead of
+  `aria-current="true"`, and no item is pressed while the sidebar is closed. A `Rail.Item` with an
+  `href` keeps `aria-current="page"`. Update any selector or test that looked for
+  `aria-current="true"` on a rail button.
+  Clicking a `Rail.Item` with a `value` and no `href` now also opens a closed sidebar on that
+  section, and closes the sidebar when that section is already on display.
+  A `Rail.Item` with both `href` and `value` is a link that also selects the section without opening
+  or closing the sidebar; it is only
+  marked `aria-current="page"` through `active`, no longer through its section, and reports the
+  section with `aria-expanded`.
+
 - **Shell:** on a shell narrower than `40rem`, `Sidebar.Root` now floats over the main content,
   next to the rail, instead of sitting beside it, and a scrim closes it when clicked. To keep the
   sidebar beside the content, make the shell at least `40rem` wide. Override the scrim with
-  `--layout-scrim-bg`.
+  `--layout-scrim-bg`. While it floats, the main content is inert, focus moves into the sidebar when it opens, and
+  Escape closes it and gives the focus back. `Sidebar.Root` without an `open`
+  now follows the new `open` of `Shell.Root`; set it there (`<Shell.Root open={false}>`) to render a
+  closed sidebar right on the server, since the rail renders before the sidebar.
 
 - **Button:** a `Button` is now sized by its content and no longer carries a `margin-bottom`. It used to
   fill the width of its container (`width: 100%`) and reserve `--margin-button` below it. To keep the

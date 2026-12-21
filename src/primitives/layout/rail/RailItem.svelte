@@ -4,8 +4,11 @@
 
 	/**
 	 * Props of `Rail.Item`, one icon entry of a `Rail.Root`. With a `value` it selects the
-	 * sidebar section of that name; with an `href` it is a link. Its `label` names the item and
-	 * shows in a tooltip.
+	 * sidebar section of that name and reports it with `aria-pressed` while that section is on
+	 * display, opening the sidebar if it was closed and closing it when its section is already on
+	 * display; with an `href` it is a link and reports the current page with `aria-current="page"`.
+	 * With both it is a link that also selects the section without opening or closing the sidebar,
+	 * and reports that with `aria-expanded`. Its `label` names the item and shows in a tooltip.
 	 *
 	 * @example
 	 * ```svelte
@@ -33,7 +36,10 @@
 		target?: HTMLAnchorAttributes['target'];
 		/** Relationship of the link to its target. Only used with `href`. */
 		rel?: HTMLAnchorAttributes['rel'];
-		/** Marks the item as the current one. Defaults to whether its `value` is the rail's. */
+		/**
+		 * Marks the item as the current one: the page of a link, or for a button the section on
+		 * display. A button defaults to whether its `value` is the rail's; a link has no default.
+		 */
 		active?: boolean;
 		/** Disables the item. Defaults to `false`. */
 		disabled?: boolean;
@@ -62,12 +68,28 @@
 	}: RailItemProps = $props();
 
 	const layout = getLayout('Rail.Item');
-	const current = $derived(active ?? (value !== undefined && layout.section === value));
-	const ariaCurrent = $derived(current ? (href === undefined ? 'true' : 'page') : undefined);
+	const isLink = $derived(href !== undefined);
+	const onSection = $derived(
+		(isLink ? undefined : active) ?? (value !== undefined && layout.section === value)
+	);
+	const shown = $derived(onSection && layout.sidebarOpen);
+	const ariaCurrent = $derived(isLink && active === true ? 'page' : undefined);
+	const ariaPressed = $derived(isLink || value === undefined ? undefined : shown);
+	const ariaExpanded = $derived(isLink && value !== undefined ? shown : undefined);
+	const ariaControls = $derived(value === undefined ? undefined : layout.sidebarId);
+	const selected = $derived(ariaCurrent !== undefined || shown);
 
 	function select(event: MouseEvent): void {
 		onclick?.(event);
-		if (value !== undefined) layout.section = value;
+		if (value === undefined) return;
+		if (isLink || layout.sidebarId === undefined) {
+			layout.section = value;
+			return;
+		}
+
+		const closing = layout.sidebarOpen && layout.section === value;
+		layout.section = value;
+		layout.sidebarOpen = !closing;
 	}
 </script>
 
@@ -82,9 +104,11 @@
 					{disabled}
 					icon
 					class="bd-layout-icon"
-					variant={current ? 'primary' : 'outline'}
+					variant={selected ? 'primary' : 'outline'}
 					aria-label={label}
 					aria-current={ariaCurrent}
+					aria-expanded={ariaExpanded}
+					aria-controls={ariaControls}
 					onclick={select}
 				>
 					{@render children?.()}
@@ -94,9 +118,10 @@
 					{disabled}
 					icon
 					class="bd-layout-icon"
-					variant={current ? 'primary' : 'outline'}
+					variant={selected ? 'primary' : 'outline'}
 					aria-label={label}
-					aria-current={ariaCurrent}
+					aria-pressed={ariaPressed}
+					aria-controls={ariaControls}
 					onclick={select}
 				>
 					{@render children?.()}
