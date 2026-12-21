@@ -12,6 +12,8 @@
 	import SidebarGroup from './sidebar/SidebarGroup.svelte';
 	import SidebarFooter from './sidebar/SidebarFooter.svelte';
 	import SidebarToggle from './sidebar/SidebarToggle.svelte';
+	import NavbarRoot from './navbar/NavbarRoot.svelte';
+	import NavbarItem from './navbar/NavbarItem.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import QuestionIcon from 'phosphor-svelte/lib/QuestionIcon';
@@ -27,6 +29,8 @@
 		vetoToggle = false,
 		customIcon = false,
 		sections = true,
+		navbar = false,
+		navbarFixed = false,
 		width = '64rem',
 		section = $bindable('inbox'),
 		open = $bindable(true),
@@ -39,11 +43,19 @@
 		vetoToggle?: boolean;
 		customIcon?: boolean;
 		sections?: boolean;
+		navbar?: boolean;
+		navbarFixed?: boolean;
 		width?: string;
 		section?: string;
 		open?: boolean;
 		shellOpen?: boolean;
 	} = $props();
+
+	function pick(next: string): void {
+		const closing = open && section === next;
+		section = next;
+		open = !closing;
+	}
 
 	let lastClick = $state('');
 	let toggleClicks = $state(0);
@@ -55,6 +67,7 @@
 
 	let showRail = $state(untrack(() => rail));
 	let showSidebar = $state(untrack(() => sidebar));
+	let showNavbar = $state(untrack(() => navbar));
 	let layoutWidth = $state(untrack(() => width));
 </script>
 
@@ -130,6 +143,14 @@
 			{/if}
 			<p>Page content</p>
 		</Shell.Main>
+		{#if showNavbar}
+			<NavbarRoot label="Quick links" data-testid="navbar" fixed={navbarFixed}>
+				<NavbarItem href="#inbox" active onclick={() => pick('inbox')}>Inbox</NavbarItem>
+				<NavbarItem href="#projects" onclick={() => pick('projects')}>Projects</NavbarItem>
+				<NavbarItem href="#archive" onclick={() => pick('projects')} disabled>Archive</NavbarItem>
+				<NavbarItem href="#about" onclick={() => (lastClick = 'about')}>About</NavbarItem>
+			</NavbarRoot>
+		{/if}
 	</Shell.Root>
 </div>
 <p data-testid="section">{section}</p>
@@ -139,3 +160,4 @@
 <button type="button" onclick={() => (open = true)}>Set open</button>
 <button type="button" onclick={() => (showRail = false)}>Remove rail</button>
 <button type="button" onclick={() => (showSidebar = false)}>Remove sidebar</button>
+<button type="button" onclick={() => (showNavbar = false)}>Remove navbar</button>

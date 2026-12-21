@@ -87,6 +87,12 @@
 			box-shadow: var(--layout-shadow);
 		}
 
+		@container bd-shell (width < 40rem) {
+			:global(.layout:has(.navbar.shell)) .rail {
+				display: none;
+			}
+		}
+
 		.rail:focus-visible {
 			outline: var(--outline-hidden);
 			box-shadow: var(--shadow-focus);

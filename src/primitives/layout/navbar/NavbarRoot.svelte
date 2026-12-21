@@ -5,7 +5,8 @@
 	/**
 	 * Props of `Navbar.Root`, a bar of two to five destinations meant for the bottom of a mobile
 	 * screen: each `Navbar.Item` takes an equal share of the width with its icon above its label.
-	 * Also accepts any `<nav>` attribute.
+	 * Inside a `Shell.Root` it is the bar shown in place of the rail when the shell is narrower than
+	 * `40rem`, and it is hidden on wider shells. Also accepts any `<nav>` attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -47,8 +48,9 @@
 </script>
 
 <script lang="ts">
-	import { setContext } from 'svelte';
+	import { getContext, setContext } from 'svelte';
 
+	import { LAYOUT, type LayoutContext } from '#lib/primitives/layout/context';
 	import { NAVBAR, type NavbarContext } from './context';
 
 	let {
@@ -70,11 +72,17 @@
 		}
 	});
 
+	const layout = getContext<LayoutContext | undefined>(LAYOUT);
 	const generated = $props.id();
 	const navbarId = $derived(id ?? `bd-layout-navbar-${generated}`);
 </script>
 
-<nav {...rest} id={navbarId} class={['navbar', { fixed }, className]} aria-label={label}>
+<nav
+	{...rest}
+	id={navbarId}
+	class={['navbar', { fixed, shell: layout !== undefined }, className]}
+	aria-label={label}
+>
 	<ul role="list">
 		{@render children?.()}
 	</ul>
@@ -97,6 +105,19 @@
 			inset-inline: 0;
 			inset-block-end: 0;
 			z-index: 10;
+		}
+
+		.navbar.shell {
+			display: none;
+			grid-column: 1 / -1;
+			grid-row: 2;
+			z-index: 3;
+		}
+
+		@container bd-shell (width < 40rem) {
+			.navbar.shell {
+				display: block;
+			}
 		}
 
 		ul {

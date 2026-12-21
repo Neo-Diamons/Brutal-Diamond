@@ -40,13 +40,16 @@
 		 * A `Sidebar.Root` follows it unless given its own `open`. Defaults to `true`.
 		 */
 		open?: boolean;
-		/** The layout parts: `Rail.Root`, `Sidebar.Root` and `Shell.Main`. */
+		/**
+		 * The layout parts: `Rail.Root`, `Sidebar.Root`, `Shell.Main` and an optional `Navbar.Root` shown
+		 * in place of the rail on a narrow shell.
+		 */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
-	import { setContext, untrack } from 'svelte';
+	import { setContext, tick, untrack } from 'svelte';
 
 	import { LAYOUT, type LayoutContext, type LayoutRegion } from '#lib/primitives/layout/context';
 
@@ -120,12 +123,22 @@
 	}
 
 	function closeSidebar(): void {
-		const sidebar = layoutElement?.querySelector('.sidebar');
-		const opener = layoutElement?.querySelector<HTMLElement>(`[aria-controls="${sidebar?.id}"]`);
+		const element = layoutElement;
+		const sidebar = element?.querySelector('.sidebar');
 		const active = document.activeElement;
-		if (sidebar?.contains(active) || active === scrimElement) opener?.focus();
+		const restore = sidebar?.contains(active) || active === scrimElement;
 
 		sidebarOpen = false;
+		if (!restore || !element || !sidebar) return;
+
+		void tick().then(() => {
+			const openers = element.querySelectorAll<HTMLElement>(`[aria-controls="${sidebar.id}"]`);
+			const opener = [...openers].find((candidate) => candidate.checkVisibility());
+			const bar = element.querySelector<HTMLElement>(
+				'.navbar [aria-current], .navbar a[href], .navbar button'
+			);
+			(opener ?? bar)?.focus();
+		});
 	}
 
 	setContext<LayoutContext>(LAYOUT, {

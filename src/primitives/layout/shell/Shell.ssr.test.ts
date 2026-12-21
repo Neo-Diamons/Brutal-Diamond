@@ -2,6 +2,8 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 
 import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import NavbarItem from '#lib/primitives/layout/navbar/NavbarItem.svelte';
+import NavbarRoot from '#lib/primitives/layout/navbar/NavbarRoot.svelte';
 import Combined from '#lib/primitives/layout/rail/RailCombined.test.svelte';
 import RailFooter from '#lib/primitives/layout/rail/RailFooter.svelte';
 import RailHeader from '#lib/primitives/layout/rail/RailHeader.svelte';
@@ -102,5 +104,33 @@ describe('a layout closed from its shell on the server', () => {
 			/aria-label="Toggle navigation"[^>]*aria-expanded="false"|aria-expanded="false"[^>]*aria-label="Toggle navigation"/
 		);
 		expect(body).toContain('data-state="closed"');
+	});
+});
+
+describe('navbar on the server', () => {
+	it('names the missing navbar when Navbar.Item is rendered alone', () => {
+		const result = render(NavbarItem as never, { props: { href: '#x' } as never });
+
+		expect(() => result.body).toThrow('Navbar.Item must be used inside Navbar.Root');
+	});
+
+	it('renders Navbar.Root without a shell', () => {
+		const result = render(NavbarRoot as never, { props: { label: 'Main' } as never });
+
+		expect(() => result.body).not.toThrow();
+		expect(result.body).toContain('aria-label="Main"');
+	});
+
+	it('renders the navbar inside the shell, flagged so the rail can give way to it', () => {
+		const { body } = render(Harness, { props: { navbar: true } });
+
+		expect(body).toContain('aria-label="Quick links"');
+		expect(body).toMatch(/class="[^"]*navbar[^"]*shell[^"]*"/);
+	});
+
+	it('renders a navbar outside a shell without the shell flag', () => {
+		const result = render(NavbarRoot as never, { props: { label: 'Main' } as never });
+
+		expect(result.body).not.toMatch(/class="[^"]*\bshell\b[^"]*"/);
 	});
 });
