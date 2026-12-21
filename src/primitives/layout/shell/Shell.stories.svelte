@@ -4,6 +4,7 @@
 	import { expect, userEvent, within } from 'storybook/test';
 
 	import { Shell } from './index';
+	import { Navbar } from '#lib/primitives/layout/navbar';
 	import { Rail } from '#lib/primitives/layout/rail';
 	import { Sidebar } from '#lib/primitives/layout/sidebar';
 	import { Badge, type BadgeVariant } from '#lib/primitives/badge';
@@ -104,6 +105,12 @@
 
 <script lang="ts">
 	let section = $state('overview');
+	let sidebarOpen = $state(true);
+
+	function pick(next: string): void {
+		sidebarOpen = !(sidebarOpen && section === next);
+		section = next;
+	}
 	let page = $state<'dashboard' | 'settings'>('dashboard');
 	let emailAlerts = $state(true);
 	let weeklyDigest = $state(false);
@@ -167,6 +174,52 @@
 	];
 </script>
 
+{#snippet dashboard()}
+	<div class="page">
+		<div class="page-title">
+			<H1>Dashboard</H1>
+			<Button>
+				<PlusIcon weight="bold" aria-hidden="true" />
+				New project
+			</Button>
+		</div>
+
+		<div class="stats">
+			{#each stats as stat (stat.label)}
+				<Card.Root>
+					<Card.Content>
+						<div class="stat-label">
+							<stat.icon weight="bold" aria-hidden="true" />
+							<Caption>{stat.label}</Caption>
+						</div>
+						<H2>{stat.value}</H2>
+						<Badge variant={stat.variant}>{stat.trend}</Badge>
+					</Card.Content>
+				</Card.Root>
+			{/each}
+		</div>
+
+		<Notice>
+			<span class="notice-text">
+				<WarningIcon weight="bold" aria-hidden="true" />
+				Deployments are paused until 18:00 for maintenance.
+			</span>
+		</Notice>
+
+		<H2>Recent activity</H2>
+		<List.Root variant="secondary">
+			{#each activity as entry (entry.title)}
+				<List.Item badge={entry.badge} description={entry.when}>
+					<span class="entry">
+						<entry.icon weight="bold" aria-hidden="true" />
+						{entry.title}
+					</span>
+				</List.Item>
+			{/each}
+		</List.Root>
+	</div>
+{/snippet}
+
 <Story
 	name="Default"
 	play={switchSection}
@@ -205,7 +258,7 @@
 						</Rail.Item>
 					</Rail.Footer>
 				</Rail.Root>
-				<Sidebar.Root label="Navigation">
+				<Sidebar.Root label="Navigation" bind:open={sidebarOpen}>
 					<Sidebar.Header>
 						<Input type="search" aria-label="Search" placeholder="Search" bind:value={query}>
 							{#snippet icon()}<MagnifyingGlassIcon weight="bold" />{/snippet}
@@ -279,51 +332,42 @@
 							</Card.Root>
 						</div>
 					{:else}
-						<div class="page">
-							<div class="page-title">
-								<H1>Dashboard</H1>
-								<Button>
-									<PlusIcon weight="bold" aria-hidden="true" />
-									New project
-								</Button>
-							</div>
-
-							<div class="stats">
-								{#each stats as stat (stat.label)}
-									<Card.Root>
-										<Card.Content>
-											<div class="stat-label">
-												<stat.icon weight="bold" aria-hidden="true" />
-												<Caption>{stat.label}</Caption>
-											</div>
-											<H2>{stat.value}</H2>
-											<Badge variant={stat.variant}>{stat.trend}</Badge>
-										</Card.Content>
-									</Card.Root>
-								{/each}
-							</div>
-
-							<Notice>
-								<span class="notice-text">
-									<WarningIcon weight="bold" aria-hidden="true" />
-									Deployments are paused until 18:00 for maintenance.
-								</span>
-							</Notice>
-
-							<H2>Recent activity</H2>
-							<List.Root variant="secondary">
-								{#each activity as entry (entry.title)}
-									<List.Item badge={entry.badge} description={entry.when}>
-										<span class="entry">
-											<entry.icon weight="bold" aria-hidden="true" />
-											{entry.title}
-										</span>
-									</List.Item>
-								{/each}
-							</List.Root>
-						</div>
+						{@render dashboard()}
 					{/if}
 				</Shell.Main>
+				<Navbar.Root label="Quick links">
+					<Navbar.Item
+						href="#dashboard"
+						active={page === 'dashboard'}
+						onclick={(event) => {
+							const here = page === 'dashboard';
+							goTo('dashboard')(event);
+							if (here) pick('overview');
+							else section = 'overview';
+						}}
+					>
+						{#snippet icon()}<SquaresFourIcon weight="bold" />{/snippet}
+						Dashboard
+					</Navbar.Item>
+					<Navbar.Item
+						active={sidebarOpen && section === 'projects'}
+						onclick={() => pick('projects')}
+					>
+						{#snippet icon()}<FolderIcon weight="bold" />{/snippet}
+						Projects
+					</Navbar.Item>
+					<Navbar.Item
+						active={sidebarOpen && section === 'deployments'}
+						onclick={() => pick('deployments')}
+					>
+						{#snippet icon()}<RocketLaunchIcon weight="bold" />{/snippet}
+						Deployments
+					</Navbar.Item>
+					<Navbar.Item href="#settings" active={page === 'settings'} onclick={goTo('settings')}>
+						{#snippet icon()}<GearIcon weight="bold" />{/snippet}
+						Settings
+					</Navbar.Item>
+				</Navbar.Root>
 			</Shell.Root>
 		</div>
 	{/snippet}
@@ -366,9 +410,68 @@
 					</Sidebar.Content>
 				</Sidebar.Root>
 				<Shell.Main>
-					<div class="page">
-						<Notice>The sidebar starts collapsed; the toggle in the rail expands it.</Notice>
-					</div>
+					{@render dashboard()}
+				</Shell.Main>
+			</Shell.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story
+	name="Without navbar"
+	globals={{ viewport: { value: 'phone', isRotated: false } }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const rail = within(canvas.getByRole('navigation', { name: 'Sections' }));
+
+		await expect(canvas.queryByRole('navigation', { name: 'Quick links' })).toBeNull();
+		await expect(rail.getByRole('button', { name: 'Overview' })).toHaveAttribute(
+			'aria-pressed',
+			'false'
+		);
+
+		await userEvent.click(rail.getByRole('button', { name: 'Projects' }));
+		await expect(await canvas.findByRole('link', { name: 'Checkout redesign' })).toBeVisible();
+		await expect(rail.getByRole('button', { name: 'Projects' })).toHaveAttribute(
+			'aria-pressed',
+			'true'
+		);
+	}}
+	parameters={{
+		docs: {
+			canvas: { additionalActions: deviceActions() }
+		}
+	}}
+>
+	{#snippet template()}
+		<div style="height: var(--shell-story-height, 100vh)">
+			<Shell.Root>
+				<Rail.Root bind:value={section} label="Sections">
+					<Rail.Header><Sidebar.Toggle /></Rail.Header>
+					<Rail.Item value="overview" label="Overview">
+						<SquaresFourIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+					<Rail.Item value="projects" label="Projects">
+						<FolderIcon weight="bold" aria-hidden="true" />
+					</Rail.Item>
+				</Rail.Root>
+				<Sidebar.Root label="Navigation" open={false}>
+					<Sidebar.Content>
+						<Sidebar.Section value="overview">
+							<List.Root variant="secondary">
+								<List.Item href="#dashboard" active>Dashboard</List.Item>
+								<List.Item href="#activity">Activity</List.Item>
+							</List.Root>
+						</Sidebar.Section>
+						<Sidebar.Section value="projects">
+							<List.Root variant="secondary">
+								<List.Item href="#checkout">Checkout redesign</List.Item>
+							</List.Root>
+						</Sidebar.Section>
+					</Sidebar.Content>
+				</Sidebar.Root>
+				<Shell.Main>
+					{@render dashboard()}
 				</Shell.Main>
 			</Shell.Root>
 		</div>
