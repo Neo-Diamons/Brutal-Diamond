@@ -10,6 +10,7 @@ import NavbarItem from './NavbarItem.svelte';
 import IconOnly from './NavbarIconOnly.test.svelte';
 import Minimal from './NavbarMinimal.test.svelte';
 import Buttons from './NavbarButtons.test.svelte';
+import Adjacent from './NavbarAdjacent.test.svelte';
 
 const link = (name: string) => page.getByRole('link', { name });
 
@@ -288,5 +289,42 @@ describe('Navbar buttons', () => {
 			.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
 
 		await expect.element(page.getByTestId('value')).toHaveTextContent('home');
+	});
+});
+
+describe('borders between current items', () => {
+	const startColor = (name: string) =>
+		getComputedStyle(link(name).element()).borderInlineStartColor;
+	const endColor = (name: string) => getComputedStyle(link(name).element()).borderInlineEndColor;
+	const clear = 'rgba(0, 0, 0, 0)';
+
+	it('draws one line between two adjacent current items, not two', async () => {
+		render(Adjacent, { first: true, second: true });
+
+		expect(endColor('First')).not.toBe(clear);
+		expect(startColor('Second')).toBe(clear);
+	});
+
+	it('keeps the outer borders of a run of current items', async () => {
+		render(Adjacent, { first: true, second: true, third: true });
+
+		expect(startColor('First')).not.toBe(clear);
+		expect(startColor('Second')).toBe(clear);
+		expect(startColor('Third')).toBe(clear);
+		expect(endColor('Third')).not.toBe(clear);
+	});
+
+	it('keeps both borders of a current item beside an ordinary one', async () => {
+		render(Adjacent, { first: false, second: true, third: false });
+
+		expect(startColor('Second')).not.toBe(clear);
+		expect(endColor('Second')).not.toBe(clear);
+	});
+
+	it('keeps the borders of two current items that are not adjacent', async () => {
+		render(Adjacent, { first: true, second: false, third: true });
+
+		expect(endColor('First')).not.toBe(clear);
+		expect(startColor('Third')).not.toBe(clear);
 	});
 });

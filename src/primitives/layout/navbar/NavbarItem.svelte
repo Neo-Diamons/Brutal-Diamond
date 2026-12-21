@@ -154,6 +154,10 @@
 			border-inline: var(--navbar-item-current-border);
 		}
 
+		:global(li:has(> .item[aria-current]) + li > .item[aria-current]) {
+			border-inline-start-color: transparent;
+		}
+
 		.item[aria-disabled='true'] {
 			opacity: 0.5;
 			cursor: not-allowed;
