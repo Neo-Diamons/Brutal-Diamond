@@ -5,7 +5,7 @@
 	/**
 	 * Props of `Sidebar.Root`, the wide `<nav>` panel. Next to a `Rail.Root` it shows only the
 	 * `Sidebar.Section` that matches the rail's value; alone it shows its content. On a shell narrower
-	 * than `40rem` it floats over the main content, next to the rail, instead of pushing it aside.  Also accepts any `<nav>` attribute.
+	 * than `40rem` it floats over the main content, next to the rail, instead of pushing it aside. Also accepts any `<nav>` attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -38,7 +38,10 @@
 	export type SidebarRootProps = Omit<HTMLAttributes<HTMLElement>, 'aria-label'> & {
 		/** Accessible name of the sidebar landmark. */
 		label: string;
-		/** Whether the sidebar is expanded on a wide layout. Bindable. Defaults to `true`. */
+		/**
+		 * Whether the sidebar is expanded. Bindable. Defaults to the `open` of the `Shell.Root`, else
+		 * `true`. Set it on the `Shell.Root` instead to render the rail right on the server.
+		 */
 		open?: boolean;
 		/** Parts of the sidebar: a `Sidebar.Header`, a `Sidebar.Content` and a `Sidebar.Footer`. */
 		children?: Snippet;
@@ -50,7 +53,7 @@
 
 	let {
 		label,
-		open = $bindable(true),
+		open = $bindable(),
 		id,
 		class: className,
 		children,
@@ -64,17 +67,17 @@
 	const unregister = layout.register('sidebar', () => sidebarId);
 	$effect(() => unregister);
 
-	layout.sidebarOpen = open;
+	if (open !== undefined) layout.sidebarOpen = open;
 
 	$effect.pre(() => {
-		layout.sidebarOpen = open;
+		if (open !== undefined) layout.sidebarOpen = open;
 	});
 
 	$effect(() => {
 		open = layout.sidebarOpen;
 	});
 
-	const collapsed = $derived(!open);
+	const collapsed = $derived(!layout.sidebarOpen);
 </script>
 
 <nav

@@ -35,6 +35,11 @@
 	 * ```
 	 */
 	export type ShellRootProps = HTMLAttributes<HTMLDivElement> & {
+		/**
+		 * Whether the sidebar starts open, which a rail rendered before it also needs on the server.
+		 * A `Sidebar.Root` follows it unless given its own `open`. Defaults to `true`.
+		 */
+		open?: boolean;
 		/** The layout parts: `Rail.Root`, `Sidebar.Root` and `Shell.Main`. */
 		children?: Snippet;
 	};
@@ -45,10 +50,10 @@
 
 	import { LAYOUT, type LayoutContext, type LayoutRegion } from '#lib/primitives/layout/context';
 
-	let { class: className, children, ...rest }: ShellRootProps = $props();
+	let { open = true, class: className, children, ...rest }: ShellRootProps = $props();
 
 	let section = $state<string | undefined>();
-	let sidebarOpen = $state(true);
+	let sidebarOpen = $state(untrack(() => open));
 	let regions = $state.raw<Partial<Record<LayoutRegion, () => string>>>({});
 
 	function register(region: LayoutRegion, id: () => string): () => void {
@@ -58,6 +63,69 @@
 			const kept = Object.entries(regions).filter(([name]) => name !== region);
 			regions = Object.fromEntries(kept);
 		};
+	}
+
+	let layoutElement = $state<HTMLDivElement>();
+	let scrimElement = $state<HTMLButtonElement>();
+
+	let narrow = $state(false);
+	const floating = $derived(narrow && sidebarOpen);
+
+	$effect(() => {
+		if (!layoutElement) return;
+
+		const element = layoutElement;
+		const limit = () => 40 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+		const measure = () => (narrow = element.clientWidth < limit());
+		const observer = new ResizeObserver(measure);
+		measure();
+		observer.observe(element);
+
+		return () => observer.disconnect();
+	});
+
+	let wasOpen = untrack(() => sidebarOpen);
+
+	$effect(() => {
+		const opened = sidebarOpen && !wasOpen;
+		wasOpen = sidebarOpen;
+		if (!opened || !narrow) return;
+
+		const element = layoutElement;
+		if (!element?.contains(document.activeElement)) return;
+
+		let frame = 0;
+		let tries = 0;
+		const focusIn = () => {
+			const sidebar = element.querySelector<HTMLElement>('.sidebar');
+			const target = sidebar?.querySelector<HTMLElement>(
+				'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
+			);
+			target?.focus();
+			if (sidebar?.contains(document.activeElement) || ++tries > 30) return;
+			frame = requestAnimationFrame(focusIn);
+		};
+		frame = requestAnimationFrame(focusIn);
+
+		return () => cancelAnimationFrame(frame);
+	});
+
+	function closeFloating(event: KeyboardEvent): void {
+		if (event.key !== 'Escape' || event.defaultPrevented || !sidebarOpen) return;
+		if (!layoutElement?.contains(event.target as Node | null)) return;
+		if (!scrimElement || getComputedStyle(scrimElement).display === 'none') return;
+
+		event.preventDefault();
+		closeSidebar();
+	}
+
+	function closeSidebar(): void {
+		const sidebar = layoutElement?.querySelector('.sidebar');
+		const opener = layoutElement?.querySelector<HTMLElement>(`[aria-controls="${sidebar?.id}"]`);
+		const active = document.activeElement;
+		if (sidebar?.contains(active) || active === scrimElement) opener?.focus();
+
+		sidebarOpen = false;
 	}
 
 	setContext<LayoutContext>(LAYOUT, {
@@ -76,6 +144,12 @@
 		get hasRail() {
 			return regions.rail !== undefined;
 		},
+		get floating() {
+			return floating;
+		},
+		get sidebarId() {
+			return regions.sidebar?.();
+		},
 		get controlsId() {
 			const region = regions.sidebar ?? regions.rail;
 			return region?.();
@@ -84,14 +158,17 @@
 	});
 </script>
 
-<div class={['layout', className]} {...rest}>
+<svelte:window onkeydown={closeFloating} />
+
+<div bind:this={layoutElement} class={['layout', className]} {...rest}>
 	{@render children?.()}
 	<button
+		bind:this={scrimElement}
 		type="button"
 		class="scrim"
 		tabindex="-1"
 		aria-hidden="true"
-		onclick={() => (sidebarOpen = false)}
+		onclick={closeSidebar}
 	></button>
 </div>
 

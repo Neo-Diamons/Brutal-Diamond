@@ -1,11 +1,12 @@
-import { cdp, page } from 'vitest/browser';
-import { afterEach, describe, expect, it } from 'vitest';
-import { render } from 'vitest-browser-svelte';
+import { cdp, page, userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render } from 'vitest-browser-svelte';
 import { mount, type Component } from 'svelte';
 
 import '#lib/styles/index.css';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import Modal from './ShellModal.test.svelte';
 import ShellMain from './ShellMain.svelte';
 import RailRoot from '#lib/primitives/layout/rail/RailRoot.svelte';
 import RailItem from '#lib/primitives/layout/rail/RailItem.svelte';
@@ -245,5 +246,435 @@ describe('narrow shell', () => {
 
 		expect(panel.left).toBeGreaterThanOrEqual(shell.left);
 		expect(panel.right).toBeLessThanOrEqual(shell.right + 1);
+	});
+});
+
+describe('narrow shell edge cases', () => {
+	const scrim = () => document.querySelector<HTMLElement>('.scrim')!;
+	const resize = (width: string) => {
+		(rail().element().closest('[style*="width"]') as HTMLElement).style.width = width;
+	};
+
+	it('floats the sidebar just under 40rem and sits beside it from 40rem', async () => {
+		render(Harness, { width: '39.9rem' });
+		expect(getComputedStyle(scrim()).display).toBe('block');
+
+		resize('40rem');
+		await expect.poll(() => getComputedStyle(scrim()).display).toBe('none');
+
+		resize('39.9rem');
+		await expect.poll(() => getComputedStyle(scrim()).display).toBe('block');
+	});
+
+	it('squeezes the main area on a wide shell instead of floating over it', async () => {
+		render(Harness, { width: '64rem' });
+
+		const main = page.getByRole('main').element().getBoundingClientRect();
+		const panel = sidebar().element().getBoundingClientRect();
+
+		expect(main.left).toBeGreaterThanOrEqual(panel.right - 1);
+	});
+
+	it('shows no scrim while the sidebar is closed', async () => {
+		render(Harness, { width: '24rem', open: false });
+
+		expect(getComputedStyle(scrim()).display).toBe('none');
+	});
+
+	it('shows the scrim again when the sidebar is reopened', async () => {
+		render(Harness, { width: '24rem', open: false });
+
+		await page.getByRole('button', { name: 'Set open' }).click();
+
+		expect(getComputedStyle(scrim()).display).toBe('block');
+	});
+
+	it('keeps the scrim out of the accessibility tree and the tab order', async () => {
+		render(Harness, { width: '24rem' });
+
+		expect(scrim().getAttribute('aria-hidden')).toBe('true');
+		expect(scrim().tabIndex).toBe(-1);
+		expect(page.getByRole('button', { name: '' }).elements()).toHaveLength(0);
+	});
+
+	it('paints the scrim with --layout-scrim-bg', async () => {
+		render(Harness, { width: '24rem' });
+
+		page.getByTestId('root').element().style.setProperty('--layout-scrim-bg', 'rgb(1, 2, 3)');
+
+		await expect.poll(() => getComputedStyle(scrim()).backgroundColor).toBe('rgb(1, 2, 3)');
+	});
+
+	it('closes the sidebar for good: another click on the scrim area does nothing', async () => {
+		render(Harness, { width: '24rem' });
+
+		scrim().click();
+		await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+		scrim().click();
+
+		await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+	});
+});
+
+describe('regions mounted and unmounted', () => {
+	it('keeps the toggle tied to the sidebar when the rail goes away', async () => {
+		render(Harness, { railToggle: false });
+
+		await page.getByRole('button', { name: 'Remove rail' }).click();
+
+		await expect.element(toggle()).toHaveAttribute('aria-controls', sidebar().element().id);
+	});
+
+	it('ties the toggle back to the rail when the sidebar goes away', async () => {
+		render(Harness);
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		await expect.element(toggle()).toHaveAttribute('aria-controls', rail().element().id);
+	});
+
+	it('drops aria-controls from the rail items when the sidebar goes away', async () => {
+		render(Harness);
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		await expect
+			.element(page.getByRole('button', { name: 'Inbox' }))
+			.not.toHaveAttribute('aria-controls');
+	});
+
+	it('still selects a section of the rail after the sidebar goes away', async () => {
+		render(Harness);
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+		await page.getByRole('button', { name: 'Projects' }).click();
+
+		await expect.element(page.getByTestId('section')).toHaveTextContent('projects');
+	});
+});
+
+describe('right to left', () => {
+	afterEach(() => {
+		document.documentElement.removeAttribute('dir');
+	});
+
+	it('puts the rail on the right and the sidebar after it on a wide shell', async () => {
+		document.documentElement.dir = 'rtl';
+		render(Harness, { width: '64rem' });
+
+		const railBox = rail().element().getBoundingClientRect();
+		const panel = sidebar().element().getBoundingClientRect();
+		const main = page.getByRole('main').element().getBoundingClientRect();
+
+		expect(railBox.left).toBeGreaterThan(panel.left);
+		expect(panel.right).toBeLessThanOrEqual(railBox.left + 1);
+		expect(main.right).toBeLessThanOrEqual(panel.left + 1);
+	});
+
+	it('floats the sidebar to the left of the rail on a narrow shell', async () => {
+		document.documentElement.dir = 'rtl';
+		render(Harness, { width: '24rem' });
+
+		const railBox = rail().element().getBoundingClientRect();
+		const panel = sidebar().element().getBoundingClientRect();
+
+		expect(panel.right).toBeLessThanOrEqual(railBox.left + 1);
+	});
+});
+
+describe('closing the floating sidebar from the keyboard', () => {
+	it('closes the floating sidebar with Escape', async () => {
+		render(Harness, { width: '24rem', railToggle: true });
+		toggle().element().focus();
+
+		await userEvent.keyboard('{Escape}');
+
+		await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+		await expect.element(toggle()).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	it('gives the focus back to the control that opens the sidebar', async () => {
+		render(Harness, { width: '24rem', railToggle: true });
+		(page.getByRole('searchbox', { name: 'Search' }).element() as HTMLElement).focus();
+
+		await userEvent.keyboard('{Escape}');
+
+		await expect.element(toggle()).toHaveFocus();
+	});
+
+	it('leaves a sidebar beside the content alone on Escape', async () => {
+		render(Harness, { width: '64rem', railToggle: true });
+		toggle().element().focus();
+
+		await userEvent.keyboard('{Escape}');
+
+		await expect.element(page.getByTestId('open')).toHaveTextContent('true');
+	});
+
+	it('ignores Escape when the sidebar is already closed', async () => {
+		render(Harness, { width: '24rem', open: false, railToggle: true });
+		toggle().element().focus();
+
+		await userEvent.keyboard('{Escape}');
+
+		await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+	});
+
+	it('ignores an Escape that something else already handled', async () => {
+		render(Harness, { width: '24rem', railToggle: true });
+		const stop = (event: Event) => event.preventDefault();
+		toggle().element().addEventListener('keydown', stop);
+		toggle().element().focus();
+
+		await userEvent.keyboard('{Escape}');
+
+		await expect.element(page.getByTestId('open')).toHaveTextContent('true');
+	});
+});
+
+describe('the floating sidebar as a modal', () => {
+	const main = () => page.getByRole('main');
+	const isInert = (locator: { element: () => Element }) => (locator.element() as HTMLElement).inert;
+	const frame = () => page.getByTestId('frame').element() as HTMLElement;
+	const settle = () => new Promise((resolve) => setTimeout(resolve, 600));
+
+	describe('inert content', () => {
+		it('makes the main content inert while the sidebar floats over it', async () => {
+			render(Harness, { width: '24rem' });
+
+			await expect.poll(() => isInert(main())).toBe(true);
+		});
+
+		it('leaves the main content usable on a wide shell', async () => {
+			render(Harness, { width: '64rem' });
+			await settle();
+
+			expect(isInert(main())).toBe(false);
+		});
+
+		it('leaves the main content usable once the sidebar is closed', async () => {
+			render(Harness, { width: '24rem', railToggle: true });
+			await expect.poll(() => isInert(main())).toBe(true);
+
+			await toggle().click();
+
+			await expect.poll(() => isInert(main())).toBe(false);
+		});
+
+		it('leaves the main content usable while the sidebar starts closed', async () => {
+			render(Harness, { width: '24rem', open: false });
+			await settle();
+
+			expect(isInert(main())).toBe(false);
+		});
+
+		it('follows the width of the shell', async () => {
+			render(Harness, { width: '64rem' });
+			const wrapper = rail().element().closest('[style*="width"]') as HTMLElement;
+
+			wrapper.style.width = '24rem';
+			await expect.poll(() => isInert(main())).toBe(true);
+			wrapper.style.width = '64rem';
+			await expect.poll(() => isInert(main())).toBe(false);
+		});
+
+		it('inerts the main content from 39.9rem and not from 40rem', async () => {
+			render(Harness, { width: '39.9rem' });
+			await expect.poll(() => isInert(main())).toBe(true);
+
+			(rail().element().closest('[style*="width"]') as HTMLElement).style.width = '40rem';
+
+			await expect.poll(() => isInert(main())).toBe(false);
+		});
+
+		it('keeps the rail and the sidebar usable while it floats', async () => {
+			render(Harness, { width: '24rem' });
+			await expect.poll(() => isInert(main())).toBe(true);
+
+			expect(isInert(rail())).toBe(false);
+			expect(isInert(sidebar())).toBe(false);
+			await page.getByRole('button', { name: 'Projects' }).click();
+			await expect.element(page.getByTestId('section')).toHaveTextContent('projects');
+		});
+
+		it('works in a shell without a main area', async () => {
+			render(Modal, { main: false, open: true });
+			await settle();
+
+			await expect.element(sidebar()).toBeVisible();
+		});
+
+		it('cannot reach a toggle placed in the main area while the sidebar floats', async () => {
+			render(Modal, { open: true });
+			await expect.poll(() => isInert(main())).toBe(true);
+
+			expect(toggle().element().closest('[inert]')).toBe(main().element());
+		});
+	});
+
+	describe('focus into the sidebar', () => {
+		it('moves in when the toggle opens it', async () => {
+			render(Harness, { width: '24rem', railToggle: true, open: false });
+			toggle().element().focus();
+
+			await toggle().click();
+
+			await expect.element(page.getByRole('searchbox', { name: 'Search' })).toHaveFocus();
+		});
+
+		it('moves in again each time it opens', async () => {
+			render(Harness, { width: '24rem', railToggle: true, open: false });
+
+			await toggle().click();
+			await expect.element(page.getByRole('searchbox', { name: 'Search' })).toHaveFocus();
+			await toggle().click();
+			await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+			await toggle().click();
+
+			await expect.element(page.getByRole('searchbox', { name: 'Search' })).toHaveFocus();
+		});
+
+		it('stays put when the sidebar is open from the start', async () => {
+			render(Modal, { open: true });
+			const outside = page.getByRole('button', { name: 'Outside' }).element() as HTMLElement;
+			outside.focus();
+			await settle();
+
+			expect(document.activeElement).toBe(outside);
+		});
+
+		it('stays put when it is opened from outside the shell', async () => {
+			render(Harness, { width: '24rem', open: false });
+			const outside = page.getByRole('button', { name: 'Set open' }).element() as HTMLElement;
+			outside.focus();
+
+			outside.click();
+			await expect.element(page.getByTestId('open')).toHaveTextContent('true');
+			await settle();
+
+			expect(document.activeElement).toBe(outside);
+		});
+
+		it('stays on the toggle of a wide shell', async () => {
+			render(Harness, { width: '64rem', railToggle: true, open: false });
+
+			await toggle().click();
+			await expect.element(page.getByTestId('open')).toHaveTextContent('true');
+			await settle();
+
+			await expect.element(toggle()).toHaveFocus();
+		});
+
+		it('stays put when the shell becomes narrow with the sidebar open', async () => {
+			render(Harness, { width: '64rem', railToggle: true });
+			toggle().element().focus();
+
+			(rail().element().closest('[style*="width"]') as HTMLElement).style.width = '24rem';
+			await expect.poll(() => isInert(main())).toBe(true);
+			await settle();
+
+			await expect.element(toggle()).toHaveFocus();
+		});
+
+		it('gives up quietly when the sidebar has nothing to focus', async () => {
+			const errors: unknown[] = [];
+			const onError = (event: ErrorEvent) => errors.push(event.error);
+			window.addEventListener('error', onError);
+			render(Modal, { focusable: false });
+			const item = page.getByRole('button', { name: 'Inbox' });
+
+			await item.click();
+			await settle();
+
+			window.removeEventListener('error', onError);
+			expect(errors).toHaveLength(0);
+			expect(document.activeElement).toBe(item.element());
+		});
+
+		it('stops asking for frames after about thirty tries', async () => {
+			const frames = vi.spyOn(window, 'requestAnimationFrame');
+			render(Modal, { focusable: false });
+			await page.getByRole('button', { name: 'Inbox' }).click();
+			const before = frames.mock.calls.length;
+
+			await new Promise((resolve) => setTimeout(resolve, 1500));
+
+			expect(frames.mock.calls.length - before).toBeLessThanOrEqual(32);
+			frames.mockRestore();
+		});
+
+		it('stops trying once the shell is gone', async () => {
+			const errors: unknown[] = [];
+			const onError = (event: ErrorEvent) => errors.push(event.error);
+			window.addEventListener('error', onError);
+			render(Modal, { focusable: false });
+
+			await page.getByRole('button', { name: 'Inbox' }).click();
+			cleanup();
+			await settle();
+
+			window.removeEventListener('error', onError);
+			expect(errors).toHaveLength(0);
+		});
+	});
+
+	describe('closing and the focus', () => {
+		it('closes with Escape from the toggle', async () => {
+			render(Harness, { width: '24rem', railToggle: true });
+			toggle().element().focus();
+
+			await userEvent.keyboard('{Escape}');
+
+			await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+			await expect.element(toggle()).toHaveAttribute('aria-expanded', 'false');
+		});
+
+		it('gives the focus back to the toggle when Escape is pressed inside the sidebar', async () => {
+			render(Harness, { width: '24rem', railToggle: true });
+			(page.getByRole('searchbox', { name: 'Search' }).element() as HTMLElement).focus();
+
+			await userEvent.keyboard('{Escape}');
+
+			await expect.element(toggle()).toHaveFocus();
+		});
+
+		it('gives the focus back when the scrim closes the sidebar', async () => {
+			render(Harness, { width: '24rem', railToggle: true });
+			(page.getByRole('searchbox', { name: 'Search' }).element() as HTMLElement).focus();
+
+			document.querySelector<HTMLElement>('.scrim')!.focus();
+			document.querySelector<HTMLElement>('.scrim')!.click();
+
+			await expect.element(toggle()).toHaveFocus();
+			await expect.element(page.getByTestId('open')).toHaveTextContent('false');
+		});
+
+		it('keeps the focus on the toggle when the toggle closes the sidebar', async () => {
+			render(Harness, { width: '24rem', railToggle: true });
+
+			await toggle().click();
+
+			await expect.element(toggle()).toHaveFocus();
+		});
+
+		it('does not steal the focus when Escape is pressed with the focus outside the shell', async () => {
+			render(Modal, { open: true });
+			const outside = page.getByRole('button', { name: 'Outside' }).element() as HTMLElement;
+			outside.focus();
+
+			await userEvent.keyboard('{Escape}');
+
+			expect(document.activeElement).toBe(outside);
+			expect(frame().querySelector('.sidebar')!.getAttribute('data-state')).toBe('open');
+		});
+
+		it('keeps Escape from closing a wide sidebar', async () => {
+			render(Modal, { width: '64rem', open: true });
+			(page.getByRole('button', { name: 'Inbox' }).element() as HTMLElement).focus();
+
+			await userEvent.keyboard('{Escape}');
+
+			expect(frame().querySelector('.sidebar')!.getAttribute('data-state')).toBe('open');
+		});
 	});
 });

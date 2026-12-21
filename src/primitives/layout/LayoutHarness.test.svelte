@@ -29,7 +29,8 @@
 		sections = true,
 		width = '64rem',
 		section = $bindable('inbox'),
-		open = $bindable(true)
+		open = $bindable(true),
+		shellOpen
 	}: {
 		rail?: boolean;
 		sidebar?: boolean;
@@ -41,6 +42,7 @@
 		width?: string;
 		section?: string;
 		open?: boolean;
+		shellOpen?: boolean;
 	} = $props();
 
 	let lastClick = $state('');
@@ -52,11 +54,12 @@
 	}
 
 	let showRail = $state(untrack(() => rail));
+	let showSidebar = $state(untrack(() => sidebar));
 	let layoutWidth = $state(untrack(() => width));
 </script>
 
 <div style="height: 24rem; width: {layoutWidth}">
-	<Shell.Root data-testid="root">
+	<Shell.Root data-testid="root" open={shellOpen}>
 		{#if showRail}
 			<RailRoot bind:value={section} label="Sections" data-testid="rail">
 				{#if railToggle}
@@ -84,7 +87,7 @@
 				</RailFooter>
 			</RailRoot>
 		{/if}
-		{#if sidebar}
+		{#if showSidebar}
 			<SidebarRoot bind:open label="Navigation" data-testid="sidebar">
 				<SidebarHeader>
 					<Input type="search" aria-label="Search" placeholder="Search" />
@@ -135,3 +138,4 @@
 <p data-testid="toggle-clicks">{toggleClicks}</p>
 <button type="button" onclick={() => (open = true)}>Set open</button>
 <button type="button" onclick={() => (showRail = false)}>Remove rail</button>
+<button type="button" onclick={() => (showSidebar = false)}>Remove sidebar</button>

@@ -14,6 +14,10 @@ export type LayoutContext = {
 	sidebarOpen: boolean;
 	/** Whether a `Rail.Root` is mounted. */
 	readonly hasRail: boolean;
+	/** Whether the sidebar is open and floats over the main content of a narrow shell. */
+	readonly floating: boolean;
+	/** Id of the sidebar, when one is mounted. */
+	readonly sidebarId: string | undefined;
 	/** Id of the element a toggle controls: the sidebar, or else the rail. */
 	readonly controlsId: string | undefined;
 	/** Registers a mounted region; returns the function that unregisters it. */

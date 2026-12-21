@@ -31,10 +31,10 @@
 
 	let { class: className, children, ...rest }: ShellMainProps = $props();
 
-	getLayout('Shell.Main');
+	const layout = getLayout('Shell.Main');
 </script>
 
-<main class={['main', className]} {...rest}>
+<main class={['main', className]} inert={layout.floating || undefined} {...rest}>
 	{@render children?.()}
 </main>
 
