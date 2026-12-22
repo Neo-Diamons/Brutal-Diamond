@@ -143,6 +143,10 @@ Use `getByText` only for an element with no ARIA role (`Label`, `Caption`), and 
 - **Public helpers** (`setTheme`, `getTheme`) also use `@param` and note side effects (async,
   writes `data-theme` on `<html>`). Leave the types out of `@param` and `@returns`; TypeScript
   already states them.
+- **Inherited props:** when a props type gets props from another type (`MenuItemProps`, a private
+  `CommonProps`), its JSDoc names the notable ones, `disabled` first, for example "Takes the props
+  of `Menu.Item` (`disabled`, `shortcut`). If a part has no such prop, say where it lives: "`Menu.Sub`
+  has no `disabled`, set it on its `Menu.SubTrigger`."
 - **Allowed comments:** JSDoc, lint/check suppressions and TypeScript directives only. No inline `//` or `/* */`
   comments in any language.
 - **Examples:** the main props type of each component has an `@example` with a complete, copyable
