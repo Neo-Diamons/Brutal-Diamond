@@ -13,7 +13,7 @@ export const Card = {
 	Footer: CardFooter
 };
 
-export type { CardRootProps } from './CardRoot.svelte';
+export type { CardRootProps, CardOrientation } from './CardRoot.svelte';
 export type { CardContentProps } from './CardContent.svelte';
 export type { CardFooterProps } from './CardFooter.svelte';
 export type { CardHeaderProps } from './CardHeader.svelte';

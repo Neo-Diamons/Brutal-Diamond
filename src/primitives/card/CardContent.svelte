@@ -3,7 +3,9 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `CardContent`, the body of a card. Also accepts any `<div>` attribute.
+	 * Props of `CardContent`, the body of a card. Also accepts any `<div>` attribute. When its
+	 * content overflows and scrolls, it becomes focusable so keyboard users can scroll it; give it
+	 * an `aria-label` to name it, or set your own `tabindex` to override.
 	 *
 	 * @example
 	 * ```svelte
@@ -23,10 +25,38 @@
 </script>
 
 <script lang="ts">
+	import { onMount } from 'svelte';
+
 	let { class: className, children, ...rest }: CardContentProps = $props();
+
+	let element: HTMLDivElement | undefined = $state();
+	let scrollable = $state(false);
+
+	onMount(() => {
+		const check = () => {
+			if (element) scrollable = element.scrollHeight > element.clientHeight;
+		};
+		const resize = new ResizeObserver(check);
+		const mutation = new MutationObserver(check);
+		if (element) {
+			resize.observe(element);
+			mutation.observe(element, { childList: true, subtree: true, characterData: true });
+		}
+		check();
+		return () => {
+			resize.disconnect();
+			mutation.disconnect();
+		};
+	});
 </script>
 
-<div class={['card-content', className]} {...rest}>
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<div
+	bind:this={element}
+	class={['card-content', className]}
+	tabindex={scrollable ? 0 : undefined}
+	{...rest}
+>
 	{@render children?.()}
 </div>
 

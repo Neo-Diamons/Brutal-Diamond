@@ -82,6 +82,20 @@
 			height: var(--card-media-height);
 		}
 
+		:global(.card[data-orientation='horizontal']) > .card-media {
+			position: relative;
+			min-height: var(--card-media-height);
+			border-bottom: var(--border-none);
+			border-inline-end: var(--border-thick);
+		}
+
+		:global(.card[data-orientation='horizontal']) > .card-media img,
+		:global(.card[data-orientation='horizontal']) > .card-media .fallback {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+		}
+
 		[data-ratio] img,
 		[data-ratio] .fallback {
 			height: 100%;

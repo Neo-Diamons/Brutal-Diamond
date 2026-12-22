@@ -181,6 +181,7 @@
 		--button-secondary-fg: var(--color-ink);
 		--button-secondary-hover-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
 
+		--card-content-min-height: 8rem;
 		--card-footer-padding: var(--card-padding-edge);
 		--card-footer-padding-end: var(--card-padding-edge);
 		--card-footer-gap: var(--gap-md);
@@ -192,7 +193,9 @@
 		--card-footer-divider-overlap: var(--border-width-thick);
 		--card-footer-divider-start-border: var(--border-thick);
 		--card-focus-shadow: var(--shadow-focus);
+		--card-horizontal-max-height: 90dvh;
 		--card-media-height: 140px;
+		--card-media-width: 40%;
 		--card-padding: var(--space-9);
 		--card-padding-edge: var(--space-9);
 		--card-padding-join: var(--space-4);
