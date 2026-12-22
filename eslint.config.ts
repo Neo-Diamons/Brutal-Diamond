@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
@@ -32,10 +33,25 @@ const jsdocOnly: Rule.RuleModule = {
 	}
 };
 
+/** Glob of every linked git worktree checked out inside this repository, wherever it lives */
+function linkedWorktrees(): string[] {
+	const listing = execFileSync('git', ['worktree', 'list', '--porcelain'], {
+		cwd: import.meta.dirname,
+		encoding: 'utf8'
+	});
+	return listing
+		.split('\n')
+		.filter((line) => line.startsWith('worktree '))
+		.map((line) => path.relative(import.meta.dirname, line.slice('worktree '.length)))
+		.filter((dir) => dir && !dir.startsWith('..'))
+		.map((dir) => `${dir}/**`);
+}
+
 const storybookRecommended = storybook.configs['flat/recommended'] as unknown as Linter.Config[];
 
 export default defineConfig(
 	includeIgnoreFile(path.resolve(import.meta.dirname, '.gitignore')),
+	{ ignores: linkedWorktrees() },
 	js.configs.recommended,
 	ts.configs.recommended,
 	svelte.configs.recommended,
@@ -51,6 +67,7 @@ export default defineConfig(
 		languageOptions: {
 			parserOptions: {
 				projectService: true,
+				tsconfigRootDir: import.meta.dirname,
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser
 			}
