@@ -2,8 +2,8 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `Combobox.Input`, the text field that filters and shows the chosen item. Also accepts
-	 * any `<input>` attribute.
+	 * Props of `Combobox.Input`, the text field that filters and shows the chosen item, or the chosen
+	 * items as chips when the root is `multiple`. Also accepts any `<input>` attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -22,16 +22,24 @@
 	export type ComboboxInputProps = Omit<
 		HTMLInputAttributes,
 		'children' | 'type' | 'role' | 'id' | 'value' | 'name' | 'required'
-	>;
+	> & {
+		/**
+		 * Keeps the chips on one row: the first one shows, and a `+N` badge counts the others. Only
+		 * used when the root is `multiple`.
+		 */
+		compact?: boolean;
+	};
 </script>
 
 <script lang="ts">
 	import { getSelect } from '#lib/primitives/form/select/context';
 	import { navigate } from '#lib/primitives/form/select/navigate';
+	import SelectChips from '#lib/primitives/form/select/SelectChips.svelte';
 
 	const INPUT_KEYS = ['ArrowDown', 'ArrowUp', 'Escape', 'Tab'];
 
 	let {
+		compact = false,
 		class: className,
 		disabled,
 		oninput,
@@ -44,11 +52,21 @@
 	const select = getSelect('Combobox.Input', 'Combobox.Root');
 	const isDisabled = $derived(disabled || select.disabled);
 	let draft = $state<string>();
-	const text = $derived(draft ?? select.selectedLabel ?? '');
+	let inputElement = $state<HTMLInputElement>();
+	const text = $derived(draft ?? (select.multiple ? '' : select.selectedLabel) ?? '');
 
 	$effect(() => {
 		if (!select.open) draft = undefined;
 	});
+
+	$effect(() => {
+		if (select.multiple && select.query === '') draft = undefined;
+	});
+
+	function removeLast(): void {
+		const last = select.selectedLabels.at(-1);
+		if (last) select.select(last.value);
+	}
 
 	function handleInput(event: Event & { currentTarget: HTMLInputElement }): void {
 		oninput?.(event);
@@ -72,9 +90,32 @@
 		event.currentTarget.select();
 	}
 
+	function handleFieldMousedown(event: MouseEvent): void {
+		if (!select.multiple || event.target === inputElement) return;
+
+		event.preventDefault();
+	}
+
+	function handleFieldClick(event: MouseEvent): void {
+		if (!select.multiple || isDisabled) return;
+
+		const target = event.target as HTMLElement;
+		if (target === inputElement) return;
+
+		inputElement?.focus();
+		if (!select.open) select.show();
+	}
+
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }): void {
 		onkeydown?.(event);
 		if (event.defaultPrevented) return;
+
+		const isBackspaceOnEmpty =
+			event.key === 'Backspace' && select.multiple && event.currentTarget.value === '';
+		if (isBackspaceOnEmpty) {
+			removeLast();
+			return;
+		}
 
 		const isChoosing = event.key === 'Enter' && select.open;
 		const keys = isChoosing ? [...INPUT_KEYS, 'Enter'] : INPUT_KEYS;
@@ -82,9 +123,21 @@
 	}
 </script>
 
-<div class="field" data-open={select.open || undefined}>
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div
+	class="field"
+	data-open={select.open || undefined}
+	data-multiple={select.multiple || undefined}
+	data-compact={compact || undefined}
+	onmousedown={handleFieldMousedown}
+	onclick={handleFieldClick}
+>
+	{#if select.multiple}
+		<SelectChips {compact} />
+	{/if}
 	<input
 		{...rest}
+		bind:this={inputElement}
 		id={select.triggerId}
 		type="text"
 		role="combobox"
@@ -112,6 +165,65 @@
 			position: relative;
 			display: flex;
 			flex-direction: column;
+		}
+
+		.field[data-multiple] {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--gap-xs) var(--gap-md);
+			padding: var(--padding-control);
+			padding-inline-end: calc(var(--space-5) + 3 * var(--space-3));
+			min-block-size: calc(1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin));
+			background-color: var(--bg-main);
+			border: var(--border-thin);
+			border-radius: var(--radius);
+			box-shadow: var(--shadow-flat);
+			transition:
+				transform var(--duration-press) ease,
+				box-shadow var(--duration-press) ease;
+		}
+
+		.field[data-multiple]:hover:not(:has(.input:disabled)) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-hover);
+		}
+
+		.field[data-multiple]:focus-within:not(:has(.input:disabled)) {
+			transform: translate(var(--offset-hover), var(--offset-hover));
+			box-shadow: var(--shadow-focus);
+		}
+
+		.field[data-compact] {
+			flex-wrap: nowrap;
+			overflow: hidden;
+		}
+
+		.field[data-compact] .input {
+			flex: 1 1 4ch;
+		}
+
+		.field[data-multiple] .input {
+			flex: 1 1 8ch;
+			min-inline-size: 0;
+			width: auto;
+			padding: 0;
+			block-size: auto;
+			background: none;
+			border: none;
+			box-shadow: none;
+			transform: none;
+		}
+
+		.field[data-multiple] .input:is(:hover, :focus):not(:disabled) {
+			transform: none;
+			box-shadow: none;
+		}
+
+		.field[data-multiple]:has(.input:disabled) {
+			background-color: var(--bg-disabled);
+			border-color: var(--color-border-disabled);
+			box-shadow: var(--shadow-none);
 		}
 
 		.field::after {

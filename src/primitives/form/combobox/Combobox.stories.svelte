@@ -114,3 +114,77 @@
 		</div>
 	{/snippet}
 </Story>
+
+<Story
+	name="Multiple"
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('combobox', { name: 'Country' });
+
+		await userEvent.click(input);
+		await userEvent.click(canvas.getByRole('option', { name: 'France' }));
+		await userEvent.click(canvas.getByRole('option', { name: 'Belgium' }));
+
+		await userEvent.click(canvas.getByRole('option', { name: 'France' }));
+		await expect(canvas.getByRole('list', { name: 'Selected' })).toHaveTextContent('Belgium');
+		await expect(canvas.getByRole('list', { name: 'Selected' })).not.toHaveTextContent('France');
+	}}
+>
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Combobox.Root label="Country" multiple value={[]}>
+				<Combobox.Input placeholder="Type a country" />
+				<Combobox.Content emptyMessage="No country found">
+					<Combobox.Item value="fr">France</Combobox.Item>
+					<Combobox.Item value="be">Belgium</Combobox.Item>
+					<Combobox.Item value="it">Italy</Combobox.Item>
+					<Combobox.Item value="de">Germany</Combobox.Item>
+					<Combobox.Item value="es">Spain</Combobox.Item>
+					<Combobox.Item value="pt">Portugal</Combobox.Item>
+					<Combobox.Item value="nl">Netherlands</Combobox.Item>
+					<Combobox.Item value="ch">Switzerland</Combobox.Item>
+					<Combobox.Item value="lu">Luxembourg</Combobox.Item>
+					<Combobox.Item value="at">Austria</Combobox.Item>
+					<Combobox.Item value="ie">Ireland</Combobox.Item>
+				</Combobox.Content>
+			</Combobox.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story
+	name="Multiple compact"
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByRole('combobox', { name: 'Country' });
+
+		await userEvent.click(input);
+		await userEvent.click(canvas.getByRole('option', { name: 'France' }));
+		await userEvent.click(canvas.getByRole('option', { name: 'Belgium' }));
+
+		await expect(canvas.getByText('+1')).toBeVisible();
+		await userEvent.click(canvas.getByRole('option', { name: 'Italy' }));
+		await expect(canvas.getByText('+2')).toBeVisible();
+	}}
+>
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Combobox.Root label="Country" multiple value={[]}>
+				<Combobox.Input compact placeholder="Type a country" />
+				<Combobox.Content emptyMessage="No country found">
+					<Combobox.Item value="fr">France</Combobox.Item>
+					<Combobox.Item value="be">Belgium</Combobox.Item>
+					<Combobox.Item value="it">Italy</Combobox.Item>
+					<Combobox.Item value="de">Germany</Combobox.Item>
+					<Combobox.Item value="es">Spain</Combobox.Item>
+					<Combobox.Item value="pt">Portugal</Combobox.Item>
+					<Combobox.Item value="nl">Netherlands</Combobox.Item>
+					<Combobox.Item value="ch">Switzerland</Combobox.Item>
+					<Combobox.Item value="lu">Luxembourg</Combobox.Item>
+					<Combobox.Item value="at">Austria</Combobox.Item>
+					<Combobox.Item value="ie">Ireland</Combobox.Item>
+				</Combobox.Content>
+			</Combobox.Root>
+		</div>
+	{/snippet}
+</Story>
