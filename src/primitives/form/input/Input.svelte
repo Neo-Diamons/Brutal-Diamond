@@ -3,7 +3,8 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `Input`, a labelled text field. Also accepts any `<input>` attribute.
+	 * Props of `Input`, a labelled text field. Also accepts any `<input>` attribute, `disabled`
+	 * included.
 	 *
 	 * @example
 	 * ```svelte
@@ -19,6 +20,7 @@
 	 * 		<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /></svg>
 	 * 	{/snippet}
 	 * </Input>
+	 * <Input label="Password" type="password" revealable autocomplete="current-password" />
 	 * ```
 	 */
 	export type InputProps = HTMLInputAttributes & {
@@ -26,6 +28,8 @@
 		label?: string;
 		/** Icon shown inside the field, before the text. Hidden from assistive technology. */
 		icon?: Snippet;
+		/** Adds a button at the end of the field that shows or hides the text. Only used with `type="password"`. Defaults to `false`. */
+		revealable?: boolean;
 	};
 </script>
 
@@ -35,7 +39,10 @@
 	let {
 		label,
 		icon,
+		revealable = false,
 		id,
+		type,
+		disabled,
 		required,
 		value = $bindable(),
 		class: className,
@@ -44,25 +51,55 @@
 
 	const generatedId = $props.id();
 	const inputId = $derived(id?.trim() || generatedId);
+	const hasToggle = $derived(revealable && type === 'password');
+	let revealed = $state(false);
+	const attributes = $derived(
+		type === undefined ? rest : { ...rest, type: hasToggle && revealed ? 'text' : type }
+	);
 </script>
+
+{#snippet field()}
+	<input
+		id={inputId}
+		class={['input', icon && 'with-icon', hasToggle && 'with-toggle', className]}
+		bind:value
+		{required}
+		{disabled}
+		{...attributes}
+	/>
+{/snippet}
 
 <div class="field-group">
 	{#if label}
 		<Label for={inputId} required={!!required}>{label}</Label>
 	{/if}
-	{#if icon}
+	{#if icon || hasToggle}
 		<div class="control">
-			<input
-				id={inputId}
-				class={['input', 'with-icon', className]}
-				bind:value
-				{required}
-				{...rest}
-			/>
-			<span class="icon" aria-hidden="true">{@render icon()}</span>
+			{@render field()}
+			{#if icon}
+				<span class="icon" aria-hidden="true">{@render icon()}</span>
+			{/if}
+			{#if hasToggle}
+				<button
+					type="button"
+					class="toggle"
+					aria-label="Show password"
+					aria-pressed={revealed}
+					{disabled}
+					onclick={() => (revealed = !revealed)}
+				>
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+						<circle cx="12" cy="12" r="3" />
+						{#if revealed}
+							<path d="M4 4l16 16" />
+						{/if}
+					</svg>
+				</button>
+			{/if}
 		</div>
 	{:else}
-		<input id={inputId} class={['input', className]} bind:value {required} {...rest} />
+		{@render field()}
 	{/if}
 </div>
 
@@ -82,8 +119,13 @@
 		}
 
 		.control:has(.input:hover:not(:disabled)),
-		.control:has(.input:focus:not(:disabled)) {
+		.control:has(.input:focus:not(:disabled)),
+		.control:has(.toggle:hover:not(:disabled)) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
+		}
+
+		.control:has(.toggle:hover:not(:disabled)) .input:not(:focus) {
+			box-shadow: var(--shadow-hover);
 		}
 
 		.icon {
@@ -101,13 +143,58 @@
 			height: var(--icon-size-md);
 		}
 
+		.toggle {
+			position: absolute;
+			inset-block: 0 var(--margin-field);
+			inset-inline-end: var(--space-8);
+			display: flex;
+			align-items: center;
+			padding: 0;
+			color: var(--color-on-surface-muted);
+			background: none;
+			border: 0;
+			border-radius: var(--radius);
+			outline: var(--outline-hidden);
+			cursor: pointer;
+		}
+
+		.toggle:hover:not(:disabled),
+		.toggle[aria-pressed='true']:not(:disabled) {
+			color: var(--color-on-surface);
+		}
+
+		.toggle:focus-visible {
+			box-shadow: var(--shadow-focus);
+		}
+
+		.toggle:disabled {
+			color: var(--color-disabled);
+			cursor: not-allowed;
+		}
+
+		.toggle > svg {
+			width: var(--icon-size-md);
+			height: var(--icon-size-md);
+			fill: none;
+			stroke: currentcolor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
 		.input.with-icon:hover:not(:disabled),
-		.input.with-icon:focus:not(:disabled) {
+		.input.with-icon:focus:not(:disabled),
+		.input.with-toggle:hover:not(:disabled),
+		.input.with-toggle:focus:not(:disabled) {
 			transform: none;
 		}
 
 		.input.with-icon {
 			padding-inline-start: calc(var(--space-8) + 1.25em + var(--gap-xs));
+		}
+
+		.input.with-toggle {
+			padding-inline-end: calc(var(--space-8) + 1.25em + var(--gap-xs));
 		}
 
 		.input {

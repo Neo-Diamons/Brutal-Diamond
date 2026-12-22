@@ -174,4 +174,78 @@ describe('Input', () => {
 		await expect.poll(() => getComputedStyle(control).borderColor).not.toBe(validBorder);
 		await expect.poll(() => getComputedStyle(control).boxShadow).not.toBe(validShadow);
 	});
+
+	describe('revealable password', () => {
+		it('hides the text until the user shows it', async () => {
+			render(Input, { label: 'Token', type: 'password', revealable: true, value: 'secret' });
+			const field = page.getByLabelText('Token');
+			const toggle = page.getByRole('button', { name: 'Show password' });
+
+			await expect.element(field).toHaveAttribute('type', 'password');
+			await expect.element(toggle).toHaveAttribute('aria-pressed', 'false');
+
+			await toggle.click();
+
+			await expect.element(field).toHaveAttribute('type', 'text');
+			await expect.element(field).toHaveValue('secret');
+			await expect.element(toggle).toHaveAttribute('aria-pressed', 'true');
+
+			await toggle.click();
+
+			await expect.element(field).toHaveAttribute('type', 'password');
+		});
+
+		it.each(['neo-brutalism', 'outline'] as const)(
+			'keeps the hover effect of the field while the pointer is on the button in %s',
+			async (theme) => {
+				await setTheme(theme);
+				render(Input, { label: 'Token', type: 'password', revealable: true });
+				const input = page.getByLabelText('Token');
+				const read = () => {
+					const element = input.element();
+					return [
+						getComputedStyle(element.parentElement!).transform,
+						getComputedStyle(element).boxShadow
+					];
+				};
+
+				await input.hover();
+				const onField = read();
+				await page.getByRole('button', { name: 'Show password' }).hover();
+
+				expect(read()).toEqual(onField);
+			}
+		);
+
+		it('has no button by default', async () => {
+			render(Input, { label: 'Token', type: 'password' });
+
+			await expect.element(page.getByLabelText('Token')).toBeVisible();
+			expect(document.querySelector('button')).toBeNull();
+		});
+
+		it('has no button on another type', async () => {
+			render(Input, { label: 'Email', type: 'email', revealable: true });
+
+			await expect.element(page.getByLabelText('Email')).toBeVisible();
+			expect(document.querySelector('button')).toBeNull();
+		});
+
+		it('disables the button with the field', async () => {
+			render(Input, { label: 'Token', type: 'password', revealable: true, disabled: true });
+
+			await expect.element(page.getByRole('button', { name: 'Show password' })).toBeDisabled();
+		});
+
+		it('keeps the text clear of the button', async () => {
+			render(Input, { label: 'Token', type: 'password', revealable: true });
+
+			const input = page.getByLabelText('Token').element();
+			const toggle = page.getByRole('button', { name: 'Show password' }).element();
+			const textEnd =
+				input.getBoundingClientRect().right - parseFloat(getComputedStyle(input).paddingRight);
+
+			expect(toggle.getBoundingClientRect().left).toBeGreaterThanOrEqual(textEnd - 1);
+		});
+	});
 });

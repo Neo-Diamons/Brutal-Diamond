@@ -61,3 +61,15 @@
 		await expect(within(canvasElement).getByRole('textbox')).toBeInvalid();
 	}}
 />
+
+<Story
+	name="Password"
+	args={{ id: 'token', label: 'Token', type: 'password', revealable: true, value: 'secret' }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const input = canvas.getByLabelText('Token');
+		await expect(input).toHaveAttribute('type', 'password');
+		await userEvent.click(canvas.getByRole('button', { name: 'Show password' }));
+		await expect(input).toHaveAttribute('type', 'text');
+	}}
+/>
