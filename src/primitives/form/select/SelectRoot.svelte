@@ -37,8 +37,9 @@
 	};
 
 	/**
-	 * Props of `Select.Root` given `options`: it renders the browser's native `<select>`. Also
-	 * accepts any `<select>` attribute but `children`.
+	 * Props of `Select.Root` given `options`: it renders the browser's native `<select>`. Set
+	 * `disabled` to prevent choosing a value, or `disabled` on an option to disable only that one.
+	 * Also accepts any `<select>` attribute but `children`.
 	 *
 	 * @example
 	 * ```svelte
@@ -70,6 +71,8 @@
 	/**
 	 * Props of `Select.Root` without `options`: a labelled select whose trigger and items are yours
 	 * to compose. With `multiple`, `value` is an array and the list stays open while the user picks.
+	 * Set `disabled` to disable the whole select, or `disabled` on a `Select.Item` to disable only
+	 * that item.
 	 *
 	 * @example
 	 * ```svelte

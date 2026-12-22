@@ -8,7 +8,8 @@
 	export type ComboboxItemState = SelectItemState;
 
 	/**
-	 * Props of `Combobox.Item`, one choice with free content. Also accepts any `<li>` attribute.
+	 * Props of `Combobox.Item`, one choice with free content. Takes the same props as `Select.Item`: `value`, `label` and
+	 * `disabled`. Also accepts any `<li>` attribute.
 	 *
 	 * @example
 	 * ```svelte

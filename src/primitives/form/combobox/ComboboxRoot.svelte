@@ -3,7 +3,9 @@
 
 	/**
 	 * Props of `Combobox.Root`, a labelled field whose input and items are yours to compose. With
-	 * `multiple`, `value` is an array and the chosen items show as chips.
+	 * `multiple`, `value` is an array and the chosen items show as chips. Takes the same props as
+	 * `Select.Root` without `options`: `label`, `id`, `name`, `required`, `disabled`, `value`,
+	 * `onchange` and `class`.
 	 *
 	 * @example
 	 * ```svelte
