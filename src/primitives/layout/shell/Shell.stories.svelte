@@ -89,6 +89,48 @@
 		await userEvent.click(dashboard);
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 		await expect(dashboard).toHaveAttribute('aria-expanded', 'false');
+
+		await onNavbar(canvasElement);
+	};
+
+	const onNavbar = async (canvasElement: HTMLElement) => {
+		const canvas = within(canvasElement);
+		canvasElement.style.width = '24rem';
+
+		try {
+			const bar = within(await canvas.findByRole('navigation', { name: 'Quick links' }));
+			const dashboard = bar.getByRole('link', { name: 'Dashboard' });
+			const projects = bar.getByRole('button', { name: 'Projects' });
+
+			await expect(canvas.queryByRole('navigation', { name: 'Sections' })).toBeNull();
+			await expect(dashboard).toHaveAttribute('aria-current', 'page');
+			await expect(canvas.queryByRole('dialog', { name: 'Navigation' })).toBeNull();
+
+			await userEvent.click(bar.getByRole('link', { name: 'Settings' }));
+			await expect(canvas.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+			await expect(dashboard).not.toHaveAttribute('aria-current');
+
+			await userEvent.click(dashboard);
+			await expect(canvas.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible();
+			await expect(canvas.queryByRole('dialog', { name: 'Navigation' })).toBeNull();
+
+			await userEvent.click(dashboard);
+			const sheet = await canvas.findByRole('dialog', { name: 'Navigation' });
+			await expect(sheet).toBeVisible();
+			await expect(await within(sheet).findByRole('link', { name: 'Activity' })).toBeVisible();
+
+			await userEvent.click(projects);
+			await expect(
+				await within(sheet).findByRole('link', { name: 'Checkout redesign' })
+			).toBeVisible();
+			await expect(projects).toHaveAttribute('aria-current', 'true');
+
+			await userEvent.keyboard('{Escape}');
+			await expect(sheet).toHaveAttribute('inert');
+			await expect(projects).toHaveFocus();
+		} finally {
+			canvasElement.style.width = '';
+		}
 	};
 
 	const expand = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
