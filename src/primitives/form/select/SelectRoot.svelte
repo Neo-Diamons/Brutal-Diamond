@@ -10,16 +10,30 @@
 		id?: string;
 		/** Name under which the value is submitted with a form. */
 		name?: string;
-		/** Value of the chosen item. Bindable. */
-		value?: string;
 		/** Marks the select and its label as required. */
 		required?: boolean;
 		/** Prevents choosing a value. */
 		disabled?: boolean;
-		/** Called after the user chooses a different value. */
-		onchange?: (value: string) => void;
 		/** Extra class on the select. */
 		class?: string;
+	};
+
+	type SingleProps = {
+		/** Lets the user choose several items. Defaults to `false`. */
+		multiple?: false;
+		/** Value of the chosen item. Bindable. */
+		value?: string;
+		/** Called after the user chooses a different value. */
+		onchange?: (value: string) => void;
+	};
+
+	type MultipleProps = {
+		/** Lets the user choose several items. Defaults to `false`. */
+		multiple: true;
+		/** Values of the chosen items. Bindable. */
+		value?: string[];
+		/** Called after the user chooses or unchooses an item. */
+		onchange?: (value: string[]) => void;
 	};
 
 	/**
@@ -45,15 +59,17 @@
 	 * ```
 	 */
 	export type SelectRootNativeProps = CommonProps &
-		Omit<HTMLSelectAttributes, keyof CommonProps | 'children'> & {
+		Omit<SingleProps, 'multiple'> &
+		Omit<HTMLSelectAttributes, keyof CommonProps | keyof SingleProps | 'children'> & {
 			/** Choices offered by the native select, optionally grouped. */
 			options: (SelectOption | SelectOptionGroup)[];
+			multiple?: never;
 			children?: never;
 		};
 
 	/**
 	 * Props of `Select.Root` without `options`: a labelled select whose trigger and items are yours
-	 * to compose.
+	 * to compose. With `multiple`, `value` is an array and the list stays open while the user picks.
 	 *
 	 * @example
 	 * ```svelte
@@ -76,11 +92,12 @@
 	 * </Select.Root>
 	 * ```
 	 */
-	export type SelectRootCustomProps = CommonProps & {
-		options?: undefined;
-		/** A `Select.Trigger` and a `Select.Content`. */
-		children?: Snippet;
-	};
+	export type SelectRootCustomProps = CommonProps &
+		(SingleProps | MultipleProps) & {
+			options?: undefined;
+			/** A `Select.Trigger` and a `Select.Content`. */
+			children?: Snippet;
+		};
 
 	/** Props of `Select.Root`: native with `options`, composed from parts without. */
 	export type SelectRootProps = SelectRootNativeProps | SelectRootCustomProps;
@@ -94,12 +111,14 @@
 	import { SELECT, type SelectContext } from './context';
 	import { createTypeahead } from '#lib/primitives/utils/typeahead';
 	import { matchesQuery } from './search';
+	import { toValues, toggleValue } from './selection';
 
 	let {
 		label,
 		id,
 		name,
 		value = $bindable(),
+		multiple = false,
 		required = false,
 		disabled = false,
 		onchange,
@@ -121,6 +140,13 @@
 	let query = $state('');
 	const typeahead = createTypeahead();
 	let control = $state() as HTMLElement;
+	const values = $derived(toValues(value));
+	const selectedLabels = $derived(
+		values.flatMap((entry) => {
+			const entryLabel = labels.get(entry);
+			return entryLabel === undefined ? [] : [{ value: entry, label: entryLabel }];
+		})
+	);
 	const hasMatch = $derived(
 		Array.from(labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
 	);
@@ -134,9 +160,9 @@
 	function show(): void {
 		if (disabled) return;
 
-		const values = enabledValues();
-		const hasValue = value !== undefined && values.includes(value);
-		activeValue = hasValue ? value : values[0];
+		const enabled = enabledValues();
+		const chosen = enabled.find((entry) => values.includes(entry));
+		activeValue = chosen ?? enabled[0];
 		query = '';
 		open = true;
 	}
@@ -148,7 +174,7 @@
 			value: entryValue,
 			label: labels.get(entryValue) as string
 		}));
-		const match = typeahead.type(char, entries, open ? activeValue : value);
+		const match = typeahead.type(char, entries, open ? activeValue : values[0]);
 		if (match === undefined) return;
 
 		if (!open) show();
@@ -177,11 +203,24 @@
 	}
 
 	function select(next: string): void {
+		if (multiple) {
+			selectMany(next);
+			return;
+		}
+
 		const hasChanged = next !== value;
 		value = next;
 		hide();
 
-		if (hasChanged) onchange?.(next);
+		if (hasChanged) (onchange as ((value: string) => void) | undefined)?.(next);
+	}
+
+	function selectMany(next: string): void {
+		const chosen = toggleValue(values, next);
+		value = chosen;
+		query = '';
+
+		(onchange as ((value: string[]) => void) | undefined)?.(chosen);
 	}
 
 	function selectActive(): void {
@@ -222,7 +261,7 @@
 	}
 
 	function handleNativeChange(event: Event & { currentTarget: HTMLSelectElement }): void {
-		onchange?.(event.currentTarget.value);
+		(onchange as ((value: string) => void) | undefined)?.(event.currentTarget.value);
 	}
 
 	function handleFocusout(event: FocusEvent): void {
@@ -235,10 +274,19 @@
 
 	setContext<SelectContext>(SELECT, {
 		get value() {
-			return value;
+			return values[0];
+		},
+		get values() {
+			return values;
+		},
+		get multiple() {
+			return multiple;
 		},
 		get selectedLabel() {
-			return value === undefined ? undefined : labels.get(value);
+			return selectedLabels[0]?.label;
+		},
+		get selectedLabels() {
+			return selectedLabels;
 		},
 		get open() {
 			return open;
@@ -273,6 +321,7 @@
 		},
 		optionId: (itemValue) => `${triggerId}-option-${encodeURIComponent(itemValue)}`,
 		register,
+		isSelected: (itemValue) => values.includes(itemValue),
 		select,
 		setActive,
 		setQuery,
@@ -310,15 +359,24 @@
 			bind:this={control}
 			onfocusout={handleFocusout}
 		>
-			<input
-				class="proxy"
-				{name}
-				{required}
-				{disabled}
-				value={value ?? ''}
-				tabindex="-1"
-				aria-hidden="true"
-			/>
+			{#if multiple}
+				{#each values as chosen (chosen)}
+					<input class="proxy" {name} {disabled} value={chosen} tabindex="-1" aria-hidden="true" />
+				{/each}
+				{#if required && values.length === 0}
+					<input class="proxy" required {disabled} value="" tabindex="-1" aria-hidden="true" />
+				{/if}
+			{:else}
+				<input
+					class="proxy"
+					{name}
+					{required}
+					{disabled}
+					value={value ?? ''}
+					tabindex="-1"
+					aria-hidden="true"
+				/>
+			{/if}
 			{@render children?.()}
 		</div>
 	</div>

@@ -193,3 +193,69 @@
 		</div>
 	{/snippet}
 </Story>
+
+<Story
+	name="Multiple"
+	args={{ options: undefined }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('combobox', { name: 'Status' });
+
+		await userEvent.click(trigger);
+		await userEvent.click(canvas.getByRole('option', { name: 'To do' }));
+		await userEvent.click(canvas.getByRole('option', { name: 'Done' }));
+
+		await expect(trigger).toHaveTextContent('To do');
+		await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+	}}
+>
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Select.Root label="Status" multiple value={[]}>
+				<Select.Trigger placeholder="Pick statuses" />
+				<Select.Content>
+					<Select.Item value="todo">To do</Select.Item>
+					<Select.Item value="doing">Doing</Select.Item>
+					<Select.Item value="done">Done</Select.Item>
+					<Select.Item value="review">Review</Select.Item>
+					<Select.Item value="blocked">Blocked</Select.Item>
+					<Select.Item value="later">Later</Select.Item>
+					<Select.Item value="dropped">Dropped</Select.Item>
+				</Select.Content>
+			</Select.Root>
+		</div>
+	{/snippet}
+</Story>
+
+<Story
+	name="Multiple compact"
+	args={{ options: undefined }}
+	play={async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const trigger = canvas.getByRole('combobox', { name: 'Status' });
+
+		await userEvent.click(trigger);
+		await userEvent.click(canvas.getByRole('option', { name: 'To do' }));
+		await userEvent.click(canvas.getByRole('option', { name: 'Done' }));
+
+		await expect(trigger).toHaveTextContent('+1');
+		await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+	}}
+>
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Select.Root label="Status" multiple value={[]}>
+				<Select.Trigger compact placeholder="Pick statuses" />
+				<Select.Content>
+					<Select.Item value="todo">To do</Select.Item>
+					<Select.Item value="doing">Doing</Select.Item>
+					<Select.Item value="done">Done</Select.Item>
+					<Select.Item value="review">Review</Select.Item>
+					<Select.Item value="blocked">Blocked</Select.Item>
+					<Select.Item value="later">Later</Select.Item>
+					<Select.Item value="dropped">Dropped</Select.Item>
+				</Select.Content>
+			</Select.Root>
+		</div>
+	{/snippet}
+</Story>

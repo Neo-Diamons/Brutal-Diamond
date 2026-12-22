@@ -4,7 +4,7 @@
 
 	/** What `Select.Item` hands to its `children` snippet. */
 	export type SelectItemState = {
-		/** Whether this item is the chosen one. */
+		/** Whether this item is chosen. */
 		selected: boolean;
 		/** Whether the keyboard or pointer is on this item. */
 		active: boolean;
@@ -63,7 +63,7 @@
 	}: SelectItemProps = $props();
 
 	const select = getSelect('Select.Item');
-	const selected = $derived(select.value === value);
+	const selected = $derived(select.isSelected(value));
 	const active = $derived(select.activeValue === value);
 	let element: HTMLLIElement | undefined = $state();
 	const text = $derived(label ?? element?.textContent?.trim() ?? value);

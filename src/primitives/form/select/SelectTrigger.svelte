@@ -4,10 +4,14 @@
 
 	/** What `Select.Trigger` hands to its `children` snippet. */
 	export type SelectTriggerState = {
-		/** Value of the chosen item. */
+		/** Value of the chosen item. The first chosen one when several can be. */
 		value: string | undefined;
-		/** Label of the chosen item. */
+		/** Values of every chosen item. */
+		values: readonly string[];
+		/** Label of the chosen item, or the labels of the chosen items joined by commas. */
 		label: string | undefined;
+		/** Labels of the chosen items, in the order they were chosen. */
+		labels: readonly string[];
 		/** Whether the list is shown. */
 		open: boolean;
 	};
@@ -40,6 +44,11 @@
 	> & {
 		/** Text shown while no item is chosen. */
 		placeholder?: string;
+		/**
+		 * Keeps the chips on one row: the first one shows, and a `+N` badge counts the others. Only
+		 * used when the root is `multiple`.
+		 */
+		compact?: boolean;
 		/** Content of the trigger. Defaults to the label of the chosen item. */
 		children?: Snippet<[SelectTriggerState]>;
 	};
@@ -49,11 +58,14 @@
 	import { isCharacterKey } from '#lib/primitives/utils/keys';
 	import { getSelect } from './context';
 	import { navigate } from './navigate';
+	import { joinLabels } from './selection';
+	import SelectChips from './SelectChips.svelte';
 
 	const TRIGGER_KEYS = ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape', 'Tab', 'Enter', ' '];
 
 	let {
 		placeholder,
+		compact = false,
 		class: className,
 		disabled,
 		children,
@@ -64,7 +76,8 @@
 
 	const select = getSelect('Select.Trigger');
 	const isDisabled = $derived(disabled || select.disabled);
-	const label = $derived(select.selectedLabel ?? select.value);
+	const labels = $derived(select.selectedLabels.map((entry) => entry.label));
+	const label = $derived(labels.length > 0 ? joinLabels(labels) : select.value);
 
 	function isTypeable(event: KeyboardEvent): boolean {
 		const isSpaceToggle = event.key === ' ' && !select.isTyping;
@@ -99,6 +112,8 @@
 	type="button"
 	role="combobox"
 	class={['trigger', className]}
+	data-multiple={(select.multiple && !children) || undefined}
+	data-compact={compact || undefined}
 	aria-haspopup="listbox"
 	aria-expanded={select.open}
 	aria-controls={select.listboxId}
@@ -111,9 +126,20 @@
 	onkeydown={handleKeydown}
 >
 	{#if children}
-		{@render children({ value: select.value, label, open: select.open })}
+		{@render children({
+			value: select.value,
+			values: select.values,
+			label,
+			labels,
+			open: select.open
+		})}
+	{:else if select.multiple && labels.length > 0}
+		<SelectChips {compact} />
+		{#if placeholder}
+			<span class="text placeholder">{placeholder}</span>
+		{/if}
 	{:else}
-		<span class="text">{label ?? placeholder ?? ''}</span>
+		<span class="text">{(select.multiple ? undefined : label) ?? placeholder ?? ''}</span>
 	{/if}
 </button>
 
@@ -146,6 +172,23 @@
 			transition:
 				transform var(--duration-press) ease,
 				box-shadow var(--duration-press) ease;
+		}
+
+		.trigger[data-multiple] {
+			flex-wrap: wrap;
+			gap: var(--gap-xs) var(--gap-md);
+			block-size: auto;
+			min-block-size: calc(1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin));
+			overflow: visible;
+		}
+
+		.trigger[data-multiple][data-compact] {
+			flex-wrap: nowrap;
+			overflow: hidden;
+		}
+
+		.placeholder {
+			color: var(--color-muted);
 		}
 
 		.text {

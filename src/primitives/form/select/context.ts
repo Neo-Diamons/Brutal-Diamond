@@ -14,10 +14,16 @@ export type SelectGroupContext = {
 
 /** State `Select.Root` shares with `Select.Trigger`, `Select.Content` and `Select.Item`. */
 export type SelectContext = {
-	/** Value of the chosen item. */
+	/** Value of the chosen item. The first chosen one when several can be. */
 	readonly value: string | undefined;
+	/** Values of every chosen item. */
+	readonly values: readonly string[];
+	/** Whether several items can be chosen. */
+	readonly multiple: boolean;
 	/** Label of the chosen item, once that item is mounted. */
 	readonly selectedLabel: string | undefined;
+	/** Labels of the chosen items that are mounted, in the order they were chosen. */
+	readonly selectedLabels: readonly { value: string; label: string }[];
 	/** Whether the list is shown. */
 	readonly open: boolean;
 	/** Whether the whole select is disabled. */
@@ -42,7 +48,12 @@ export type SelectContext = {
 	optionId: (value: string) => string;
 	/** Registers a mounted item's label; returns the function that unregisters it. */
 	register: (value: string, label: string) => () => void;
-	/** Chooses the item with this value and closes the list. */
+	/** Whether the item with this value is chosen. */
+	isSelected: (value: string) => boolean;
+	/**
+	 * Chooses the item with this value and closes the list. When several items can be chosen, it
+	 * toggles the item and keeps the list open.
+	 */
 	select: (value: string) => void;
 	/** Moves the keyboard highlight to the item with this value. */
 	setActive: (value: string) => void;

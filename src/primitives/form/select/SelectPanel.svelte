@@ -18,6 +18,7 @@
 	}
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	{@attach floating({
 		open: () => select.open,
@@ -26,10 +27,18 @@
 	class={['panel', className]}
 	style:position-anchor={select.anchorName}
 	popover="manual"
+	tabindex="0"
 	role="presentation"
 	onmousedown={keepTriggerFocus}
 >
-	<ul {...rest} id={select.listboxId} role="listbox" class="list" aria-labelledby={select.labelId}>
+	<ul
+		{...rest}
+		id={select.listboxId}
+		role="listbox"
+		class="list"
+		aria-labelledby={select.labelId}
+		aria-multiselectable={select.multiple || undefined}
+	>
 		{@render children?.()}
 	</ul>
 	{@render footer?.()}
