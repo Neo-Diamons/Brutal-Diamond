@@ -4,7 +4,8 @@
 	/**
 	 * Props of `Menu.SubTrigger`, the item that opens a sub-menu on hover, click, Enter, Space or
 	 * the arrow that points toward the sub-menu. Accepts the same props as `Menu.Item` but
-	 * `shortcut` and `variant`. `onselect` runs before the sub-menu opens.
+	 * `shortcut` and `variant`, including `disabled`, which prevents the sub-menu from opening.
+	 * `onselect` runs before the sub-menu opens.
 	 *
 	 * @example
 	 * ```svelte

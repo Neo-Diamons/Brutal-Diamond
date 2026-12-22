@@ -2,8 +2,8 @@
 	import type { MenuItemProps } from './MenuItem.svelte';
 
 	/**
-	 * Props of `Menu.RadioItem`, one choice of a `Menu.RadioGroup`. Also accepts any `<button>`
-	 * attribute. The menu closes when it is chosen; call `preventDefault` in `onselect` to keep it
+	 * Props of `Menu.RadioItem`, one choice of a `Menu.RadioGroup`. Takes the props of `Menu.Item`
+	 * (`disabled`, `shortcut`, `variant`, `onselect`) and any `<button>` attribute. The menu closes when it is chosen; call `preventDefault` in `onselect` to keep it
 	 * open.
 	 *
 	 * @example

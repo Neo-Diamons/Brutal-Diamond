@@ -2,8 +2,8 @@
 	import type { MenuItemProps } from './MenuItem.svelte';
 
 	/**
-	 * Props of `Menu.CheckboxItem`, an item that switches an option on or off. Also accepts any
-	 * `<button>` attribute. The menu closes when it is chosen; call `preventDefault` in `onselect`
+	 * Props of `Menu.CheckboxItem`, an item that switches an option on or off. Takes the props of
+	 * `Menu.Item` (`disabled`, `shortcut`, `variant`, `onselect`) and any `<button>` attribute. The menu closes when it is chosen; call `preventDefault` in `onselect`
 	 * to keep it open.
 	 *
 	 * @example

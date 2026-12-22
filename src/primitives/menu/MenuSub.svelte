@@ -3,7 +3,8 @@
 
 	/**
 	 * Props of `Menu.Sub`, which holds the state shared by a `Menu.SubTrigger` and its
-	 * `Menu.SubContent`. It renders no element of its own and goes inside a `Menu.Content`.
+	 * `Menu.SubContent`. It renders no element of its own and goes inside a `Menu.Content`. It has
+	 * no `disabled` prop: set `disabled` on its `Menu.SubTrigger` to prevent opening the sub-menu.
 	 *
 	 * @example
 	 * ```svelte
