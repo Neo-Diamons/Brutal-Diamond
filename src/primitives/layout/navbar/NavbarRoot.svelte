@@ -6,7 +6,8 @@
 	 * Props of `Navbar.Root`, a bar of two to five destinations meant for the bottom of a mobile
 	 * screen: each `Navbar.Item` takes an equal share of the width with its icon above its label.
 	 * Inside a `Shell.Root` it is the bar shown in place of the rail when the shell is narrower than
-	 * `40rem`, and it is hidden on wider shells. Also accepts any `<nav>` attribute.
+	 * `40rem`, and it is hidden on wider shells; the sidebar then opens in a full-height `Sheet` above it.
+	 * Also accepts any `<nav>` attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -73,6 +74,9 @@
 	});
 
 	const layout = getContext<LayoutContext | undefined>(LAYOUT);
+	const unregister = layout?.register('navbar');
+	$effect(() => unregister);
+
 	const generated = $props.id();
 	const navbarId = $derived(id ?? `bd-layout-navbar-${generated}`);
 </script>

@@ -5,7 +5,9 @@
 	/**
 	 * Props of `Sidebar.Root`, the wide `<nav>` panel. Next to a `Rail.Root` it shows only the
 	 * `Sidebar.Section` that matches the rail's value; alone it shows its content. On a shell narrower
-	 * than `40rem` it floats over the main content, next to the rail, instead of pushing it aside. Also accepts any `<nav>` attribute.
+	 * than `40rem` it floats over the main content, next to the rail, instead of pushing it aside; with a
+	 * `Navbar.Root` in the shell it opens in a full-height `Sheet` above the navbar instead. Also
+	 * accepts any `<nav>` attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -50,6 +52,7 @@
 
 <script lang="ts">
 	import { getLayout } from '#lib/primitives/layout/context';
+	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
 
 	let {
 		label,
@@ -78,23 +81,56 @@
 	});
 
 	const collapsed = $derived(!layout.sidebarOpen);
+
+	let host = $state<HTMLDivElement>();
+	let slot = $state<HTMLDivElement>();
+	let navElement = $state<HTMLElement>();
+
+	$effect(() => {
+		if (!host || !navElement) return;
+
+		const target = slot ?? host;
+		if (navElement.parentElement !== target) target.appendChild(navElement);
+	});
 </script>
 
-<nav
-	{...rest}
-	id={sidebarId}
-	class={['sidebar', className]}
-	aria-label={label}
-	data-state={collapsed ? 'closed' : 'open'}
-	inert={collapsed}
->
-	<div class="inner">
-		{@render children?.()}
-	</div>
-</nav>
+{#snippet panel()}
+	<nav
+		{...rest}
+		bind:this={navElement}
+		id={sidebarId}
+		class={['sidebar', { sheeted: layout.sheet }, className]}
+		aria-label={label}
+		data-state={collapsed ? 'closed' : 'open'}
+		inert={collapsed}
+	>
+		<div class="inner">
+			{@render children?.()}
+		</div>
+	</nav>
+{/snippet}
+
+<div bind:this={host} class="host">
+	{@render panel()}
+</div>
+
+{#if layout.sheet}
+	<Sheet {label} bind:open={layout.sidebarOpen} full>
+		<div bind:this={slot} class="slot"></div>
+	</Sheet>
+{/if}
 
 <style>
 	@layer bd.components {
+		.host {
+			display: contents;
+		}
+
+		.slot {
+			block-size: 100%;
+			min-block-size: 0;
+		}
+
 		.sidebar {
 			--layout-sidebar-full: var(--width-sidebar);
 			--layout-sidebar-width: var(--layout-sidebar-full);
@@ -126,6 +162,16 @@
 				z-index: 2;
 				max-inline-size: calc(100% - 3 * var(--space-7));
 			}
+		}
+
+		.sidebar.sheeted {
+			--layout-sidebar-full: 100%;
+
+			position: static;
+			inline-size: 100%;
+			max-inline-size: none;
+			border-inline-end-width: 0;
+			box-shadow: none;
 		}
 
 		.sidebar[data-state='closed'] {

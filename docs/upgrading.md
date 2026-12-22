@@ -38,6 +38,11 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
   Escape closes it and gives the focus back. `Sidebar.Root` without an `open`
   now follows the new `open` of `Shell.Root`; set it there (`<Shell.Root open={false}>`) to render a
   closed sidebar right on the server, since the rail renders before the sidebar.
+  With a `Navbar.Root` in the shell, the sidebar below `40rem` opens in a full-height `Sheet`
+  above the navbar instead of floating. The sheet handles its own focus and Escape, and the sidebar keeps its state, such as typed text and folded groups, when the shell
+  crosses `40rem`.
+  The sidebar closes when the shell narrows into a sheet, so it never covers the page on load, and
+  comes back open when the shell widens again unless you opened or closed it yourself meanwhile.
 
 - **Button:** a `Button` is now sized by its content and no longer carries a `margin-bottom`. It used to
   fill the width of its container (`width: 100%`) and reserve `--margin-button` below it. To keep the

@@ -128,6 +128,13 @@ describe('navbar on the server', () => {
 		expect(body).toMatch(/class="[^"]*navbar[^"]*shell[^"]*"/);
 	});
 
+	it('never renders the sidebar in a sheet on the server', () => {
+		const { body } = render(Harness, { props: { navbar: true } });
+
+		expect(body).not.toContain('role="dialog"');
+		expect(body).toContain('aria-label="Navigation"');
+	});
+
 	it('renders a navbar outside a shell without the shell flag', () => {
 		const result = render(NavbarRoot as never, { props: { label: 'Main' } as never });
 

@@ -4,7 +4,7 @@ import { getContext } from 'svelte';
 export const LAYOUT = Symbol.for('bd-layout');
 
 /** Name of a layout part that a toggle can reveal. */
-export type LayoutRegion = 'rail' | 'sidebar';
+export type LayoutRegion = 'rail' | 'sidebar' | 'navbar';
 
 /** State `Shell.Root` shares with its parts. */
 export type LayoutContext = {
@@ -14,14 +14,16 @@ export type LayoutContext = {
 	sidebarOpen: boolean;
 	/** Whether a `Rail.Root` is mounted. */
 	readonly hasRail: boolean;
+	/** Whether the sidebar shows in a sheet: the shell is narrow and has a navbar. */
+	readonly sheet: boolean;
 	/** Whether the sidebar is open and floats over the main content of a narrow shell. */
 	readonly floating: boolean;
 	/** Id of the sidebar, when one is mounted. */
 	readonly sidebarId: string | undefined;
 	/** Id of the element a toggle controls: the sidebar, or else the rail. */
 	readonly controlsId: string | undefined;
-	/** Registers a mounted region; returns the function that unregisters it. */
-	register: (region: LayoutRegion, id: () => string) => () => void;
+	/** Registers a mounted region, with the id a toggle controls if it has one; returns the function that unregisters it. */
+	register: (region: LayoutRegion, id?: () => string) => () => void;
 };
 
 /**

@@ -17,6 +17,12 @@ const resize = (width: string) => {
 };
 const display = (selector: string) =>
 	getComputedStyle(document.querySelector(selector) as HTMLElement).display;
+const openSheet = async () => {
+	await page.getByRole('link', { name: 'Inbox' }).click();
+	await expect.element(field('open')).toHaveTextContent('true');
+	await expect.element(sidebar()).toBeVisible();
+	await settle();
+};
 
 describe('a shell with a navbar', () => {
 	it('swaps the rail for the navbar along the bottom, across the whole width', async () => {
@@ -102,25 +108,12 @@ describe('a shell with a navbar', () => {
 	});
 });
 
-describe('the floating sidebar of a shell with a navbar', () => {
-	const toggle = () => page.getByRole('button', { name: 'Toggle navigation' });
+describe('the sidebar of a shell with a navbar', () => {
 	const link = (name: string) => navbar().getByRole('link', { name });
-
-	it('floats from the start of the shell, since the rail is gone', async () => {
-		render(Harness, { width: '24rem', navbar: true });
-		await expect.element(sidebar()).toBeVisible();
-
-		const shell = root().getBoundingClientRect();
-		const panel = sidebar().element().getBoundingClientRect();
-		const main = page.getByRole('main').element().getBoundingClientRect();
-
-		expect(Math.round(panel.left)).toBe(Math.round(shell.left));
-		expect(Math.round(panel.top)).toBe(Math.round(main.top));
-		expect(Math.round(main.width)).toBeGreaterThan(Math.round(panel.width));
-	});
 
 	it('keeps the sidebar inside a shell narrower than its width', async () => {
 		render(Harness, { width: '18rem', navbar: true });
+		await openSheet();
 
 		const shell = root().getBoundingClientRect();
 		const panel = sidebar().element().getBoundingClientRect();
@@ -129,9 +122,9 @@ describe('the floating sidebar of a shell with a navbar', () => {
 		expect(panel.right).toBeLessThanOrEqual(shell.right + 1);
 	});
 
-	it('leaves the navbar above the scrim and usable', async () => {
+	it('leaves the navbar above the sheet and usable', async () => {
 		render(Harness, { width: '24rem', navbar: true });
-		await expect.element(sidebar()).toBeVisible();
+		await openSheet();
 
 		await link('Projects').click();
 
@@ -141,49 +134,11 @@ describe('the floating sidebar of a shell with a navbar', () => {
 
 	it('does not make the navbar inert while the main content is', async () => {
 		render(Harness, { width: '24rem', navbar: true });
+		await openSheet();
 
 		await expect.poll(() => (page.getByRole('main').element() as HTMLElement).inert).toBe(true);
 		expect((navbar().element() as HTMLElement).inert).toBe(false);
 		expect(navbar().element().closest('[inert]')).toBeNull();
-	});
-
-	it('opens from a navbar item and moves the focus into the sidebar', async () => {
-		render(Harness, { width: '24rem', navbar: true, open: false });
-
-		await link('Projects').click();
-
-		await expect.element(field('open')).toHaveTextContent('true');
-		await expect.element(page.getByRole('searchbox', { name: 'Search' })).toHaveFocus();
-	});
-
-	it('gives the focus back to the toggle in the main area when Escape closes it', async () => {
-		render(Harness, { width: '24rem', navbar: true });
-		(page.getByRole('searchbox', { name: 'Search' }).element() as HTMLElement).focus();
-
-		await userEvent.keyboard('{Escape}');
-
-		await expect.element(field('open')).toHaveTextContent('false');
-		await expect.element(toggle()).toHaveFocus();
-	});
-
-	it('gives the focus back to the navbar when nothing else opens the sidebar', async () => {
-		render(Harness, { width: '24rem', navbar: true, header: false });
-		(page.getByRole('searchbox', { name: 'Search' }).element() as HTMLElement).focus();
-
-		await userEvent.keyboard('{Escape}');
-
-		await expect.element(field('open')).toHaveTextContent('false');
-		await expect.element(link('Inbox')).toHaveFocus();
-	});
-
-	it('gives the focus back the same way when the scrim closes it', async () => {
-		render(Harness, { width: '24rem', navbar: true, header: false });
-		(page.getByRole('searchbox', { name: 'Search' }).element() as HTMLElement).focus();
-
-		document.querySelector<HTMLElement>('.scrim')!.click();
-
-		await expect.element(field('open')).toHaveTextContent('false');
-		await expect.element(link('Inbox')).toHaveFocus();
 	});
 
 	it('does not touch the sidebar on a wide shell when a navbar item exists', async () => {
@@ -267,7 +222,7 @@ describe('navbar edge cases in a shell', () => {
 	it('keeps the navbar across the whole width, and the sidebar from its start edge, in right to left', async () => {
 		document.documentElement.dir = 'rtl';
 		render(Harness, { width: '24rem', navbar: true });
-		await expect.element(sidebar()).toBeVisible();
+		await openSheet();
 
 		const shell = root().getBoundingClientRect();
 		const bar = navbar().element().getBoundingClientRect();

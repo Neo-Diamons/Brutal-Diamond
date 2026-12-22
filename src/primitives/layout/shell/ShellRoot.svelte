@@ -57,10 +57,10 @@
 
 	let section = $state<string | undefined>();
 	let sidebarOpen = $state(untrack(() => open));
-	let regions = $state.raw<Partial<Record<LayoutRegion, () => string>>>({});
+	let regions = $state.raw<Partial<Record<LayoutRegion, { id?: () => string }>>>({});
 
-	function register(region: LayoutRegion, id: () => string): () => void {
-		untrack(() => (regions = { ...regions, [region]: id }));
+	function register(region: LayoutRegion, id?: () => string): () => void {
+		untrack(() => (regions = { ...regions, [region]: { id } }));
 
 		return function unregister() {
 			const kept = Object.entries(regions).filter(([name]) => name !== region);
@@ -72,6 +72,7 @@
 	let scrimElement = $state<HTMLButtonElement>();
 
 	let narrow = $state(false);
+	const sheet = $derived(narrow && regions.navbar !== undefined);
 	const floating = $derived(narrow && sidebarOpen);
 
 	$effect(() => {
@@ -87,12 +88,29 @@
 		return () => observer.disconnect();
 	});
 
+	let openBeforeSheet: boolean | undefined;
+
+	$effect(() => {
+		if (sheet) {
+			untrack(() => {
+				openBeforeSheet ??= sidebarOpen;
+				sidebarOpen = false;
+			});
+			return;
+		}
+		if (openBeforeSheet === undefined) return;
+
+		const before = openBeforeSheet;
+		openBeforeSheet = undefined;
+		untrack(() => (sidebarOpen = sidebarOpen || before));
+	});
+
 	let wasOpen = untrack(() => sidebarOpen);
 
 	$effect(() => {
 		const opened = sidebarOpen && !wasOpen;
 		wasOpen = sidebarOpen;
-		if (!opened || !narrow) return;
+		if (!opened || !narrow || sheet) return;
 
 		const element = layoutElement;
 		if (!element?.contains(document.activeElement)) return;
@@ -134,10 +152,7 @@
 		void tick().then(() => {
 			const openers = element.querySelectorAll<HTMLElement>(`[aria-controls="${sidebar.id}"]`);
 			const opener = [...openers].find((candidate) => candidate.checkVisibility());
-			const bar = element.querySelector<HTMLElement>(
-				'.navbar [aria-current], .navbar a[href], .navbar button'
-			);
-			(opener ?? bar)?.focus();
+			opener?.focus();
 		});
 	}
 
@@ -157,15 +172,17 @@
 		get hasRail() {
 			return regions.rail !== undefined;
 		},
+		get sheet() {
+			return sheet;
+		},
 		get floating() {
 			return floating;
 		},
 		get sidebarId() {
-			return regions.sidebar?.();
+			return regions.sidebar?.id?.();
 		},
 		get controlsId() {
-			const region = regions.sidebar ?? regions.rail;
-			return region?.();
+			return (regions.sidebar ?? regions.rail)?.id?.();
 		},
 		register
 	});
@@ -173,7 +190,12 @@
 
 <svelte:window onkeydown={closeFloating} />
 
-<div bind:this={layoutElement} class={['layout', className]} {...rest}>
+<div
+	bind:this={layoutElement}
+	class={['layout', className]}
+	data-sheet={sheet ? '' : undefined}
+	{...rest}
+>
 	{@render children?.()}
 	<button
 		bind:this={scrimElement}
@@ -216,6 +238,19 @@
 		@container bd-shell (width < 40rem) {
 			.layout:has(:global(.sidebar[data-state='open'])) .scrim {
 				display: block;
+			}
+		}
+
+		.layout[data-sheet]:has(:global(.sidebar[data-state='open'])) .scrim {
+			display: none;
+		}
+
+		@media (scripting: enabled) {
+			@container bd-shell (width < 40rem) {
+				.layout:has(:global(.navbar.shell)):not([data-sheet]) .scrim,
+				.layout:has(:global(.navbar.shell)):not([data-sheet]) :global(.sidebar) {
+					display: none;
+				}
 			}
 		}
 
