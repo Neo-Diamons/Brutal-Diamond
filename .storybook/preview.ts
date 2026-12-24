@@ -13,12 +13,48 @@ import {
 	isMode,
 	isTheme
 } from '../src/styles/theming/theme';
+import { svelte } from './svelte-language';
+import { SyntaxHighlighter } from 'storybook/internal/components';
 import type { Preview } from '@storybook/svelte-vite';
+
+SyntaxHighlighter.registerLanguage('svelte', svelte);
 
 document.addEventListener('click', (event) => {
 	const link = (event.target as Element).closest('a[href^="#"]');
 	if (link) event.preventDefault();
 });
+
+const isBlank = (line = ''): boolean => line.trim() === '';
+const isSpreadProp = (line = ''): boolean => /^ {2}\S/.test(line);
+const indentOf = (line: string): string => /^\s*/.exec(line)?.[0] ?? '';
+
+/**
+ * Re-indents the props the Svelte addon splices in for `{...args}`. It writes them two spaces deep,
+ * between two blank lines, whatever the depth of the component.
+ *
+ * @param code - Source of the story, as built by the addon.
+ */
+const alignSpreadProps = (code: string): string => {
+	const lines = code.split('\n');
+	const aligned: string[] = [];
+
+	for (let at = 0; at < lines.length; at++) {
+		let end = at + 1;
+		while (isSpreadProp(lines[end])) end++;
+
+		const isSpreadBlock = isBlank(lines[at]) && at > 0 && end > at + 1 && isBlank(lines[end]);
+		if (!isSpreadBlock) {
+			aligned.push(lines[at]);
+			continue;
+		}
+
+		const indent = indentOf(aligned[aligned.length - 1]);
+		aligned.push(...lines.slice(at + 1, end).map((line) => indent + line.trimStart()));
+		at = end;
+	}
+
+	return aligned.join('\n');
+};
 
 const preview: Preview = {
 	tags: ['autodocs'],
@@ -41,7 +77,8 @@ const preview: Preview = {
 		},
 		a11y: {
 			test: 'error'
-		}
+		},
+		docs: { source: { language: 'svelte', transform: alignSpreadProps } }
 	},
 	globalTypes: {
 		theme: {
