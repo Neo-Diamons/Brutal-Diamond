@@ -39,8 +39,8 @@
 	 * ```
 	 */
 	export type FieldProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-		/** Text of the label shown above the control. */
-		label: string;
+		/** Text of the label shown above the control. Leave it out to name the control yourself, for example with `aria-label`. */
+		label?: string;
 		/** Hint shown below the control. */
 		description?: string;
 		/** Error message shown below the control and announced when it appears; replaces the description unless `keepDescription` is set, and marks the control as invalid. */
@@ -97,7 +97,9 @@
 </script>
 
 <div class={['field', className]} {...rest}>
-	<Label for={id} {required}>{label}</Label>
+	{#if label}
+		<Label for={id} {required}>{label}</Label>
+	{/if}
 	{@render children(control)}
 	{#if showDescription}
 		<p id={descriptionId} class="description">{description}</p>

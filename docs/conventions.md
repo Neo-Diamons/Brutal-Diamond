@@ -119,7 +119,7 @@ Wrap everything in the component layer, and only use tokens:
 
 ## Accessibility
 
-- Form components take `label` and `required` and wire the label to the control. To add a description or an error, wrap a control without its own `label` in `Field`.
+- Form components take `label` and `required` and wire the label to the control. `label` is always optional: without it, the consumer names the control, for example with `aria-label`. To add a description or an error, wrap a control without its own `label` in `Field`.
 - Expose state through ARIA attributes, not only classes.
 - The Storybook a11y addon must stay clean; fix violations instead of disabling rules.
 

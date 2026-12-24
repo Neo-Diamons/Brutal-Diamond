@@ -30,6 +30,23 @@
 />
 
 <Story
+	name="Without label"
+	args={{ label: undefined, description: 'We never share it.' }}
+	play={async ({ canvasElement }) => {
+		const input = within(canvasElement).getByRole('textbox', { name: 'Email address' });
+		await expect(input).toHaveAccessibleDescription('We never share it.');
+	}}
+>
+	{#snippet template(args)}
+		<Field {...args}>
+			{#snippet children(control)}
+				<Input type="email" placeholder="you@example.com" aria-label="Email address" {...control} />
+			{/snippet}
+		</Field>
+	{/snippet}
+</Story>
+
+<Story
 	name="With description"
 	args={{ description: 'We never share it.', children: control }}
 	play={async ({ canvasElement }) => {
