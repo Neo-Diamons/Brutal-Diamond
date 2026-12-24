@@ -30,7 +30,7 @@
 	@layer bd.components {
 		p {
 			font: var(--font-body);
-			margin: 0 0 var(--margin-text-md) 0;
+			margin: 0;
 			color: var(--color-ink);
 		}
 	}

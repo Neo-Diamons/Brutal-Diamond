@@ -31,7 +31,7 @@
 		h1 {
 			font: var(--font-h1);
 			letter-spacing: var(--tracking-tight);
-			margin: 0 0 var(--margin-text-lg) 0;
+			margin: 0;
 			color: var(--color-ink);
 		}
 	}

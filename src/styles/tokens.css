@@ -117,9 +117,6 @@
 
 		--margin-button: 0px;
 		--margin-field: var(--margin-button);
-		--margin-text-sm: var(--space-4);
-		--margin-text-md: var(--space-6);
-		--margin-text-lg: var(--space-8);
 
 		--font-h1: var(--font-weight-bold) var(--font-size-2xl) / var(--line-height-normal)
 			var(--font-family);
