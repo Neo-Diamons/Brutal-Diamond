@@ -31,17 +31,19 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
   marked `aria-current="page"` through `active`, no longer through its section, and reports the
   section with `aria-expanded`.
 
-- **Shell:** on a shell narrower than `40rem`, `Sidebar.Root` now floats over the main content,
-  next to the rail, instead of sitting beside it, and a scrim closes it when clicked. To keep the
-  sidebar beside the content, make the shell at least `40rem` wide. Override the scrim with
-  `--layout-scrim-bg`. While it floats, the main content is inert, focus moves into the sidebar when it opens, and
-  Escape closes it and gives the focus back. `Sidebar.Root` without an `open`
-  now follows the new `open` of `Shell.Root`; set it there (`<Shell.Root open={false}>`) to render a
-  closed sidebar right on the server, since the rail renders before the sidebar.
-  With a `Navbar.Root` in the shell, the sidebar below `40rem` opens in a full-height `Sheet`
-  above the navbar instead of floating. The sheet handles its own focus and Escape, and the sidebar keeps its state, such as typed text and folded groups, when the shell
-  crosses `40rem`.
-  The sidebar closes when the shell narrows into a sheet, so it never covers the page on load, and
+- **Shell:** below `--layout-breakpoint` (`40rem` by default; set it on the shell or an ancestor to
+  move it), `Sidebar.Root` floats over the main content, next to the rail, instead of sitting beside
+  it, and a scrim closes it when clicked. To keep the sidebar beside the content, make the shell
+  wider than the breakpoint. Override the scrim with `--layout-scrim-bg`. While it floats, the main
+  content is inert, focus moves into the sidebar when it opens, and Escape closes it and gives the
+  focus back. The breakpoint applies once the page is interactive, so a shell rendered on the server
+  starts wide unless you pass `narrow`; with `open={false}` its sidebar is not open meanwhile. `Sidebar.Root` without an `open` now follows the new `open` of
+  `Shell.Root`; set it there (`<Shell.Root open={false}>`) to render a closed sidebar right on the
+  server, since the rail renders before the sidebar.
+  With a `Navbar.Root` in the shell, the sidebar opens below the breakpoint in a full-height `Sheet`
+  above the navbar instead of floating. The sheet handles its own focus and Escape, and the sidebar
+  keeps its state, such as typed text and folded groups, when the shell crosses the breakpoint. The
+  sidebar closes when the shell narrows into a sheet, so it never covers the page on load, and
   comes back open when the shell widens again unless you opened or closed it yourself meanwhile.
 
 - **Button:** a `Button` is now sized by its content and no longer carries a `margin-bottom`. It used to
@@ -49,6 +51,20 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
   old layout, set `width: 100%` and `margin-bottom: var(--margin-button)` on it, for example
   `<Button class="wide">` with a rule of your own. `Card.Footer` and `Pagination` size their buttons
   themselves and are unchanged.
+
+- **Select, Combobox and Menu.RadioGroup:** `Select.Root`, `Combobox.Root` and `Menu.RadioGroup`
+  are generic over their value (`Value extends string`), so `bind:value` accepts a union such as
+  `'list' | 'grid'` and `onchange` receives it, without a cast. Remove the casts you added; a
+  `$state('')` typed as `string` keeps working.
+
+- **Card and typography:** `Card.Root`, `H1`, `H2`, `H3` and `P` no longer carry an outer
+  `margin-bottom`, so they can be placed by the layout around them. The tokens `--card-margin`,
+  `--margin-text-sm`, `--margin-text-md` and `--margin-text-lg` are removed. To keep the old spacing,
+  space the siblings with `gap` on their container, or add a `margin-bottom` of your own to them.
+
+- **Sidebar:** a `Sidebar.Root` rendered inside another `Sidebar.Root` now throws instead of
+  silently replacing the outer sidebar's registration and sharing its open state. To nest a second
+  navigation, wrap the inner `Sidebar.Root` in its own `Shell.Root`.
 
 ### 0.5.0
 
