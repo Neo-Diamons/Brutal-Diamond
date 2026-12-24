@@ -36,10 +36,10 @@
 </script>
 
 <script lang="ts">
-	import { floating } from '#lib/primitives/utils/floating.svelte';
+	import { floating } from '#lib/utils/floating.svelte';
 	import { getMenu } from './context';
-	import { isCharacterKey, moveFocus } from '#lib/primitives/utils/keys';
-	import { createTypeahead } from '#lib/primitives/utils/typeahead';
+	import { isCharacterKey, moveFocus } from '#lib/utils/keys';
+	import { createTypeahead } from '#lib/utils/typeahead';
 	import { itemText, ownItems } from './items';
 
 	let { label, class: className, children, onkeydown, ...rest }: MenuContentProps = $props();

@@ -34,7 +34,7 @@
 	import { getMenu } from './context';
 	import { ownItems } from './items';
 	import MenuItemBase from './MenuItemBase.svelte';
-	import { safeTriangle, type Point } from '#lib/primitives/utils/safe-triangle';
+	import { safeTriangle, type Point } from '#lib/utils/safe-triangle';
 
 	let {
 		style,

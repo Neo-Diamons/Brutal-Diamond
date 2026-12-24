@@ -9,12 +9,12 @@ import '#lib/styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { contrast } from '#lib/testing/contrast';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
-import { isDev } from '#lib/primitives/utils/dev';
+import { isDev } from '#lib/utils/dev';
 import Accordion from './AccordionRoot.svelte';
 import AccordionHarness from './AccordionHarness.test.svelte';
 import AccordionItem from './AccordionItem.svelte';
 
-vi.mock('#lib/primitives/utils/dev', { spy: true });
+vi.mock('#lib/utils/dev', { spy: true });
 
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 

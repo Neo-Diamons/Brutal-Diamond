@@ -52,7 +52,7 @@
 </script>
 
 <script lang="ts">
-	import { isDev } from '#lib/primitives/utils/dev';
+	import { isDev } from '#lib/utils/dev';
 
 	let {
 		open = $bindable(false),

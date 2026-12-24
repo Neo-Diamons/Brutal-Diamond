@@ -51,8 +51,8 @@
 	import { untrack } from 'svelte';
 
 	import { Label } from '#lib/primitives/typography';
-	import { floating } from '#lib/primitives/utils/floating.svelte';
-	import { getLocale } from '#lib/primitives/utils/locale.svelte';
+	import { floating } from '#lib/utils/floating.svelte';
+	import { getLocale } from '#lib/utils/locale.svelte';
 	import { Slider } from '#lib/primitives/form/slider';
 	import {
 		caretAfterGrouping,

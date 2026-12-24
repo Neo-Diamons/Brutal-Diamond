@@ -128,7 +128,7 @@
 	import { Label } from '#lib/primitives/typography';
 	import SelectNative from './SelectNative.svelte';
 	import { SELECT, type SelectContext } from './context';
-	import { createTypeahead } from '#lib/primitives/utils/typeahead';
+	import { createTypeahead } from '#lib/utils/typeahead';
 	import { matchesQuery } from './search';
 	import { toValues, toggleValue } from './selection';
 

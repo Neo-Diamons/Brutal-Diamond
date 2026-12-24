@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import { isDev } from '#lib/primitives/utils/dev';
+import { isDev } from '#lib/utils/dev';
 import '#lib/styles/index.css';
 import Dialog from './Dialog.svelte';
 
-vi.mock('#lib/primitives/utils/dev', { spy: true });
+vi.mock('#lib/utils/dev', { spy: true });
 
 const trigger = createRawSnippet<[{ open: () => void }]>((args) => ({
 	render: () => '<button type="button">Open</button>',

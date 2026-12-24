@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { floating } from '#lib/primitives/utils/floating.svelte';
+	import { floating } from '#lib/utils/floating.svelte';
 	import { getSelect } from './context';
 
 	type Props = Omit<HTMLAttributes<HTMLUListElement>, 'children' | 'role' | 'id'> & {

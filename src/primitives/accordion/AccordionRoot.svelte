@@ -27,8 +27,8 @@
 </script>
 
 <script lang="ts">
-	import { isDev } from '#lib/primitives/utils/dev';
-	import { moveFocus } from '#lib/primitives/utils/keys';
+	import { isDev } from '#lib/utils/dev';
+	import { moveFocus } from '#lib/utils/keys';
 	import { setAccordionContext } from './context';
 
 	let {

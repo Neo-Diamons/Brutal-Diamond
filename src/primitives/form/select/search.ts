@@ -1,4 +1,4 @@
-import { fold } from '#lib/primitives/utils/text';
+import { fold } from '#lib/utils/text';
 
 /**
  * Tells whether an item's text matches what the user typed in the search field.

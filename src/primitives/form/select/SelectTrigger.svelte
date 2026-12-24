@@ -55,7 +55,7 @@
 </script>
 
 <script lang="ts">
-	import { isCharacterKey } from '#lib/primitives/utils/keys';
+	import { isCharacterKey } from '#lib/utils/keys';
 	import { getSelect } from './context';
 	import { navigate } from './navigate';
 	import { joinLabels } from './selection';

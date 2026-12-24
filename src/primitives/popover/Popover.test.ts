@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
-import { isDev } from '#lib/primitives/utils/dev';
+import { isDev } from '#lib/utils/dev';
 import Popover, { type PopoverPlacement } from './Popover.svelte';
 import PlacementHarness from './PopoverPlacementHarness.test.svelte';
 
-vi.mock('#lib/primitives/utils/dev', { spy: true });
+vi.mock('#lib/utils/dev', { spy: true });
 
 const trigger = createRawSnippet<[{ popovertarget: string; 'aria-expanded': boolean }]>((args) => ({
 	render: () =>
