@@ -353,6 +353,77 @@ describe('regions mounted and unmounted', () => {
 	});
 });
 
+describe('a sidebar that unmounts while open', () => {
+	const main = () => ({
+		element: () => page.getByRole('main', { includeHidden: true }).element() as HTMLElement
+	});
+
+	it('hands the page back on a narrow shell', async () => {
+		render(Harness, { width: '24rem' });
+		await expect.element(sidebar()).toBeVisible();
+		expect(main().element().inert).toBe(true);
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		await expect.poll(() => main().element().inert).toBe(false);
+	});
+
+	it('keeps the main content usable on a wide shell', async () => {
+		render(Harness, { width: '64rem' });
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		expect(main().element().inert).toBe(false);
+	});
+
+	it('leaves no floating state behind when it was already closed', async () => {
+		render(Harness, { width: '24rem', open: false });
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		expect(main().element().inert).toBe(false);
+	});
+
+	it('still lets the rail select sections without a sidebar', async () => {
+		render(Harness, { width: '24rem' });
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		await page.getByRole('button', { name: 'Projects' }).click();
+
+		await expect.element(page.getByTestId('section')).toHaveTextContent('projects');
+		expect(main().element().inert).toBe(false);
+	});
+
+	it('floats again, and makes the content inert again, when a sidebar is mounted back', async () => {
+		render(Harness, { width: '24rem', sidebar: false, open: true });
+		expect(main().element().inert).toBe(false);
+
+		cleanup();
+		render(Harness, { width: '24rem' });
+
+		await expect.element(sidebar()).toBeVisible();
+		expect(main().element().inert).toBe(true);
+	});
+
+	it('does not let a stale sidebar remove the region of its replacement', async () => {
+		render(Harness, { width: '24rem' });
+		await expect.element(toggle()).toHaveAttribute('aria-controls', sidebar().element().id);
+
+		await page.getByRole('button', { name: 'Remove rail' }).click();
+
+		await expect.element(toggle()).toHaveAttribute('aria-controls', sidebar().element().id);
+	});
+
+	it('closes the scrim along with the sidebar', async () => {
+		render(Harness, { width: '24rem' });
+
+		await page.getByRole('button', { name: 'Remove sidebar' }).click();
+
+		const scrim = page.getByTestId('root').element().querySelector('.scrim') as HTMLElement;
+		await expect.poll(() => getComputedStyle(scrim).display).toBe('none');
+	});
+});
+
 describe('right to left', () => {
 	afterEach(() => {
 		document.documentElement.removeAttribute('dir');

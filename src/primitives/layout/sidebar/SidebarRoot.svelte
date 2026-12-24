@@ -51,7 +51,9 @@
 </script>
 
 <script lang="ts">
-	import { getLayout } from '#lib/primitives/layout/context';
+	import { getContext, setContext, untrack } from 'svelte';
+
+	import { getLayout, IN_SIDEBAR } from '#lib/primitives/layout/context';
 	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
 
 	let {
@@ -64,33 +66,59 @@
 	}: SidebarRootProps = $props();
 
 	const layout = getLayout('Sidebar.Root');
+
+	if (getContext(IN_SIDEBAR)) {
+		throw new Error(
+			'Sidebar.Root cannot be nested in another Sidebar.Root: wrap the inner one in its own Shell.Root'
+		);
+	}
+	setContext(IN_SIDEBAR, true);
 	const generated = $props.id();
 	const sidebarId = $derived(id ?? `bd-layout-sidebar-${generated}`);
 
 	const unregister = layout.register('sidebar', () => sidebarId);
 	$effect(() => unregister);
 
-	if (open !== undefined) layout.sidebarOpen = open;
+	if (open !== undefined) layout.navOpen = open;
 
 	$effect.pre(() => {
-		if (open !== undefined) layout.sidebarOpen = open;
+		if (open !== undefined) layout.navOpen = open;
 	});
 
 	$effect(() => {
-		open = layout.sidebarOpen;
+		open = layout.navOpen;
 	});
 
-	const collapsed = $derived(!layout.sidebarOpen);
+	const collapsed = $derived(!layout.navOpen);
 
 	let host = $state<HTMLDivElement>();
 	let slot = $state<HTMLDivElement>();
 	let navElement = $state<HTMLElement>();
 
+	let focusedBeforeMove: HTMLElement | undefined;
+
+	function inside(): HTMLElement | undefined {
+		const active = document.activeElement;
+		return navElement?.contains(active) ? (active as HTMLElement) : undefined;
+	}
+
+	$effect.pre(() => {
+		void layout.sheet;
+		focusedBeforeMove = untrack(inside);
+	});
+
 	$effect(() => {
 		if (!host || !navElement) return;
 
 		const target = slot ?? host;
-		if (navElement.parentElement !== target) target.appendChild(navElement);
+		if (navElement.parentElement === target) return;
+
+		const focused = focusedBeforeMove ?? inside();
+		focusedBeforeMove = undefined;
+		target.appendChild(navElement);
+		if (focused?.isConnected && document.activeElement !== focused) {
+			focused.focus({ preventScroll: true });
+		}
 	});
 </script>
 
@@ -115,7 +143,7 @@
 </div>
 
 {#if layout.sheet}
-	<Sheet {label} bind:open={layout.sidebarOpen} full>
+	<Sheet {label} bind:open={layout.navOpen} full>
 		<div bind:this={slot} class="slot"></div>
 	</Sheet>
 {/if}

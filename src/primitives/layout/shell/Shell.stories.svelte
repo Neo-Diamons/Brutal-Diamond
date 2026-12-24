@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import type { Component } from 'svelte';
-	import { expect, userEvent, within } from 'storybook/test';
+	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 	import { Shell } from './index';
 	import { Navbar } from '#lib/primitives/layout/navbar';
@@ -87,6 +87,9 @@
 		await userEvent.click(toggle);
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 		await userEvent.click(dashboard);
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(dashboard).toHaveAttribute('aria-expanded', 'true');
+		await userEvent.click(dashboard);
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 		await expect(dashboard).toHaveAttribute('aria-expanded', 'false');
 
@@ -95,7 +98,7 @@
 
 	const onNavbar = async (canvasElement: HTMLElement) => {
 		const canvas = within(canvasElement);
-		canvasElement.style.width = '24rem';
+		canvasElement.style.width = '390px';
 
 		try {
 			const bar = within(await canvas.findByRole('navigation', { name: 'Quick links' }));
@@ -106,13 +109,18 @@
 			await expect(dashboard).toHaveAttribute('aria-current', 'page');
 			await expect(canvas.queryByRole('dialog', { name: 'Navigation' })).toBeNull();
 
+			await userEvent.click(dashboard);
+			const open = await canvas.findByRole('dialog', { name: 'Navigation' });
+			await expect(open).toBeVisible();
+
 			await userEvent.click(bar.getByRole('link', { name: 'Settings' }));
 			await expect(canvas.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+			await expect(open).toHaveAttribute('inert');
 			await expect(dashboard).not.toHaveAttribute('aria-current');
 
 			await userEvent.click(dashboard);
 			await expect(canvas.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible();
-			await expect(canvas.queryByRole('dialog', { name: 'Navigation' })).toBeNull();
+			await waitFor(() => expect(canvas.queryByRole('dialog', { name: 'Navigation' })).toBeNull());
 
 			await userEvent.click(dashboard);
 			const sheet = await canvas.findByRole('dialog', { name: 'Navigation' });
@@ -124,10 +132,18 @@
 				await within(sheet).findByRole('link', { name: 'Checkout redesign' })
 			).toBeVisible();
 			await expect(projects).toHaveAttribute('aria-current', 'true');
+			await expect(dashboard).not.toHaveAttribute('aria-current');
+
+			await userEvent.click(dashboard);
+			await expect(sheet).toHaveAttribute('inert');
+			await userEvent.click(projects);
+			await expect(sheet).not.toHaveAttribute('inert');
 
 			await userEvent.keyboard('{Escape}');
 			await expect(sheet).toHaveAttribute('inert');
 			await expect(projects).toHaveFocus();
+			await expect(projects).not.toHaveAttribute('aria-current');
+			await expect(dashboard).toHaveAttribute('aria-current', 'page');
 		} finally {
 			canvasElement.style.width = '';
 		}
@@ -147,10 +163,10 @@
 
 <script lang="ts">
 	let section = $state('overview');
-	let sidebarOpen = $state(true);
+	let navOpen = $state(true);
 
 	function pick(next: string): void {
-		sidebarOpen = !(sidebarOpen && section === next);
+		navOpen = !(navOpen && section === next);
 		section = next;
 	}
 	let page = $state<'dashboard' | 'settings'>('dashboard');
@@ -300,7 +316,7 @@
 						</Rail.Item>
 					</Rail.Footer>
 				</Rail.Root>
-				<Sidebar.Root label="Navigation" bind:open={sidebarOpen}>
+				<Sidebar.Root label="Navigation" bind:open={navOpen}>
 					<Sidebar.Header>
 						<Input type="search" aria-label="Search" placeholder="Search" bind:value={query}>
 							{#snippet icon()}<MagnifyingGlassIcon weight="bold" />{/snippet}
@@ -380,32 +396,40 @@
 				<Navbar.Root label="Quick links">
 					<Navbar.Item
 						href="#dashboard"
-						active={page === 'dashboard'}
+						active={navOpen ? section === 'overview' : page === 'dashboard'}
 						onclick={(event) => {
 							const here = page === 'dashboard';
+							const fromOtherSection = navOpen && section !== 'overview';
 							goTo('dashboard')(event);
-							if (here) pick('overview');
-							else section = 'overview';
+							if (here && !fromOtherSection) pick('overview');
+							else {
+								section = 'overview';
+								navOpen = false;
+							}
 						}}
 					>
 						{#snippet icon()}<SquaresFourIcon weight="bold" />{/snippet}
 						Dashboard
 					</Navbar.Item>
-					<Navbar.Item
-						active={sidebarOpen && section === 'projects'}
-						onclick={() => pick('projects')}
-					>
+					<Navbar.Item active={navOpen && section === 'projects'} onclick={() => pick('projects')}>
 						{#snippet icon()}<FolderIcon weight="bold" />{/snippet}
 						Projects
 					</Navbar.Item>
 					<Navbar.Item
-						active={sidebarOpen && section === 'deployments'}
+						active={navOpen && section === 'deployments'}
 						onclick={() => pick('deployments')}
 					>
 						{#snippet icon()}<RocketLaunchIcon weight="bold" />{/snippet}
 						Deployments
 					</Navbar.Item>
-					<Navbar.Item href="#settings" active={page === 'settings'} onclick={goTo('settings')}>
+					<Navbar.Item
+						href="#settings"
+						active={page === 'settings' && !navOpen}
+						onclick={(event) => {
+							goTo('settings')(event);
+							navOpen = false;
+						}}
+					>
 						{#snippet icon()}<GearIcon weight="bold" />{/snippet}
 						Settings
 					</Navbar.Item>

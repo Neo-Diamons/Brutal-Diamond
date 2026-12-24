@@ -418,12 +418,18 @@ describe('the sheet before the page is interactive', () => {
 		await link('Inbox').click();
 		await expect.element(sidebar()).toBeVisible();
 
+		const slot = bar().parentElement as HTMLElement;
+		const host = [...layout().children].find((child) =>
+			child.className.includes('host')
+		) as HTMLElement;
+		host.appendChild(bar());
 		layout().removeAttribute('data-sheet');
 
 		expect(getComputedStyle(bar()).display).toBe('none');
 		expect(getComputedStyle(scrim()).display).toBe('none');
 
 		layout().setAttribute('data-sheet', '');
+		slot.appendChild(bar());
 
 		expect(getComputedStyle(bar()).display).not.toBe('none');
 	});

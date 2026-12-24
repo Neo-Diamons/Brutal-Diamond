@@ -282,14 +282,17 @@ describe('a rail item with a page and a section', () => {
 		await expect.element(dashboard()).toHaveAttribute('aria-current', 'page');
 	});
 
-	it('leaves an open sidebar open when its section is already on display', async () => {
+	it('toggles the sidebar when clicked while its page is open', async () => {
 		render(Combined);
 
 		await dashboard().click();
+		await expect.element(field('open')).toHaveTextContent('false');
+		await expect.element(dashboard()).toHaveAttribute('aria-expanded', 'false');
+		await expect.element(dashboard()).toHaveAttribute('aria-current', 'page');
 
+		await dashboard().click();
 		await expect.element(field('open')).toHaveTextContent('true');
 		await expect.element(dashboard()).toHaveAttribute('aria-expanded', 'true');
-		await expect.element(dashboard()).toHaveAttribute('aria-current', 'page');
 	});
 
 	it('goes to its page and selects its section without opening a closed sidebar', async () => {
@@ -445,5 +448,20 @@ describe('rail item active override', () => {
 		await expect
 			.element(page.getByRole('button', { name: 'Projects' }))
 			.toHaveAttribute('aria-pressed', 'false');
+	});
+
+	it('leaves an item without a section as a plain button', async () => {
+		const onhelp = vi.fn();
+		render(RailActive, { onhelp });
+		const help = page.getByRole('button', { name: 'Help' });
+
+		await expect.element(help).not.toHaveAttribute('aria-pressed');
+		await expect.element(help).not.toHaveAttribute('aria-controls');
+		await help.click();
+
+		expect(onhelp).toHaveBeenCalledOnce();
+		await expect
+			.element(page.getByRole('button', { name: 'Inbox' }))
+			.toHaveAttribute('aria-pressed', 'true');
 	});
 });

@@ -7,8 +7,9 @@
 	 * sidebar section of that name and reports it with `aria-pressed` while that section is on
 	 * display, opening the sidebar if it was closed and closing it when its section is already on
 	 * display; with an `href` it is a link and reports the current page with `aria-current="page"`.
-	 * With both it is a link that also selects the section without opening or closing the sidebar,
-	 * and reports that with `aria-expanded`. Its `label` names the item and shows in a tooltip.
+	 * With both it is a link that also selects the section and reports that with `aria-expanded`;
+	 * it leaves the sidebar as it is until its page is the current one, then it opens and closes
+	 * the sidebar like a button. Its `label` names the item and shows in a tooltip.
 	 *
 	 * @example
 	 * ```svelte
@@ -72,7 +73,7 @@
 	const onSection = $derived(
 		(isLink ? undefined : active) ?? (value !== undefined && layout.section === value)
 	);
-	const shown = $derived(onSection && layout.sidebarOpen);
+	const shown = $derived(onSection && layout.navOpen);
 	const ariaCurrent = $derived(isLink && active === true ? 'page' : undefined);
 	const ariaPressed = $derived(isLink || value === undefined ? undefined : shown);
 	const ariaExpanded = $derived(isLink && value !== undefined ? shown : undefined);
@@ -80,16 +81,17 @@
 	const selected = $derived(ariaCurrent !== undefined || shown);
 
 	function select(event: MouseEvent): void {
+		const onPage = active === true;
 		onclick?.(event);
 		if (value === undefined) return;
-		if (isLink || layout.sidebarId === undefined) {
+		if ((isLink && !onPage) || layout.sidebarId === undefined) {
 			layout.section = value;
 			return;
 		}
 
-		const closing = layout.sidebarOpen && layout.section === value;
+		const closing = layout.navOpen && layout.section === value;
 		layout.section = value;
-		layout.sidebarOpen = !closing;
+		layout.navOpen = !closing;
 	}
 </script>
 

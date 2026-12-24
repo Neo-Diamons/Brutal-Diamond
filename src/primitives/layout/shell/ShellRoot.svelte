@@ -6,6 +6,8 @@
 	 * Props of `Shell.Root`, the app shell that places a rail, a sidebar and the main content side
 	 * by side. It fills the height of its parent and shares its state with the other layout parts,
 	 * each of which also works without the others.
+	 * Shells nest: each one keeps its own state and width, and an open floating sidebar makes the
+	 * whole main content around it inert, an inner shell included.
 	 *
 	 * @example
 	 * ```svelte
@@ -13,7 +15,7 @@
 	 * 	import { Rail, Shell, Sidebar } from 'brutal-diamond';
 	 *
 	 * 	let section = $state('inbox');
-	 * 	let sidebarOpen = $state(true);
+	 * 	let navOpen = $state(true);
 	 * <\/script>
 	 *
 	 * <div style="height: 100vh">
@@ -23,7 +25,7 @@
 	 * 			<Rail.Item value="inbox" label="Inbox">I</Rail.Item>
 	 * 			<Rail.Item value="projects" label="Projects">P</Rail.Item>
 	 * 		</Rail.Root>
-	 * 		<Sidebar.Root bind:open={sidebarOpen} label="Navigation">
+	 * 		<Sidebar.Root bind:open={navOpen} label="Navigation">
 	 * 			<Sidebar.Content>
 	 * 				<Sidebar.Section value="inbox">Inbox links</Sidebar.Section>
 	 * 				<Sidebar.Section value="projects">Project links</Sidebar.Section>
@@ -51,18 +53,28 @@
 <script lang="ts">
 	import { setContext, tick, untrack } from 'svelte';
 
-	import { LAYOUT, type LayoutContext, type LayoutRegion } from '#lib/primitives/layout/context';
+	import {
+		IN_SIDEBAR,
+		LAYOUT,
+		type LayoutContext,
+		type LayoutRegion
+	} from '#lib/primitives/layout/context';
 
 	let { open = true, class: className, children, ...rest }: ShellRootProps = $props();
 
 	let section = $state<string | undefined>();
-	let sidebarOpen = $state(untrack(() => open));
+	let navOpen = $state(untrack(() => open));
 	let regions = $state.raw<Partial<Record<LayoutRegion, { id?: () => string }>>>({});
 
+	let openBeforeSheet: boolean | undefined;
+
 	function register(region: LayoutRegion, id?: () => string): () => void {
-		untrack(() => (regions = { ...regions, [region]: { id } }));
+		const entry = { id };
+		untrack(() => (regions = { ...regions, [region]: entry }));
 
 		return function unregister() {
+			if (regions[region] !== entry) return;
+
 			const kept = Object.entries(regions).filter(([name]) => name !== region);
 			regions = Object.fromEntries(kept);
 		};
@@ -73,14 +85,14 @@
 
 	let narrow = $state(false);
 	const sheet = $derived(narrow && regions.navbar !== undefined);
-	const floating = $derived(narrow && sidebarOpen);
+	const floating = $derived(narrow && navOpen && regions.sidebar !== undefined);
 
 	$effect(() => {
 		if (!layoutElement) return;
 
 		const element = layoutElement;
 		const limit = () => 40 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-		const measure = () => (narrow = element.clientWidth < limit());
+		const measure = () => (narrow = parseFloat(getComputedStyle(element).width) < limit());
 		const observer = new ResizeObserver(measure);
 		measure();
 		observer.observe(element);
@@ -88,13 +100,11 @@
 		return () => observer.disconnect();
 	});
 
-	let openBeforeSheet: boolean | undefined;
-
 	$effect(() => {
 		if (sheet) {
 			untrack(() => {
-				openBeforeSheet ??= sidebarOpen;
-				sidebarOpen = false;
+				openBeforeSheet ??= navOpen;
+				navOpen = false;
 			});
 			return;
 		}
@@ -102,14 +112,14 @@
 
 		const before = openBeforeSheet;
 		openBeforeSheet = undefined;
-		untrack(() => (sidebarOpen = sidebarOpen || before));
+		untrack(() => (navOpen = navOpen || before));
 	});
 
-	let wasOpen = untrack(() => sidebarOpen);
+	let wasOpen = untrack(() => navOpen);
 
 	$effect(() => {
-		const opened = sidebarOpen && !wasOpen;
-		wasOpen = sidebarOpen;
+		const opened = navOpen && !wasOpen;
+		wasOpen = navOpen;
 		if (!opened || !narrow || sheet) return;
 
 		const element = layoutElement;
@@ -132,7 +142,7 @@
 	});
 
 	function closeFloating(event: KeyboardEvent): void {
-		if (event.key !== 'Escape' || event.defaultPrevented || !sidebarOpen) return;
+		if (event.key !== 'Escape' || event.defaultPrevented || !navOpen) return;
 		if (!layoutElement?.contains(event.target as Node | null)) return;
 		if (!scrimElement || getComputedStyle(scrimElement).display === 'none') return;
 
@@ -146,7 +156,7 @@
 		const active = document.activeElement;
 		const restore = sidebar?.contains(active) || active === scrimElement;
 
-		sidebarOpen = false;
+		navOpen = false;
 		if (!restore || !element || !sidebar) return;
 
 		void tick().then(() => {
@@ -156,6 +166,8 @@
 		});
 	}
 
+	setContext(IN_SIDEBAR, false);
+
 	setContext<LayoutContext>(LAYOUT, {
 		get section() {
 			return section;
@@ -163,11 +175,11 @@
 		set section(next) {
 			section = next;
 		},
-		get sidebarOpen() {
-			return sidebarOpen;
+		get navOpen() {
+			return navOpen;
 		},
-		set sidebarOpen(next) {
-			sidebarOpen = next;
+		set navOpen(next) {
+			navOpen = next;
 		},
 		get hasRail() {
 			return regions.rail !== undefined;
@@ -236,19 +248,19 @@
 		}
 
 		@container bd-shell (width < 40rem) {
-			.layout:has(:global(.sidebar[data-state='open'])) .scrim {
+			.layout:has(> :global(div > .sidebar[data-state='open'])) > .scrim {
 				display: block;
 			}
 		}
 
-		.layout[data-sheet]:has(:global(.sidebar[data-state='open'])) .scrim {
+		.layout[data-sheet] > .scrim {
 			display: none;
 		}
 
 		@media (scripting: enabled) {
 			@container bd-shell (width < 40rem) {
-				.layout:has(:global(.navbar.shell)):not([data-sheet]) .scrim,
-				.layout:has(:global(.navbar.shell)):not([data-sheet]) :global(.sidebar) {
+				.layout:has(> :global(.navbar.shell)):not([data-sheet]) > .scrim,
+				.layout:has(> :global(.navbar.shell)):not([data-sheet]) > :global(div > .sidebar) {
 					display: none;
 				}
 			}

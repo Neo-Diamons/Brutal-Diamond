@@ -89,6 +89,7 @@
 		.group {
 			display: flex;
 			flex-direction: column;
+			min-width: 0;
 			gap: var(--gap-sm);
 		}
 
@@ -146,6 +147,7 @@
 		.items {
 			display: flex;
 			flex-direction: column;
+			min-width: 0;
 			gap: var(--layout-gap);
 		}
 

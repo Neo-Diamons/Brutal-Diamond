@@ -43,13 +43,13 @@
 	}: SidebarToggleProps = $props();
 
 	const layout = getLayout('Sidebar.Toggle');
-	const expanded = $derived(layout.sidebarOpen);
+	const expanded = $derived(layout.navOpen);
 
 	function toggle(event: Parameters<NonNullable<SidebarToggleProps['onclick']>>[0]): void {
 		onclick?.(event);
 		if (event.defaultPrevented) return;
 
-		layout.sidebarOpen = !layout.sidebarOpen;
+		layout.navOpen = !layout.navOpen;
 	}
 </script>
 

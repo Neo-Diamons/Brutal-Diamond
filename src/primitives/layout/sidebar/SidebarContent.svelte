@@ -41,6 +41,7 @@
 			display: flex;
 			flex: 1;
 			flex-direction: column;
+			min-width: 0;
 			gap: var(--layout-gap);
 			padding: var(--layout-padding);
 		}

@@ -1,11 +1,13 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { mount } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
 import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
 import ScrollHarness from '#lib/primitives/layout/LayoutScrollHarness.test.svelte';
+import Nested from '#lib/primitives/layout/sidebar/SidebarNested.test.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
@@ -314,5 +316,20 @@ describe('icon buttons', () => {
 
 		expect(icon.width).toBeGreaterThanOrEqual(16);
 		expect(icon.width).toBe(icon.height);
+	});
+});
+
+describe('a sidebar inside a sidebar', () => {
+	it('refuses to render and names the way out', async () => {
+		expect(() => mount(Nested, { target: document.body })).toThrow(
+			'Sidebar.Root cannot be nested in another Sidebar.Root: wrap the inner one in its own Shell.Root'
+		);
+	});
+
+	it('renders when the inner one has a shell of its own', async () => {
+		render(Nested, { wrapped: true });
+
+		await expect.element(page.getByRole('navigation', { name: 'Outer' })).toBeVisible();
+		await expect.element(page.getByRole('navigation', { name: 'Inner' })).toBeVisible();
 	});
 });

@@ -3,6 +3,9 @@ import { getContext } from 'svelte';
 /** Context key under which `Shell.Root` shares its state with the other layout parts. */
 export const LAYOUT = Symbol.for('bd-layout');
 
+/** Context key set while rendering inside a `Sidebar.Root`, which a `Shell.Root` resets. */
+export const IN_SIDEBAR = Symbol.for('bd-layout-in-sidebar');
+
 /** Name of a layout part that a toggle can reveal. */
 export type LayoutRegion = 'rail' | 'sidebar' | 'navbar';
 
@@ -10,8 +13,8 @@ export type LayoutRegion = 'rail' | 'sidebar' | 'navbar';
 export type LayoutContext = {
 	/** Value of the active rail item, which is the sidebar section on display. */
 	section: string | undefined;
-	/** Whether the sidebar is expanded. */
-	sidebarOpen: boolean;
+	/** Whether the sidebar is expanded, or on a sheet shell whether its sheet is open. */
+	navOpen: boolean;
 	/** Whether a `Rail.Root` is mounted. */
 	readonly hasRail: boolean;
 	/** Whether the sidebar shows in a sheet: the shell is narrow and has a navbar. */
