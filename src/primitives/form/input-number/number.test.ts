@@ -25,6 +25,9 @@ describe('number helpers', () => {
 		['0.01', 2],
 		[0.5, 1],
 		['any', 12],
+		[1 / 3, 16],
+		['-1', 0],
+		['abc', 0],
 		[0, 0],
 		[undefined, 0]
 	])('counts the decimals of step %s as %s', (step, expected) => {

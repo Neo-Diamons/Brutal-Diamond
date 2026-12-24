@@ -100,4 +100,17 @@ describe('Toaster', () => {
 
 		await expect.element(page.getByText('Calm')).not.toBeInTheDocument();
 	});
+
+	it('still shows and removes toasts when animations are allowed', async () => {
+		vi.spyOn(window, 'matchMedia').mockImplementation(
+			(query) => ({ matches: false, media: query }) as MediaQueryList
+		);
+		render(Toaster);
+
+		toaster.push('Lively', { duration: 0 });
+		await expect.element(page.getByText('Lively')).toBeVisible();
+		await page.getByRole('button', { name: 'Dismiss' }).click();
+
+		await expect.element(page.getByText('Lively')).not.toBeInTheDocument();
+	});
 });
