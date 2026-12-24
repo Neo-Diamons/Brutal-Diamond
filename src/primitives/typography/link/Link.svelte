@@ -2,8 +2,8 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
-	/** Colour of a link. */
-	export type LinkVariant = 'primary' | 'secondary';
+	/** Look of a link: a colour, or `'plain'` to inherit the colour and weight of the surrounding text. */
+	export type LinkVariant = 'primary' | 'secondary' | 'plain';
 
 	/**
 	 * Props of `Link`, an inline link. Also accepts any `<a>` attribute.
@@ -14,11 +14,11 @@
 	 * 	import { Link, P } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <P>Read the <Link href="/docs">documentation</Link>.</P>
+	 * <P>Read the <Link href="/docs">documentation</Link> or the <Link variant="plain" href="/faq">FAQ</Link>.</P>
 	 * ```
 	 */
 	export type LinkProps = HTMLAnchorAttributes & {
-		/** Colour of the link. Defaults to `'primary'`. */
+		/** Look of the link. Defaults to `'primary'`. */
 		variant?: LinkVariant;
 		/** Content of the link. */
 		children?: Snippet;
@@ -53,6 +53,10 @@
 		}
 		.secondary {
 			color: var(--link-secondary-fg);
+		}
+		.plain {
+			color: inherit;
+			font-weight: inherit;
 		}
 	}
 </style>

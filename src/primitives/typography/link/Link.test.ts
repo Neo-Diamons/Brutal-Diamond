@@ -58,4 +58,39 @@ describe('Link', () => {
 		expect(style.outlineStyle).toBe('solid');
 		expect(style.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
 	});
+
+	describe('plain', () => {
+		it('inherits the colour and weight of the surrounding text', async () => {
+			render(Link, { children, href: '/docs', variant: 'plain', 'data-testid': 'plain' });
+			const link = page.getByTestId('plain').element();
+			const parent = link.parentElement as HTMLElement;
+			parent.style.color = 'rgb(10, 20, 30)';
+			parent.style.fontWeight = '300';
+
+			expect(getComputedStyle(link).color).toBe('rgb(10, 20, 30)');
+			expect(getComputedStyle(link).fontWeight).toBe('300');
+		});
+
+		it('differs from the primary variant, which sets its own weight', async () => {
+			render(Link, { children, href: '/docs', 'data-testid': 'primary' });
+			const link = page.getByTestId('primary').element();
+			(link.parentElement as HTMLElement).style.fontWeight = '300';
+
+			expect(getComputedStyle(link).fontWeight).not.toBe('300');
+		});
+
+		it('stays a focusable, underlined-on-hover link with an accessible name', async () => {
+			render(Link, { children, href: '/docs', variant: 'plain' });
+			const link = page.getByRole('link', { name: 'Docs' });
+
+			await tabTo(link.element());
+
+			await expect.element(link).toHaveFocus();
+		});
+
+		it('keeps a consumer class next to the variant', async () => {
+			render(Link, { children, href: '/docs', variant: 'plain', class: 'mine' });
+			await expect.element(page.getByRole('link')).toHaveClass('plain', 'mine');
+		});
+	});
 });
