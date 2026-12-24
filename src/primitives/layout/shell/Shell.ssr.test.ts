@@ -135,6 +135,32 @@ describe('navbar on the server', () => {
 		expect(body).toContain('aria-label="Navigation"');
 	});
 
+	it('renders a wide shell by default, since the server cannot measure it', () => {
+		const { body } = render(Harness, { props: { navbar: true } });
+
+		expect(body).not.toContain('data-narrow');
+	});
+
+	it('renders a narrow shell when told to start narrow', () => {
+		const { body } = render(Harness, { props: { narrow: true } });
+
+		expect(body).toContain('data-narrow');
+	});
+
+	it('renders the sidebar closed on a narrow shell that starts closed', () => {
+		const { body } = render(Harness, { props: { narrow: true, open: false } });
+
+		expect(body).toContain('data-narrow');
+		expect(body).toContain('data-state="closed"');
+	});
+
+	it('never renders a sheet on the server, even when told to start narrow', () => {
+		const { body } = render(Harness, { props: { navbar: true, narrow: true } });
+
+		expect(body).not.toContain('role="dialog"');
+		expect(body).toContain('aria-label="Quick links"');
+	});
+
 	it('renders a navbar outside a shell without the shell flag', () => {
 		const result = render(NavbarRoot as never, { props: { label: 'Main' } as never });
 

@@ -5,7 +5,7 @@
 	/**
 	 * Props of `Sidebar.Root`, the wide `<nav>` panel. Next to a `Rail.Root` it shows only the
 	 * `Sidebar.Section` that matches the rail's value; alone it shows its content. On a shell narrower
-	 * than `40rem` it floats over the main content, next to the rail, instead of pushing it aside; with a
+	 * than `--layout-breakpoint` (`40rem`) it floats over the main content, next to the rail, instead of pushing it aside; with a
 	 * `Navbar.Root` in the shell it opens in a full-height `Sheet` above the navbar instead. Also
 	 * accepts any `<nav>` attribute.
 	 *
@@ -176,20 +176,6 @@
 			transition:
 				inline-size var(--motion-slide),
 				visibility var(--motion-slide);
-		}
-
-		@container bd-shell (width < 40rem) {
-			.sidebar {
-				--layout-sidebar-full: min(var(--width-sidebar), 100cqi);
-
-				grid-column: 2 / -1;
-				grid-row: 1;
-				position: absolute;
-				inset-block: 0;
-				inset-inline-start: 0;
-				z-index: 2;
-				max-inline-size: calc(100% - 3 * var(--space-7));
-			}
 		}
 
 		.sidebar.sheeted {

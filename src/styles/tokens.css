@@ -255,6 +255,7 @@
 		--layout-border: var(--border-thin);
 		--layout-shadow: none;
 		--layout-scrim-bg: color-mix(in srgb, var(--color-ink) 45%, transparent);
+		--layout-breakpoint: 40rem;
 		--layout-gap: var(--gap-md);
 		--layout-padding: var(--space-6);
 		--layout-icon-size: var(--font-size-lg);

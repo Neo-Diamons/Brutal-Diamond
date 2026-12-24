@@ -6,7 +6,7 @@
 	 * Props of `Navbar.Root`, a bar of two to five destinations meant for the bottom of a mobile
 	 * screen: each `Navbar.Item` takes an equal share of the width with its icon above its label.
 	 * Inside a `Shell.Root` it is the bar shown in place of the rail when the shell is narrower than
-	 * `40rem`, and it is hidden on wider shells; the sidebar then opens in a full-height `Sheet` above it.
+	 * `--layout-breakpoint` (`40rem`), and it is hidden on wider shells; the sidebar then opens in a full-height `Sheet` above it.
 	 * Also accepts any `<nav>` attribute.
 	 *
 	 * @example
@@ -116,12 +116,6 @@
 			grid-column: 1 / -1;
 			grid-row: 2;
 			z-index: 3;
-		}
-
-		@container bd-shell (width < 40rem) {
-			.navbar.shell {
-				display: block;
-			}
 		}
 
 		ul {

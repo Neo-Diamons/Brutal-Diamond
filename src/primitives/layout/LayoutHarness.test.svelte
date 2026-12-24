@@ -34,7 +34,8 @@
 		width = '64rem',
 		section = $bindable('inbox'),
 		open = $bindable(true),
-		shellOpen
+		shellOpen,
+		narrow
 	}: {
 		rail?: boolean;
 		sidebar?: boolean;
@@ -49,6 +50,7 @@
 		section?: string;
 		open?: boolean;
 		shellOpen?: boolean;
+		narrow?: boolean;
 	} = $props();
 
 	function pick(next: string): void {
@@ -72,7 +74,7 @@
 </script>
 
 <div style="height: 24rem; width: {layoutWidth}">
-	<Shell.Root data-testid="root" open={shellOpen}>
+	<Shell.Root data-testid="root" open={shellOpen} {narrow}>
 		{#if showRail}
 			<RailRoot bind:value={section} label="Sections" data-testid="rail">
 				{#if railToggle}

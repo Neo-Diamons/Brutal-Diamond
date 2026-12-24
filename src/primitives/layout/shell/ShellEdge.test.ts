@@ -45,6 +45,48 @@ describe('the narrow breakpoint, measured the way CSS measures it', () => {
 		}
 	);
 
+	it('moves with --layout-breakpoint, set on the shell or on an ancestor', async () => {
+		render(Harness, { width: '700px', navbar: true });
+		await expect.poll(() => root().hasAttribute('data-narrow')).toBe(false);
+
+		frame().style.setProperty('--layout-breakpoint', '60rem');
+		await expect.poll(() => root().hasAttribute('data-narrow')).toBe(true);
+		expect(root().hasAttribute('data-sheet')).toBe(true);
+
+		frame().style.setProperty('--layout-breakpoint', '30rem');
+		await expect.poll(() => root().hasAttribute('data-narrow')).toBe(false);
+	});
+
+	it('measures a shell that was told to start narrow, and lets go of the hint', async () => {
+		render(Harness, { width: '700px', navbar: true, narrow: true });
+
+		await expect.poll(() => root().hasAttribute('data-narrow')).toBe(false);
+		expect(root().hasAttribute('data-sheet')).toBe(false);
+	});
+
+	it('keeps a narrow shell narrow once measured', async () => {
+		render(Harness, { width: '24rem', navbar: true });
+
+		await expect.poll(() => root().hasAttribute('data-narrow')).toBe(true);
+		expect(root().hasAttribute('data-sheet')).toBe(true);
+	});
+
+	it('measures with a probe that takes no room and cannot be reached', async () => {
+		render(Harness, { width: '700px' });
+		await settle();
+
+		const probe = root().querySelector('.probe') as HTMLElement;
+		const box = probe.getBoundingClientRect();
+
+		expect(probe.getAttribute('aria-hidden')).toBe('true');
+		expect(getComputedStyle(probe).visibility).toBe('hidden');
+		expect(box.height).toBe(0);
+		expect(page.getByRole('main').element().getBoundingClientRect().right).toBeLessThanOrEqual(
+			root().getBoundingClientRect().right
+		);
+		expect(probe.matches(':focus-visible, a, button, input, [tabindex]')).toBe(false);
+	});
+
 	it('follows a change of the root font size', async () => {
 		render(Harness, { width: '700px', navbar: true });
 		await expect.poll(() => root().hasAttribute('data-sheet')).toBe(false);

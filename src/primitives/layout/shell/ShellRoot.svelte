@@ -6,6 +6,8 @@
 	 * Props of `Shell.Root`, the app shell that places a rail, a sidebar and the main content side
 	 * by side. It fills the height of its parent and shares its state with the other layout parts,
 	 * each of which also works without the others.
+	 * It counts as narrow below `--layout-breakpoint` (`40rem` by default), which you can set on the
+	 * shell or any ancestor; every layout part follows it.
 	 * Shells nest: each one keeps its own state and width, and an open floating sidebar makes the
 	 * whole main content around it inert, an inner shell included.
 	 *
@@ -43,6 +45,11 @@
 		 */
 		open?: boolean;
 		/**
+		 * Whether the shell starts narrow, which the server cannot measure; the browser measures it once
+		 * the page is interactive and takes over. Defaults to `false`.
+		 */
+		narrow?: boolean;
+		/**
 		 * The layout parts: `Rail.Root`, `Sidebar.Root`, `Shell.Main` and an optional `Navbar.Root` shown
 		 * in place of the rail on a narrow shell.
 		 */
@@ -60,7 +67,13 @@
 		type LayoutRegion
 	} from '#lib/primitives/layout/context';
 
-	let { open = true, class: className, children, ...rest }: ShellRootProps = $props();
+	let {
+		open = true,
+		narrow: narrowAtStart = false,
+		class: className,
+		children,
+		...rest
+	}: ShellRootProps = $props();
 
 	let section = $state<string | undefined>();
 	let navOpen = $state(untrack(() => open));
@@ -82,20 +95,24 @@
 
 	let layoutElement = $state<HTMLDivElement>();
 	let scrimElement = $state<HTMLButtonElement>();
+	let probeElement = $state<HTMLSpanElement>();
 
-	let narrow = $state(false);
+	let narrow = $state(untrack(() => narrowAtStart));
 	const sheet = $derived(narrow && regions.navbar !== undefined);
 	const floating = $derived(narrow && navOpen && regions.sidebar !== undefined);
 
 	$effect(() => {
-		if (!layoutElement) return;
+		if (!layoutElement || !probeElement) return;
 
 		const element = layoutElement;
-		const limit = () => 40 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-		const measure = () => (narrow = parseFloat(getComputedStyle(element).width) < limit());
+		const probe = probeElement;
+		const measure = () =>
+			(narrow =
+				parseFloat(getComputedStyle(element).width) < parseFloat(getComputedStyle(probe).width));
 		const observer = new ResizeObserver(measure);
 		measure();
 		observer.observe(element);
+		observer.observe(probe);
 
 		return () => observer.disconnect();
 	});
@@ -205,6 +222,7 @@
 <div
 	bind:this={layoutElement}
 	class={['layout', className]}
+	data-narrow={narrow ? '' : undefined}
 	data-sheet={sheet ? '' : undefined}
 	{...rest}
 >
@@ -217,6 +235,7 @@
 		aria-hidden="true"
 		onclick={closeSidebar}
 	></button>
+	<span bind:this={probeElement} class="probe" aria-hidden="true"></span>
 </div>
 
 <style>
@@ -247,23 +266,40 @@
 			cursor: default;
 		}
 
-		@container bd-shell (width < 40rem) {
-			.layout:has(> :global(div > .sidebar[data-state='open'])) > .scrim {
-				display: block;
-			}
+		.probe {
+			position: absolute;
+			inline-size: var(--layout-breakpoint);
+			block-size: 0;
+			visibility: hidden;
+			pointer-events: none;
+		}
+
+		.layout[data-narrow]:has(:global(.navbar.shell)) :global(.rail) {
+			display: none;
+		}
+
+		.layout[data-narrow] :global(.navbar.shell) {
+			display: block;
+		}
+
+		.layout[data-narrow] :global(.sidebar:not(.sheeted)) {
+			--layout-sidebar-full: min(var(--width-sidebar), 100cqi);
+
+			grid-column: 2 / -1;
+			grid-row: 1;
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 0;
+			z-index: 2;
+			max-inline-size: calc(100% - 3 * var(--space-7));
+		}
+
+		.layout[data-narrow]:has(> :global(div > .sidebar[data-state='open'])) > .scrim {
+			display: block;
 		}
 
 		.layout[data-sheet] > .scrim {
 			display: none;
-		}
-
-		@media (scripting: enabled) {
-			@container bd-shell (width < 40rem) {
-				.layout:has(> :global(.navbar.shell)):not([data-sheet]) > .scrim,
-				.layout:has(> :global(.navbar.shell)):not([data-sheet]) > :global(div > .sidebar) {
-					display: none;
-				}
-			}
 		}
 
 		:global(.btn.icon.bd-layout-icon) {

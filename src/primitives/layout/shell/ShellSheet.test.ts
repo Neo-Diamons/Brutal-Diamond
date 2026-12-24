@@ -413,61 +413,6 @@ describe('the sheet before the page is interactive', () => {
 	const scrim = () => document.querySelector<HTMLElement>('.layout > .scrim')!;
 	const bar = () => document.querySelector<HTMLElement>('.sidebar')!;
 
-	it('hides the floating sidebar and its scrim until the shell has become a sheet', async () => {
-		render(Harness, { width: '24rem', navbar: true });
-		await link('Inbox').click();
-		await expect.element(sidebar()).toBeVisible();
-
-		const slot = bar().parentElement as HTMLElement;
-		const host = [...layout().children].find((child) =>
-			child.className.includes('host')
-		) as HTMLElement;
-		host.appendChild(bar());
-		layout().removeAttribute('data-sheet');
-
-		expect(getComputedStyle(bar()).display).toBe('none');
-		expect(getComputedStyle(scrim()).display).toBe('none');
-
-		layout().setAttribute('data-sheet', '');
-		slot.appendChild(bar());
-
-		expect(getComputedStyle(bar()).display).not.toBe('none');
-	});
-
-	it('applies that hiding only where scripting is enabled, so it does not trap a page without scripts', async () => {
-		render(Harness, { width: '24rem', navbar: true });
-
-		type Found = { text: string; conditions: string[] };
-		const found: Found[] = [];
-		const walk = (rules: CSSRuleList, conditions: string[]) => {
-			for (const rule of rules) {
-				const here = [...conditions];
-				if (rule instanceof CSSMediaRule) here.push(`media ${rule.conditionText}`);
-				if (rule instanceof CSSContainerRule) here.push(`container ${rule.conditionText}`);
-				if (rule instanceof CSSStyleRule && rule.selectorText.includes(':not([data-sheet])')) {
-					found.push({ text: rule.selectorText, conditions: here });
-				}
-				if ('cssRules' in rule) walk(rule.cssRules as CSSRuleList, here);
-			}
-		};
-		for (const sheet of document.styleSheets) {
-			try {
-				walk(sheet.cssRules, []);
-			} catch {
-				continue;
-			}
-		}
-
-		const hiding = found.filter(
-			(rule) => rule.text.includes('.sidebar') || rule.text.includes('.scrim')
-		);
-		expect(hiding.length).toBeGreaterThan(0);
-		for (const rule of hiding) {
-			expect(rule.conditions.some((c) => c.includes('scripting: enabled'))).toBe(true);
-			expect(rule.conditions.some((c) => c.startsWith('container'))).toBe(true);
-		}
-	});
-
 	it('leaves the floating sidebar of a narrow shell without a navbar alone', async () => {
 		render(Harness, { width: '24rem' });
 		await expect.element(sidebar()).toBeVisible();
