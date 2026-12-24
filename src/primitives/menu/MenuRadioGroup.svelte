@@ -11,7 +11,7 @@
 	 * <script lang="ts">
 	 * 	import { Menu } from 'brutal-diamond';
 	 *
-	 * 	let layout = $state('list');
+	 * 	let layout = $state<'list' | 'grid'>('list');
 	 * <\/script>
 	 *
 	 * <Menu.Root>
@@ -25,32 +25,32 @@
 	 * </Menu.Root>
 	 * ```
 	 */
-	export type MenuRadioGroupProps = Omit<
+	export type MenuRadioGroupProps<Value extends string = string> = Omit<
 		HTMLAttributes<HTMLDivElement>,
 		'children' | 'role' | 'aria-labelledby'
 	> & {
 		/** Title shown above the items of the group. */
 		label: string;
-		/** Value of the chosen item. Bindable. */
-		value?: string;
+		/** Value of the chosen item. Bindable; its type narrows to the union of your values. */
+		value?: Value;
 		/** The `Menu.RadioItem`s of the group. */
 		children?: Snippet;
 	};
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="Value extends string = string">
 	import { setContext } from 'svelte';
 	import MenuGroup from './MenuGroup.svelte';
 	import { MENU_RADIO, type MenuRadioContext } from './context';
 
-	let { label, value = $bindable(), children, ...rest }: MenuRadioGroupProps = $props();
+	let { label, value = $bindable(), children, ...rest }: MenuRadioGroupProps<Value> = $props();
 
 	setContext<MenuRadioContext>(MENU_RADIO, {
 		get value() {
 			return value;
 		},
 		choose(next) {
-			value = next;
+			value = next as Value;
 		}
 	});
 </script>

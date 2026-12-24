@@ -1,5 +1,8 @@
 <script lang="ts" module>
-	import type { SelectRootCustomProps } from '#lib/primitives/form/select/SelectRoot.svelte';
+	import type {
+		SelectRootCustomProps,
+		SelectValue
+	} from '#lib/primitives/form/select/SelectRoot.svelte';
 
 	/**
 	 * Props of `Combobox.Root`, a labelled field whose input and items are yours to compose. With
@@ -12,7 +15,7 @@
 	 * <script lang="ts">
 	 * 	import { Combobox } from 'brutal-diamond';
 	 *
-	 * 	let country = $state<string>();
+	 * 	let country = $state<'fr' | 'be'>();
 	 * <\/script>
 	 *
 	 * <Combobox.Root label="Country" bind:value={country}>
@@ -24,15 +27,13 @@
 	 * </Combobox.Root>
 	 * ```
 	 */
-	export type ComboboxRootProps = DistributiveOmit<SelectRootCustomProps, 'options'> & {
-		/** A `Combobox.Input` and a `Combobox.Content`. */
-		children?: SelectRootCustomProps['children'];
-	};
-
-	type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+	export type ComboboxRootProps<
+		Multiple extends boolean = false,
+		Value extends string = string
+	> = Omit<SelectRootCustomProps<Multiple, Value>, 'options'>;
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="Multiple extends boolean = false, Value extends string = string">
 	import type { Component } from 'svelte';
 	import SelectRoot from '#lib/primitives/form/select/SelectRoot.svelte';
 
@@ -42,11 +43,21 @@
 		onchange?: (value: never) => void;
 	};
 
-	const Root = SelectRoot as unknown as Component<LooseRootProps, object, 'value'>;
+	const Root = SelectRoot as unknown as Component<LooseRootProps>;
 
-	let { value = $bindable(), children, ...rest }: ComboboxRootProps = $props();
+	let {
+		value = $bindable(),
+		onchange,
+		children,
+		...rest
+	}: ComboboxRootProps<Multiple, Value> = $props();
+
+	function handleChange(next: SelectValue<Multiple, Value>): void {
+		value = next;
+		onchange?.(next);
+	}
 </script>
 
-<Root {...rest} bind:value>
+<Root {...rest} {value} onchange={handleChange}>
 	{@render children?.()}
 </Root>

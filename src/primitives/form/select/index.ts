@@ -1,21 +1,9 @@
-import SelectRoot from './SelectRoot.svelte';
-import SelectTrigger from './SelectTrigger.svelte';
-import SelectContent from './SelectContent.svelte';
-import SelectItem from './SelectItem.svelte';
-import SelectGroup from './SelectGroup.svelte';
-
 /**
  * Parts of a select: `Select.Root`, `Select.Trigger`, `Select.Content`, `Select.Group` and
  * `Select.Item`.
  * `Select.Root` alone renders a native `<select>` when given `options`.
  */
-export const Select = {
-	Root: SelectRoot,
-	Trigger: SelectTrigger,
-	Content: SelectContent,
-	Group: SelectGroup,
-	Item: SelectItem
-};
+export * as Select from './parts';
 
 export type { SelectOption, SelectOptionGroup } from './SelectNative.svelte';
 export type {

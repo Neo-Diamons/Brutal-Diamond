@@ -18,23 +18,14 @@
 		class?: string;
 	};
 
-	type SingleProps = {
-		/** Lets the user choose several items. Defaults to `false`. */
-		multiple?: false;
-		/** Value of the chosen item. Bindable. */
-		value?: string;
-		/** Called after the user chooses a different value. */
-		onchange?: (value: string) => void;
-	};
-
-	type MultipleProps = {
-		/** Lets the user choose several items. Defaults to `false`. */
-		multiple: true;
-		/** Values of the chosen items. Bindable. */
-		value?: string[];
-		/** Called after the user chooses or unchooses an item. */
-		onchange?: (value: string[]) => void;
-	};
+	/**
+	 * Value of a select: a string, or an array of strings with `multiple`. Give `Value` a union of
+	 * string literals to type the value of your items.
+	 */
+	export type SelectValue<
+		Multiple extends boolean = false,
+		Value extends string = string
+	> = Multiple extends true ? Value[] : Value;
 
 	/**
 	 * Props of `Select.Root` given `options`: it renders the browser's native `<select>`. Set
@@ -60,10 +51,16 @@
 	 * ```
 	 */
 	export type SelectRootNativeProps = CommonProps &
-		Omit<SingleProps, 'multiple'> &
-		Omit<HTMLSelectAttributes, keyof CommonProps | keyof SingleProps | 'children'> & {
+		Omit<
+			HTMLSelectAttributes,
+			keyof CommonProps | 'value' | 'multiple' | 'onchange' | 'children'
+		> & {
 			/** Choices offered by the native select, optionally grouped. */
 			options: (SelectOption | SelectOptionGroup)[];
+			/** Value of the chosen option. Bindable. */
+			value?: string;
+			/** Called after the user chooses a different value. */
+			onchange?: (value: SelectValue) => void;
 			multiple?: never;
 			children?: never;
 		};
@@ -79,7 +76,7 @@
 	 * <script lang="ts">
 	 * 	import { Badge, Select } from 'brutal-diamond';
 	 *
-	 * 	let status = $state('all');
+	 * 	let status = $state<'all' | 'reading'>('all');
 	 * <\/script>
 	 *
 	 * <Select.Root label="Status" bind:value={status}>
@@ -95,18 +92,37 @@
 	 * </Select.Root>
 	 * ```
 	 */
-	export type SelectRootCustomProps = CommonProps &
-		(SingleProps | MultipleProps) & {
-			options?: undefined;
-			/** A `Select.Trigger` and a `Select.Content`. */
-			children?: Snippet;
-		};
+	export type SelectRootCustomProps<
+		Multiple extends boolean = false,
+		Value extends string = string
+	> = CommonProps & {
+		/** Lets the user choose several items. Defaults to `false`. */
+		multiple?: Multiple;
+		/** Value of the chosen item, or values of the chosen items with `multiple`. Bindable. */
+		value?: SelectValue<Multiple, Value>;
+		/** Called after the user chooses a different value, or chooses or unchooses an item with `multiple`. */
+		onchange?: (value: SelectValue<Multiple, Value>) => void;
+		options?: undefined;
+		/** A `Select.Trigger` and a `Select.Content`. */
+		children?: Snippet;
+	};
 
-	/** Props of `Select.Root`: native with `options`, composed from parts without. */
-	export type SelectRootProps = SelectRootNativeProps | SelectRootCustomProps;
+	/**
+	 * Props of `Select.Root`: native with `options`, composed from parts without. A single object
+	 * type rather than a union, so that `onchange` infers its `value` from `multiple`. The native
+	 * `<select>` attributes only apply with `options`.
+	 */
+	export type SelectRootProps<
+		Multiple extends boolean = false,
+		Value extends string = string
+	> = Omit<SelectRootNativeProps, 'options' | 'value' | 'onchange' | 'multiple' | 'children'> &
+		Omit<SelectRootCustomProps<Multiple, Value>, 'options'> & {
+			/** Choices of a native select, optionally grouped. Leave out to compose the parts yourself. */
+			options?: (SelectOption | SelectOptionGroup)[];
+		};
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="Multiple extends boolean = false, Value extends string = string">
 	import { setContext, tick } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { Label } from '#lib/primitives/typography';
@@ -121,7 +137,7 @@
 		id,
 		name,
 		value = $bindable(),
-		multiple = false,
+		multiple = false as Multiple,
 		required = false,
 		disabled = false,
 		onchange,
@@ -129,7 +145,7 @@
 		class: className,
 		children,
 		...rest
-	}: SelectRootProps = $props();
+	}: SelectRootProps<Multiple, Value> = $props();
 
 	const generatedId = $props.id();
 	const triggerId = $derived(id?.trim() || generatedId);
@@ -212,7 +228,7 @@
 		}
 
 		const hasChanged = next !== value;
-		value = next;
+		value = next as typeof value;
 		hide();
 
 		if (hasChanged) (onchange as ((value: string) => void) | undefined)?.(next);
@@ -220,7 +236,7 @@
 
 	function selectMany(next: string): void {
 		const chosen = toggleValue(values, next);
-		value = chosen;
+		value = chosen as typeof value;
 		query = '';
 
 		(onchange as ((value: string[]) => void) | undefined)?.(chosen);
@@ -264,7 +280,9 @@
 	}
 
 	function handleNativeChange(event: Event & { currentTarget: HTMLSelectElement }): void {
-		(onchange as ((value: string) => void) | undefined)?.(event.currentTarget.value);
+		const next = event.currentTarget.value;
+		value = next as typeof value;
+		(onchange as ((value: string) => void) | undefined)?.(next);
 	}
 
 	function handleFocusout(event: FocusEvent): void {
@@ -348,7 +366,7 @@
 		{required}
 		{disabled}
 		class={className}
-		bind:value
+		{value}
 		onchange={handleNativeChange}
 	/>
 {:else}

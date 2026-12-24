@@ -11,7 +11,7 @@
 	 * <script lang="ts">
 	 * 	import { Menu } from 'brutal-diamond';
 	 *
-	 * 	let sort = $state('name');
+	 * 	let sort = $state<'name' | 'date'>('name');
 	 * <\/script>
 	 *
 	 * <Menu.Root>
