@@ -18,6 +18,8 @@
 				control: 'select',
 				options: ['primary', 'secondary', 'outline', 'destructive']
 			},
+			size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+			block: { control: 'boolean' },
 			children: { control: false }
 		},
 		args: { children: label('Click me'), onclick: fn() }
@@ -37,6 +39,24 @@
 <Story name="Outline" args={{ variant: 'outline' }} />
 
 <Story name="Destructive" args={{ variant: 'destructive' }} />
+
+<Story name="Sizes">
+	{#snippet template()}
+		<div style="display: flex; align-items: center; gap: var(--gap-md)">
+			<Button size="sm">Small</Button>
+			<Button size="md">Medium</Button>
+			<Button size="lg">Large</Button>
+		</div>
+	{/snippet}
+</Story>
+
+<Story name="Block">
+	{#snippet template()}
+		<div style="width: 20rem">
+			<Button block>Full width</Button>
+		</div>
+	{/snippet}
+</Story>
 
 {#snippet menuIcon()}<ListIcon size={24} weight="bold" aria-hidden="true" />{/snippet}
 <Story

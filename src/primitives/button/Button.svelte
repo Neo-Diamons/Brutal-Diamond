@@ -5,9 +5,16 @@
 	/** Visual style of a button. */
 	export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'destructive';
 
+	/** Size of a button: its padding and text. */
+	export type ButtonSize = 'sm' | 'md' | 'lg';
+
 	type CommonProps = {
 		/** Visual style. Defaults to `'primary'`. */
 		variant?: ButtonVariant;
+		/** Padding and text size. Defaults to `'md'`. */
+		size?: ButtonSize;
+		/** Stretches the button to the full width of its container. Defaults to `false`. */
+		block?: boolean;
 		/** Renders a square button sized for a single icon. Defaults to `false`. */
 		icon?: boolean;
 		/**
@@ -46,6 +53,8 @@
 	 * <Button onclick={() => console.log('saved')}>Save</Button>
 	 * <Button variant="destructive" disabled>Delete</Button>
 	 * <Button variant="outline" href="/docs">Read the docs</Button>
+	 * <Button size="sm" variant="secondary">Cancel</Button>
+	 * <Button size="lg" block>Create account</Button>
 	 * <Button icon aria-label="Menu">
 	 * 	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" /></svg>
 	 * </Button>
@@ -58,6 +67,8 @@
 <script lang="ts">
 	let {
 		variant = 'primary',
+		size = 'md',
+		block = false,
 		icon = false,
 		href,
 		disabled,
@@ -66,7 +77,7 @@
 		...rest
 	}: ButtonProps = $props();
 
-	const classes = $derived(['btn', variant, { icon }, className]);
+	const classes = $derived(['btn', variant, size, { icon, block }, className]);
 
 	/** Stops a disabled link from navigating or reaching the consumer's `onclick`. */
 	function blockWhenDisabled(event: MouseEvent): void {
@@ -228,6 +239,21 @@
 			background-color: var(--bg-destructive);
 			color: var(--color-on-accent);
 			border-color: var(--button-filled-border-color, var(--color-line));
+		}
+
+		.sm {
+			padding: var(--button-sm-padding);
+			font-size: var(--button-sm-font-size);
+		}
+
+		.lg {
+			padding: var(--button-lg-padding);
+			font-size: var(--button-lg-font-size);
+		}
+
+		.block {
+			display: flex;
+			width: 100%;
 		}
 
 		.icon {

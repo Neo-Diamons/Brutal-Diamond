@@ -1,9 +1,10 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { render } from 'vitest-browser-svelte';
+import { cleanup, render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
+import '#lib/styles/index.css';
 import Button from './Button.svelte';
 
 const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
@@ -26,6 +27,77 @@ describe('Button', () => {
 	it('applies the variant as a class', async () => {
 		render(Button, { children: label('Delete'), variant: 'destructive' });
 		await expect.element(page.getByRole('button')).toHaveClass('destructive');
+	});
+
+	it('grows from small to large with size', async () => {
+		const heights: number[] = [];
+		for (const size of ['sm', 'md', 'lg'] as const) {
+			render(Button, { children: label(size), size });
+			const button = page.getByRole('button', { name: size }).element();
+			heights.push(button.getBoundingClientRect().height);
+			cleanup();
+		}
+
+		expect(heights[0]).toBeLessThan(heights[1]);
+		expect(heights[1]).toBeLessThan(heights[2]);
+	});
+
+	it('defaults to the medium size', async () => {
+		render(Button, { children: label('Default') });
+		const defaultHeight = page.getByRole('button').element().getBoundingClientRect().height;
+		cleanup();
+		render(Button, { children: label('Default'), size: 'md' });
+
+		expect(page.getByRole('button').element().getBoundingClientRect().height).toBe(defaultHeight);
+	});
+
+	it('scales an icon button with size and keeps it square', async () => {
+		const sides: number[] = [];
+		for (const size of ['sm', 'md', 'lg'] as const) {
+			render(Button, { children: label('i'), size, icon: true, 'aria-label': size });
+			const box = page.getByRole('button', { name: size }).element().getBoundingClientRect();
+			expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+			sides.push(box.width);
+			cleanup();
+		}
+
+		expect(sides[0]).toBeLessThan(sides[2]);
+	});
+
+	it('fills its container with block and stays content-sized without it', async () => {
+		render(Button, { children: label('Wide'), block: true });
+		const button = page.getByRole('button', { name: 'Wide' }).element();
+		const parent = button.parentElement as HTMLElement;
+		expect(button.getBoundingClientRect().width).toBe(parent.getBoundingClientRect().width);
+		cleanup();
+
+		render(Button, { children: label('Narrow') });
+		const narrow = page.getByRole('button', { name: 'Narrow' }).element();
+		const container = narrow.parentElement as HTMLElement;
+		expect(narrow.getBoundingClientRect().width).toBeLessThan(
+			container.getBoundingClientRect().width
+		);
+	});
+
+	it('fills its container as a link with block, and combines with size', async () => {
+		render(Button, { children: label('Docs'), href: '/docs', block: true, size: 'lg' });
+		const link = page.getByRole('link', { name: 'Docs' }).element();
+
+		expect(link.getBoundingClientRect().width).toBe(
+			(link.parentElement as HTMLElement).getBoundingClientRect().width
+		);
+	});
+
+	it('keeps a disabled block button full width and inert', async () => {
+		const onclick = vi.fn();
+		render(Button, { children: label('Off'), block: true, disabled: true, onclick });
+		const button = page.getByRole('button', { name: 'Off' });
+
+		await expect.element(button).toBeDisabled();
+		expect(button.element().getBoundingClientRect().width).toBe(
+			(button.element().parentElement as HTMLElement).getBoundingClientRect().width
+		);
+		expect(onclick).not.toHaveBeenCalled();
 	});
 
 	it('renders a link when href is given', async () => {

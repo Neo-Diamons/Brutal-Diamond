@@ -147,6 +147,10 @@
 		--accordion-aside-height: 1lh;
 
 		--button-min-width: 90px;
+		--button-sm-padding: var(--space-3) var(--space-6);
+		--button-sm-font-size: var(--font-size-xs);
+		--button-lg-padding: var(--space-7) var(--space-9);
+		--button-lg-font-size: var(--font-size-md);
 		--button-icon-size: 1.5em;
 		--button-icon-margin: calc(var(--button-icon-size) * -0.15);
 		--button-shadow: initial;
