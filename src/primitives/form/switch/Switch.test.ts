@@ -5,6 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
 import Switch from './Switch.svelte';
+import UnsetHarness from './SwitchUnsetHarness.test.svelte';
 
 describe('Switch', () => {
 	it('is off by default and toggles on click', async () => {
@@ -16,6 +17,22 @@ describe('Switch', () => {
 		await expect.element(toggle).toBeChecked();
 		await toggle.click();
 		await expect.element(toggle).not.toBeChecked();
+	});
+
+	it('accepts a bound value that is still undefined, on a switch and a checkbox', async () => {
+		render(UnsetHarness);
+		const toggle = page.getByRole('switch', { name: 'Notifications' });
+		const box = page.getByRole('checkbox', { name: 'Terms' });
+
+		await expect.element(toggle).not.toBeChecked();
+		await expect.element(box).not.toBeChecked();
+
+		await toggle.click();
+		await box.click();
+
+		await expect.element(toggle).toBeChecked();
+		await expect.element(box).toBeChecked();
+		await expect.element(page.getByTestId('state')).toHaveTextContent('true/true');
 	});
 
 	it('toggles when its label is clicked', async () => {

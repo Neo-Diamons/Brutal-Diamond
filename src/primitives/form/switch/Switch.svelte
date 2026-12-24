@@ -29,7 +29,7 @@
 		label,
 		id,
 		required,
-		checked = $bindable(false),
+		checked = $bindable(),
 		class: className,
 		...rest
 	}: SwitchProps = $props();
@@ -45,7 +45,7 @@
 		role="switch"
 		class={['track', className]}
 		bind:checked
-		aria-checked={checked}
+		aria-checked={checked ?? false}
 		{required}
 		{...rest}
 	/>

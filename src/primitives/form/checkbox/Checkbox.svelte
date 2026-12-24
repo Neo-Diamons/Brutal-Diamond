@@ -30,8 +30,8 @@
 		label,
 		id,
 		required,
-		checked = $bindable(false),
-		indeterminate = $bindable(false),
+		checked = $bindable(),
+		indeterminate = $bindable(),
 		class: className,
 		onchange,
 		...rest
@@ -54,7 +54,7 @@
 		bind:checked
 		bind:indeterminate
 		onchange={handleChange}
-		aria-checked={indeterminate ? 'mixed' : checked}
+		aria-checked={indeterminate ? 'mixed' : (checked ?? false)}
 		{required}
 		{...rest}
 	/>

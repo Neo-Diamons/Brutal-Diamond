@@ -33,14 +33,14 @@
 <script lang="ts">
 	import MenuItemBase from './MenuItemBase.svelte';
 
-	let { checked = $bindable(false), children, ...rest }: MenuCheckboxItemProps = $props();
+	let { checked = $bindable(), children, ...rest }: MenuCheckboxItemProps = $props();
 </script>
 
 <MenuItemBase
 	{...rest}
 	role="menuitemcheckbox"
 	indicator="check"
-	{checked}
+	checked={checked ?? false}
 	onactivate={() => (checked = !checked)}
 >
 	{@render children?.()}

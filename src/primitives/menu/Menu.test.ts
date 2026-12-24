@@ -8,6 +8,7 @@ import MenuCustomTrigger from './MenuCustomTrigger.test.svelte';
 import MenuHarness from './MenuHarness.test.svelte';
 import MenuOptions from './MenuOptionsHarness.test.svelte';
 import MenuItem from './MenuItem.svelte';
+import MenuUncontrolledCheckbox from './MenuUncontrolledCheckbox.test.svelte';
 
 const trigger = () => page.getByRole('button', { name: 'Actions' });
 
@@ -500,5 +501,16 @@ describe('Menu.Item outside a menu', () => {
 		expect(() => mount(MenuItem, { target, props: {} })).toThrow(
 			'Menu.Item must be used inside Menu.Root'
 		);
+	});
+});
+
+describe('Menu.CheckboxItem without a bound value', () => {
+	it('starts unchecked and closes the menu when chosen', async () => {
+		render(MenuUncontrolledCheckbox);
+		const grid = page.getByRole('menuitemcheckbox', { name: 'Grid' });
+
+		await expect.element(grid).toHaveAttribute('aria-checked', 'false');
+		await grid.click();
+		await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
 	});
 });

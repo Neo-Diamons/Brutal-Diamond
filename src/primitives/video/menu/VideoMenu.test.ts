@@ -5,6 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import Video from '#lib/primitives/video/video/Video.svelte';
 import VideoCenterHarness from './VideoPlayerCenterHarness.test.svelte';
+import VideoUnboundToggle from './VideoUnboundToggleHarness.test.svelte';
 import VideoCustomHarness from './VideoCustomHarness.test.svelte';
 import sampleClip from '#lib/primitives/video/testing/sample-clip.webm?url';
 
@@ -258,5 +259,15 @@ describe('Video extension points', () => {
 		await settingsButton().click();
 
 		await expect.element(page.getByRole('button', { name: 'Paused ready' })).toBeVisible();
+	});
+
+	it('starts an unbound toggle off and flips it on its own', async () => {
+		render(VideoUnboundToggle);
+		await settingsButton().click();
+		const loop = page.getByRole('switch', { name: 'Loop' });
+
+		await expect.element(loop).toHaveAttribute('aria-checked', 'false');
+		await loop.click();
+		await expect.element(loop).toHaveAttribute('aria-checked', 'true');
 	});
 });

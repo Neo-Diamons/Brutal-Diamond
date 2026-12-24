@@ -30,13 +30,18 @@
 	import { getVideoMenuPage } from './context';
 	import VideoMenuRow from './VideoMenuRow.svelte';
 
-	let { checked = $bindable(false), children, ...rest }: VideoMenuToggleProps = $props();
+	let { checked = $bindable(), children, ...rest }: VideoMenuToggleProps = $props();
 
 	const page = getVideoMenuPage('VideoMenu.Toggle');
 </script>
 
 {#if page.active}
-	<VideoMenuRow {...rest} role="switch" aria-checked={checked} onclick={() => (checked = !checked)}>
+	<VideoMenuRow
+		{...rest}
+		role="switch"
+		aria-checked={checked ?? false}
+		onclick={() => (checked = !checked)}
+	>
 		<span data-part="label">{@render children?.()}</span>
 		<span data-part="track"><span data-part="thumb"></span></span>
 	</VideoMenuRow>
