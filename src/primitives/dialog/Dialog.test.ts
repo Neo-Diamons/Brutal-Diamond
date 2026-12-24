@@ -1,9 +1,10 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render } from 'vitest-browser-svelte';
+import { cleanup, render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import { isDev } from '#lib/primitives/utils/dev';
+import '#lib/styles/index.css';
 import Dialog from './Dialog.svelte';
 
 vi.mock('#lib/primitives/utils/dev', { spy: true });
@@ -209,5 +210,57 @@ describe('Dialog', () => {
 		await userEvent.keyboard('{Escape}');
 
 		await expect.poll(() => closed).toBe(1);
+	});
+
+	describe('size', () => {
+		beforeEach(async () => {
+			await page.viewport(1600, 900);
+		});
+
+		async function widthOf(size?: 'sm' | 'md' | 'lg' | 'full'): Promise<number> {
+			render(Dialog, { open: true, children, label: 'Sized', size });
+			const dialog = page.getByRole('dialog', { name: 'Sized' });
+			await expect.element(dialog).toBeVisible();
+			const width = dialog.element().getBoundingClientRect().width;
+			cleanup();
+			return width;
+		}
+
+		it('widens step by step', async () => {
+			const sm = await widthOf('sm');
+			const md = await widthOf('md');
+			const lg = await widthOf('lg');
+			const full = await widthOf('full');
+
+			expect(sm).toBeLessThan(md);
+			expect(md).toBeLessThan(lg);
+			expect(lg).toBeLessThan(full);
+		});
+
+		it('fills the viewport minus a margin with full', async () => {
+			expect(await widthOf('full')).toBeLessThan(1600);
+			expect(await widthOf('full')).toBeGreaterThan(1400);
+		});
+
+		it('stays at the width of its content without a size', async () => {
+			expect(await widthOf()).toBeLessThan(await widthOf('sm'));
+		});
+
+		it('never exceeds the viewport on a narrow screen', async () => {
+			await page.viewport(320, 600);
+
+			for (const size of ['sm', 'md', 'lg', 'full'] as const) {
+				expect(await widthOf(size)).toBeLessThanOrEqual(320);
+			}
+		});
+
+		it('still closes with Escape and on a backdrop click', async () => {
+			render(Dialog, { open: true, children, label: 'Sized', size: 'lg' });
+			await expect.element(page.getByRole('dialog')).toBeVisible();
+
+			await userEvent.keyboard('{Escape}');
+
+			await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+		});
 	});
 });

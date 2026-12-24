@@ -1,1 +1,1 @@
-export { default as Dialog, type DialogProps } from './Dialog.svelte';
+export { default as Dialog, type DialogProps, type DialogSize } from './Dialog.svelte';

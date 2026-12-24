@@ -1,6 +1,9 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 
+	/** Width of a dialog: a fixed step, or `'full'` to fill the viewport minus a margin. */
+	export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
+
 	/**
 	 * Props of `Dialog`, a modal closed by Escape or a click on its backdrop.
 	 *
@@ -16,7 +19,7 @@
 	 * 	let open = $state(false);
 	 * <\/script>
 	 *
-	 * <Dialog labelledby="profile-title" bind:open>
+	 * <Dialog labelledby="profile-title" size="lg" bind:open>
 	 * 	{#snippet trigger({ open: show })}
 	 * 		<Button onclick={show}>Edit profile</Button>
 	 * 	{/snippet}
@@ -33,6 +36,8 @@
 	export type DialogProps = {
 		/** Whether the dialog is shown. Bindable. Defaults to `false`. */
 		open?: boolean;
+		/** Width of the dialog. Defaults to the width of its content. */
+		size?: DialogSize;
 		/** Renders the element that opens the dialog; receives an `open` function to call. */
 		trigger?: Snippet<[{ open: () => void }]>;
 		/** Content of the dialog, only rendered while it is open or fading out. */
@@ -51,6 +56,7 @@
 
 	let {
 		open = $bindable(false),
+		size,
 		trigger,
 		label,
 		labelledby,
@@ -173,6 +179,7 @@
 	closedby="any"
 	aria-label={labelledby ? undefined : label}
 	aria-labelledby={labelledby}
+	data-size={size}
 	onpointerdown={closesItself ? undefined : trackPress}
 	onclick={closesItself ? undefined : closeOnBackdropClick}
 	oncancel={dismissThroughOpen}
@@ -202,6 +209,27 @@
 			transition:
 				opacity var(--duration-overlay) ease,
 				transform var(--duration-overlay) var(--ease-pop);
+		}
+
+		dialog[data-size] {
+			inline-size: var(--dialog-width);
+			max-inline-size: none;
+		}
+
+		dialog[data-size='sm'] {
+			--dialog-width: var(--dialog-width-sm);
+		}
+
+		dialog[data-size='md'] {
+			--dialog-width: var(--dialog-width-md);
+		}
+
+		dialog[data-size='lg'] {
+			--dialog-width: var(--dialog-width-lg);
+		}
+
+		dialog[data-size='full'] {
+			--dialog-width: var(--dialog-width-full);
 		}
 
 		dialog[open]:not([data-closing]) {
