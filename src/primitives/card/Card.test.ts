@@ -1,6 +1,6 @@
 import { page } from 'vitest/browser';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { render } from 'vitest-browser-svelte';
+import { cleanup, render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
@@ -11,6 +11,8 @@ import FlushHarness from './CardFooterFlushHarness.test.svelte';
 import { Card } from '.';
 import HorizontalHarness from './CardHorizontalHarness.test.svelte';
 import PanelHarness from './CardPanelHarness.test.svelte';
+import ActionsHarness from './CardHeaderActionsHarness.test.svelte';
+import MarginHarness from './CardMarginHarness.test.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({ render: () => `<span>${value}</span>` }));
 
@@ -337,5 +339,126 @@ describe('CardMedia', () => {
 		await rerender({ alt: 'Cover' });
 
 		await expect.element(page.getByText('📷 Cover')).toBeVisible();
+	});
+});
+
+describe('Card as a link', () => {
+	it('renders an anchor with the href and keeps its parts', async () => {
+		render(Card.Root, { href: '/manga/1', 'aria-label': 'Open', children: text('body') });
+		const link = page.getByRole('link', { name: 'Open' });
+		await expect.element(link).toHaveAttribute('href', '/manga/1');
+		await expect.element(link).toHaveClass('card');
+	});
+
+	it('stays a div without an href', async () => {
+		render(Card.Root, { 'data-testid': 'card', children: text('body') });
+		expect(page.getByTestId('card').element().tagName).toBe('DIV');
+	});
+
+	it('carries no outer margin', async () => {
+		render(Card.Root, { 'data-testid': 'card', children: text('body') });
+		const style = getComputedStyle(page.getByTestId('card').element());
+
+		expect(style.marginTop).toBe('0px');
+		expect(style.marginBottom).toBe('0px');
+	});
+
+	it('carries no outer margin as a link or when horizontal', async () => {
+		render(Card.Root, { 'data-testid': 'link', href: '/x', children: text('body') });
+		expect(getComputedStyle(page.getByTestId('link').element()).marginBottom).toBe('0px');
+		cleanup();
+
+		render(Card.Root, { 'data-testid': 'wide', orientation: 'horizontal', children: text('b') });
+		expect(getComputedStyle(page.getByTestId('wide').element()).marginBottom).toBe('0px');
+	});
+
+	it('stacks siblings flush unless the container adds a gap', async () => {
+		render(MarginHarness);
+		const [first, second] = page.getByTestId('stacked-card').elements();
+		const gap = second.getBoundingClientRect().top - first.getBoundingClientRect().bottom;
+
+		expect(gap).toBe(0);
+	});
+});
+
+describe('Card.Header actions', () => {
+	const title = createRawSnippet(() => ({ render: () => '<h3>Title</h3>' }));
+	const actions = createRawSnippet(() => ({ render: () => '<button type="button">Edit</button>' }));
+
+	it('shows the actions beside the title, at the end', async () => {
+		render(Card.Header, { children: title, actions });
+
+		const heading = page.getByRole('heading', { name: 'Title' }).element().getBoundingClientRect();
+		const button = page.getByRole('button', { name: 'Edit' }).element().getBoundingClientRect();
+
+		expect(button.left).toBeGreaterThanOrEqual(heading.right);
+		expect(
+			Math.abs(button.top + button.height / 2 - (heading.top + heading.height / 2))
+		).toBeLessThan(heading.height);
+	});
+
+	it('keeps the actions reachable and operable', async () => {
+		const onclick = vi.fn();
+		const clickable = createRawSnippet(() => ({
+			render: () => '<button type="button">Edit</button>',
+			setup: (node) => node.addEventListener('click', onclick)
+		}));
+		render(Card.Header, { children: title, actions: clickable });
+
+		await page.getByRole('button', { name: 'Edit' }).click();
+
+		expect(onclick).toHaveBeenCalledOnce();
+	});
+
+	it('renders no actions area without actions', async () => {
+		render(Card.Header, { 'data-testid': 'header', children: title });
+
+		const header = page.getByTestId('header').element();
+		expect(header.querySelector('.actions')).toBeNull();
+		expect(getComputedStyle(header).display).toBe('block');
+	});
+
+	it('renders actions without a title', async () => {
+		render(Card.Header, { actions });
+
+		await expect.element(page.getByRole('button', { name: 'Edit' })).toBeVisible();
+	});
+
+	it('lets a long title shrink and wrap instead of pushing the actions out', async () => {
+		const long = createRawSnippet(() => ({
+			render: () => `<h3>${'Very long title '.repeat(40)}</h3>`
+		}));
+		render(ActionsHarness, { title: long, actions });
+
+		const root = page
+			.getByRole('button', { name: 'Edit' })
+			.element()
+			.closest('.card') as HTMLElement;
+		const button = page.getByRole('button', { name: 'Edit' }).element().getBoundingClientRect();
+
+		expect(button.right).toBeLessThanOrEqual(root.getBoundingClientRect().right);
+		expect(button.width).toBeGreaterThan(20);
+	});
+
+	it('mirrors in right-to-left', async () => {
+		document.documentElement.dir = 'rtl';
+		onTestFinished(() => document.documentElement.removeAttribute('dir'));
+		render(Card.Header, { children: title, actions });
+
+		const heading = page.getByRole('heading', { name: 'Title' }).element().getBoundingClientRect();
+		const button = page.getByRole('button', { name: 'Edit' }).element().getBoundingClientRect();
+
+		expect(button.right).toBeLessThanOrEqual(heading.left);
+	});
+
+	it('keeps the consumer class and attributes on the header', async () => {
+		render(Card.Header, {
+			children: title,
+			actions,
+			class: 'mine',
+			'data-testid': 'header'
+		});
+
+		await expect.element(page.getByTestId('header')).toHaveClass('card-header', 'mine');
 	});
 });

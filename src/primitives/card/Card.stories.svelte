@@ -39,6 +39,20 @@
 	{/snippet}
 </Story>
 
+<Story name="Header actions">
+	{#snippet template()}
+		<Card.Root style="width: 24rem">
+			<Card.Header>
+				<H3>Project</H3>
+				{#snippet actions()}
+					<Button size="sm" variant="outline">Edit</Button>
+				{/snippet}
+			</Card.Header>
+			<Card.Content><P>The actions stay at the end, even when the title wraps.</P></Card.Content>
+		</Card.Root>
+	{/snippet}
+</Story>
+
 <Story name="Flush footer">
 	{#snippet template()}
 		<div style="width: 24rem">

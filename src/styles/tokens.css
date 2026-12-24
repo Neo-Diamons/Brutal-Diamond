@@ -190,15 +190,20 @@
 		--card-footer-divider-overlap: var(--border-width-thick);
 		--card-footer-divider-start-border: var(--border-thick);
 		--card-focus-shadow: var(--shadow-focus);
+		--card-header-gap: var(--gap-md);
 		--card-horizontal-max-height: 90dvh;
 		--card-media-height: 140px;
 		--card-media-width: 40%;
 		--card-padding: var(--space-9);
 		--card-padding-edge: var(--space-9);
 		--card-padding-join: var(--space-4);
-		--card-margin: var(--space-6);
 
 		--checkbox-size: 1.75em;
+
+		--dialog-width-sm: min(var(--width-card), 90vw);
+		--dialog-width-md: var(--width-dialog);
+		--dialog-width-lg: min(48rem, 90vw);
+		--dialog-width-full: calc(100vw - 2 * var(--space-9));
 
 		--drawer-inset-start: 0;
 		--drawer-inset-end: 0;
