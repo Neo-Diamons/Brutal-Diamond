@@ -6,6 +6,7 @@ import { SELECT, SELECT_GROUP } from './form/select/context';
 import { LAYOUT } from './layout/context';
 import { LIST } from './list/context';
 import { TABS } from './tabs/context';
+import { NARROW } from '#lib/utils/narrow-context';
 
 describe('context keys', () => {
 	it.each([
@@ -15,7 +16,8 @@ describe('context keys', () => {
 		['radio', RADIO, 'bd-radio'],
 		['layout', LAYOUT, 'bd-layout'],
 		['list', LIST, 'bd-list'],
-		['tabs', TABS, 'bd-tabs']
+		['tabs', TABS, 'bd-tabs'],
+		['narrow', NARROW, 'bd-narrow']
 	])('is shared across module reloads for %s', (_name, key, name) => {
 		expect(Symbol.keyFor(key)).toBe(name);
 	});
