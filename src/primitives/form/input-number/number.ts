@@ -267,3 +267,17 @@ export function canStep(
 	if (direction === 1) return !(max !== undefined && value >= max);
 	return !(min !== undefined && value <= min);
 }
+
+/**
+ * Steps the number when ArrowUp or ArrowDown is pressed, keeping the caret still.
+ *
+ * @param event - Key press in the field.
+ * @param step - Moves the number one step in a direction.
+ */
+export function stepByArrow(event: KeyboardEvent, step: (direction: 1 | -1) => void): void {
+	const direction = event.key === 'ArrowUp' ? 1 : event.key === 'ArrowDown' ? -1 : 0;
+	if (direction === 0) return;
+
+	event.preventDefault();
+	step(direction);
+}

@@ -67,7 +67,8 @@
 			</span>
 		{:else}
 			<span class="size">
-				{formatSize(file.size)}{#if state?.done}&nbsp;· {`${text.uploaded}`}{/if}
+				<bdi dir="ltr">{formatSize(file.size)}</bdi>
+				{#if state?.done}&nbsp;· {`${text.uploaded}`}{/if}
 			</span>
 		{/if}
 		{#if !state?.error && state?.progress !== undefined && !state.done}

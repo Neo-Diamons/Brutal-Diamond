@@ -61,7 +61,7 @@
 				<Label for={inputId}>{label}</Label>
 			{/if}
 			{#if showValue}
-				<span class="value" aria-hidden="true">{current}</span>
+				<span class="value" dir="ltr" aria-hidden="true">{current}</span>
 			{/if}
 		</div>
 	{/if}

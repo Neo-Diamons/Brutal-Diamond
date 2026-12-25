@@ -59,7 +59,7 @@
 	import EndButtons from './internal/EndButtons.svelte';
 	import FieldSuffix from './internal/FieldSuffix.svelte';
 	import SliderPanel from './internal/SliderPanel.svelte';
-	import { clamp, decimalsOfStep, formatNumber, stepNumber } from './number';
+	import { clamp, decimalsOfStep, formatNumber, stepByArrow, stepNumber } from './number';
 
 	let {
 		label,
@@ -189,13 +189,7 @@
 
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }): void {
 		onkeydown?.(event);
-		if (event.defaultPrevented || isLocked) return;
-
-		const direction = event.key === 'ArrowUp' ? 1 : event.key === 'ArrowDown' ? -1 : 0;
-		if (direction === 0) return;
-
-		event.preventDefault();
-		stepBy(direction);
+		if (!event.defaultPrevented && !isLocked) stepByArrow(event, stepBy);
 	}
 
 	/**
@@ -346,6 +340,12 @@
 		.input:hover:not(:disabled),
 		.input:focus:not(:disabled) {
 			transform: none;
+		}
+
+		.input:dir(rtl) {
+			unicode-bidi: plaintext;
+			/* stylelint-disable-next-line declaration-property-value-disallowed-list -- plaintext makes start resolve from the digits */
+			text-align: right;
 		}
 
 		.input.with-suffix,

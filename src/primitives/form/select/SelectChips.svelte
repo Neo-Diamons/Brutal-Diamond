@@ -24,7 +24,9 @@
 			<span class="item" role="listitem"><Badge variant="secondary">{chip.label}</Badge></span>
 		{/each}
 		{#if hiddenCount > 0}
-			<span class="item" role="listitem"><Badge variant="outline">+{hiddenCount}</Badge></span>
+			<span class="item" role="listitem" dir="ltr">
+				<Badge variant="outline">+{hiddenCount}</Badge>
+			</span>
 		{/if}
 	</span>
 {/if}
