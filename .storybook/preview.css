@@ -18,7 +18,7 @@ body.sb-main-fullscreen,
 		center / contain no-repeat;
 }
 
-.bd-device-mobile::before {
+.bd-device-tablet::before {
 	content: '';
 	display: inline-block;
 	inline-size: 1.25em;
@@ -74,4 +74,16 @@ code {
 
 .token.svelte-component {
 	color: var(--code-block-component) !important;
+}
+
+.bd-device-overlay {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	padding: 0.25rem 0.5rem;
+	background: #000;
+	color: #fff;
+	font: 600 0.75rem / 1 monospace;
+	white-space: nowrap;
+	pointer-events: none;
 }
