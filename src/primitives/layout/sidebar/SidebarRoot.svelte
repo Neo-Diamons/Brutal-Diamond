@@ -127,7 +127,7 @@
 		{...rest}
 		bind:this={navElement}
 		id={sidebarId}
-		class={['sidebar', { sheeted: layout.sheet }, className]}
+		class={['sidebar', { sheeted: layout.sheet, narrow: layout.narrow }, className]}
 		aria-label={label}
 		data-state={collapsed ? 'closed' : 'open'}
 		inert={collapsed}
@@ -186,6 +186,18 @@
 			max-inline-size: none;
 			border-inline-end-width: 0;
 			box-shadow: none;
+		}
+
+		.sidebar.narrow:not(.sheeted) {
+			--layout-sidebar-full: min(var(--width-sidebar), 100cqi);
+
+			grid-column: 2 / -1;
+			grid-row: 1;
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 0;
+			z-index: 2;
+			max-inline-size: calc(100% - 3 * var(--space-7));
 		}
 
 		.sidebar[data-state='closed'] {

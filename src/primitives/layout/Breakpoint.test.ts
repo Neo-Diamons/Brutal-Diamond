@@ -22,6 +22,6 @@ describe('the narrow breakpoint of the layout', () => {
 	});
 
 	it('is measured by the shell from the token, with no unit of its own', () => {
-		expect(shell).toContain('var(--layout-breakpoint)');
+		expect(shell).toContain("trackNarrow('--layout-breakpoint'");
 	});
 });

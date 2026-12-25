@@ -169,6 +169,22 @@ describe('shells that share a page', () => {
 		await expect.element(field('outer-open')).toHaveTextContent(String(setup.outerStart));
 	});
 
+	it('keeps a wide inner shell wide inside a narrow outer shell', async () => {
+		render(Nested, {
+			mode: 'nested',
+			outerWidth: '30rem',
+			innerWidth: '64rem',
+			outerStart: false,
+			innerStart: true
+		});
+		await settle();
+
+		expect(page.getByTestId('outer').element().hasAttribute('data-narrow')).toBe(true);
+		expect(page.getByTestId('inner').element().hasAttribute('data-narrow')).toBe(false);
+		const inner = page.getByRole('navigation', { name: 'Inner sidebar' }).element();
+		expect(getComputedStyle(inner).position).not.toBe('absolute');
+	});
+
 	it('makes an inner shell inert with the main content of a floating outer sidebar', async () => {
 		render(Nested, { mode: 'nested', outerWidth: '30rem', outerStart: true });
 		await settle();

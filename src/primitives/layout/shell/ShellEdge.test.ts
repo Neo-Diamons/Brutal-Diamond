@@ -75,7 +75,9 @@ describe('the narrow breakpoint, measured the way CSS measures it', () => {
 		render(Harness, { width: '700px' });
 		await settle();
 
-		const probe = root().querySelector('.probe') as HTMLElement;
+		const probe = root().querySelector(
+			'[aria-hidden="true"][style*="--layout-breakpoint"]'
+		) as HTMLElement;
 		const box = probe.getBoundingClientRect();
 
 		expect(probe.getAttribute('aria-hidden')).toBe('true');

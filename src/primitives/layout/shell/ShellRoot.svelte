@@ -38,22 +38,23 @@
 	 * </div>
 	 * ```
 	 */
-	export type ShellRootProps = HTMLAttributes<HTMLDivElement> & {
+	export type ShellRootProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 		/**
 		 * Whether the sidebar starts open, which a rail rendered before it also needs on the server.
 		 * A `Sidebar.Root` follows it unless given its own `open`. Defaults to `true`.
 		 */
 		open?: boolean;
 		/**
-		 * Whether the shell starts narrow, which the server cannot measure; the browser measures it once
-		 * the page is interactive and takes over. Defaults to `false`.
+		 * Whether the shell is narrower than `--layout-breakpoint`. Bindable; the value you pass is the
+		 * start, which the server cannot measure, and the browser takes over once the page is
+		 * interactive. Defaults to `false`.
 		 */
 		narrow?: boolean;
 		/**
 		 * The layout parts: `Rail.Root`, `Sidebar.Root`, `Shell.Main` and an optional `Navbar.Root` shown
 		 * in place of the rail on a narrow shell.
 		 */
-		children?: Snippet;
+		children?: Snippet<[{ narrow: boolean }]>;
 	};
 </script>
 
@@ -66,10 +67,12 @@
 		type LayoutContext,
 		type LayoutRegion
 	} from '#lib/primitives/layout/context';
+	import { trackNarrow } from '#lib/utils/narrow';
+	import { provideNarrow } from '#lib/utils/narrow-context';
 
 	let {
 		open = true,
-		narrow: narrowAtStart = false,
+		narrow = $bindable(false),
 		class: className,
 		children,
 		...rest
@@ -95,27 +98,12 @@
 
 	let layoutElement = $state<HTMLDivElement>();
 	let scrimElement = $state<HTMLButtonElement>();
-	let probeElement = $state<HTMLSpanElement>();
 
-	let narrow = $state(untrack(() => narrowAtStart));
 	const sheet = $derived(narrow && regions.navbar !== undefined);
 	const floating = $derived(narrow && navOpen && regions.sidebar !== undefined);
 
-	$effect(() => {
-		if (!layoutElement || !probeElement) return;
-
-		const element = layoutElement;
-		const probe = probeElement;
-		const measure = () =>
-			(narrow =
-				parseFloat(getComputedStyle(element).width) < parseFloat(getComputedStyle(probe).width));
-		const observer = new ResizeObserver(measure);
-		measure();
-		observer.observe(element);
-		observer.observe(probe);
-
-		return () => observer.disconnect();
-	});
+	provideNarrow(() => narrow);
+	const measure = trackNarrow('--layout-breakpoint', (value) => (narrow = value));
 
 	$effect(() => {
 		if (sheet) {
@@ -201,6 +189,9 @@
 		get hasRail() {
 			return regions.rail !== undefined;
 		},
+		get narrow() {
+			return narrow;
+		},
 		get sheet() {
 			return sheet;
 		},
@@ -224,9 +215,10 @@
 	class={['layout', className]}
 	data-narrow={narrow ? '' : undefined}
 	data-sheet={sheet ? '' : undefined}
+	{@attach measure}
 	{...rest}
 >
-	{@render children?.()}
+	{@render children?.({ narrow })}
 	<button
 		bind:this={scrimElement}
 		type="button"
@@ -235,7 +227,6 @@
 		aria-hidden="true"
 		onclick={closeSidebar}
 	></button>
-	<span bind:this={probeElement} class="probe" aria-hidden="true"></span>
 </div>
 
 <style>
@@ -264,34 +255,6 @@
 			border: 0;
 			background: var(--layout-scrim-bg);
 			cursor: default;
-		}
-
-		.probe {
-			position: absolute;
-			inline-size: var(--layout-breakpoint);
-			block-size: 0;
-			visibility: hidden;
-			pointer-events: none;
-		}
-
-		.layout[data-narrow]:has(:global(.navbar.shell)) :global(.rail) {
-			display: none;
-		}
-
-		.layout[data-narrow] :global(.navbar.shell) {
-			display: block;
-		}
-
-		.layout[data-narrow] :global(.sidebar:not(.sheeted)) {
-			--layout-sidebar-full: min(var(--width-sidebar), 100cqi);
-
-			grid-column: 2 / -1;
-			grid-row: 1;
-			position: absolute;
-			inset-block: 0;
-			inset-inline-start: 0;
-			z-index: 2;
-			max-inline-size: calc(100% - 3 * var(--space-7));
 		}
 
 		.layout[data-narrow]:has(> :global(div > .sidebar[data-state='open'])) > .scrim {

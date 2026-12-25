@@ -17,6 +17,8 @@ export type LayoutContext = {
 	navOpen: boolean;
 	/** Whether a `Rail.Root` is mounted. */
 	readonly hasRail: boolean;
+	/** Whether the shell is narrower than `--layout-breakpoint`. */
+	readonly narrow: boolean;
 	/** Whether the sidebar shows in a sheet: the shell is narrow and has a navbar. */
 	readonly sheet: boolean;
 	/** Whether the sidebar is open and floats over the main content of a narrow shell. */

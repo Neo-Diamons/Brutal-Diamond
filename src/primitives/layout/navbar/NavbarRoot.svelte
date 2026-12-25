@@ -84,7 +84,7 @@
 <nav
 	{...rest}
 	id={navbarId}
-	class={['navbar', { fixed, shell: layout !== undefined }, className]}
+	class={['navbar', { fixed, shell: layout !== undefined, narrow: layout?.narrow }, className]}
 	aria-label={label}
 >
 	<ul role="list">
@@ -116,6 +116,10 @@
 			grid-column: 1 / -1;
 			grid-row: 2;
 			z-index: 3;
+		}
+
+		.navbar.shell.narrow {
+			display: block;
 		}
 
 		ul {

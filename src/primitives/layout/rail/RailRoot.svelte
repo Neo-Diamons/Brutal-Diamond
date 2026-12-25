@@ -63,7 +63,12 @@
 	});
 </script>
 
-<nav {...rest} id={railId} class={['rail', className]} aria-label={label}>
+<nav
+	{...rest}
+	id={railId}
+	class={['rail', { sheeted: layout.sheet }, className]}
+	aria-label={label}
+>
 	<ul class="items" role="list">
 		{@render children?.()}
 	</ul>
@@ -85,6 +90,10 @@
 			background: var(--layout-rail-bg);
 			border-inline-end: var(--layout-border);
 			box-shadow: var(--layout-shadow);
+		}
+
+		.rail.sheeted {
+			display: none;
 		}
 
 		.rail:focus-visible {
