@@ -100,40 +100,19 @@
 		/** Texts of the field, to translate or reword. */
 		messages?: Partial<InputFileMessages>;
 	};
-
-	const defaultMessages: Required<Omit<InputFileMessages, 'prompt'>> = {
-		dropToAdd: 'Drop to add',
-		dropRejected: 'This file type is not accepted',
-		replace: 'Click or drop to replace',
-		uploaded: 'Uploaded',
-		accepted: (accept) => `Accepted: ${accept}`,
-		maxSize: (size) => `Max ${size}`,
-		rejectedType: (name) => `${name}: file type not accepted.`,
-		rejectedSize: (name, max) => `${name}: larger than ${max}.`,
-		rejectedCount: (name, max) => `${name}: no more than ${max} files.`,
-		remove: (name) => `Remove ${name}`,
-		selected: 'Selected files',
-		added: (count) => (count === 1 ? '1 file added' : `${count} files added`),
-		removed: (name) => `${name} removed`
-	};
 </script>
 
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
-	import { Button } from '#lib/primitives/button';
 	import { Notice } from '#lib/primitives/notice';
 	import { Label } from '#lib/primitives/typography';
-	import {
-		createThumbnail,
-		extensionOf,
-		formatSize,
-		isAccepted,
-		isSameFile,
-		mayAcceptType,
-		previewKind
-	} from './file-utils';
+	import { pastedFiles } from './drop';
+	import { createThumbnail, previewKind } from './file-utils';
+	import { defaultMessages, rejectionMessage, selectFiles } from './selection';
+	import DropZone from './internal/DropZone.svelte';
+	import FileRow from './internal/FileRow.svelte';
 
 	let {
 		label,
@@ -157,37 +136,21 @@
 	}: InputFileProps = $props();
 
 	type Preview = { url: string; kind: 'image' | 'video' };
-	type DragState = 'idle' | 'valid' | 'invalid';
 
 	const generatedId = $props.id();
 	const inputId = $derived(id?.trim() || generatedId);
 	const errorId = $derived(`${inputId}-errors`);
 	const text = $derived({ ...defaultMessages, ...messages });
 	const single = $derived(!multiple && files.length > 0);
-	const hint = $derived(
-		[accept && text.accepted(accept), maxSize !== undefined && text.maxSize(formatSize(maxSize))]
-			.filter(Boolean)
-			.join(' · ')
-	);
-
 	let root = $state<HTMLElement>();
 	let input = $state<HTMLInputElement>();
 	let errors = $state<string[]>([]);
 	const flagged = $derived(errors.length > 0 || ariaInvalid === true || ariaInvalid === 'true');
-	let drag = $state<DragState>('idle');
 	let announcement = $state('');
 	let announcementId = $state(0);
 
 	const previews = new SvelteMap<File, Preview>();
 	const loading = new SvelteSet<File>();
-
-	const prompt = $derived.by(() => {
-		if (drag === 'valid') return text.dropToAdd;
-		if (drag === 'invalid') return text.dropRejected;
-		if (messages?.prompt) return messages.prompt;
-		if (variant === 'compact') return multiple ? 'Choose files' : 'Choose a file';
-		return multiple ? 'Drop files here or click to browse' : 'Drop a file here or click to browse';
-	});
 
 	/** Puts the chosen files back in the native input, so a plain form submit sends them. */
 	function syncInput(): void {
@@ -247,41 +210,16 @@
 		announcementId++;
 	}
 
-	/** Why a file cannot join the kept files, or `undefined` when it can. */
-	function verdict(file: File, kept: File[]): FileRejectionReason | 'duplicate' | undefined {
-		if (!isAccepted(file, accept)) return 'type';
-		if (maxSize !== undefined && file.size > maxSize) return 'size';
-		if (kept.some((other) => isSameFile(other, file))) return 'duplicate';
-		if (maxFiles !== undefined && kept.length >= maxFiles) return 'count';
-		return undefined;
-	}
-
-	function messageOf({ file, reason }: FileRejection): string {
-		if (reason === 'type') return text.rejectedType(file.name);
-		if (reason === 'size') return text.rejectedSize(file.name, formatSize(maxSize as number));
-		return text.rejectedCount(file.name, maxFiles as number);
-	}
-
 	/** Validates files, then replaces or extends the selection with the valid ones. */
 	function addFiles(picked: File[]): void {
-		const next = multiple ? [...files] : [];
-		const rejections: FileRejection[] = [];
-		let added = 0;
-		for (const file of picked) {
-			const reason = verdict(file, next);
-			if (reason === undefined) {
-				next.push(file);
-				added++;
-			} else if (reason !== 'duplicate') {
-				rejections.push({ file, reason });
-			}
-		}
+		const limits = { accept, maxSize, maxFiles };
+		const next = selectFiles(picked, multiple ? files : [], limits);
 
-		errors = rejections.map(messageOf);
-		if (rejections.length) onreject?.(rejections);
-		if (added) {
-			files = next;
-			announce(text.added(added));
+		errors = next.rejections.map((rejection) => rejectionMessage(rejection, text, limits));
+		if (next.rejections.length) onreject?.(next.rejections);
+		if (next.added) {
+			files = next.files;
+			announce(text.added(next.added));
 		}
 	}
 
@@ -292,19 +230,11 @@
 	}
 
 	function handlePaste(event: ClipboardEvent): void {
-		const pasted = Array.from(event.clipboardData?.files ?? []);
+		const pasted = pastedFiles(event);
 		if (disabled || !pasted.length) return;
 		event.preventDefault();
 		addFiles(pasted);
 		syncInput();
-	}
-
-	function handleDragEnter(event: DragEvent): void {
-		const dragged = Array.from(event.dataTransfer?.items ?? []).filter(
-			(item) => item.kind === 'file'
-		);
-		if (!dragged.length) return;
-		drag = dragged.every((item) => mayAcceptType(item.type, accept)) ? 'valid' : 'invalid';
 	}
 
 	async function remove(index: number): Promise<void> {
@@ -319,83 +249,21 @@
 	}
 </script>
 
-{#snippet tile(file: File)}
-	{const preview = $derived(previews.get(file))}
-	{#if preview?.kind === 'image'}
-		<img class="thumb" src={preview.url} alt="" />
-	{:else if preview?.kind === 'video'}
-		<video
-			class="thumb"
-			src={`${preview.url}#t=0.1`}
-			muted
-			preload="metadata"
-			aria-hidden="true"
-			tabindex="-1"
-		></video>
-	{:else if previewKind(file) === 'audio'}
-		<span class="thumb ext" aria-hidden="true">
-			<svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-				<path
-					d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"
-					stroke-width="2.5"
-					stroke-linecap="square"
-				/>
-			</svg>
-		</span>
-	{:else}
-		<span class="thumb ext" aria-hidden="true">{previewKind(file) ? '' : extensionOf(file)}</span>
-	{/if}
+{#snippet fileRow(file: File, index: number)}
+	<FileRow
+		{file}
+		preview={previews.get(file)}
+		{status}
+		{text}
+		{disabled}
+		onremove={() => remove(index)}
+	/>
 {/snippet}
 
-{#snippet fileRow(file: File, index: number)}
-	{const state = $derived(status?.(file))}
-	<li class={['file', { failed: !!state?.error }]}>
-		{@render tile(file)}
-		<span class="meta">
-			<span class="name">{file.name}</span>
-			{#if state?.error}
-				<span class="error">
-					<svg
-						class="alert"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-						fill="none"
-						stroke="currentColor"
-					>
-						<path
-							d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.01"
-							stroke-width="2.5"
-							stroke-linecap="square"
-						/>
-					</svg>
-					{`${state.error}`}
-				</span>
-			{:else}
-				<span class="size">
-					{formatSize(file.size)}{#if state?.done}&nbsp;· {`${text.uploaded}`}{/if}
-				</span>
-			{/if}
-			{#if !state?.error && state?.progress !== undefined && !state.done}
-				<progress
-					class="progress"
-					max="100"
-					value={state.progress}
-					aria-label={file.name}
-				></progress>
-			{/if}
-		</span>
-		<Button
-			variant="outline"
-			icon
-			{disabled}
-			aria-label={text.remove(file.name)}
-			onclick={() => remove(index)}
-		>
-			<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor">
-				<path d="M6 6l12 12M18 6 6 18" stroke-width="3" stroke-linecap="square" />
-			</svg>
-		</Button>
-	</li>
+{#snippet singleRow()}
+	<ul class="files single" aria-label={text.selected}>
+		{@render fileRow(files[0], 0)}
+	</ul>
 {/snippet}
 
 <div bind:this={root} class={['field-group', className]}>
@@ -403,58 +271,26 @@
 		<Label for={inputId} required={!!required}>{label}</Label>
 	{/if}
 
-	<div
-		class={[
-			'dropzone',
-			{
-				compact: variant === 'compact',
-				dragging: drag !== 'idle',
-				invalid: drag === 'invalid',
-				flagged,
-				disabled,
-				filled: single
-			}
-		]}
-	>
-		<input
-			{...rest}
-			bind:this={input}
-			id={inputId}
-			type="file"
-			class="native"
-			required={required && files.length === 0}
-			{multiple}
-			{accept}
-			{disabled}
-			aria-invalid={flagged ? 'true' : undefined}
-			aria-describedby={[describedby, errors.length ? errorId : undefined]
-				.filter(Boolean)
-				.join(' ') || undefined}
-			onchange={handleChange}
-			onpaste={handlePaste}
-			ondragenter={handleDragEnter}
-			ondragleave={() => (drag = 'idle')}
-			ondrop={() => (drag = 'idle')}
-		/>
-		{#if single}
-			<ul class="files single" aria-label={text.selected}>
-				{@render fileRow(files[0], 0)}
-			</ul>
-			<span class="hint caption">{text.replace}</span>
-		{:else}
-			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor">
-				<path
-					d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"
-					stroke-width="2.5"
-					stroke-linecap="square"
-				/>
-			</svg>
-			<span class="prompt">{prompt}</span>
-			{#if hint}
-				<span class="hint">{hint}</span>
-			{/if}
-		{/if}
-	</div>
+	<DropZone
+		bind:input
+		attributes={rest}
+		id={inputId}
+		{variant}
+		{multiple}
+		{accept}
+		{maxSize}
+		{disabled}
+		required={required && files.length === 0}
+		{flagged}
+		{single}
+		row={singleRow}
+		{text}
+		promptText={messages?.prompt}
+		describedby={[describedby, errors.length ? errorId : undefined].filter(Boolean).join(' ') ||
+			undefined}
+		onchange={handleChange}
+		onpaste={handlePaste}
+	/>
 
 	{#if errors.length}
 		<Notice variant="error" id={errorId}>
@@ -489,112 +325,6 @@
 			margin-bottom: var(--margin-field);
 		}
 
-		.dropzone {
-			position: relative;
-			contain: layout;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: center;
-			gap: var(--gap-xs);
-			width: 100%;
-			height: var(--input-file-height);
-			margin-bottom: calc(var(--shadow-offset) * 1.5);
-			padding: var(--gap-lg) var(--gap-md);
-			text-align: center;
-
-			font: var(--font-field);
-			color: var(--color-ink);
-			background-color: var(--bg-main);
-			--color-ink: var(--color-on-surface);
-			--color-ink-inverse: var(--color-on-surface-inverse);
-			--color-muted: var(--color-on-surface-muted);
-
-			border: var(--border-width-thin) dashed var(--color-line);
-			border-radius: var(--radius);
-			box-shadow: var(--shadow-flat);
-			transition:
-				transform var(--duration-press) ease,
-				box-shadow var(--duration-press) ease,
-				background-color var(--duration-press) ease;
-		}
-
-		.dropzone:not(.disabled):hover,
-		.dropzone.dragging {
-			background-color: var(--bg-surface-muted);
-		}
-
-		.dropzone:not(.disabled):hover {
-			transform: translate(var(--offset-hover), var(--offset-hover));
-		}
-
-		.dropzone:not(.disabled, .invalid):hover {
-			box-shadow: var(--shadow-hover);
-		}
-
-		.dropzone.dragging,
-		.dropzone:focus-within {
-			transform: translate(var(--offset-hover), var(--offset-hover));
-			box-shadow: var(--shadow-focus);
-		}
-
-		.dropzone:not(.disabled):active {
-			transform: translate(var(--offset-press-sm), var(--offset-press-sm));
-			box-shadow: var(--shadow-pressed);
-		}
-
-		.dropzone.invalid {
-			border-color: var(--bg-destructive);
-			box-shadow: var(--shadow-focus-destructive);
-		}
-
-		.dropzone.disabled,
-		.dropzone.disabled:focus-within {
-			background-color: var(--bg-disabled);
-			border-color: var(--color-border-disabled);
-			box-shadow: var(--shadow-none);
-			cursor: not-allowed;
-		}
-
-		.native {
-			position: absolute;
-			inset: calc(-1 * var(--border-width-thin));
-			width: auto;
-			height: auto;
-			opacity: 0;
-			cursor: pointer;
-		}
-
-		.native:disabled {
-			cursor: not-allowed;
-		}
-
-		.icon {
-			flex-shrink: 0;
-			width: var(--button-icon-size);
-			height: var(--button-icon-size);
-		}
-
-		.prompt {
-			font: var(--font-action);
-		}
-
-		.hint {
-			color: var(--color-muted);
-		}
-
-		.caption {
-			position: absolute;
-			inset-inline: 0;
-			bottom: var(--gap-xs);
-			font-size: var(--font-size-xs);
-			text-align: center;
-		}
-
-		.disabled :is(.hint, .size) {
-			color: inherit;
-		}
-
 		.files {
 			display: flex;
 			flex-direction: column;
@@ -604,286 +334,11 @@
 			list-style: none;
 		}
 
-		.file {
-			display: flex;
-			align-items: center;
-			gap: var(--gap-sm);
-			padding: var(--gap-xs) var(--gap-sm);
-
-			font: var(--font-field);
-			color: var(--color-ink);
-			background-color: var(--bg-main);
-			--color-ink: var(--color-on-surface);
-			--color-ink-inverse: var(--color-on-surface-inverse);
-			--color-muted: var(--color-on-surface-muted);
-
-			--border-thin: var(--border-sm);
-			--border-outline: var(--border-sm);
-			--shadow-flat: var(--shadow-none);
-			--shadow-hover: var(--shadow-none);
-			--shadow-pressed: var(--shadow-none);
-			--offset-hover: var(--size-none);
-			--offset-press: var(--size-none);
-
-			border: var(--border-width-thin) solid var(--color-line);
-			border-radius: var(--radius);
-			box-shadow: var(--shadow-control);
-		}
-
-		.file.failed {
-			border-color: var(--bg-destructive);
-		}
-
-		.file :global(.btn) {
-			z-index: 1;
-			flex-shrink: 0;
-			width: fit-content;
-			margin-bottom: 0;
-		}
-
-		.file :global(.btn svg) {
-			width: var(--icon-size-sm);
-			height: var(--icon-size-sm);
-		}
-
-		.thumb {
-			flex-shrink: 0;
-			width: var(--input-file-thumb-size);
-			height: var(--input-file-thumb-size);
-			object-fit: contain;
-			background-color: var(--bg-surface-muted);
-			border: var(--border-sm);
-		}
-
-		.ext {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			font: var(--font-caption);
-			text-transform: var(--text-transform);
-		}
-
-		.note {
-			width: 60%;
-			height: 60%;
-		}
-
-		.meta {
-			display: flex;
-			flex: 1;
-			flex-direction: column;
-			min-width: 0;
-			text-align: start;
-		}
-
-		.name {
-			display: block;
-			width: 0;
-			min-width: 100%;
-			overflow: hidden;
-			font-weight: var(--font-weight-bold);
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-		.size {
-			color: var(--color-muted);
-		}
-
-		.error {
-			display: flex;
-			align-items: center;
-			gap: var(--gap-xs);
-		}
-
-		.alert {
-			flex-shrink: 0;
-			width: var(--icon-size-sm);
-			height: var(--icon-size-sm);
-			color: var(--bg-destructive);
-		}
-
-		.files:not(.single) .file {
-			position: relative;
-		}
-
-		.files:not(.single) .progress {
-			position: absolute;
-			inset-inline: 0;
-			bottom: 0;
-			width: auto;
-			height: var(--space-2);
-			border-width: var(--border-width-sm) 0 0;
-		}
-
-		.progress {
-			appearance: none;
-			width: 100%;
-			height: var(--gap-xs);
-			border: var(--border-sm);
-			background-color: var(--bg-surface-muted);
-		}
-
-		.progress::-webkit-progress-bar {
-			background-color: var(--bg-surface-muted);
-		}
-
-		.progress::-webkit-progress-value {
-			background-color: var(--button-primary-bg);
-		}
-
-		.progress::-moz-progress-bar {
-			background-color: var(--button-primary-bg);
-		}
-
-		.dropzone.filled {
-			align-items: stretch;
-			padding: var(--gap-sm);
-		}
-
 		.single {
 			display: flex;
 			flex: 1;
 			min-width: 0;
 			min-height: 0;
-		}
-
-		.filled .file {
-			flex: 1;
-			flex-direction: row;
-			align-items: center;
-			justify-content: center;
-			gap: var(--gap-sm);
-			min-height: 0;
-			padding: 0;
-			border: none;
-			box-shadow: var(--shadow-none);
-			background-color: transparent;
-		}
-
-		.filled .meta {
-			flex: 0 1 auto;
-		}
-
-		.filled .name {
-			width: auto;
-			max-width: 100%;
-			min-width: 0;
-		}
-
-		.filled .file :global(.btn) {
-			position: absolute;
-			top: var(--gap-xs);
-			inset-inline-end: var(--gap-xs);
-		}
-
-		.dropzone.compact {
-			flex-direction: row;
-			justify-content: flex-start;
-			gap: var(--gap-sm);
-			height: auto;
-			padding: var(--padding-control);
-			text-align: start;
-			border: var(--border-thin);
-			box-shadow: var(--shadow-flat);
-		}
-
-		.dropzone.compact:is(.dragging, :focus-within) {
-			box-shadow: var(--shadow-focus);
-		}
-
-		.dropzone.compact.invalid {
-			border-color: var(--bg-destructive);
-			box-shadow: var(--shadow-focus-destructive);
-		}
-
-		.dropzone.flagged:not(.disabled),
-		.dropzone.compact.flagged:not(.disabled) {
-			border-color: var(--color-border-invalid);
-		}
-
-		.dropzone.flagged:not(.disabled):focus-within,
-		.dropzone.compact.flagged:not(.disabled):focus-within {
-			box-shadow: var(--shadow-focus-destructive);
-		}
-
-		.dropzone.compact.disabled,
-		.dropzone.compact.disabled:focus-within {
-			border-color: var(--color-muted);
-			box-shadow: var(--shadow-none);
-		}
-
-		.compact .icon {
-			width: var(--icon-size-sm);
-			height: var(--icon-size-sm);
-		}
-
-		.compact :is(.prompt, .hint) {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-		.compact .prompt {
-			flex: 0 0 auto;
-			font: var(--font-field);
-			font-weight: var(--font-weight-bold);
-		}
-
-		.compact .hint {
-			flex: 0 1 auto;
-			min-width: 0;
-			margin-inline-start: auto;
-		}
-
-		.compact .caption {
-			display: none;
-		}
-
-		.compact.filled .file {
-			justify-content: flex-start;
-			flex: none;
-			block-size: 1lh;
-		}
-
-		.compact.filled .thumb {
-			align-self: center;
-			width: var(--input-file-compact-thumb-size);
-			height: var(--input-file-compact-thumb-size);
-		}
-
-		.compact.filled .meta {
-			flex: 1;
-			flex-direction: row;
-			align-items: center;
-			gap: var(--gap-xs);
-		}
-
-		.compact.filled .ext {
-			display: none;
-		}
-
-		.compact.filled .name {
-			flex: 0 1 auto;
-			width: auto;
-			min-width: 0;
-		}
-
-		.compact.filled :is(.size, .error) {
-			flex: 0 1 auto;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-		.compact.filled .progress {
-			flex: 0 0 var(--input-file-compact-progress-width);
-			width: var(--input-file-compact-progress-width);
-		}
-
-		.compact.filled .file :global(.btn) {
-			position: static;
-			align-self: center;
 		}
 
 		.sr-only {
