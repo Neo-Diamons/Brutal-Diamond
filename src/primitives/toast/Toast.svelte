@@ -40,7 +40,7 @@
 <script lang="ts">
 	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import { cubicOut } from 'svelte/easing';
-	import { fade, fly } from 'svelte/transition';
+	import { fade, fly, type FlyParams } from 'svelte/transition';
 
 	let {
 		variant = 'info',
@@ -69,6 +69,12 @@
 	const reducedMotion = () =>
 		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	/** Slides the toast in from the inline end. */
+	function slideIn(node: Element, params: FlyParams) {
+		const towardsEnd = getComputedStyle(node).direction === 'rtl' ? -1 : 1;
+		return fly(node, { ...params, x: 64 * towardsEnd });
+	}
+
 	$effect(() => {
 		if (duration !== lastDuration) {
 			lastDuration = duration;
@@ -93,7 +99,7 @@
 	role={variant === 'error' ? 'alert' : 'status'}
 	class={['toast', variant, className]}
 	style:--toast-duration={`${duration}ms`}
-	in:fly|global={reducedMotion() ? { duration: 0 } : { x: 64, duration: 300, easing: cubicOut }}
+	in:slideIn|global={reducedMotion() ? { duration: 0 } : { duration: 300, easing: cubicOut }}
 	out:fade|global={{ duration: reducedMotion() ? 0 : 150 }}
 	{...rest}
 	onmouseenter={(event) => {

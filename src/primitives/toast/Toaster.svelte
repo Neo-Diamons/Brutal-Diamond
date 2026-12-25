@@ -84,7 +84,9 @@
 	@layer bd.components {
 		.toaster {
 			position: fixed;
-			inset: auto var(--space-9) var(--space-9) auto;
+			inset: auto;
+			inset-block-end: var(--space-9);
+			inset-inline-end: var(--space-9);
 			display: flex;
 			flex-direction: column;
 			align-items: flex-end;
