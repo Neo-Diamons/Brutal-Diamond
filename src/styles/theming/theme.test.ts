@@ -6,7 +6,7 @@ import './themes/neo-brutalism.css';
 import './themes/outline.css';
 import './modes/dark.css';
 import './font';
-import { themes } from './registry';
+import { modes, themes } from './registry';
 import { MODES, followSystemMode, getMode, getTheme, setMode, setTheme } from './theme';
 
 afterEach(() => {
@@ -109,6 +109,18 @@ describe('theme', () => {
 
 		stop();
 		expect(listeners.size).toBe(0);
+	});
+
+	it('stays on the current mode when the system one fails to load', async () => {
+		const load = vi.spyOn(modes.dark, 'load').mockRejectedValue(new Error('offline'));
+		const query = { matches: true, addEventListener: () => {}, removeEventListener: () => {} };
+		vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+		const root = document.createElement('div');
+
+		followSystemMode(root)();
+		await vi.waitUntil(() => load.mock.settledResults[0]?.type === 'rejected');
+
+		expect(root.dataset.mode).toBeUndefined();
 	});
 
 	it('keeps a mode already set on the element when switching theme', async () => {
