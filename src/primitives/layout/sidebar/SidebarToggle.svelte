@@ -90,3 +90,11 @@
 >
 	{@render (children ?? icon)()}
 </Button>
+
+<style>
+	@layer bd.components {
+		svg[data-icon]:dir(rtl) {
+			transform: scaleX(-1);
+		}
+	}
+</style>

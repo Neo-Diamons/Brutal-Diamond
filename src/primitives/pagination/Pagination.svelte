@@ -192,6 +192,10 @@
 			display: flex;
 		}
 
+		.pagination svg:dir(rtl) {
+			transform: scaleX(-1);
+		}
+
 		.pagination li > :global(.btn),
 		.ellipsis {
 			box-sizing: border-box;

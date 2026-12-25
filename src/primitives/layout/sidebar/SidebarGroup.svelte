@@ -144,6 +144,10 @@
 			transform: rotate(-90deg);
 		}
 
+		.title[aria-expanded='false'] .chevron:dir(rtl) {
+			transform: rotate(90deg);
+		}
+
 		.items {
 			display: flex;
 			flex-direction: column;
