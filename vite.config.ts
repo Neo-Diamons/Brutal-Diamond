@@ -32,7 +32,13 @@ export default defineConfig({
 			reporter: ['text-summary', 'html', 'json-summary'],
 			thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
 			include: ['src/**/*.{ts,svelte}'],
-			exclude: ['src/**/*.{test,stories}.*', 'src/testing/**', 'src/**/index.ts', 'src/index.ts']
+			exclude: [
+				'src/**/*.{test,stories}.*',
+				'src/testing/**',
+				'src/docs/**',
+				'src/**/index.ts',
+				'src/index.ts'
+			]
 		},
 		expect: {
 			requireAssertions: true,

@@ -47,6 +47,7 @@
 		"!dist/**/*.test.*",
 		"!dist/**/*.stories.*",
 		"!dist/testing",
+		"!dist/docs",
 		"!dist/**/testing"
 	],
 	"sideEffects": [
