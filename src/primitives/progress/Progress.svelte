@@ -135,6 +135,10 @@
 			animation: var(--progress-animation);
 		}
 
+		.indeterminate .fill:dir(rtl) {
+			animation-name: progress-slide-rtl;
+		}
+
 		@media (prefers-reduced-motion: reduce) {
 			.indeterminate .fill {
 				width: 100%;
@@ -148,6 +152,15 @@
 			}
 			to {
 				transform: translateX(250%);
+			}
+		}
+
+		@keyframes -global-progress-slide-rtl {
+			from {
+				transform: translateX(100%);
+			}
+			to {
+				transform: translateX(-250%);
 			}
 		}
 	}
