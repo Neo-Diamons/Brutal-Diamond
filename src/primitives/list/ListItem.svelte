@@ -78,7 +78,7 @@
 	</span>
 {/snippet}
 
-<li class:numbered>
+<li class={{ numbered }}>
 	{#if href}
 		<Button
 			variant="outline"
