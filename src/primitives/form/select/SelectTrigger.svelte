@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { SelectMessages } from '#lib/utils/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
@@ -49,6 +50,8 @@
 		 * used when the root is `multiple`.
 		 */
 		compact?: boolean;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<SelectMessages>;
 		/** Content of the trigger. Defaults to the label of the chosen item. */
 		children?: Snippet<[SelectTriggerState]>;
 	};
@@ -66,6 +69,7 @@
 	let {
 		placeholder,
 		compact = false,
+		messages,
 		class: className,
 		disabled,
 		children,
@@ -134,7 +138,7 @@
 			open: select.open
 		})}
 	{:else if select.multiple && labels.length > 0}
-		<SelectChips {compact} />
+		<SelectChips {compact} {messages} />
 		{#if placeholder}
 			<span class="text placeholder">{placeholder}</span>
 		{/if}

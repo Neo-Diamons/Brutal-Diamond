@@ -48,7 +48,7 @@
 							</SidebarContent>
 						</SidebarRoot>
 						<Shell.Main>
-							<SidebarToggle label="Toggle inner" />
+							<SidebarToggle messages={{ label: 'Toggle inner' }} />
 						</Shell.Main>
 					</Shell.Root>
 				</div>

@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import type { HTMLAttributes } from 'svelte/elements';
+	import type { SpinnerMessages } from '#lib/utils/messages.svelte';
 
 	/** Size of a spinner. */
 	export type SpinnerSize = 'sm' | 'md' | 'lg';
@@ -17,23 +18,28 @@
 	 * 	import { Button, Spinner } from 'brutal-diamond';
 	 * <\/script>
 	 *
-	 * <Button disabled><Spinner size="sm" label="Saving" /> Saving</Button>
-	 * <Spinner size="lg" label="Loading the report" />
+	 * <Button disabled><Spinner size="sm" messages={{ label: 'Saving' }} /> Saving</Button>
+	 * <Spinner size="lg" messages={{ label: 'Loading the report' }} />
 	 * ```
 	 */
 	export type SpinnerProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
 		/** Size of the spinner; `'sm'` is as tall as a line of text. Defaults to `'md'`. */
 		size?: SpinnerSize;
-		/** Accessible name announced to assistive technology. Defaults to `'Loading'`. */
-		label?: string;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<SpinnerMessages>;
 	};
 </script>
 
 <script lang="ts">
-	let { size = 'md', label = 'Loading', class: className, ...rest }: SpinnerProps = $props();
+	import { resolveMessages } from '#lib/utils/messages.svelte';
+	let { size = 'md', messages, class: className, ...rest }: SpinnerProps = $props();
+
+	const text = $derived(
+		resolveMessages<SpinnerMessages>('spinner', { label: 'Loading' }, messages)
+	);
 </script>
 
-<span role="status" aria-label={label} class={['spinner', size, className]} {...rest}></span>
+<span role="status" aria-label={text.label} class={['spinner', size, className]} {...rest}></span>
 
 <style>
 	@layer bd.components {

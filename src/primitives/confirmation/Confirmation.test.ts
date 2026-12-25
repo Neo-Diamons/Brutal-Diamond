@@ -54,7 +54,11 @@ describe('Confirmation', () => {
 	});
 
 	it('supports a custom trigger label', async () => {
-		render(Confirmation, { itemName: 'Site', triggerLabel: 'Remove', onconfirm: () => {} });
+		render(Confirmation, {
+			itemName: 'Site',
+			messages: { trigger: 'Remove' },
+			onconfirm: () => {}
+		});
 
 		await expect.element(page.getByRole('button', { name: 'Remove' })).toBeVisible();
 	});
@@ -62,15 +66,17 @@ describe('Confirmation', () => {
 	it('supports custom texts', async () => {
 		render(Confirmation, {
 			itemName: 'Site',
-			title: 'Supprimer ?',
-			description: 'Irréversible.',
-			confirmLabel: 'Oui',
-			cancelLabel: 'Non',
+			messages: {
+				title: (name) => `Supprimer ${name} ?`,
+				description: 'Irréversible.',
+				confirm: 'Oui',
+				cancel: 'Non'
+			},
 			onconfirm: () => {}
 		});
 		await page.getByRole('button', { name: 'Delete' }).click();
 
-		await expect.element(page.getByRole('heading', { name: 'Supprimer ?' })).toBeVisible();
+		await expect.element(page.getByRole('heading', { name: 'Supprimer Site ?' })).toBeVisible();
 		await expect.element(page.getByText('Irréversible.')).toBeVisible();
 		await expect.element(page.getByRole('button', { name: 'Oui' })).toBeVisible();
 		await expect.element(page.getByRole('button', { name: 'Non' })).toBeVisible();

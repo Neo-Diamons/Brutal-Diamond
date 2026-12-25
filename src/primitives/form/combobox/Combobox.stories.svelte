@@ -27,7 +27,7 @@
 		<div style="width: 20rem">
 			<Combobox.Root {...args}>
 				<Combobox.Input placeholder="Type a country" />
-				<Combobox.Content emptyMessage="No country found">
+				<Combobox.Content messages={{ empty: 'No country found' }}>
 					<Combobox.Item value="fr">France</Combobox.Item>
 					<Combobox.Item value="be">Belgium</Combobox.Item>
 					<Combobox.Item value="ch">Switzerland</Combobox.Item>
@@ -55,7 +55,7 @@
 		<div style="width: 20rem">
 			<Combobox.Root {...args}>
 				<Combobox.Input />
-				<Combobox.Content emptyMessage="Nothing found">
+				<Combobox.Content messages={{ empty: 'Nothing found' }}>
 					<Combobox.Group label="Vegetables">
 						<Combobox.Item value="carrot">Carrot</Combobox.Item>
 						<Combobox.Item value="leek" disabled>Leek</Combobox.Item>
@@ -134,7 +134,7 @@
 		<div style="width: 20rem">
 			<Combobox.Root label="Country" multiple value={[]}>
 				<Combobox.Input placeholder="Type a country" />
-				<Combobox.Content emptyMessage="No country found">
+				<Combobox.Content messages={{ empty: 'No country found' }}>
 					<Combobox.Item value="fr">France</Combobox.Item>
 					<Combobox.Item value="be">Belgium</Combobox.Item>
 					<Combobox.Item value="it">Italy</Combobox.Item>
@@ -171,7 +171,7 @@
 		<div style="width: 20rem">
 			<Combobox.Root label="Country" multiple value={[]}>
 				<Combobox.Input compact placeholder="Type a country" />
-				<Combobox.Content emptyMessage="No country found">
+				<Combobox.Content messages={{ empty: 'No country found' }}>
 					<Combobox.Item value="fr">France</Combobox.Item>
 					<Combobox.Item value="be">Belgium</Combobox.Item>
 					<Combobox.Item value="it">Italy</Combobox.Item>

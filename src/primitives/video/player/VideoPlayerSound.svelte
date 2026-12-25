@@ -23,12 +23,16 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 	import VideoRange from '#lib/primitives/video/control/VideoRange.svelte';
 
 	import { getVideoPlayer } from './context';
 
 	let { class: className, ...rest }: VideoPlayerSoundProps = $props();
+
+	const messages = useVideoMessages();
+	const text = $derived(messages());
 
 	const player = getVideoPlayer('VideoPlayer.Sound');
 
@@ -107,7 +111,7 @@
 	{...rest}
 >
 	<VideoControl
-		aria-label="Mute"
+		aria-label={text.mute}
 		data-volume={player.volumeLevel}
 		aria-pressed={player.volumeLevel === 'muted'}
 		onclick={() => player.toggleMute()}
@@ -127,7 +131,7 @@
 
 	<div bind:this={volume} class="volume">
 		<VideoRange
-			aria-label="Volume"
+			aria-label={text.volume}
 			aria-valuetext={`${Math.round(player.shownVolume * 100)}%`}
 			min={0}
 			max={1}

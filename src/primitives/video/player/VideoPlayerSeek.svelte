@@ -26,11 +26,15 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import { getVideoPlayer } from './context';
 	import { formatTime } from './time';
 	import VideoRange from '#lib/primitives/video/control/VideoRange.svelte';
 
 	let { ...rest }: VideoPlayerSeekProps = $props();
+
+	const messages = useVideoMessages();
+	const text = $derived(messages());
 
 	const player = getVideoPlayer('VideoPlayer.Seek');
 
@@ -39,8 +43,8 @@
 </script>
 
 <VideoRange
-	aria-label="Seek"
-	aria-valuetext={`${elapsed} of ${total}`}
+	aria-label={text.seek}
+	aria-valuetext={text.position(elapsed, total)}
 	disabled={!player.knownDuration}
 	{...rest}
 	min={0}

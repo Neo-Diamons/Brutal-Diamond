@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveMessages, type InputNumberMessages } from '#lib/utils/messages.svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	import { Slider } from '#lib/primitives/form/slider';
@@ -10,6 +11,7 @@
 		anchor,
 		anchorName,
 		label,
+		messages,
 		invalid,
 		min,
 		max,
@@ -27,6 +29,8 @@
 		anchorName: string;
 		/** Label of the number field. */
 		label?: string;
+		/** Texts of the field. */
+		messages?: Partial<InputNumberMessages>;
 		/** Marks the slider as invalid. */
 		invalid: HTMLInputAttributes['aria-invalid'];
 		/** Lowest value of the slider. */
@@ -40,6 +44,17 @@
 		/** Called with the number picked while the slider moves. */
 		onpick: (picked: number) => void;
 	} = $props();
+
+	const text = $derived(
+		resolveMessages<Pick<InputNumberMessages, 'sliderPanel' | 'sliderValue'>>(
+			'inputNumber',
+			{
+				sliderPanel: (field) => (field ? `${field} slider` : 'Slider'),
+				sliderValue: (field) => (field ? `${field} value` : 'Value')
+			},
+			messages
+		)
+	);
 </script>
 
 <div
@@ -53,10 +68,10 @@
 	style:position-anchor={anchorName}
 	popover="auto"
 	role="dialog"
-	aria-label={label ? `${label} slider` : 'Slider'}
+	aria-label={text.sliderPanel(label)}
 >
 	<Slider
-		aria-label={label ? `${label} value` : 'Value'}
+		aria-label={text.sliderValue(label)}
 		aria-invalid={invalid}
 		{min}
 		{max}

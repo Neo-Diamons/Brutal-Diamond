@@ -729,7 +729,7 @@
 			<div class="col">
 				<Combobox.Root label="Country">
 					<Combobox.Input placeholder="Type a country" />
-					<Combobox.Content emptyMessage="No country found">
+					<Combobox.Content messages={{ empty: 'No country found' }}>
 						<Combobox.Item value="fr">France</Combobox.Item>
 						<Combobox.Item value="be">Belgium</Combobox.Item>
 						<Combobox.Item value="ch">Switzerland</Combobox.Item>

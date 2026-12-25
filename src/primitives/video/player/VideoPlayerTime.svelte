@@ -21,11 +21,15 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import { getVideoPlayer } from './context';
 	import { formatTime } from './time';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 
 	let { ...rest }: VideoPlayerTimeProps = $props();
+
+	const messages = useVideoMessages();
+	const text = $derived(messages());
 
 	const player = getVideoPlayer('VideoPlayer.Time');
 
@@ -36,7 +40,7 @@
 </script>
 
 <VideoControl
-	aria-label={`${shown} / ${total}, remaining time`}
+	aria-label={text.time(shown, total)}
 	aria-pressed={player.showRemaining}
 	{...rest}
 	onclick={() => (player.showRemaining = !player.showRemaining)}

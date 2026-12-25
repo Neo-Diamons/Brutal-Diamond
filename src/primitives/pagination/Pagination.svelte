@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { PaginationMessages } from '#lib/utils/messages.svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	type CommonProps = {
@@ -23,13 +24,15 @@
 		skip?: number;
 		/** Disables every control of the bar. Defaults to `false`. */
 		disabled?: boolean;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<PaginationMessages>;
 		/** Called with the new page when the user picks one. */
 		onpagechange?: (page: number) => void;
 	};
 
 	/**
 	 * Props of `Pagination`, a bar to move between numbered pages. Also accepts any `<nav>`
-	 * attribute; `aria-label` defaults to `'Pagination'`.
+	 * attribute.
 	 *
 	 * @example
 	 * ```svelte
@@ -50,6 +53,7 @@
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { getPageItems } from './pages';
 
@@ -64,6 +68,7 @@
 		skip = 10,
 		disabled = false,
 		onpagechange,
+		messages,
 		class: className,
 		...rest
 	}: PaginationProps = $props();
@@ -75,6 +80,23 @@
 	const isFirst = $derived(current <= 1);
 	const isLast = $derived(current >= pageCount);
 	const skipSize = $derived(skip > 1 && skip < pageCount ? Math.floor(skip) : 0);
+
+	const text = $derived(
+		resolveMessages<PaginationMessages>(
+			'pagination',
+			{
+				label: 'Pagination',
+				page: (number) => `Page ${number}`,
+				first: 'First page',
+				previous: 'Previous page',
+				next: 'Next page',
+				last: 'Last page',
+				skipBack: (pages) => `Skip back ${pages} pages`,
+				skipForward: (pages) => `Skip forward ${pages} pages`
+			},
+			messages
+		)
+	);
 
 	/** Moves to `requested`, kept inside the page range, and tells the consumer if it changed. */
 	function goTo(requested: number): void {
@@ -102,21 +124,21 @@
 	</li>
 {/snippet}
 
-<nav aria-label="Pagination" class={['pagination', className]} {...rest}>
+<nav aria-label={text.label} class={['pagination', className]} {...rest}>
 	<ul>
 		{#if showFirstLast}
-			{@render control('First page', 1, isFirst, 'M17 5l-7 7 7 7M6 5v14')}
+			{@render control(text.first, 1, isFirst, 'M17 5l-7 7 7 7M6 5v14')}
 		{/if}
 		{#if skipSize}
 			{@render control(
-				`Skip back ${skipSize} pages`,
+				text.skipBack(skipSize),
 				current - skipSize,
 				isFirst,
 				'M13 5l-7 7 7 7M20 5l-7 7 7 7'
 			)}
 		{/if}
 		{#if showPrevNext}
-			{@render control('Previous page', current - 1, isFirst, 'M15 5l-7 7 7 7')}
+			{@render control(text.previous, current - 1, isFirst, 'M15 5l-7 7 7 7')}
 		{/if}
 		{#each items as item (item)}
 			<li>
@@ -124,7 +146,7 @@
 					<Button
 						icon
 						variant={item === current ? 'primary' : 'outline'}
-						aria-label={`Page ${item}`}
+						aria-label={text.page(item)}
 						aria-current={item === current ? 'page' : undefined}
 						tabindex={item === current ? -1 : undefined}
 						{disabled}
@@ -138,18 +160,18 @@
 			</li>
 		{/each}
 		{#if showPrevNext}
-			{@render control('Next page', current + 1, isLast, 'M9 5l7 7-7 7')}
+			{@render control(text.next, current + 1, isLast, 'M9 5l7 7-7 7')}
 		{/if}
 		{#if skipSize}
 			{@render control(
-				`Skip forward ${skipSize} pages`,
+				text.skipForward(skipSize),
 				current + skipSize,
 				isLast,
 				'M11 5l7 7-7 7M4 5l7 7-7 7'
 			)}
 		{/if}
 		{#if showFirstLast}
-			{@render control('Last page', pageCount, isLast, 'M7 5l7 7-7 7M18 5v14')}
+			{@render control(text.last, pageCount, isLast, 'M7 5l7 7-7 7M18 5v14')}
 		{/if}
 	</ul>
 </nav>

@@ -14,6 +14,7 @@ type PackageInfo = {
 
 const TITLE = 'Brutal Diamond';
 const OUTPUT_DIR = 'dist';
+const MESSAGES_API = 'src/utils/messages.svelte.ts';
 const INTRO =
 	'Import components from `brutal-diamond` and the base styles from `brutal-diamond/styles.css`. Every component accepts a `class` and the native attributes of its element.';
 
@@ -178,7 +179,9 @@ function buildFull(groups: GroupDoc[], pkg: PackageInfo): string {
 		'## Components API',
 		...groups.flatMap(renderGroup),
 		'## Theming API',
-		renderDoc(readApiDoc(THEME_API), 3)
+		renderDoc(readApiDoc(THEME_API), 3),
+		'## Messages API',
+		renderDoc(readApiDoc(MESSAGES_API), 3)
 	]);
 }
 

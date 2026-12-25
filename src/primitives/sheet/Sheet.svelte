@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { SheetMessages } from '#lib/utils/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
@@ -30,21 +31,29 @@
 		fixed?: boolean;
 		/** Opens at the full height of the sheet instead of fitting its content. Defaults to `false`. */
 		full?: boolean;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<SheetMessages>;
 		/** Content of the sheet. */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	let {
 		label,
 		open = $bindable(false),
 		fixed = false,
 		full = false,
+		messages,
 		class: className,
 		children,
 		...rest
 	}: SheetProps = $props();
+
+	const text = $derived(
+		resolveMessages<SheetMessages>('sheet', { close: (name) => `Close ${name}` }, messages)
+	);
 
 	let panel: HTMLDivElement | undefined = $state();
 	let wasOpen = open;
@@ -91,7 +100,7 @@
 			type="button"
 			class="scrim"
 			tabindex="-1"
-			aria-label="Close {label}"
+			aria-label={text.close(label)}
 			onclick={() => (open = false)}
 		></button>
 	{/if}

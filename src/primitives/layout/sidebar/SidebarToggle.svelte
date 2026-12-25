@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { SidebarToggleMessages } from '#lib/utils/messages.svelte';
 
 	/**
 	 * Props of `Sidebar.Toggle`, an icon button that collapses and expands the sidebar. Also accepts any `<button>` attribute.
@@ -14,7 +15,7 @@
 	 * <Shell.Root>
 	 * 	<Sidebar.Root label="Navigation">Links</Sidebar.Root>
 	 * 	<Shell.Main>
-	 * 		<Sidebar.Toggle label="Show or hide the menu" />
+	 * 		<Sidebar.Toggle messages={{ label: 'Show or hide the menu' }} />
 	 * 	</Shell.Main>
 	 * </Shell.Root>
 	 * ```
@@ -23,24 +24,27 @@
 		HTMLButtonAttributes,
 		'aria-label' | 'aria-expanded' | 'aria-controls'
 	> & {
-		/** Accessible name of the button. Defaults to `'Toggle navigation'`. */
-		label?: string;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<SidebarToggleMessages>;
 		/** Icon of the button. Defaults to a sidebar icon that is solid while the sidebar is open and outlined once it is collapsed. */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import { Button } from '#lib/primitives/button';
 	import { getLayout } from '#lib/primitives/layout/context';
 
-	let {
-		label = 'Toggle navigation',
-		class: className,
-		children,
-		onclick,
-		...rest
-	}: SidebarToggleProps = $props();
+	let { messages, class: className, children, onclick, ...rest }: SidebarToggleProps = $props();
+
+	const text = $derived(
+		resolveMessages<SidebarToggleMessages>(
+			'sidebarToggle',
+			{ label: 'Toggle navigation' },
+			messages
+		)
+	);
 
 	const layout = getLayout('Sidebar.Toggle');
 	const expanded = $derived(layout.navOpen);
@@ -79,7 +83,7 @@
 	icon
 	variant="outline"
 	class={['bd-layout-icon', className]}
-	aria-label={label}
+	aria-label={text.label}
 	aria-expanded={expanded}
 	aria-controls={layout.controlsId}
 	onclick={toggle}

@@ -26,7 +26,7 @@ describe('Spinner', () => {
 	});
 
 	it('takes a custom accessible name', async () => {
-		render(Spinner, { label: 'Saving' });
+		render(Spinner, { messages: { label: 'Saving' } });
 
 		await expect.element(page.getByRole('status', { name: 'Saving' })).toBeVisible();
 	});

@@ -129,7 +129,7 @@
 	 * 	{/snippet}
 	 * 	{#snippet footer()}
 	 * 		<Button disabled={loading} onclick={loadMore}>
-	 * 			{#if loading}<Spinner size="sm" label="Loading" />{/if}
+	 * 			{#if loading}<Spinner size="sm" messages={{ label: 'Loading' }} />{/if}
 	 * 			Load more
 	 * 		</Button>
 	 * 	{/snippet}

@@ -38,6 +38,7 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import { setContext } from 'svelte';
 
 	import {
@@ -49,6 +50,9 @@
 	import VideoMenuRow from './VideoMenuRow.svelte';
 
 	let { label, value, disabled = false, children }: VideoMenuSubProps = $props();
+
+	const messages = useVideoMessages();
+	const text = $derived(messages());
 
 	const menu = getVideoMenu('VideoMenu.Sub');
 	const parent = getVideoMenuPage('VideoMenu.Sub');
@@ -79,7 +83,7 @@
 
 {#if isOpen}
 	{#if isShown}
-		<VideoMenuRow aria-label={`${label}, back`} onclick={() => menu.back()}>
+		<VideoMenuRow aria-label={text.back(label)} onclick={() => menu.back()}>
 			<svg data-part="chevron" viewBox="0 0 24 24" aria-hidden="true">
 				<path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" />
 			</svg>

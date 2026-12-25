@@ -10,7 +10,7 @@
 		component: Spinner,
 		argTypes: {
 			size: { control: 'select', options: ['sm', 'md', 'lg'] },
-			label: { control: 'text' }
+			messages: { control: 'object' }
 		}
 	});
 </script>
@@ -32,10 +32,10 @@
 	{/snippet}
 </Story>
 
-<Story name="Custom label" args={{ label: 'Saving your changes' }} />
+<Story name="Custom messages" args={{ messages: { label: 'Saving your changes' } }} />
 
 <Story name="In a button">
 	{#snippet template()}
-		<Button disabled><Spinner size="sm" label="Saving" /> Saving</Button>
+		<Button disabled><Spinner size="sm" messages={{ label: 'Saving' }} /> Saving</Button>
 	{/snippet}
 </Story>

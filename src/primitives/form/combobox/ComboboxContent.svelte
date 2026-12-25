@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	import type { SelectContentProps } from '#lib/primitives/form/select/SelectContent.svelte';
+	import type { ComboboxMessages } from '#lib/utils/messages.svelte';
 
 	/**
 	 * Props of `Combobox.Content`, the framed panel that holds the items the typed text leaves.
@@ -14,7 +15,7 @@
 	 *
 	 * <Combobox.Root label="Status">
 	 * 	<Combobox.Input placeholder="Type a status" />
-	 * 	<Combobox.Content emptyMessage="No status found">
+	 * 	<Combobox.Content messages={{ empty: 'No status found' }}>
 	 * 		<Combobox.Item value="all">All</Combobox.Item>
 	 * 		<Combobox.Item value="done">Done</Combobox.Item>
 	 * 	</Combobox.Content>
@@ -22,18 +23,23 @@
 	 * ```
 	 */
 	export type ComboboxContentProps = SelectContentProps & {
-		/** Text shown when no item matches what was typed. Defaults to `'No results'`. */
-		emptyMessage?: string;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<ComboboxMessages>;
 		/** The `Combobox.Item`s to offer. */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import SelectPanel from '#lib/primitives/form/select/SelectPanel.svelte';
 	import { getSelect } from '#lib/primitives/form/select/context';
 
-	let { emptyMessage = 'No results', children, ...rest }: ComboboxContentProps = $props();
+	let { messages, children, ...rest }: ComboboxContentProps = $props();
+
+	const text = $derived(
+		resolveMessages<ComboboxMessages>('combobox', { empty: 'No results' }, messages)
+	);
 
 	const select = getSelect('Combobox.Content', 'Combobox.Root');
 </script>
@@ -42,7 +48,7 @@
 	{@render children?.()}
 	{#snippet footer()}
 		<p class="empty" role="status" data-empty={select.hasMatch || undefined}>
-			{#if !select.hasMatch}{emptyMessage}{/if}
+			{#if !select.hasMatch}{text.empty}{/if}
 		</p>
 	{/snippet}
 </SelectPanel>

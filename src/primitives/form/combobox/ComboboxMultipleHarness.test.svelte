@@ -10,7 +10,7 @@
 
 <Combobox.Root label="Countries" multiple bind:value {disabled}>
 	<Combobox.Input {compact} placeholder="Type a country" />
-	<Combobox.Content emptyMessage="None">
+	<Combobox.Content messages={{ empty: 'None' }}>
 		<Combobox.Item value="fr">France</Combobox.Item>
 		<Combobox.Item value="be">Belgium</Combobox.Item>
 		<Combobox.Item value="it">Italy</Combobox.Item>

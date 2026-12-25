@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { InputNumberMessages } from '#lib/utils/messages.svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	/**
@@ -44,6 +45,8 @@
 		decimals?: number;
 		/** `Intl.NumberFormat` options that override how the number is shown when the field is not focused, such as `{ style: 'currency', currency: 'EUR' }`; `{ useGrouping: false }` also turns off the grouping while typing. */
 		formatOptions?: Intl.NumberFormatOptions;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<InputNumberMessages>;
 	};
 </script>
 
@@ -56,7 +59,7 @@
 	import EndButtons from './internal/EndButtons.svelte';
 	import FieldSuffix from './internal/FieldSuffix.svelte';
 	import SliderPanel from './internal/SliderPanel.svelte';
-	import { canStep, clamp, decimalsOfStep, formatNumber, stepNumber } from './number';
+	import { clamp, decimalsOfStep, formatNumber, stepNumber } from './number';
 
 	let {
 		label,
@@ -66,6 +69,7 @@
 		locale: localeProp,
 		decimals,
 		formatOptions,
+		messages,
 		id,
 		required,
 		min,
@@ -128,9 +132,6 @@
 	let sliderOpen = $state(false);
 
 	const isLocked = $derived(!!disabled || !!readonly);
-	const bounds = $derived({ min: minValue, max: maxValue });
-	const canDecrease = $derived(!isLocked && canStep(value, -1, bounds));
-	const canIncrease = $derived(!isLocked && canStep(value, 1, bounds));
 	const readableValue = $derived(value === null ? undefined : display(value));
 
 	$effect(() => {
@@ -266,8 +267,9 @@
 					open={sliderOpen}
 					panelId={sliderId}
 					locked={isLocked}
-					{canDecrease}
-					{canIncrease}
+					{value}
+					bounds={{ min: minValue, max: maxValue }}
+					{messages}
 					onstep={stepFromButton}
 				/>
 			{/if}
@@ -279,6 +281,7 @@
 				anchor={() => input?.closest('.surface') as HTMLElement | null}
 				{anchorName}
 				{label}
+				{messages}
 				{invalid}
 				min={minValue}
 				max={maxValue}

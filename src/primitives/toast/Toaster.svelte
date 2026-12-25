@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import type { ToasterMessages } from '#lib/utils/messages.svelte';
+
 	/**
 	 * Props of `Toaster`, the stack that displays every toast pushed to the `toaster`.
 	 * Render it once, near the root of the app, then call `toaster.push` from anywhere in the browser.
@@ -15,18 +17,23 @@
 	 * ```
 	 */
 	export type ToasterProps = {
-		/** Accessible name of the notification region. Defaults to `'Notifications'`. */
-		label?: string;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<ToasterMessages>;
 	};
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import { flip } from 'svelte/animate';
 
 	import Toast from './Toast.svelte';
 	import { toaster } from './toaster.svelte';
 
-	let { label = 'Notifications' }: ToasterProps = $props();
+	let { messages }: ToasterProps = $props();
+
+	const text = $derived(
+		resolveMessages<ToasterMessages>('toaster', { label: 'Notifications' }, messages)
+	);
 
 	let lastId = -1;
 
@@ -59,7 +66,7 @@
 	}
 </script>
 
-<section {@attach keepOnTop} popover="manual" aria-label={label} class="toaster">
+<section {@attach keepOnTop} popover="manual" aria-label={text.label} class="toaster">
 	{#each toaster.items as item (item.id)}
 		<div class="slot" animate:flip={{ duration: 200 }}>
 			<Toast

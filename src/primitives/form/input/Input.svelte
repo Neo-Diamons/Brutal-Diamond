@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { InputMessages } from '#lib/utils/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
@@ -30,16 +31,20 @@
 		icon?: Snippet;
 		/** Adds a button at the end of the field that shows or hides the text. Only used with `type="password"`. Defaults to `false`. */
 		revealable?: boolean;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<InputMessages>;
 	};
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import { Label } from '#lib/primitives/typography';
 
 	let {
 		label,
 		icon,
 		revealable = false,
+		messages,
 		id,
 		type,
 		disabled,
@@ -52,6 +57,9 @@
 	const generatedId = $props.id();
 	const inputId = $derived(id?.trim() || generatedId);
 	const hasToggle = $derived(revealable && type === 'password');
+	const text = $derived(
+		resolveMessages<InputMessages>('input', { showPassword: 'Show password' }, messages)
+	);
 	let revealed = $state(false);
 	const attributes = $derived(
 		type === undefined ? rest : { ...rest, type: hasToggle && revealed ? 'text' : type }
@@ -83,7 +91,7 @@
 				<button
 					type="button"
 					class="toggle"
-					aria-label="Show password"
+					aria-label={text.showPassword}
 					aria-pressed={revealed}
 					{disabled}
 					onclick={() => (revealed = !revealed)}

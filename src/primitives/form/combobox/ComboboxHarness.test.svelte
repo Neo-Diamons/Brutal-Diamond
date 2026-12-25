@@ -10,7 +10,7 @@
 
 <Combobox.Root label="Produce" name="produce" bind:value {disabled} {onchange}>
 	<Combobox.Input placeholder="Type a produce" />
-	<Combobox.Content emptyMessage="Nothing found">
+	<Combobox.Content messages={{ empty: 'Nothing found' }}>
 		<Combobox.Group label="Vegetables">
 			<Combobox.Item value="carrot">Carrot</Combobox.Item>
 			<Combobox.Item value="leek" disabled>Leek</Combobox.Item>

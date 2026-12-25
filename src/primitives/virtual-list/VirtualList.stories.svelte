@@ -385,7 +385,7 @@
 					{:else}
 						<Button variant="secondary" block disabled={loading} onclick={loadMore}>
 							{#if loading}
-								<Spinner size="sm" label="Loading" />
+								<Spinner size="sm" messages={{ label: 'Loading' }} />
 							{:else}
 								<ArrowsClockwiseIcon weight="bold" aria-hidden="true" />
 							{/if}
@@ -436,7 +436,7 @@
 			{/snippet}
 		</VirtualList>
 		<p class="status">
-			{#if streaming}<Spinner size="sm" label="Loading more people" />{/if}
+			{#if streaming}<Spinner size="sm" messages={{ label: 'Loading more people' }} />{/if}
 			{streamed.length} people
 		</p>
 	{/snippet}

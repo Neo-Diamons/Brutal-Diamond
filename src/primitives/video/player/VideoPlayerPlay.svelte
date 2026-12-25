@@ -28,16 +28,21 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import { getVideoPlayer } from './context';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 
 	let { children, ...rest }: VideoPlayerPlayProps = $props();
 
+	const messages = useVideoMessages();
+	const text = $derived(messages());
+
 	const player = getVideoPlayer('VideoPlayer.Play');
 </script>
 
 <VideoControl
-	aria-label={player.ended ? 'Replay' : 'Play'}
+	aria-label={player.ended ? text.replay : text.play}
+	data-video-play=""
 	aria-pressed={player.ended ? undefined : !player.paused}
 	{...rest}
 	onclick={() => player.togglePlay()}

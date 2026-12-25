@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import type { ConfirmationMessages } from '#lib/utils/messages.svelte';
+
 	/**
 	 * Props of `Confirmation`, a delete button that asks for confirmation in a dialog.
 	 *
@@ -16,18 +18,10 @@
 	 * ```
 	 */
 	export type ConfirmationProps = {
-		/** Name of the item to delete, used in the default dialog title. */
+		/** Name of the item to delete, used in the dialog title. */
 		itemName: string;
-		/** Text of the button that opens the dialog. Defaults to `'Delete'`. */
-		triggerLabel?: string;
-		/** Title of the dialog. Defaults to `'Delete {itemName}?'` (English; set it when localising). */
-		title?: string;
-		/** Body text of the dialog. Defaults to a warning that the action cannot be undone. */
-		description?: string;
-		/** Text of the button that confirms. Defaults to `'Confirm'`. */
-		confirmLabel?: string;
-		/** Text of the button that cancels. Defaults to `'Cancel'`. */
-		cancelLabel?: string;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<ConfirmationMessages>;
 		/** Gives both dialog buttons an equal share of the row, flush with the card edges. Defaults to `false`. */
 		flush?: boolean;
 		/** Called when the user confirms; the dialog then closes. */
@@ -36,21 +30,27 @@
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Dialog from '#lib/primitives/dialog/Dialog.svelte';
 	import { H3, P } from '#lib/primitives/typography';
 
-	let {
-		itemName,
-		triggerLabel = 'Delete',
-		title,
-		description = 'Are you absolutely sure? This action cannot be undone.',
-		confirmLabel = 'Confirm',
-		cancelLabel = 'Cancel',
-		flush = false,
-		onconfirm
-	}: ConfirmationProps = $props();
+	let { itemName, messages, flush = false, onconfirm }: ConfirmationProps = $props();
+
+	const text = $derived(
+		resolveMessages<ConfirmationMessages>(
+			'confirmation',
+			{
+				trigger: 'Delete',
+				title: (name) => `Delete ${name}?`,
+				description: 'Are you absolutely sure? This action cannot be undone.',
+				confirm: 'Confirm',
+				cancel: 'Cancel'
+			},
+			messages
+		)
+	);
 
 	let open = $state(false);
 	const titleId = $props.id();
@@ -65,15 +65,17 @@
 
 <Dialog bind:open labelledby={titleId}>
 	{#snippet trigger({ open: show })}
-		<Button variant="destructive" onclick={show}>{triggerLabel}</Button>
+		<Button variant="destructive" onclick={show}>{text.trigger}</Button>
 	{/snippet}
 	<div class="confirmation">
 		<Card.Root>
-			<Card.Header><H3 id={titleId}>{title ?? `Delete ${itemName}?`}</H3></Card.Header>
-			<Card.Content><P>{description}</P></Card.Content>
+			<Card.Header><H3 id={titleId}>{text.title(itemName)}</H3></Card.Header>
+			<Card.Content><P>{text.description}</P></Card.Content>
 			<Card.Footer {flush}>
-				<Button variant="outline" onclick={() => (open = false)}>{cancelLabel}</Button>
-				<Button variant="destructive" onclick={confirm}>{confirmLabel}</Button>
+				<Button variant="outline" onclick={() => (open = false)}>
+					{text.cancel}
+				</Button>
+				<Button variant="destructive" onclick={confirm}>{text.confirm}</Button>
 			</Card.Footer>
 		</Card.Root>
 	</div>

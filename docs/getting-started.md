@@ -98,3 +98,27 @@ agree.
 The dialog, popover, menu, select and toast components use the browser's `showModal` and
 `showPopover` APIs. They call them from effects and event handlers, so server rendering is
 unaffected, and they open only after hydration.
+
+## Translate the built-in texts
+
+Components ship in English. Call `setMessages` once to replace their texts across the app, or pass
+`messages` to one component:
+
+```svelte
+<script lang="ts">
+	import { InputNumber, Pagination, setMessages } from 'brutal-diamond';
+
+	setMessages({
+		pagination: { next: 'Page suivante', page: (page) => `Page ${page}` },
+		spinner: { label: 'Chargement' }
+	});
+</script>
+
+<Pagination pageCount={10} />
+<InputNumber label="Quantité" messages={{ increase: 'Augmenter' }} />
+```
+
+The `messages` prop of a component wins over `setMessages`. Each call to `setMessages` replaces the previous one.
+
+The texts are shared by the whole JavaScript process. On a server that renders several languages,
+don't call `setMessages` per request: pass `messages` to each component instead.

@@ -36,6 +36,7 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import { getVideoPlayer } from './context';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 	import VideoMenuPanel from '#lib/primitives/video/menu/VideoMenuPanel.svelte';
@@ -48,12 +49,15 @@
 		children
 	}: VideoPlayerSettingsProps = $props();
 
+	const messages = useVideoMessages();
+	const text = $derived(messages());
+
 	const player = getVideoPlayer('VideoPlayer.Settings');
 	const uid = $props.id();
 	const menuId = `${uid}-settings`;
 
 	function formatSpeed(speed: number): string {
-		return speed === 1 ? 'Normal' : `${speed}×`;
+		return speed === 1 ? text.normalSpeed : `${speed}×`;
 	}
 
 	function formatSpeedMark(speed: number): string {
@@ -73,7 +77,7 @@
 
 <div class={['settings', className]}>
 	<VideoControl
-		aria-label="Settings"
+		aria-label={text.settings}
 		aria-haspopup="dialog"
 		aria-expanded={player.settingsOpen}
 		aria-controls={menuId}
@@ -89,13 +93,13 @@
 
 	<VideoMenuPanel
 		id={menuId}
-		label="Settings"
+		label={text.settings}
 		open={player.settingsOpen}
 		onclose={(restoreFocus) => player.closeSettings(restoreFocus)}
 	>
-		<VideoMenuSub label="Playback speed" value={formatSpeed(player.playbackRate)}>
+		<VideoMenuSub label={text.playbackSpeed} value={formatSpeed(player.playbackRate)}>
 			<VideoMenuSlider
-				label="Speed"
+				label={text.speed}
 				stops={speeds}
 				format={formatSpeed}
 				formatMark={formatSpeedMark}

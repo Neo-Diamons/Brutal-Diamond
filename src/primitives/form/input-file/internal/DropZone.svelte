@@ -4,8 +4,10 @@
 
 	import { dragStateOf, type DragState } from '#lib/primitives/form/input-file/drop';
 	import { formatSize } from '#lib/primitives/form/input-file/file-utils';
-	import type { defaultMessages } from '#lib/primitives/form/input-file/selection';
-	import type { InputFileVariant } from '#lib/primitives/form/input-file/InputFile.svelte';
+	import type {
+		InputFileMessages,
+		InputFileVariant
+	} from '#lib/primitives/form/input-file/InputFile.svelte';
 
 	let {
 		input = $bindable(),
@@ -21,7 +23,6 @@
 		single,
 		row,
 		text,
-		promptText,
 		describedby,
 		onchange,
 		onpaste
@@ -51,9 +52,7 @@
 		/** Row of the only chosen file. */
 		row: Snippet;
 		/** Texts of the field. */
-		text: typeof defaultMessages;
-		/** Prompt given by the consumer. */
-		promptText?: string;
+		text: InputFileMessages;
 		/** Ids of the elements describing the input. */
 		describedby?: string;
 		/** Called when files are picked. */
@@ -72,9 +71,9 @@
 	const prompt = $derived.by(() => {
 		if (drag === 'valid') return text.dropToAdd;
 		if (drag === 'invalid') return text.dropRejected;
-		if (promptText) return promptText;
-		if (variant === 'compact') return multiple ? 'Choose files' : 'Choose a file';
-		return multiple ? 'Drop files here or click to browse' : 'Drop a file here or click to browse';
+		if (text.prompt) return text.prompt;
+		if (variant === 'compact') return multiple ? text.chooseFiles : text.chooseFile;
+		return multiple ? text.dropFiles : text.dropFile;
 	});
 
 	function handleDragEnter(event: DragEvent): void {

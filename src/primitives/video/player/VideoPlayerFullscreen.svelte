@@ -28,16 +28,20 @@
 </script>
 
 <script lang="ts">
+	import { useVideoMessages } from '#lib/primitives/video/player/messages';
 	import { getVideoPlayer } from './context';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 
 	let { children, ...rest }: VideoPlayerFullscreenProps = $props();
 
+	const messages = useVideoMessages();
+	const text = $derived(messages());
+
 	const player = getVideoPlayer('VideoPlayer.Fullscreen');
 </script>
 
 <VideoControl
-	aria-label="Fullscreen"
+	aria-label={text.fullscreen}
 	aria-pressed={player.isFullscreen || player.isExpanded}
 	{...rest}
 	onclick={() => player.toggleFullscreen()}

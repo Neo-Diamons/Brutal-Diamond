@@ -15,6 +15,10 @@ export type SelectionLimits = {
 export const defaultMessages: Required<Omit<InputFileMessages, 'prompt'>> = {
 	dropToAdd: 'Drop to add',
 	dropRejected: 'This file type is not accepted',
+	chooseFile: 'Choose a file',
+	chooseFiles: 'Choose files',
+	dropFile: 'Drop a file here or click to browse',
+	dropFiles: 'Drop files here or click to browse',
 	replace: 'Click or drop to replace',
 	uploaded: 'Uploaded',
 	accepted: (accept) => `Accepted: ${accept}`,
@@ -78,7 +82,7 @@ export function selectFiles(
  */
 export function rejectionMessage(
 	{ file, reason }: FileRejection,
-	text: typeof defaultMessages,
+	text: InputFileMessages,
 	{ maxSize, maxFiles }: SelectionLimits
 ): string {
 	if (reason === 'type') return text.rejectedType(file.name);

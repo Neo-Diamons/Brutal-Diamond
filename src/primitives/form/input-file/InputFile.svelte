@@ -33,6 +33,14 @@
 		dropToAdd: string;
 		/** Prompt while dragged files cannot be accepted. */
 		dropRejected: string;
+		/** Prompt of the compact layout for one file. */
+		chooseFile: string;
+		/** Prompt of the compact layout for several files. */
+		chooseFiles: string;
+		/** Prompt of the drop zone for one file. */
+		dropFile: string;
+		/** Prompt of the drop zone for several files. */
+		dropFiles: string;
 		/** Caption of a single chosen file. */
 		replace: string;
 		/** Suffix of the size of an uploaded file. */
@@ -103,6 +111,7 @@
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import { tick, untrack } from 'svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
@@ -140,7 +149,7 @@
 	const generatedId = $props.id();
 	const inputId = $derived(id?.trim() || generatedId);
 	const errorId = $derived(`${inputId}-errors`);
-	const text = $derived({ ...defaultMessages, ...messages });
+	const text = $derived(resolveMessages<InputFileMessages>('inputFile', defaultMessages, messages));
 	const single = $derived(!multiple && files.length > 0);
 	let root = $state<HTMLElement>();
 	let input = $state<HTMLInputElement>();
@@ -285,7 +294,6 @@
 		{single}
 		row={singleRow}
 		{text}
-		promptText={messages?.prompt}
 		describedby={[describedby, errors.length ? errorId : undefined].filter(Boolean).join(' ') ||
 			undefined}
 		onchange={handleChange}

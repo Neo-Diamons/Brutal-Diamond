@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import type { ToastMessages } from '#lib/utils/messages.svelte';
 
 	/** Visual and semantic flavour of a toast. */
 	export type ToastVariant = 'info' | 'error';
@@ -27,8 +28,8 @@
 		variant?: ToastVariant;
 		/** Milliseconds before `ondismiss` is called; `0` never dismisses. Pauses while hovered or focused, and restarts when changed. Defaults to `4000`. */
 		duration?: number;
-		/** Accessible name of the dismiss button. Defaults to `'Dismiss'`. */
-		dismissLabel?: string;
+		/** Texts of the component, to translate or reword. */
+		messages?: Partial<ToastMessages>;
 		/** Called when the toast times out or its dismiss button is used. */
 		ondismiss?: () => void;
 		/** Content of the toast. */
@@ -37,13 +38,14 @@
 </script>
 
 <script lang="ts">
+	import { resolveMessages } from '#lib/utils/messages.svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { fade, fly } from 'svelte/transition';
 
 	let {
 		variant = 'info',
 		duration = 4000,
-		dismissLabel = 'Dismiss',
+		messages,
 		ondismiss,
 		onmouseenter,
 		onmouseleave,
@@ -53,6 +55,8 @@
 		children,
 		...rest
 	}: ToastProps = $props();
+
+	const text = $derived(resolveMessages<ToastMessages>('toast', { dismiss: 'Dismiss' }, messages));
 
 	let hovered = $state(false);
 	let focused = $state(false);
@@ -111,7 +115,7 @@
 >
 	<span class="icon" aria-hidden="true">{icon}</span>
 	<div class="message">{@render children?.()}</div>
-	<button type="button" class="dismiss" aria-label={dismissLabel} onclick={() => ondismiss?.()}>
+	<button type="button" class="dismiss" aria-label={text.dismiss} onclick={() => ondismiss?.()}>
 		×
 	</button>
 	{#if duration > 0}

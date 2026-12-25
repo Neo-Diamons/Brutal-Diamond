@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { VideoMessages } from '#lib/utils/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
@@ -52,12 +53,15 @@
 		shortcuts?: boolean;
 		/** State and actions of the player. Bindable. */
 		player?: VideoPlayerState;
+		/** Texts of the player parts, to translate or reword. */
+		messages?: Partial<VideoMessages>;
 		/** The parts of the player. Receives the player state. */
 		children?: Snippet<[VideoPlayerState]>;
 	};
 </script>
 
 <script lang="ts">
+	import { VIDEO_MESSAGES } from './messages';
 	import { setContext } from 'svelte';
 
 	import { VIDEO_PLAYER } from './context';
@@ -69,6 +73,7 @@
 		playbackRate = $bindable(1),
 		shortcuts = true,
 		player = $bindable(),
+		messages,
 		class: className,
 		children,
 		onkeydown,
@@ -92,6 +97,7 @@
 
 	player = state;
 	setContext(VIDEO_PLAYER, state);
+	setContext(VIDEO_MESSAGES, () => messages);
 
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLDivElement }): void {
 		onkeydown?.(event);

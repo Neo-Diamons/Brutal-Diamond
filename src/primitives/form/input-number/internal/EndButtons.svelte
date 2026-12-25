@@ -1,12 +1,16 @@
 <script lang="ts">
+	import { canStep } from '#lib/primitives/form/input-number/number';
+	import { resolveMessages, type InputNumberMessages } from '#lib/utils/messages.svelte';
+
 	let {
 		width = $bindable(0),
 		slider,
 		open,
 		panelId,
 		locked,
-		canDecrease,
-		canIncrease,
+		value,
+		bounds,
+		messages,
 		onstep
 	}: {
 		/** Width taken at the end of the field. Bindable. */
@@ -19,13 +23,25 @@
 		panelId: string;
 		/** Prevents opening the slider. */
 		locked: boolean;
-		/** Whether the number can go down. */
-		canDecrease: boolean;
-		/** Whether the number can go up. */
-		canIncrease: boolean;
+		/** Current number. */
+		value: number | null;
+		/** Lowest and highest number accepted. */
+		bounds: { min?: number; max?: number };
+		/** Texts of the field. */
+		messages?: Partial<InputNumberMessages>;
 		/** Called to move the number one step. */
 		onstep: (direction: 1 | -1) => void;
 	} = $props();
+
+	const text = $derived(
+		resolveMessages<Pick<InputNumberMessages, 'increase' | 'decrease' | 'showSlider'>>(
+			'inputNumber',
+			{ increase: 'Increase', decrease: 'Decrease', showSlider: 'Show slider' },
+			messages
+		)
+	);
+	const canDecrease = $derived(!locked && canStep(value, -1, bounds));
+	const canIncrease = $derived(!locked && canStep(value, 1, bounds));
 
 	/** Stops a press on a button from taking the focus, and so the editing state, away from the field. */
 	function keepFocus(event: MouseEvent): void {
@@ -38,7 +54,7 @@
 		<button
 			type="button"
 			class="step"
-			aria-label="Show slider"
+			aria-label={text.showSlider}
 			aria-expanded={open}
 			aria-controls={panelId}
 			popovertarget={panelId}
@@ -56,7 +72,7 @@
 			type="button"
 			class="step"
 			tabindex="-1"
-			aria-label="Increase"
+			aria-label={text.increase}
 			disabled={!canIncrease}
 			onmousedown={keepFocus}
 			onclick={() => onstep(1)}
@@ -67,7 +83,7 @@
 			type="button"
 			class="step"
 			tabindex="-1"
-			aria-label="Decrease"
+			aria-label={text.decrease}
 			disabled={!canDecrease}
 			onmousedown={keepFocus}
 			onclick={() => onstep(-1)}

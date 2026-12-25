@@ -20,7 +20,7 @@
 	 *
 	 * <Combobox.Root label="Country" bind:value={country}>
 	 * 	<Combobox.Input placeholder="Type a country" />
-	 * 	<Combobox.Content emptyMessage="No country found">
+	 * 	<Combobox.Content messages={{ empty: 'No country found' }}>
 	 * 		<Combobox.Item value="fr">France</Combobox.Item>
 	 * 		<Combobox.Item value="be">Belgium</Combobox.Item>
 	 * 	</Combobox.Content>

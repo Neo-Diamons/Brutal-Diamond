@@ -19,6 +19,22 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ### 0.6.0
 
+- **Built-in texts:** the props that each replaced one built-in text are gone. Pass the text in
+  `messages`, or replace it across the app with `setMessages`.
+
+| Component          | Before             | After                                     |
+| ------------------ | ------------------ | ----------------------------------------- |
+| `Spinner`          | `label="…"`        | `messages={{ label: '…' }}`               |
+| `Toaster`          | `label="…"`        | `messages={{ label: '…' }}`               |
+| `Toast`            | `dismissLabel="…"` | `messages={{ dismiss: '…' }}`             |
+| `Sidebar.Toggle`   | `label="…"`        | `messages={{ label: '…' }}`               |
+| `Combobox.Content` | `emptyMessage="…"` | `messages={{ empty: '…' }}`               |
+| `Confirmation`     | `triggerLabel="…"` | `messages={{ trigger: '…' }}`             |
+| `Confirmation`     | `title="…"`        | `messages={{ title: (itemName) => '…' }}` |
+| `Confirmation`     | `description="…"`  | `messages={{ description: '…' }}`         |
+| `Confirmation`     | `confirmLabel="…"` | `messages={{ confirm: '…' }}`             |
+| `Confirmation`     | `cancelLabel="…"`  | `messages={{ cancel: '…' }}`              |
+
 - **Svelte:** the minimum version is now `5.56` (was `5.29`), for the declaration tags the
   components use. Update `svelte` in your project.
 

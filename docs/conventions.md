@@ -30,6 +30,9 @@ src/primitives/<name>/
   an `internal/` folder, which is neither exported nor documented (`scripts/public-api.ts` skips it).
   A private part takes its styles with it; a rule that depends on the parent's state uses `:global()`
   on the parent's class, scoped with `:where(.<root>)`, to keep the same specificity.
+- **Built-in texts:** English only, and never hardcoded in markup. They go through
+  `resolveMessages` and a `messages` prop, never a prop per text. Their types live in
+  `src/utils/messages.svelte.ts`. Don't select elements by a text that can be replaced.
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
 - **Every public component is listed** in the `docs/components.md` components table (each part of a compound

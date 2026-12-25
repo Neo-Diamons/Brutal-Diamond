@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { Button } from '#lib/primitives/button';
 	import { extensionOf, formatSize, previewKind } from '#lib/primitives/form/input-file/file-utils';
-	import type { defaultMessages } from '#lib/primitives/form/input-file/selection';
-	import type { InputFileStatus } from '#lib/primitives/form/input-file/InputFile.svelte';
+	import type {
+		InputFileMessages,
+		InputFileStatus
+	} from '#lib/primitives/form/input-file/InputFile.svelte';
 
 	let {
 		file,
@@ -19,7 +21,7 @@
 		/** Upload state of a file. */
 		status?: (file: File) => InputFileStatus | undefined;
 		/** Texts of the field. */
-		text: typeof defaultMessages;
+		text: InputFileMessages;
 		/** Prevents removing the file. */
 		disabled?: boolean | null;
 		/** Called to remove the file. */

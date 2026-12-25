@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import type { VideoMessages } from '#lib/utils/messages.svelte';
 	import type { Snippet } from 'svelte';
 
 	import type { VideoPlayerState } from '#lib/primitives/video/player/player.svelte';
@@ -68,6 +69,8 @@
 		showSettings?: boolean;
 		/** Playback speeds offered in the settings menu. Defaults to `[0.5, 0.75, 1, 1.25, 1.5, 2]`. */
 		speeds?: number[];
+		/** Texts of the controls, to translate or reword. */
+		messages?: Partial<VideoMessages>;
 		/** Whether the sound is off. Bindable. Defaults to `false`. */
 		muted?: boolean;
 		/** Current playback speed, where `1` is normal. Bindable. Defaults to `1`. */
@@ -96,6 +99,7 @@
 		showControls = true,
 		showSettings,
 		speeds,
+		messages,
 		muted = $bindable(false),
 		playbackRate = $bindable(1),
 		ref = $bindable(),
@@ -111,6 +115,7 @@
 <VideoPlayerRoot
 	bind:muted
 	bind:playbackRate
+	{messages}
 	class={['bd-video', className]}
 	aria-label={label}
 	shortcuts={showControls}
@@ -198,7 +203,7 @@
 			transition: opacity var(--duration-state);
 		}
 
-		:global(.bd-video):has(:global([aria-label='Play'][aria-pressed='true'])):not(
+		:global(.bd-video):has(:global([data-video-play][aria-pressed='true'])):not(
 				:hover,
 				:has(:global(:focus-visible)),
 				:has(:global([aria-expanded='true']))
