@@ -84,6 +84,16 @@ describe('VirtualGrid', () => {
 		await expect.element(page.getByText('Photo 599')).toBeInTheDocument();
 	});
 
+	it('passes each card its position among the items', async () => {
+		const numbered = createRawSnippet<[(typeof photos)[number], number]>((_, index) => ({
+			render: () => `<div>Position ${index()}</div>`
+		}));
+
+		await mount({ item: numbered });
+
+		await expect.element(page.getByText('Position 0', { exact: true })).toBeInTheDocument();
+	});
+
 	it('renders nothing for an empty list', async () => {
 		await mount({ items: [] });
 
