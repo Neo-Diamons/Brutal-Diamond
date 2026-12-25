@@ -1,5 +1,83 @@
 # Changelog
 
+## [0.6.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.5.0...v0.6.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* the single-text props are removed. Pass the text in messages instead: label (Spinner, Toaster, Sidebar.Toggle), dismissLabel (Toast), emptyMessage (Combobox.Content), and triggerLabel, title, description, confirmLabel and cancelLabel (Confirmation). See docs/upgrading.md.
+* **deps:** svelte 5.56 or later is now required (was 5.29). Update svelte in your project.
+* **card:** Card, Tabs and Table now change layout below their breakpoint tokens. Set --card-breakpoint, --tabs-breakpoint and --table-breakpoint to 0px to keep the previous layout at every width.
+* **layout:** the narrow layout (navbar, floating sidebar, scrim) now needs JavaScript or the narrow prop; a shell rendered on the server starts wide and pages without scripts stay wide. To move the breakpoint, set --layout-breakpoint on the shell or an ancestor.
+* **layout:** a Sidebar.Root nested in another Sidebar.Root now throws. Wrap the inner Sidebar.Root in its own Shell.Root.
+* **card:** Card.Root has no outer margin and the --card-margin token is removed. Space cards with gap on their container, or add a margin-bottom of your own.
+* **typography:** H1, H2, H3 and P have no outer margin and the --margin-text-* tokens are removed. Space siblings with gap on their container, or add a margin-bottom of your own.
+* **rail:** a rail button now reports the section on display with aria-pressed="true" instead of aria-current="true", and a link is only marked aria-current="page" through active. Update selectors and tests that read aria-current on a rail button; see docs/upgrading.md.
+* **shell:** on a shell narrower than 40rem the sidebar now floats over the main content instead of sitting beside it. Make the shell at least 40rem wide to keep it beside the content.
+* **button:** Button no longer fills the width of its container and no longer sets margin-bottom: var(--margin-button). To keep the old layout, set width: 100% and margin-bottom: var(--margin-button) on it with your own class. See docs/upgrading.md.
+
+### Features
+
+* **avatar:** add Avatar component ([2a25a53](https://github.com/Neo-Diamons/Brutal-Diamond/commit/2a25a5312455e2c208e1bc237e4914411966ced6))
+* **button:** add sm and lg sizes ([f32f6f8](https://github.com/Neo-Diamons/Brutal-Diamond/commit/f32f6f8122d630b35cd4ac14f02c3ab16a068d6c))
+* **button:** size buttons by their content ([85f0a2a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/85f0a2a757feb36634bf1eed44438ee770cbf027))
+* **card:** adapt card, tabs and table to their own width ([0ceefa5](https://github.com/Neo-Diamons/Brutal-Diamond/commit/0ceefa5f345099abb140bdf4c6ac2d525ba4e739))
+* **card:** add a horizontal orientation ([e124786](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e124786bc55fa5fc0d9308eb3349826992854baf))
+* **card:** add link cards and header actions, drop the outer margin ([9c695f7](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9c695f759e27efba95ecb01449f8ea3c485332de))
+* **combobox:** add multiple selection ([3187301](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3187301999408ef296ea7584e41370a160eb22f8))
+* **dialog:** add a size prop ([5034dd1](https://github.com/Neo-Diamons/Brutal-Diamond/commit/5034dd17fececf3ec632152ef1c592e624781fe8))
+* **drawer:** add Drawer primitive ([978cc5a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/978cc5ad2c6bee1e378b78c712ca2c287d40dd59))
+* **field:** make the label optional ([77284b3](https://github.com/Neo-Diamons/Brutal-Diamond/commit/77284b3919c379269f11dbdd761e6e8a350facae))
+* **form:** type the value of select, combobox and radio group ([1a2e0b1](https://github.com/Neo-Diamons/Brutal-Diamond/commit/1a2e0b168f6e127f8a0ecd33eec45544553caf3d))
+* **input:** add a show/hide toggle for password fields ([6de97d9](https://github.com/Neo-Diamons/Brutal-Diamond/commit/6de97d9aa74a145e2b60d7622f6ed51a7c10f863))
+* **kbd:** add Kbd component ([3cfdda4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3cfdda4f0052ba8314183249eb38d3f7de0c157a))
+* **link:** add a plain variant ([dadba2a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/dadba2a08501c868d6bd3e813ac2d01272c0cc42))
+* make built-in texts translatable ([91befcf](https://github.com/Neo-Diamons/Brutal-Diamond/commit/91befcf42360667c4fdb84d815f0f09801d00980))
+* **menu:** add labels, checkbox and radio items and sub-menus ([65a7c8c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/65a7c8cca70ca4fc0f37d3f3d58d2367ece50699))
+* **navbar:** add Navbar primitive ([b825615](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b825615938f529b1fb91fcbf2b60085974d2fec4))
+* **rail:** toggle the sidebar from a rail item ([c5d15aa](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c5d15aa014d511e5b3a61c9f5c733eafc77c145d))
+* **select:** add multiple selection ([7d31b2d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/7d31b2dbfdab0dbdb0cd6d77bb38dc8bc92b97eb))
+* **sheet:** add Sheet primitive ([9151054](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9151054f8fc21427681bfd52868b4817ed61f5a5))
+* **shell:** float the sidebar over the content on a narrow shell ([ed84b77](https://github.com/Neo-Diamons/Brutal-Diamond/commit/ed84b7771e7c34ab48414d1231fb44c6165f8e31))
+* **shell:** make the floating sidebar modal and add an open prop ([97240e5](https://github.com/Neo-Diamons/Brutal-Diamond/commit/97240e54ae0aa3c5c70eea72a95da0324a2016f3))
+* **shell:** open the sidebar in a sheet when the shell has a navbar ([33bdadb](https://github.com/Neo-Diamons/Brutal-Diamond/commit/33bdadb3085fa3fe32cc206535b2d6fc60a599b5))
+* **shell:** show a navbar in place of the rail on a narrow shell ([6c4b15d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/6c4b15d8f3fd0db99735f8c19da1a64977d5d0e4))
+* **spinner:** mute the ring inside disabled elements ([1477827](https://github.com/Neo-Diamons/Brutal-Diamond/commit/14778276797f75834a8ed84e5e10bba198f28412))
+* **spinner:** show the label below the ring with showLabel ([e92dd47](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e92dd475d01c5dcf1dcbd49faee2bd743268a544))
+* **typography:** drop the outer margin of headings and paragraphs ([e42c50b](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e42c50b648a6f848c7405658c9812bb864e12075))
+* **utils:** add trackNarrow and getNarrow ([22af8bf](https://github.com/Neo-Diamons/Brutal-Diamond/commit/22af8bf145de0e06d5427aac103147ab61f2c830))
+* **video:** add Video, VideoPlayer and VideoMenu primitives ([b57ec82](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b57ec8283bf9aadb52e31c6aa324c1b3fecc1713))
+* **virtual-grid:** add VirtualGrid ([7ef6d65](https://github.com/Neo-Diamons/Brutal-Diamond/commit/7ef6d65dff02a5de0e8349f5c31d82c8490514c1))
+* **virtual-list:** add VirtualList ([fbb791f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/fbb791f161da1a8cd76fd115a60a094f6ed5b645))
+
+
+### Bug Fixes
+
+* **button:** make hover and press visible in base and outline themes ([c681b30](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c681b309e87ee240f0f5cd9bd95085d1fa010282))
+* **card:** keep flush footer buttons inside the card border ([63e523f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/63e523f9bfbad115963c2ab13fa55a822dde162e))
+* **combobox:** let one input reword the name of its chips ([6d06434](https://github.com/Neo-Diamons/Brutal-Diamond/commit/6d06434296be6fa9f5f967028a53fd122c203827))
+* **confirmation:** call onconfirm once on repeated clicks ([625d39e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/625d39e0a7dde9c2e0036f981eb27124dd034ac8))
+* **form:** allow checkbox, switch and toggles without a bound value ([27be3ca](https://github.com/Neo-Diamons/Brutal-Diamond/commit/27be3ca6020254610d708bf74c7a97faf1bcd777))
+* **form:** keep numbers and sizes in reading order right to left ([971e75f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/971e75f135dcef947789e92cf38c92e204098c72))
+* **layout:** measure the shell breakpoint in script and expose --layout-breakpoint ([94cbf5c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/94cbf5c03a87596c644f22d1ef9ac98279eae15a))
+* **layout:** support nested shells and reject nested sidebars ([b500441](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b5004417f5f70a102a34686e2a02e5015271fa32))
+* **lint:** pin the tsconfig root and skip linked worktrees ([75fc0cf](https://github.com/Neo-Diamons/Brutal-Diamond/commit/75fc0cff93af9fc5e94c4d8e34b08b29fc95a6b5))
+* mirror pagination and sidebar icons right to left ([cc79ac6](https://github.com/Neo-Diamons/Brutal-Diamond/commit/cc79ac6615dd6fd72ba9d913e1f8129fd698b622))
+* **navbar:** draw one border between adjacent current items ([f1ee676](https://github.com/Neo-Diamons/Brutal-Diamond/commit/f1ee6763742138ff17296bfbe046815a734cd762))
+* **popover:** follow the text direction in popover and menu placements ([26fe86c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/26fe86cf97aa415def17d25551d9c77c64a384ec))
+* **progress:** run the indeterminate bar towards the left in rtl ([40be54b](https://github.com/Neo-Diamons/Brutal-Diamond/commit/40be54b607585c612788da39bd0ee60bc77f925d))
+* **shell:** keep a narrow shell with a navbar usable without scripts ([19e7a82](https://github.com/Neo-Diamons/Brutal-Diamond/commit/19e7a82ff7a7f60b28436cdd7a1d7e8487d8c31d))
+* **skeleton:** hide the parts a skeleton left visible ([d465829](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d465829f46b2d9d66e1799b590ed5b243213af83))
+* **theme:** follow the button hover colour in accordion, select, table and toast ([9fc9377](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9fc9377650c041834cd5800a6ff357c1fe8dd535))
+* **theming:** mirror sideways shadows right to left ([4e58def](https://github.com/Neo-Diamons/Brutal-Diamond/commit/4e58def6fda005b362be0342921300c2323bb2b3))
+* **toast:** show and slide toasts at the inline end ([2dca823](https://github.com/Neo-Diamons/Brutal-Diamond/commit/2dca8238c39e7734d903edb40440535ec18d601f))
+* **video:** correct the player right to left ([e376923](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e37692316d3e7660ff3ce8e050233269e24eb77b))
+
+
+### Build System
+
+* **deps:** require svelte 5.56 ([836f0fe](https://github.com/Neo-Diamons/Brutal-Diamond/commit/836f0fe5bf5f179ddb7d342c1d392e638dc1f0a2))
+
 ## [0.5.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.4.0...v0.5.0) (2026-12-14)
 
 
