@@ -21,7 +21,7 @@ export const ROOT = join(import.meta.dirname, '..');
 export const PRIMITIVES = 'src/primitives';
 export const THEME_API = 'src/styles/theming/theme.ts';
 
-const IGNORED_ENTRY = /\.(test|stories)\.|^testing$/;
+const IGNORED_ENTRY = /\.(test|stories)\.|^(testing|internal)$/;
 const PUBLIC_FILE = /\.svelte(\.ts)?$/;
 const MODULE_SCRIPT = /<script[^>]*\bmodule\b[^>]*>([\s\S]*?)^<\/script>/m;
 const IMPORT = /^import [\s\S]*?;\n/gm;
