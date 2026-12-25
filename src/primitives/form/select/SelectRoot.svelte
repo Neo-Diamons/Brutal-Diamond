@@ -127,10 +127,12 @@
 	import { SvelteMap } from 'svelte/reactivity';
 	import { Label } from '#lib/primitives/typography';
 	import SelectNative from './SelectNative.svelte';
+	import SelectProxy from './internal/SelectProxy.svelte';
+	import { enabledValues, stepped } from './navigate';
 	import { SELECT, type SelectContext } from './context';
 	import { createTypeahead } from '#lib/utils/typeahead';
 	import { matchesQuery } from './search';
-	import { toValues, toggleValue } from './selection';
+	import { toValues, toggleValue, withLabels } from './selection';
 
 	let {
 		label,
@@ -160,26 +162,15 @@
 	const typeahead = createTypeahead();
 	let control = $state() as HTMLElement;
 	const values = $derived(toValues(value));
-	const selectedLabels = $derived(
-		values.flatMap((entry) => {
-			const entryLabel = labels.get(entry);
-			return entryLabel === undefined ? [] : [{ value: entry, label: entryLabel }];
-		})
-	);
+	const selectedLabels = $derived(withLabels(values, labels));
 	const hasMatch = $derived(
 		Array.from(labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
 	);
 
-	function enabledValues(): string[] {
-		const selector = '[role="option"]:not([aria-disabled="true"], [hidden])';
-		const options = control.querySelectorAll<HTMLElement>(selector);
-		return Array.from(options, (option) => option.dataset.value as string);
-	}
-
 	function show(): void {
 		if (disabled) return;
 
-		const enabled = enabledValues();
+		const enabled = enabledValues(control);
 		const chosen = enabled.find((entry) => values.includes(entry));
 		activeValue = chosen ?? enabled[0];
 		query = '';
@@ -189,7 +180,7 @@
 	function type(char: string): void {
 		if (disabled) return;
 
-		const entries = enabledValues().map((entryValue) => ({
+		const entries = enabledValues(control).map((entryValue) => ({
 			value: entryValue,
 			label: labels.get(entryValue) as string
 		}));
@@ -213,7 +204,7 @@
 		query = next;
 
 		await tick();
-		activeValue = enabledValues()[0];
+		activeValue = enabledValues(control)[0];
 	}
 
 	function toggle(): void {
@@ -258,10 +249,7 @@
 			return;
 		}
 
-		const values = enabledValues();
-		const current = activeValue === undefined ? -1 : values.indexOf(activeValue);
-		const target = Math.min(Math.max(current + step, 0), values.length - 1);
-		activeValue = values[target];
+		activeValue = stepped(enabledValues(control), activeValue, step);
 	}
 
 	function jump(edge: 'first' | 'last'): void {
@@ -270,7 +258,7 @@
 			return;
 		}
 
-		const values = enabledValues();
+		const values = enabledValues(control);
 		activeValue = edge === 'first' ? values[0] : values[values.length - 1];
 	}
 
@@ -380,24 +368,7 @@
 			bind:this={control}
 			onfocusout={handleFocusout}
 		>
-			{#if multiple}
-				{#each values as chosen (chosen)}
-					<input class="proxy" {name} {disabled} value={chosen} tabindex="-1" aria-hidden="true" />
-				{/each}
-				{#if required && values.length === 0}
-					<input class="proxy" required {disabled} value="" tabindex="-1" aria-hidden="true" />
-				{/if}
-			{:else}
-				<input
-					class="proxy"
-					{name}
-					{required}
-					{disabled}
-					value={value ?? ''}
-					tabindex="-1"
-					aria-hidden="true"
-				/>
-			{/if}
+			<SelectProxy {multiple} {values} {value} {name} {required} {disabled} />
 			{@render children?.()}
 		</div>
 	</div>
@@ -411,15 +382,6 @@
 			width: 100%;
 			max-inline-size: var(--select-max-width);
 			gap: var(--gap-xs);
-		}
-
-		.proxy {
-			position: absolute;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			opacity: 0;
-			pointer-events: none;
 		}
 
 		.control {

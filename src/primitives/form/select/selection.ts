@@ -23,6 +23,22 @@ export function toggleValue(values: readonly string[], target: string): string[]
 }
 
 /**
+ * Pairs the chosen values with their labels, leaving out those whose item is not mounted.
+ *
+ * @param values - Chosen values.
+ * @param labels - Label of each mounted item.
+ */
+export function withLabels(
+	values: readonly string[],
+	labels: ReadonlyMap<string, string>
+): { value: string; label: string }[] {
+	return values.flatMap((value) => {
+		const label = labels.get(value);
+		return label === undefined ? [] : [{ value, label }];
+	});
+}
+
+/**
  * Joins the labels of the chosen items for display in a trigger.
  *
  * @param labels - Labels of the chosen items.

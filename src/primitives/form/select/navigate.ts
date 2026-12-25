@@ -31,3 +31,30 @@ export function navigate(
 	action();
 	return true;
 }
+
+/**
+ * Lists the values of the options the user can reach, in the order they are shown.
+ *
+ * @param control - Element holding the options.
+ */
+export function enabledValues(control: HTMLElement): string[] {
+	const selector = '[role="option"]:not([aria-disabled="true"], [hidden])';
+	const options = control.querySelectorAll<HTMLElement>(selector);
+	return Array.from(options, (option) => option.dataset.value as string);
+}
+
+/**
+ * Picks the value next to the active one, stopping at both ends.
+ *
+ * @param values - Values in the order they are shown.
+ * @param active - Value currently highlighted.
+ * @param step - `1` for the next one, `-1` for the previous one.
+ */
+export function stepped(
+	values: string[],
+	active: string | undefined,
+	step: 1 | -1
+): string | undefined {
+	const current = active === undefined ? -1 : values.indexOf(active);
+	return values[Math.min(Math.max(current + step, 0), values.length - 1)];
+}
