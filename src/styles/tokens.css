@@ -447,6 +447,9 @@
 		--video-progress-thumb-size: 0.8em;
 		--video-shadow: var(--shadow-flat);
 		--video-volume-width: 6rem;
+
+		--virtual-grid-gap: calc(var(--shadow-offset) * 2 + var(--gap-md));
+		--virtual-region-padding: calc(var(--shadow-offset) * 2 + var(--gap-md));
 	}
 
 	@media (prefers-reduced-motion: reduce) {
