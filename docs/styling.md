@@ -164,6 +164,33 @@ Animations respect `prefers-reduced-motion`: the `--duration-*` tokens drop to `
 ask for it. Change a duration, don't remove the media query. Colours also follow
 `prefers-contrast: more`, which raises `--color-muted` to `--color-ink`.
 
+`Accordion` items and `Tabs` panels animate on their own. The library has no router, so page
+transitions are up to your app. In SvelteKit, add a
+[view transition](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) to the root
+`+layout.svelte`, skipped where the browser lacks it or the user prefers reduced motion:
+
+```svelte
+<script lang="ts">
+	import { onNavigate } from '$app/navigation';
+
+	let { children } = $props();
+
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
+</script>
+
+{@render children()}
+```
+
 ## Fonts
 
 The default font is Karla, loaded by `import 'brutal-diamond/font'` (needs
