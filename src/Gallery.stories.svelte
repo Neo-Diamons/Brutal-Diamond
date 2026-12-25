@@ -10,9 +10,9 @@
 		Card,
 		Checkbox,
 		Combobox,
-		Drawer,
 		Confirmation,
 		Dialog,
+		Drawer,
 		Field,
 		Form,
 		H1,
@@ -23,26 +23,26 @@
 		InputNumber,
 		Kbd,
 		Label,
-		Rail,
-		Shell,
-		Sidebar,
 		Link,
 		List,
 		Menu,
+		Navbar,
 		Notice,
 		P,
-		Navbar,
 		Pagination,
 		Popover,
 		Progress,
 		Radio,
+		Rail,
 		Select,
 		Separator,
 		Sheet,
+		Shell,
+		Sidebar,
 		Skeleton,
-		Spinner,
 		skeleton,
 		Slider,
+		Spinner,
 		Switch,
 		Table,
 		Tabs,
@@ -926,14 +926,28 @@
 			{@render showcase('Avatar', 'Primitives/Avatar', avatars)}
 			{@render showcase('Badge', 'Primitives/Badge', badges)}
 			{@render showcase('Button', 'Primitives/Button', buttons)}
-			{@render showcase('Drawer', 'Primitives/Drawer', drawers)}
 			{@render showcase('Card', 'Primitives/Card', cards)}
 			{@render showcase('Confirmation', 'Primitives/Confirmation', confirmations)}
 			{@render showcase('Dialog', 'Primitives/Dialog', dialogs)}
+			{@render showcase('Drawer', 'Primitives/Drawer', drawers)}
+			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
+			{@render showcase('Form/Combobox', 'Primitives/Form/Combobox', comboboxes)}
+			{@render showcase('Form/Field', 'Primitives/Form/Field', fields)}
+			{@render showcase('Form/Form', 'Primitives/Form/Form', forms)}
+			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
+			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
+			{@render showcase('Form/InputNumber', 'Primitives/Form/InputNumber', inputNumbers)}
+			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}
+			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}
+			{@render showcase('Form/Slider', 'Primitives/Form/Slider', sliders)}
+			{@render showcase('Form/Switch', 'Primitives/Form/Switch', switches)}
+			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
 			{@render showcase('Kbd', 'Primitives/Kbd', kbds)}
+			{@render showcase('Layout/Navbar', 'Primitives/Layout/Navbar', navbars)}
+			{@render showcase('Layout/Rail', 'Primitives/Layout/Rail', rails)}
+			{@render showcase('Layout/Shell', 'Primitives/Layout/Shell', shells)}
+			{@render showcase('Layout/Sidebar', 'Primitives/Layout/Sidebar', sidebars)}
 			{@render showcase('List', 'Primitives/List', lists)}
-			{@render showcase('VirtualList', 'Primitives/VirtualList', virtualLists)}
-			{@render showcase('VirtualGrid', 'Primitives/VirtualGrid', virtualGrids)}
 			{@render showcase('Menu', 'Primitives/Menu', menus)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Pagination', 'Primitives/Pagination', paginations)}
@@ -947,25 +961,11 @@
 			{@render showcase('Tabs', 'Primitives/Tabs', tabsDemo)}
 			{@render showcase('Toast', 'Primitives/Toast', toasts)}
 			{@render showcase('Tooltip', 'Primitives/Tooltip', tooltips)}
-			{@render showcase('Video', 'Primitives/Video', videos)}
-			{@render showcase('Form/Checkbox', 'Primitives/Form/Checkbox', checkboxes)}
-			{@render showcase('Form/Combobox', 'Primitives/Form/Combobox', comboboxes)}
-			{@render showcase('Form/Field', 'Primitives/Form/Field', fields)}
-			{@render showcase('Form/Form', 'Primitives/Form/Form', forms)}
-			{@render showcase('Form/Input', 'Primitives/Form/Input', inputs)}
-			{@render showcase('Form/InputNumber', 'Primitives/Form/InputNumber', inputNumbers)}
-			{@render showcase('Form/InputFile', 'Primitives/Form/InputFile', inputFiles)}
-			{@render showcase('Form/Radio', 'Primitives/Form/Radio', radios)}
-			{@render showcase('Form/Select', 'Primitives/Form/Select', selects)}
-			{@render showcase('Form/Slider', 'Primitives/Form/Slider', sliders)}
-			{@render showcase('Form/Switch', 'Primitives/Form/Switch', switches)}
-			{@render showcase('Form/Textarea', 'Primitives/Form/Textarea', textareas)}
-			{@render showcase('Layout/Navbar', 'Primitives/Layout/Navbar', navbars)}
-			{@render showcase('Layout/Rail', 'Primitives/Layout/Rail', rails)}
-			{@render showcase('Layout/Shell', 'Primitives/Layout/Shell', shells)}
-			{@render showcase('Layout/Sidebar', 'Primitives/Layout/Sidebar', sidebars)}
 			{@render showcase('Typography/Link', 'Primitives/Typography/Link', links)}
 			{@render showcase('Typography/Text', 'Primitives/Typography/Text', typography)}
+			{@render showcase('Video', 'Primitives/Video', videos)}
+			{@render showcase('VirtualGrid', 'Primitives/VirtualGrid', virtualGrids)}
+			{@render showcase('VirtualList', 'Primitives/VirtualList', virtualLists)}
 		</div>
 
 		<Toaster />
