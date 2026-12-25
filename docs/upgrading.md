@@ -19,6 +19,9 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ### 0.6.0
 
+- **Svelte:** the minimum version is now `5.56` (was `5.29`), for the declaration tags the
+  components use. Update `svelte` in your project.
+
 - **Rail:** a `Rail.Item` with a `value` now reports the section on display with
   `aria-pressed="true"` (and `aria-controls` pointing at the sidebar) instead of
   `aria-current="true"`, and no item is pressed while the sidebar is closed. A `Rail.Item` with an
