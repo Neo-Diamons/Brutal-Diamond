@@ -1,8 +1,10 @@
 import '#lib/styles/theming/font';
 import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+
+import { setMessages } from '#lib/utils/messages.svelte';
 
 import Harness from './ComboboxMultipleHarness.test.svelte';
 
@@ -26,6 +28,23 @@ describe('Combobox.Root multiple', () => {
 
 		await expect.element(chips().getByText('France')).toBeVisible();
 		await expect.element(chips().getByText('Belgium')).toBeVisible();
+	});
+
+	it('takes a custom name for the list of chips', async () => {
+		render(Harness, { value: ['fr'], messages: { selected: 'Choisis' } });
+
+		await expect.element(page.getByRole('list', { name: 'Choisis' })).toBeInTheDocument();
+	});
+
+	it('lets one input win over the app-wide name of the chips', async () => {
+		setMessages({ select: { selected: 'Global' } });
+		onTestFinished(() => setMessages({}));
+
+		render(Harness, { value: ['fr'] });
+		await expect.element(page.getByRole('list', { name: 'Global' })).toBeInTheDocument();
+
+		render(Harness, { value: ['be'], messages: { selected: 'Choisis' } });
+		await expect.element(page.getByRole('list', { name: 'Choisis' })).toBeInTheDocument();
 	});
 
 	it('opens the list when a chip is clicked', async () => {

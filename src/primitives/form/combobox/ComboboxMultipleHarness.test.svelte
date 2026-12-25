@@ -1,15 +1,21 @@
 <script lang="ts">
-	import { Combobox } from '.';
+	import { Combobox, type ComboboxInputProps } from '.';
 
 	let {
 		value = $bindable([]),
 		compact = false,
-		disabled = false
-	}: { value?: string[]; compact?: boolean; disabled?: boolean } = $props();
+		disabled = false,
+		messages
+	}: {
+		value?: string[];
+		compact?: boolean;
+		disabled?: boolean;
+		messages?: ComboboxInputProps['messages'];
+	} = $props();
 </script>
 
 <Combobox.Root label="Countries" multiple bind:value {disabled}>
-	<Combobox.Input {compact} placeholder="Type a country" />
+	<Combobox.Input {compact} {messages} placeholder="Type a country" />
 	<Combobox.Content messages={{ empty: 'None' }}>
 		<Combobox.Item value="fr">France</Combobox.Item>
 		<Combobox.Item value="be">Belgium</Combobox.Item>

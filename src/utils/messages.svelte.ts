@@ -60,7 +60,7 @@ export type PaginationMessages = {
 	skipForward: (pages: number) => string;
 };
 
-/** Texts built into `Select.Trigger`. */
+/** Texts built into `Select.Trigger` and `Combobox.Input`. */
 export type SelectMessages = {
 	/** Accessible name of the list of chosen items. */
 	selected: string;
@@ -140,7 +140,7 @@ export type Messages = {
 	inputNumber?: Partial<InputNumberMessages>;
 	/** Texts of `Pagination`. */
 	pagination?: Partial<PaginationMessages>;
-	/** Texts of `Select.Trigger`. */
+	/** Texts of `Select.Trigger` and `Combobox.Input`. */
 	select?: Partial<SelectMessages>;
 	/** Texts of `Sheet`. */
 	sheet?: Partial<SheetMessages>;

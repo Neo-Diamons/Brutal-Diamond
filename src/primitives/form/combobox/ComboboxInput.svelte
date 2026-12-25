@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import type { HTMLInputAttributes } from 'svelte/elements';
+	import type { SelectMessages } from '#lib/utils/messages.svelte';
 
 	/**
 	 * Props of `Combobox.Input`, the text field that filters and shows the chosen item, or the chosen
@@ -28,6 +29,8 @@
 		 * used when the root is `multiple`.
 		 */
 		compact?: boolean;
+		/** Texts of the chips, to translate or reword. Only used when the root is `multiple`. */
+		messages?: Partial<SelectMessages>;
 	};
 </script>
 
@@ -40,6 +43,7 @@
 
 	let {
 		compact = false,
+		messages,
 		class: className,
 		disabled,
 		oninput,
@@ -133,7 +137,7 @@
 	onclick={handleFieldClick}
 >
 	{#if select.multiple}
-		<SelectChips {compact} />
+		<SelectChips {compact} {messages} />
 	{/if}
 	<input
 		{...rest}
