@@ -113,7 +113,7 @@
 	<div class="slider">
 		<div class="head">
 			<span>{label}</span>
-			<span class="value">{shown}</span>
+			<span class="value"><bdi>{shown}</bdi></span>
 		</div>
 		<VideoRange
 			data-row=""
@@ -128,7 +128,9 @@
 		{#if shownMarks.length > 0}
 			<div class="marks" aria-hidden="true">
 				{#each shownMarks as mark, index (mark)}
-					<span class="mark" style:--bd-ratio={ratioOf(mark, index)}>{formatMark(mark)}</span>
+					<span class="mark" style:--bd-ratio={ratioOf(mark, index)}>
+						<bdi>{formatMark(mark)}</bdi>
+					</span>
 				{/each}
 			</div>
 		{/if}

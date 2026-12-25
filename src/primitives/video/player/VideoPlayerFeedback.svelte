@@ -65,6 +65,10 @@
 			animation: pop var(--video-feedback-duration) ease-out;
 		}
 
+		.feedback:dir(rtl) {
+			translate: 50% -50%;
+		}
+
 		.feedback svg {
 			width: var(--video-feedback-size);
 			height: var(--video-feedback-size);

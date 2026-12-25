@@ -25,6 +25,13 @@ describe('getShortcut', () => {
 		expect(getShortcut('l', free)).toEqual({ type: 'seek-by', seconds: 10 });
 	});
 
+	it('mirrors the horizontal arrows right to left', () => {
+		const rtl = { ...free, rtl: true };
+
+		expect(getShortcut('ArrowLeft', rtl)).toEqual({ type: 'seek-by', seconds: 5 });
+		expect(getShortcut('ArrowRight', rtl)).toEqual({ type: 'seek-by', seconds: -5 });
+	});
+
 	it('changes the volume with the up and down arrows', () => {
 		expect(getShortcut('ArrowUp', free)).toEqual({ type: 'volume-by', delta: 0.05 });
 		expect(getShortcut('ArrowDown', free)).toEqual({ type: 'volume-by', delta: -0.05 });

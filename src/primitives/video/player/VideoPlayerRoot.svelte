@@ -112,7 +112,8 @@
 
 		const isRange = target.matches('input[type="range"]');
 		const isButton = target.closest('button') !== null;
-		const shortcut = getShortcut(event.key, { isRange, isButton });
+		const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+		const shortcut = getShortcut(event.key, { isRange, isButton, rtl });
 		if (!shortcut) return;
 
 		event.preventDefault();

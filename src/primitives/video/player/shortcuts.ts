@@ -13,6 +13,8 @@ export type VideoShortcutTarget = {
 	isRange: boolean;
 	/** Whether focus is on a button, which uses Space and Enter itself. */
 	isButton: boolean;
+	/** Whether the player reads right to left, which mirrors the horizontal arrows. */
+	rtl?: boolean;
 };
 
 const SHORT_SEEK = 5;
@@ -37,8 +39,10 @@ export function getShortcut(key: string, target: VideoShortcutTarget): VideoShor
 
 	if (target.isRange) return undefined;
 
-	if (key === 'ArrowLeft') return { type: 'seek-by', seconds: -SHORT_SEEK };
-	if (key === 'ArrowRight') return { type: 'seek-by', seconds: SHORT_SEEK };
+	const forward = target.rtl ? 'ArrowLeft' : 'ArrowRight';
+	const backward = target.rtl ? 'ArrowRight' : 'ArrowLeft';
+	if (key === backward) return { type: 'seek-by', seconds: -SHORT_SEEK };
+	if (key === forward) return { type: 'seek-by', seconds: SHORT_SEEK };
 	if (key === 'ArrowUp') return { type: 'volume-by', delta: VOLUME_STEP };
 	if (key === 'ArrowDown') return { type: 'volume-by', delta: -VOLUME_STEP };
 	if (key === 'Home') return { type: 'seek-to', ratio: 0 };

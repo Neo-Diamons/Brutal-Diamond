@@ -45,7 +45,7 @@
 	{...rest}
 	onclick={() => (player.showRemaining = !player.showRemaining)}
 >
-	<span class="time">{`${shown} / ${total}`}</span>
+	<span class="time" dir="ltr">{`${shown} / ${total}`}</span>
 </VideoControl>
 
 <style>
