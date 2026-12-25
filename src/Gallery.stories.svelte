@@ -50,7 +50,9 @@
 		Toaster,
 		toaster,
 		Tooltip,
-		Video
+		Video,
+		VirtualGrid,
+		VirtualList
 	} from './primitives';
 
 	import PaperPlaneIcon from 'phosphor-svelte/lib/PaperPlaneIcon';
@@ -93,6 +95,8 @@
 		log: string;
 		open: boolean;
 	};
+
+	const virtualRows = Array.from({ length: 5000 }, (_, index) => `Row ${index + 1}`);
 
 	let listActive = $state('All items');
 	let layoutSection = $state('inbox');
@@ -199,7 +203,7 @@
 		const canvas = within(canvasElement);
 
 		const links = canvas.getAllByRole('link', { name: /^View story/ });
-		await expect(links).toHaveLength(42);
+		await expect(links).toHaveLength(44);
 		await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 			'href',
 			expect.stringContaining('primitives-form-input--docs')
@@ -563,6 +567,32 @@
 			</List.Root>
 		{/snippet}
 
+		{#snippet virtualLists()}
+			<div class="virtual-frame">
+				<VirtualList label="Rows" viewportHeight="16rem" items={virtualRows} estimate="3rem">
+					{#snippet item(row)}
+						<List.Item>{row}</List.Item>
+					{/snippet}
+				</VirtualList>
+			</div>
+		{/snippet}
+
+		{#snippet virtualGrids()}
+			<div class="virtual-frame">
+				<VirtualGrid
+					label="Cells"
+					viewportHeight="16rem"
+					items={virtualRows}
+					columns={2}
+					size={(_, width, index) => width * (index % 2 ? 0.4 : 0.7)}
+				>
+					{#snippet item(row)}
+						<div class="virtual-cell">{row}</div>
+					{/snippet}
+				</VirtualGrid>
+			</div>
+		{/snippet}
+
 		{#snippet tables()}
 			<Table.Root regionLabel="Team hours">
 				<Table.Caption>Hours logged this week</Table.Caption>
@@ -902,6 +932,8 @@
 			{@render showcase('Dialog', 'Primitives/Dialog', dialogs)}
 			{@render showcase('Kbd', 'Primitives/Kbd', kbds)}
 			{@render showcase('List', 'Primitives/List', lists)}
+			{@render showcase('VirtualList', 'Primitives/VirtualList', virtualLists)}
+			{@render showcase('VirtualGrid', 'Primitives/VirtualGrid', virtualGrids)}
 			{@render showcase('Menu', 'Primitives/Menu', menus)}
 			{@render showcase('Notice', 'Primitives/Notice', notices)}
 			{@render showcase('Pagination', 'Primitives/Pagination', paginations)}
@@ -942,6 +974,18 @@
 
 <style>
 	@layer bd.components {
+		.virtual-cell {
+			block-size: 100%;
+			padding: var(--gap-md);
+			border: var(--border-thin);
+			box-sizing: border-box;
+		}
+		.virtual-frame {
+			position: relative;
+			inline-size: 100%;
+			border: var(--border-sm);
+			overflow: clip;
+		}
 		.grid {
 			display: grid;
 			grid-template-columns: repeat(auto-fill, minmax(var(--width-card), 1fr));

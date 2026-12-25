@@ -25,4 +25,5 @@ export * from './toast';
 export * from './tooltip';
 export * from './typography';
 export * from './video';
+export * from './virtual-grid';
 export * from './virtual-list';
