@@ -67,7 +67,7 @@
 	bind:this={list}
 	role="tablist"
 	aria-orientation={tabs.orientation}
-	class={['tablist', className]}
+	class={['tablist', { narrow: tabs.narrow }, className]}
 	onkeydown={handleKeydown}
 >
 	{@render children?.()}
@@ -81,7 +81,7 @@
 			gap: var(--gap-md);
 			padding-bottom: var(--gap-md);
 		}
-		.tablist[aria-orientation='vertical'] {
+		.tablist[aria-orientation='vertical']:not(.narrow) {
 			flex-direction: column;
 			flex-wrap: nowrap;
 			padding-bottom: 0;

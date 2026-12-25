@@ -12,6 +12,7 @@ import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/te
 import Button from '#lib/primitives/button/Button.svelte';
 import { TABS } from './context';
 import Tab from './TabsTab.svelte';
+import NestedHarness from './TabsNestedHarness.test.svelte';
 import ShuffleHarness from './TabsShuffleHarness.test.svelte';
 import TabList from './TabsList.svelte';
 import TabPanel from './TabsPanel.svelte';
@@ -300,8 +301,18 @@ describe('Tabs keyboard', () => {
 		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
 	});
 
+	it('stacks vertical tabs above the panel in a narrow container', async () => {
+		renderTabs({ value: 'a', orientation: 'vertical', style: 'width: 20rem' });
+		const list = page.getByRole('tablist').element();
+		const panelEl = page.getByRole('tabpanel').element();
+		expect(getComputedStyle(list).flexDirection).toBe('row');
+		expect(list.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			panelEl.getBoundingClientRect().top
+		);
+	});
+
 	it('lays vertical tabs out in a column beside the panel', async () => {
-		renderTabs({ value: 'a', orientation: 'vertical' });
+		renderTabs({ value: 'a', orientation: 'vertical', style: 'width: 40rem' });
 
 		const list = page.getByRole('tablist').element();
 		const panelEl = page.getByRole('tabpanel').element();
@@ -438,5 +449,17 @@ describe.each(THEMES)('tabs in the %s theme', (theme) => {
 		renderTabs({ value: 'a' });
 
 		expect(getComputedStyle(beta().element()).borderTopStyle).toBe('solid');
+	});
+});
+
+describe('nested tabs', () => {
+	it('keeps the list of a wide inner tabs beside its panels inside narrow outer tabs', async () => {
+		render(NestedHarness);
+		await expect.element(page.getByRole('tab', { name: 'Inner tab' })).toBeVisible();
+
+		expect(page.getByTestId('outer').element().hasAttribute('data-narrow')).toBe(true);
+		expect(page.getByTestId('inner').element().hasAttribute('data-narrow')).toBe(false);
+		const list = page.getByRole('tablist', { name: 'Inner list' }).element();
+		expect(getComputedStyle(list).flexDirection).toBe('column');
 	});
 });

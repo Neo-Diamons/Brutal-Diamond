@@ -17,6 +17,8 @@ export type TabsContext = {
 	readonly variant: 'primary' | 'secondary';
 	/** Layout axis of the tab list. */
 	readonly orientation: 'horizontal' | 'vertical';
+	/** Whether the tabs are narrower than `--tabs-breakpoint`. */
+	readonly narrow: boolean;
 	/** Tabs currently mounted, in registration order. Reactive. */
 	readonly tabs: readonly TabEntry[];
 	/** Registers a mounted tab; returns the function that unregisters it. */

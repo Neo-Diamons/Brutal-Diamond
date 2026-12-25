@@ -4,6 +4,7 @@
 
 	import Caption from '#lib/primitives/typography/caption/Caption.svelte';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
+	import { deviceActions } from '#lib/testing/devices';
 	import { Table, type TableSort } from '.';
 
 	const { Story } = defineMeta({
@@ -177,7 +178,10 @@
 	}
 </script>
 
-<Story name="Basic">
+<Story
+	name="Basic"
+	parameters={{ docs: { canvas: { additionalActions: deviceActions('30rem') } } }}
+>
 	{#snippet template()}
 		<Table.Root>
 			<Table.Caption>Team members</Table.Caption>

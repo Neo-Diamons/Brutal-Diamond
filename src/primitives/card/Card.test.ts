@@ -9,6 +9,7 @@ import { setTheme } from '#lib/styles/theming/theme';
 import { tabTo } from '#lib/testing/focus';
 import FlushHarness from './CardFooterFlushHarness.test.svelte';
 import { Card } from '.';
+import NarrowHarness from './CardNarrowHarness.test.svelte';
 import HorizontalHarness from './CardHorizontalHarness.test.svelte';
 import PanelHarness from './CardPanelHarness.test.svelte';
 import ActionsHarness from './CardHeaderActionsHarness.test.svelte';
@@ -54,6 +55,48 @@ describe('Card', () => {
 			render(HorizontalHarness, { orientation: 'vertical', tall: false });
 			expect(mediaRect().bottom).toBeLessThanOrEqual(rect(page.getByText('Body')).top);
 			expect(mediaRect().width).toBeCloseTo(cardRect().width - 6, -1);
+		});
+
+		it('stacks the media above the other parts in a narrow container', async () => {
+			render(HorizontalHarness, { width: '20rem', tall: false });
+			expect(mediaRect().bottom).toBeLessThanOrEqual(rect(page.getByText('Body')).top);
+			expect(mediaRect().width).toBeCloseTo(cardRect().width - 6, -1);
+		});
+
+		it('follows its container, not the viewport', async () => {
+			render(HorizontalHarness, { width: '20rem', tall: false });
+			const narrow = mediaRect().width / cardRect().width;
+			cleanup();
+			render(HorizontalHarness, { width: '40rem', tall: false });
+			const wide = mediaRect().width / cardRect().width;
+
+			expect(wide).toBeLessThan(0.5);
+			expect(narrow).toBeGreaterThan(0.9);
+		});
+
+		it('stacks below --card-breakpoint, whatever its value', async () => {
+			render(HorizontalHarness, {
+				width: '20rem',
+				tall: false,
+				style: '--card-breakpoint: 10rem'
+			});
+			expect(mediaRect().width).toBeLessThan(cardRect().width / 2);
+		});
+
+		it('tells its parts, and the parent that binds it, whether it is narrow', async () => {
+			render(NarrowHarness, { width: '20rem' });
+			await expect.element(page.getByText('Compact')).toBeVisible();
+			await expect.element(page.getByText('bound narrow')).toBeVisible();
+
+			cleanup();
+			render(NarrowHarness, { width: '50rem' });
+			await expect.element(page.getByText('Roomy')).toBeVisible();
+			await expect.element(page.getByText('bound wide')).toBeVisible();
+		});
+
+		it('starts from the narrow it is given, until it is measured', async () => {
+			render(NarrowHarness, { width: '50rem', start: true });
+			await expect.element(page.getByText('Roomy')).toBeVisible();
 		});
 
 		it('puts the media beside the other parts', async () => {

@@ -8,6 +8,7 @@
 	import TabPanel from './TabsPanel.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3, P } from '#lib/primitives/typography';
+	import { deviceActions } from '#lib/testing/devices';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Tabs',
@@ -68,9 +69,14 @@
 	{/snippet}
 </Story>
 
-<Story name="Vertical" args={{ orientation: 'vertical' }} play={switchTab}>
+<Story
+	name="Vertical"
+	args={{ orientation: 'vertical' }}
+	play={switchTab}
+	parameters={{ docs: { canvas: { additionalActions: deviceActions('30rem') } } }}
+>
 	{#snippet template(args)}
-		<Tabs {...args} style="width: 32rem; max-width: 100vw" bind:value={primary}>
+		<Tabs {...args} style="width: 32rem; max-width: 100%; margin-inline: auto" bind:value={primary}>
 			<TabList aria-label="Sections">
 				<Tab value="inbox">Inbox</Tab>
 				<Tab value="projects">Projects</Tab>

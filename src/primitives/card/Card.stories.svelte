@@ -4,6 +4,7 @@
 	import Button from '#lib/primitives/button/Button.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
+	import { deviceActions } from '#lib/testing/devices';
 	import { primaryImage } from '#lib/testing/primary-image.svelte';
 	import { Card } from '.';
 
@@ -104,10 +105,13 @@
 	{/snippet}
 </Story>
 
-<Story name="Horizontal scroll">
+<Story
+	name="Horizontal scroll"
+	parameters={{ docs: { canvas: { additionalActions: deviceActions('40rem') } } }}
+>
 	{#snippet template()}
-		<div style="width: 36rem">
-			<Card.Root orientation="horizontal" style="height: 18rem">
+		<div style="width: 36rem; max-width: 100%; margin-inline: auto">
+			<Card.Root orientation="horizontal" style="--card-horizontal-max-height: 18rem">
 				<Card.Media src={tall.src} alt="Cover" />
 				<Card.Header><H3>Release notes</H3></Card.Header>
 				<Card.Content aria-label="Release notes">

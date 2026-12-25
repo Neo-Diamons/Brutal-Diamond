@@ -12,7 +12,8 @@
 		tall = true,
 		src = '/missing.jpg',
 		ratio,
-		mediaWidth
+		mediaWidth,
+		width = '40rem'
 	}: {
 		style?: string;
 		dir?: 'rtl';
@@ -25,10 +26,11 @@
 		src?: string;
 		ratio?: string;
 		mediaWidth?: string;
+		width?: string;
 	} = $props();
 </script>
 
-<div {dir}>
+<div {dir} style:width>
 	<Card.Root {orientation} {mediaWidth} data-testid="card" {style}>
 		{#if media}<Card.Media {src} alt="Cover" {ratio} />{/if}
 		{#if header}<Card.Header>Title</Card.Header>{/if}

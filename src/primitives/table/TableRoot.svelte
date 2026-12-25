@@ -3,7 +3,9 @@
 	import type { HTMLTableAttributes } from 'svelte/elements';
 
 	/**
-	 * Props of `Table.Root`, a bordered data table that scrolls horizontally when it overflows. Also
+	 * Props of `Table.Root`, a bordered data table that scrolls horizontally when it overflows and
+	 * tightens its cell padding (`--table-cell-padding-compact`) when it is narrower than
+	 * `--table-breakpoint` (`30rem`). Also
 	 * accepts any `<table>` attribute.
 	 *
 	 * @example
@@ -36,20 +38,33 @@
 	 * </Table.Root>
 	 * ```
 	 */
-	export type TableRootProps = HTMLTableAttributes & {
+	export type TableRootProps = Omit<HTMLTableAttributes, 'children'> & {
 		/** Accessible name of the scrollable region wrapping the table, which also makes it focusable. Defaults to none. */
 		regionLabel?: string;
-		/** Table parts (`TableCaption`, `TableHeader`, `TableBody`, `TableFooter`). */
-		children?: Snippet;
+		/** Whether the component is narrower than `--table-breakpoint`. Bindable; the value you pass is the start before the browser measures, which the server cannot. Defaults to `false`. */
+		narrow?: boolean;
+		/** Table parts (`TableCaption`, `TableHeader`, `TableBody`, `TableFooter`). Receives whether the component is narrow. */
+		children?: Snippet<[{ narrow: boolean }]>;
 	};
 </script>
 
 <script lang="ts">
-	let { regionLabel, class: className, children, ...rest }: TableRootProps = $props();
+	import { trackNarrow } from '#lib/utils/narrow';
+	import { provideNarrow } from '#lib/utils/narrow-context';
+
+	let {
+		regionLabel,
+		narrow = $bindable(false),
+		class: className,
+		children,
+		...rest
+	}: TableRootProps = $props();
 
 	let scroll = $state<HTMLDivElement>();
 	let table = $state<HTMLTableElement>();
 	let overflowing = $state(false);
+	provideNarrow(() => narrow);
+	const measure = trackNarrow('--table-breakpoint', (value) => (narrow = value));
 
 	$effect(() => {
 		const element = scroll as HTMLDivElement;
@@ -67,13 +82,15 @@
 <div
 	bind:this={scroll}
 	class="scroll"
+	data-narrow={narrow ? '' : undefined}
+	{@attach measure}
 	role={regionLabel ? 'region' : undefined}
 	aria-label={regionLabel}
 	tabindex={regionLabel || overflowing ? 0 : undefined}
 	data-focus-surface
 >
 	<table bind:this={table} class={['table', className]} {...rest}>
-		{@render children?.()}
+		{@render children?.({ narrow })}
 	</table>
 </div>
 
@@ -101,6 +118,9 @@
 			width: 100%;
 			border-collapse: collapse;
 			font: var(--font-body);
+		}
+		.scroll[data-narrow] > .table {
+			--table-cell-padding: var(--table-cell-padding-compact);
 		}
 	}
 </style>

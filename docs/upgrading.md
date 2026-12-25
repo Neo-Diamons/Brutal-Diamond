@@ -37,9 +37,10 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
   wider than the breakpoint. Override the scrim with `--layout-scrim-bg`. While it floats, the main
   content is inert, focus moves into the sidebar when it opens, and Escape closes it and gives the
   focus back. The breakpoint applies once the page is interactive, so a shell rendered on the server
-  starts wide unless you pass `narrow`; with `open={false}` its sidebar is not open meanwhile. `Sidebar.Root` without an `open` now follows the new `open` of
-  `Shell.Root`; set it there (`<Shell.Root open={false}>`) to render a closed sidebar right on the
-  server, since the rail renders before the sidebar.
+  starts wide unless you pass `narrow`; with `open={false}` its sidebar is not open meanwhile.
+  `Sidebar.Root` without an `open` now follows the new `open` of `Shell.Root`; set it there
+  (`<Shell.Root open={false}>`) to render a closed sidebar right on the server, since the rail
+  renders before the sidebar.
   With a `Navbar.Root` in the shell, the sidebar opens below the breakpoint in a full-height `Sheet`
   above the navbar instead of floating. The sheet handles its own focus and Escape, and the sidebar
   keeps its state, such as typed text and folded groups, when the shell crosses the breakpoint. The
@@ -61,6 +62,15 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
   `margin-bottom`, so they can be placed by the layout around them. The tokens `--card-margin`,
   `--margin-text-sm`, `--margin-text-md` and `--margin-text-lg` are removed. To keep the old spacing,
   space the siblings with `gap` on their container, or add a `margin-bottom` of your own to them.
+
+- **Card, Tabs and Table:** they now adapt to their own width, not the viewport. Below
+  `--card-breakpoint` (`40rem`), `--tabs-breakpoint` or `--table-breakpoint` (`30rem` each), a
+  horizontal `Card.Root` stacks its media above the other parts, vertical `Tabs` put the list above
+  the panels, and `Table.Root` uses the new `--table-cell-padding-compact` instead of
+  `--table-cell-padding`. The breakpoint applies once the page is interactive, so a server-rendered
+  component starts wide unless you pass `narrow`. Set a breakpoint to `0px` to keep the old layout at
+  every width. Each of them, and `Shell.Root`, also gives `narrow` to its `children` snippet and
+  accepts `bind:narrow`.
 
 - **Sidebar:** a `Sidebar.Root` rendered inside another `Sidebar.Root` now throws instead of
   silently replacing the outer sidebar's registration and sharing its open state. To nest a second

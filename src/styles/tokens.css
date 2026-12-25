@@ -182,6 +182,7 @@
 		--button-secondary-fg: var(--color-ink);
 		--button-secondary-hover-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
 
+		--card-breakpoint: 40rem;
 		--card-content-min-height: 8rem;
 		--card-footer-padding: var(--card-padding-edge);
 		--card-footer-padding-end: var(--card-padding-edge);
@@ -395,13 +396,16 @@
 		--table-sort-focus-offset: var(--outline-hidden-offset);
 		--table-head-bg: var(--bg-surface-muted);
 		--table-head-fg: var(--color-ink);
+		--table-breakpoint: 30rem;
 		--table-cell-padding: var(--padding-item);
+		--table-cell-padding-compact: var(--space-3) var(--space-5);
 		--table-row-hover-bg: var(--button-outline-hover-bg);
 		--table-row-selected-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
 		--table-row-selected-fg: var(--color-ink);
 		--table-row-selected-marker: inset var(--border-width-thick) 0 0 var(--bg-primary);
 
 		--tabs-border: var(--border-outline);
+		--tabs-breakpoint: 30rem;
 		--tabs-panel-focus-shadow: var(--shadow-focus);
 		--tabs-panel-focus-outline: var(--outline-hidden);
 		--tabs-panel-focus-offset: var(--outline-hidden-offset);

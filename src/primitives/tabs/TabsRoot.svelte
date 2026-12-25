@@ -29,20 +29,25 @@
 	 * </Tabs.Root>
 	 * ```
 	 */
-	export type TabsRootProps = HTMLAttributes<HTMLDivElement> & {
+	export type TabsRootProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 		/** Value of the selected tab. Bindable. */
 		value?: string;
-		/** Layout axis. `'vertical'` puts the list beside the panels. Defaults to `'horizontal'`. */
+		/** Layout axis. `'vertical'` puts the list beside the panels, unless the tabs are narrower than `--tabs-breakpoint` (`30rem`), where the list sits above them. Defaults to `'horizontal'`. */
 		orientation?: TabsOrientation;
 		/** Colour scheme of the selected tab. Defaults to `'primary'`. */
 		variant?: TabsVariant;
-		/** The `TabList` and the `Tabs.Panel`s. */
-		children?: Snippet;
+		/** Whether the component is narrower than `--tabs-breakpoint`. Bindable; the value you pass is the start before the browser measures, which the server cannot. Defaults to `false`. */
+		narrow?: boolean;
+		/** The `TabList` and the `Tabs.Panel`s. Receives whether the component is narrow. */
+		children?: Snippet<[{ narrow: boolean }]>;
 	};
 </script>
 
 <script lang="ts">
 	import { setContext, untrack } from 'svelte';
+
+	import { trackNarrow } from '#lib/utils/narrow';
+	import { provideNarrow } from '#lib/utils/narrow-context';
 
 	import { TABS, type TabEntry, type TabsContext } from './context';
 
@@ -51,9 +56,13 @@
 		orientation = 'horizontal',
 		variant = 'primary',
 		class: className,
+		narrow = $bindable(false),
 		children,
 		...rest
 	}: TabsRootProps = $props();
+
+	provideNarrow(() => narrow);
+	const measure = trackNarrow('--tabs-breakpoint', (value) => (narrow = value));
 
 	const id = $props.id();
 	let tabs = $state.raw<readonly TabEntry[]>([]);
@@ -97,6 +106,9 @@
 		get variant() {
 			return variant;
 		},
+		get narrow() {
+			return narrow;
+		},
 		get tabs() {
 			return tabs;
 		},
@@ -107,8 +119,14 @@
 	});
 </script>
 
-<div class={['tabs', className]} data-orientation={orientation} {...rest}>
-	{@render children?.()}
+<div
+	class={['tabs', className]}
+	data-orientation={orientation}
+	data-narrow={narrow ? '' : undefined}
+	{@attach measure}
+	{...rest}
+>
+	{@render children?.({ narrow })}
 </div>
 
 <style>
@@ -118,11 +136,11 @@
 			flex-direction: column;
 			width: 100%;
 		}
-		.tabs[data-orientation='vertical'] {
+		.tabs[data-orientation='vertical']:not([data-narrow]) {
 			flex-direction: row;
 			align-items: stretch;
 		}
-		.tabs[data-orientation='vertical'] > :global(.tabpanel) {
+		.tabs[data-orientation='vertical']:not([data-narrow]) > :global(.tabpanel) {
 			flex: 1;
 			min-width: 0;
 		}

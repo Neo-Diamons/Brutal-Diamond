@@ -10,20 +10,22 @@
 		orientation?: CardOrientation;
 		/** Width of the media column of a horizontal card, any CSS length like `'12rem'` or `'30%'`. Defaults to `--card-media-width`. */
 		mediaWidth?: string;
-		/** Card parts (`CardMedia`, `CardHeader`, `CardContent`, `CardFooter`). */
-		children?: Snippet;
+		/** Whether the component is narrower than `--card-breakpoint`. Bindable; the value you pass is the start before the browser measures, which the server cannot. Defaults to `false`. */
+		narrow?: boolean;
+		/** Card parts (`CardMedia`, `CardHeader`, `CardContent`, `CardFooter`). Receives whether the component is narrow. */
+		children?: Snippet<[{ narrow: boolean }]>;
 	};
 
 	/** Props of a `Card.Root` rendered as a `<div>`. Also accepts any `<div>` attribute. */
 	export type CardElementProps = CommonProps &
-		HTMLAttributes<HTMLDivElement> & { href?: undefined };
+		Omit<HTMLAttributes<HTMLDivElement>, 'children'> & { href?: undefined };
 
 	/**
 	 * Props of a `Card.Root` rendered as a link. Also accepts any `<a>` attribute. Keep interactive
 	 * elements out of its parts, since a link cannot contain buttons or other links.
 	 */
 	export type CardLinkProps = CommonProps &
-		HTMLAnchorAttributes & {
+		Omit<HTMLAnchorAttributes, 'children'> & {
 			/** URL the card points to; its presence turns the whole card into an `<a>`. */
 			href: string;
 		};
@@ -32,7 +34,9 @@
 	 * Props of `Card.Root`, a bordered container for card parts: a `<div>`, or a link when `href` is
 	 * set, so the whole card can be opened in a new tab or copied as an address.
 	 * With `orientation="horizontal"`, `Card.Media` fills the full height of a column on the start
-	 * side, and the other parts stack in the column beside it. It never grows taller than
+	 * side, and the other parts stack in the column beside it. When the card is narrower than
+	 * `--card-breakpoint` (`40rem`, measured on the card itself, not the viewport) it stacks like a
+	 * vertical card. Side by side, it never grows taller than
 	 * `--card-horizontal-max-height` (`90dvh`), where its content scrolls, and the content keeps at
 	 * least `--card-content-min-height`. Size the media column with `mediaWidth`
 	 * or `--card-media-width`; a `ratio` on `Card.Media` makes the card at least as tall as that ratio
@@ -58,20 +62,43 @@
 	 * 	<Card.Content><H3>A card that is a link</H3></Card.Content>
 	 * </Card.Root>
 	 * ```
+	 *
+	 * `children` receives `narrow`, so the content can change with the width of the card, such as a
+	 * different image:
+	 *
+	 * ```svelte
+	 * <script lang="ts">
+	 * 	import { Card } from 'brutal-diamond';
+	 * <\/script>
+	 *
+	 * <Card.Root orientation="horizontal">
+	 * 	{#snippet children({ narrow })}
+	 * 		<Card.Media src={narrow ? '/cover-wide.jpg' : '/cover-tall.jpg'} alt="Cover" />
+	 * 		<Card.Content>Body text.</Card.Content>
+	 * 	{/snippet}
+	 * </Card.Root>
+	 * ```
 	 */
 	export type CardRootProps = CardElementProps | CardLinkProps;
 </script>
 
 <script lang="ts">
+	import { trackNarrow } from '#lib/utils/narrow';
+	import { provideNarrow } from '#lib/utils/narrow-context';
+
 	let {
 		orientation = 'vertical',
 		mediaWidth,
 		href,
 		style,
 		class: className,
+		narrow = $bindable(false),
 		children,
 		...rest
 	}: CardRootProps = $props();
+
+	provideNarrow(() => narrow);
+	const measure = trackNarrow('--card-breakpoint', (value) => (narrow = value));
 
 	const styleValue = $derived(
 		[mediaWidth && `--card-media-width: ${mediaWidth}`, style].filter(Boolean).join('; ') ||
@@ -80,7 +107,7 @@
 </script>
 
 {#snippet body()}
-	{@render children?.()}
+	{@render children?.({ narrow })}
 {/snippet}
 
 {#if href !== undefined}
@@ -88,6 +115,8 @@
 		{href}
 		class={['card', 'link', className]}
 		data-orientation={orientation}
+		data-narrow={narrow ? '' : undefined}
+		{@attach measure}
 		style={styleValue}
 		data-focus-surface
 		{...rest as HTMLAnchorAttributes}
@@ -98,6 +127,8 @@
 	<div
 		class={['card', className]}
 		data-orientation={orientation}
+		data-narrow={narrow ? '' : undefined}
+		{@attach measure}
 		style={styleValue}
 		data-focus-surface
 		{...rest as HTMLAttributes<HTMLDivElement>}
@@ -125,37 +156,37 @@
 			text-decoration: none;
 		}
 
-		.card[data-orientation='horizontal'] {
+		.card[data-orientation='horizontal']:not([data-narrow]) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: auto 1fr auto;
 			max-height: var(--card-horizontal-max-height);
 		}
 
-		.card[data-orientation='horizontal']:has(> :global(.card-media)) {
+		.card[data-orientation='horizontal']:not([data-narrow]):has(> :global(.card-media)) {
 			grid-template-columns: minmax(0, var(--card-media-width)) minmax(0, 1fr);
 		}
 
-		.card[data-orientation='horizontal'] > :global(:not(.card-media)) {
+		.card[data-orientation='horizontal']:not([data-narrow]) > :global(:not(.card-media)) {
 			grid-column: -2;
 		}
 
-		.card[data-orientation='horizontal'] > :global(.card-media) {
+		.card[data-orientation='horizontal']:not([data-narrow]) > :global(.card-media) {
 			grid-column: 1;
 			grid-row: 1 / 4;
 		}
 
-		.card[data-orientation='horizontal'] > :global(.card-header) {
+		.card[data-orientation='horizontal']:not([data-narrow]) > :global(.card-header) {
 			grid-row: 1;
 		}
 
-		.card[data-orientation='horizontal'] > :global(.card-content) {
+		.card[data-orientation='horizontal']:not([data-narrow]) > :global(.card-content) {
 			grid-row: 2;
 			min-height: var(--card-content-min-height);
 			overflow-y: auto;
 		}
 
-		.card[data-orientation='horizontal'] > :global(.card-footer) {
+		.card[data-orientation='horizontal']:not([data-narrow]) > :global(.card-footer) {
 			grid-row: 3;
 		}
 

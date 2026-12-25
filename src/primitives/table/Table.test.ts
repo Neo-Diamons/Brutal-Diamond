@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { render } from 'vitest-browser-svelte';
+import { cleanup, render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
@@ -21,6 +21,17 @@ describe('Table', () => {
 	it('merges a custom class', async () => {
 		render(Table.Root, { class: 'custom', 'data-testid': 'table', children: text('x') });
 		await expect.element(page.getByTestId('table')).toHaveClass('table', 'custom');
+	});
+
+	it('compacts the cell padding in a narrow container only', async () => {
+		const padding = () => getComputedStyle(page.getByRole('cell').first().element()).paddingTop;
+
+		render(TableHarness, { width: '40rem' });
+		const roomy = padding();
+		cleanup();
+		render(TableHarness, { width: '20rem' });
+
+		expect(parseFloat(padding())).toBeLessThan(parseFloat(roomy));
 	});
 
 	it('marks a selected row', async () => {
