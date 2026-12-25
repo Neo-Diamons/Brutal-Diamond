@@ -26,6 +26,8 @@ src/primitives/<name>/
 - **Every public component is listed** in the `docs/components.md` components table (each part of a compound
   component too) and shown in `src/Gallery.stories.svelte`. Update both when you add, rename or
   remove a component, and check that no exported component is missing from either.
+  Keep the showcases alphabetical by full name, as in the Storybook tree (`Form/Input` sits among the
+  `F`s); `npm run lint` fails otherwise.
 - **Compound components** (several parts used together, like `Card`) export one namespace object
   from `index.ts`: `export const Card = { Root, Header, ... }`, used as `<Card.Root>` and
   `<Card.Header>`. Part files are named `CardRoot.svelte`, `CardHeader.svelte`; their prop types

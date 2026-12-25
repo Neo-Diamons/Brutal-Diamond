@@ -50,6 +50,8 @@ to CI.
 - Select states on ARIA attributes, and guard interactions against every way an element can be
   disabled.
 - Keep the Storybook a11y addon clean; fix violations rather than disabling rules.
+- Keep the showcases of `src/Gallery.stories.svelte` alphabetical by full name, as in the Storybook tree
+  (`Form/Input` sits among the `F`s); the `local/gallery-sorted` lint rule enforces it.
 - Tests use `page.getByRole`, assert behaviour rather than markup, and run in real Chromium.
 
 ## Commits and releases

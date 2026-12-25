@@ -33,6 +33,37 @@ const jsdocOnly: Rule.RuleModule = {
 	}
 };
 
+/** Local rule: gallery showcases are alphabetical by full name, like the Storybook tree, and link to their own story */
+const gallerySorted: Rule.RuleModule = {
+	meta: {
+		type: 'suggestion',
+		schema: [],
+		messages: {
+			order: '"{{name}}" must come before "{{previous}}" in the gallery.',
+			title: '"{{name}}" links to "{{title}}"; expected "Primitives/{{name}}".'
+		}
+	},
+	create(context) {
+		let previous = '';
+		return {
+			SvelteRenderTag(node: Rule.Node) {
+				const { expression } = node as unknown as {
+					expression: { callee: { name?: string }; arguments: { value?: unknown }[] };
+				};
+				if (expression.callee.name !== 'showcase') return;
+				const [name, title] = expression.arguments.map(({ value }) => String(value));
+				if (title !== `Primitives/${name}`) {
+					context.report({ node, messageId: 'title', data: { name, title } });
+				}
+				if (previous && previous.localeCompare(name, 'en') > 0) {
+					context.report({ node, messageId: 'order', data: { name, previous } });
+				}
+				previous = name;
+			}
+		};
+	}
+};
+
 /** Glob of every linked git worktree checked out inside this repository, wherever it lives */
 function linkedWorktrees(): string[] {
 	const listing = execFileSync('git', ['worktree', 'list', '--porcelain'], {
@@ -46,6 +77,8 @@ function linkedWorktrees(): string[] {
 		.filter((dir) => dir && !dir.startsWith('..'))
 		.map((dir) => `${dir}/**`);
 }
+
+const local = { rules: { 'jsdoc-only': jsdocOnly, 'gallery-sorted': gallerySorted } };
 
 const storybookRecommended = storybook.configs['flat/recommended'] as unknown as Linter.Config[];
 
@@ -79,7 +112,12 @@ export default defineConfig(
 	},
 	{
 		files: ['**/*.{ts,svelte}'],
-		plugins: { local: { rules: { 'jsdoc-only': jsdocOnly } } },
+		plugins: { local },
 		rules: { 'local/jsdoc-only': 'error' }
+	},
+	{
+		files: ['src/Gallery.stories.svelte'],
+		plugins: { local },
+		rules: { 'local/gallery-sorted': 'error' }
 	}
 );
