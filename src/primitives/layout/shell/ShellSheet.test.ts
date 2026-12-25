@@ -413,6 +413,38 @@ describe('the sheet before the page is interactive', () => {
 	const scrim = () => document.querySelector<HTMLElement>('.layout > .scrim')!;
 	const bar = () => document.querySelector<HTMLElement>('.sidebar')!;
 
+	it('puts the sidebar after the main content of a narrow shell without scripts', async () => {
+		render(Harness, { width: '64rem', navbar: true });
+		await expect.element(sidebar()).toBeVisible();
+
+		const found: string[] = [];
+		const walk = (rules: CSSRuleList) => {
+			for (const rule of rules) {
+				if (rule instanceof CSSMediaRule && rule.conditionText.includes('scripting: none')) {
+					const css = [...rule.cssRules].map((inner) => inner.cssText).join('');
+					found.push(css);
+				} else if ('cssRules' in rule) walk(rule.cssRules as CSSRuleList);
+			}
+		};
+		for (const sheet of document.styleSheets) walk(sheet.cssRules);
+		expect(found.length).toBeGreaterThan(0);
+
+		layout().setAttribute('data-narrow', '');
+		bar().classList.add('narrow');
+		const style = document.createElement('style');
+		style.textContent = `@layer bd.components { ${found.join('')} }`;
+		document.head.append(style);
+
+		const main = page.getByRole('main').element().getBoundingClientRect();
+		const panel = bar().getBoundingClientRect();
+		const scrimDisplay = getComputedStyle(scrim()).display;
+		style.remove();
+
+		expect(Math.round(panel.top)).toBeGreaterThanOrEqual(Math.round(main.bottom));
+		expect(Math.round(panel.right)).toBe(Math.round(main.right));
+		expect(scrimDisplay).toBe('none');
+	});
+
 	it('leaves the floating sidebar of a narrow shell without a navbar alone', async () => {
 		render(Harness, { width: '24rem' });
 		await expect.element(sidebar()).toBeVisible();

@@ -212,6 +212,22 @@
 			box-shadow: none;
 		}
 
+		@media (scripting: none) {
+			:global(.layout[data-narrow]:has(> .navbar.shell) > div) .sidebar[data-state='open'] {
+				--layout-sidebar-full: 100%;
+
+				grid-column: 2 / -1;
+				grid-row: 2;
+				position: static;
+				inline-size: auto;
+				max-inline-size: none;
+				height: auto;
+				border-inline-end-width: 0;
+				border-block-start: var(--layout-border);
+				box-shadow: none;
+			}
+		}
+
 		.inner {
 			display: flex;
 			flex-direction: column;

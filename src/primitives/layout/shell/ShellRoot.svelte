@@ -100,10 +100,14 @@
 	let scrimElement = $state<HTMLButtonElement>();
 
 	const sheet = $derived(narrow && regions.navbar !== undefined);
-	const floating = $derived(narrow && navOpen && regions.sidebar !== undefined);
+	let interactive = $state(false);
+	const floating = $derived(interactive && narrow && navOpen && regions.sidebar !== undefined);
 
 	provideNarrow(() => narrow);
-	const measure = trackNarrow('--layout-breakpoint', (value) => (narrow = value));
+	const measure = trackNarrow('--layout-breakpoint', (value) => {
+		narrow = value;
+		interactive = true;
+	});
 
 	$effect(() => {
 		if (sheet) {
@@ -263,6 +267,34 @@
 
 		.layout[data-sheet] > .scrim {
 			display: none;
+		}
+
+		@media (scripting: none) {
+			.layout[data-narrow]:has(> :global(.navbar.shell)) {
+				grid-template-rows: auto auto auto;
+				align-content: start;
+				height: auto;
+				min-height: 100%;
+			}
+
+			.layout[data-narrow]:has(> :global(.navbar.shell)) > :global(.rail) {
+				grid-row: 1 / span 2;
+			}
+
+			.layout[data-narrow]:has(> :global(.navbar.shell)) > :global(.main) {
+				grid-row: 1;
+			}
+
+			.layout[data-narrow]:has(> :global(.navbar.shell)) > :global(.navbar) {
+				grid-row: 3;
+			}
+
+			.layout[data-narrow]:has(> :global(.navbar.shell)):has(
+					> :global(div > .sidebar[data-state='open'])
+				)
+				> .scrim {
+				display: none;
+			}
 		}
 
 		:global(.btn.icon.bd-layout-icon) {

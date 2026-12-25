@@ -147,6 +147,12 @@ describe('navbar on the server', () => {
 		expect(body).toContain('data-narrow');
 	});
 
+	it('leaves the main content of a narrow shell usable, as nothing could close the sidebar', () => {
+		const { body } = render(Harness, { props: { navbar: true, narrow: true } });
+
+		expect(body).not.toContain('inert');
+	});
+
 	it('renders the sidebar closed on a narrow shell that starts closed', () => {
 		const { body } = render(Harness, { props: { narrow: true, open: false } });
 

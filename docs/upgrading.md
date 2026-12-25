@@ -65,6 +65,8 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
   keeps its state, such as typed text and folded groups, when the shell crosses the breakpoint. The
   sidebar closes when the shell narrows into a sheet, so it never covers the page on load, and
   comes back open when the shell widens again unless you opened or closed it yourself meanwhile.
+  Without JavaScript, an open sidebar of a shell with a `Navbar.Root` that you pass `narrow`
+  follows the main content instead of floating.
 
 - **Button:** a `Button` is now sized by its content and no longer carries a `margin-bottom`. It used to
   fill the width of its container (`width: 100%`) and reserve `--margin-button` below it. To keep the
