@@ -11,7 +11,7 @@ through CSS custom properties. Published from `dist/`, documented in Storybook.
 
 ## Commands
 
-Requires Node 26 and npm 11 or later.
+Requires Node 26 and npm 11.16 or later.
 
 ```sh
 npm run storybook                       # component explorer on http://localhost:6006
