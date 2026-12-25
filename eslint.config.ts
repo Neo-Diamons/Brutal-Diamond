@@ -116,6 +116,11 @@ export default defineConfig(
 		rules: { 'local/jsdoc-only': 'error' }
 	},
 	{
+		files: ['src/**/*.{ts,svelte}', 'scripts/**/*.ts'],
+		ignores: ['**/*.test.*', '**/*.stories.svelte'],
+		rules: { 'max-lines': ['error', 400] }
+	},
+	{
 		files: ['src/Gallery.stories.svelte'],
 		plugins: { local },
 		rules: { 'local/gallery-sorted': 'error' }

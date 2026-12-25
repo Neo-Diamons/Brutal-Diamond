@@ -31,6 +31,7 @@ to CI.
 
 - `src/primitives/<name>/`: one folder per component with `<Name>.svelte`, `<Name>.stories.svelte`,
   `<Name>.test.ts` and `index.ts`. Each folder is re-exported from `src/primitives/index.ts`.
+  Private components go in its `internal/` folder. Source files have at most 400 lines.
 - `src/styles/tokens.css`: layout, derived tokens and default component tokens, grouped by family
   (see [docs/conventions.md](docs/conventions.md)).
 - `src/styles/theming/themes/` and `src/styles/theming/modes/`: per-theme primitives and per-mode
@@ -42,7 +43,8 @@ to CI.
 
 - Styles go inside `@layer bd.components` and use tokens only; no literal colour, spacing, border,
   shadow, font or duration.
-- Import siblings in the same folder with `./`, everything else with `#lib/` (maps to `src/`); no `../`.
+- Import siblings in the same folder and private parts (`./internal/`) with `./`, everything else with
+  `#lib/` (maps to `src/`); no `../`.
 - Components stay theme-agnostic. Theme differences are component tokens overridden per theme.
 - Only JSDoc, lint suppressions and TypeScript directives are allowed as comments. Every exported
   type and prop gets a one-sentence JSDoc, and each component's main props type has a complete

@@ -9,18 +9,27 @@ src/primitives/<name>/
   <Name>.svelte           component
   <Name>.stories.svelte   stories, title 'Primitives/<Name>' ('Primitives/<Group>/<Name>' in a group)
   <Name>.test.ts          browser tests
+  <topic>.ts              logic moved out of the component
+  internal/<Part>.svelte  private components, only used by this folder
   index.ts                export { default as Name, type NameProps, ... } from './Name.svelte';
 ```
 
-- One kebab-case folder per component. Sub-parts (`CardHeader`) stay in the parent folder; related
-  components share a group folder (`typography/`).
+- One kebab-case folder per component. Public sub-parts (`CardHeader`) stay in the parent folder;
+  related components share a group folder (`typography/`).
 - Stories of a group component are titled `Primitives/<Group>/<Name>`, e.g.
   `Primitives/Typography/Link`.
 - Export every public type of the component (props, variants) next to it.
 - **Imports:** a file in the same folder is imported relatively (`./Button.svelte`); anything outside
-  it uses `#lib/`, which maps to `src/` (`#lib/styles/index.css`, `#lib/primitives/button`). No
-  `../` paths. The alias is declared in `package.json` (`imports`, which `svelte-package` rewrites to
-  relative paths in `dist`) and in `tsconfig.json` (`paths`, for the type checker).
+  it uses `#lib/`, which maps to `src/` (`#lib/styles/index.css`, `#lib/primitives/button`). A
+  component imports its private parts with `./internal/`, and a private part imports the files of its
+  parent folder with `#lib/`. No `../` paths. The alias is declared in `package.json` (`imports`,
+  which `svelte-package` rewrites to relative paths in `dist`) and in `tsconfig.json` (`paths`, for
+  the type checker).
+- **File size:** a source file has at most 400 lines (`max-lines`, tests and stories excluded). Move
+  logic into `.ts` modules next to the component, and markup with its styles into private components in
+  an `internal/` folder, which is neither exported nor documented (`scripts/public-api.ts` skips it).
+  A private part takes its styles with it; a rule that depends on the parent's state uses `:global()`
+  on the parent's class, scoped with `:where(.<root>)`, to keep the same specificity.
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
 - **Every public component is listed** in the `docs/components.md` components table (each part of a compound
