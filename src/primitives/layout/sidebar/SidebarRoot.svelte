@@ -178,6 +178,10 @@
 				visibility var(--motion-slide);
 		}
 
+		.sidebar:dir(rtl) {
+			box-shadow: var(--layout-shadow-rtl);
+		}
+
 		.sidebar.sheeted {
 			--layout-sidebar-full: 100%;
 
@@ -223,6 +227,10 @@
 
 		.sidebar:has(.inner:focus-visible) {
 			box-shadow: var(--shadow-focus);
+		}
+
+		.sidebar:has(.inner:focus-visible):dir(rtl) {
+			box-shadow: var(--layout-focus-shadow-rtl);
 		}
 	}
 </style>

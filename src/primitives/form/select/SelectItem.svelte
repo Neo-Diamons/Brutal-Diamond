@@ -150,6 +150,10 @@
 			outline-color: var(--select-item-active-outline-color);
 		}
 
+		.item[data-active]:dir(rtl) {
+			box-shadow: var(--select-item-active-shadow-rtl);
+		}
+
 		.item[aria-selected='true'] {
 			background-color: var(--bg-primary);
 			color: var(--color-on-accent);
@@ -157,6 +161,10 @@
 
 		.item:active:not([aria-disabled='true']) {
 			box-shadow: var(--select-item-pressed-shadow);
+		}
+
+		.item:active:not([aria-disabled='true']):dir(rtl) {
+			box-shadow: var(--select-item-pressed-shadow-rtl);
 		}
 
 		.item[aria-disabled='true'] {

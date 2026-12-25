@@ -48,6 +48,9 @@
 		--card-padding-join: var(--space-3);
 
 		--layout-shadow: var(--shadow-flat);
+		--layout-shadow-rtl: calc(var(--shadow-offset) * -1) var(--shadow-offset) 0 var(--shadow-color);
+		--layout-focus-shadow-rtl: calc(var(--shadow-offset) * -1.5) calc(var(--shadow-offset) * 1.5) 0
+			var(--bg-primary);
 
 		--list-badge-order: 0;
 		--list-badge-bg: var(--color-ink);
@@ -75,6 +78,8 @@
 		--select-item-active-fg: var(--color-on-accent);
 		--select-item-active-shadow: inset var(--shadow-offset) 0 0 var(--color-line);
 		--select-item-pressed-shadow: inset calc(var(--shadow-offset) * 2) 0 0 var(--color-line);
+		--select-item-active-shadow-rtl: inset calc(var(--shadow-offset) * -1) 0 0 var(--color-line);
+		--select-item-pressed-shadow-rtl: inset calc(var(--shadow-offset) * -2) 0 0 var(--color-line);
 
 		--skeleton-bg: var(--bg-secondary);
 		--skeleton-pattern: linear-gradient(

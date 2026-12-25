@@ -255,6 +255,8 @@
 		--layout-sidebar-bg: var(--bg-main);
 		--layout-border: var(--border-thin);
 		--layout-shadow: none;
+		--layout-shadow-rtl: none;
+		--layout-focus-shadow-rtl: var(--shadow-focus);
 		--layout-scrim-bg: color-mix(in srgb, var(--color-ink) 45%, transparent);
 		--layout-breakpoint: 40rem;
 		--layout-gap: var(--gap-md);
@@ -291,8 +293,10 @@
 		--menu-item-active-bg: var(--select-item-active-bg);
 		--menu-item-active-fg: var(--select-item-active-fg);
 		--menu-item-active-shadow: var(--select-item-active-shadow);
+		--menu-item-active-shadow-rtl: var(--select-item-active-shadow-rtl);
 		--menu-item-active-outline-color: var(--select-item-active-outline-color);
 		--menu-item-pressed-shadow: var(--select-item-pressed-shadow);
+		--menu-item-pressed-shadow-rtl: var(--select-item-pressed-shadow-rtl);
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
 		--menu-indicator-size: 1em;
 		--menu-side-gap: calc(var(--gap-xs) + var(--shadow-offset));
@@ -340,8 +344,10 @@
 		--select-item-active-bg: var(--button-outline-hover-bg);
 		--select-item-active-fg: var(--color-ink);
 		--select-item-active-shadow: none;
+		--select-item-active-shadow-rtl: none;
 		--select-item-active-outline-color: transparent;
 		--select-item-pressed-shadow: none;
+		--select-item-pressed-shadow-rtl: none;
 
 		--separator-color: var(--color-line);
 		--separator-border: var(--border-width-thin) solid var(--separator-color);

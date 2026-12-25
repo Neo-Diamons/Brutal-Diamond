@@ -92,6 +92,10 @@
 			box-shadow: var(--layout-shadow);
 		}
 
+		.rail:dir(rtl) {
+			box-shadow: var(--layout-shadow-rtl);
+		}
+
 		.rail.sheeted {
 			display: none;
 		}
@@ -99,6 +103,10 @@
 		.rail:focus-visible {
 			outline: var(--outline-hidden);
 			box-shadow: var(--shadow-focus);
+		}
+
+		.rail:focus-visible:dir(rtl) {
+			box-shadow: var(--layout-focus-shadow-rtl);
 		}
 
 		.items {

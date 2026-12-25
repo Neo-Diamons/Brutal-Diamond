@@ -141,8 +141,16 @@
 			outline-color: var(--menu-item-active-outline-color);
 		}
 
+		.item:focus:dir(rtl) {
+			box-shadow: var(--menu-item-active-shadow-rtl);
+		}
+
 		.item:active:not([aria-disabled='true']) {
 			box-shadow: var(--menu-item-pressed-shadow);
+		}
+
+		.item:active:not([aria-disabled='true']):dir(rtl) {
+			box-shadow: var(--menu-item-pressed-shadow-rtl);
 		}
 
 		.item.destructive {
