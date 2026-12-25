@@ -27,8 +27,17 @@ jobs:
         id: audit
         run: npm audit --audit-level=high
 
+      - name: Install dependencies
+        if: ${{ !cancelled() }}
+        run: npm ci --ignore-scripts
+
+      - name: Verify signatures
+        id: signatures
+        if: ${{ !cancelled() }}
+        run: npm audit signatures
+
       - name: Open issue on failure
-        if: failure() && steps.audit.outcome == 'failure' && github.event_name == 'schedule'
+        if: failure() && github.event_name == 'schedule' && (steps.audit.outcome == 'failure' || steps.signatures.outcome == 'failure')
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -38,5 +47,5 @@ jobs:
             gh issue create \
               --title 'Weekly npm audit failed' \
               --label npm-audit \
-              --body "\`npm audit --audit-level=high\` reported vulnerabilities: $RUN_URL"
+              --body "\`npm audit --audit-level=high\` or \`npm audit signatures\` failed: $RUN_URL"
           fi
