@@ -201,8 +201,11 @@ describe('Input', () => {
 				await setTheme(theme);
 				render(Input, { label: 'Token', type: 'password', revealable: true });
 				const input = page.getByLabelText('Token');
-				const read = () => {
+				const read = async () => {
 					const element = input.element();
+					await expect
+						.poll(() => element.parentElement!.getAnimations({ subtree: true }).length)
+						.toBe(0);
 					return [
 						getComputedStyle(element.parentElement!).transform,
 						getComputedStyle(element).boxShadow
@@ -210,10 +213,10 @@ describe('Input', () => {
 				};
 
 				await input.hover();
-				const onField = read();
+				const onField = await read();
 				await page.getByRole('button', { name: 'Show password' }).hover();
 
-				expect(read()).toEqual(onField);
+				expect(await read()).toEqual(onField);
 			}
 		);
 
