@@ -8,11 +8,14 @@ import '#lib/styles/theming/themes/outline.css';
 import '#lib/styles/theming/modes/dark.css';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
+import { setMessages } from '#lib/utils/messages.svelte';
 import Spinner from './Spinner.svelte';
 
 const spinner = () => page.getByRole('status');
+const ring = () => spinner().element().querySelector('[aria-hidden="true"]')!;
 
 afterEach(async () => {
+	setMessages({});
 	delete document.documentElement.dataset.theme;
 	delete document.documentElement.dataset.mode;
 	await cdp().send('Emulation.setEmulatedMedia', { features: [] });
@@ -59,6 +62,86 @@ describe('Spinner', () => {
 		render(Spinner, { style: '--spinner-color: rgb(255, 0, 0)' });
 
 		expect(getComputedStyle(spinner().element()).borderTopColor).toBe('rgb(255, 0, 0)');
+	});
+});
+
+describe('Spinner with `showLabel`', () => {
+	it('shows no text without it', async () => {
+		render(Spinner);
+
+		await expect.element(spinner()).toHaveTextContent('');
+	});
+
+	it('shows the default label', async () => {
+		render(Spinner, { showLabel: true });
+		const status = page.getByRole('status', { name: 'Loading' });
+
+		await expect.element(status.getByText('Loading')).toBeVisible();
+	});
+
+	it('shows a custom label and takes it as its name', async () => {
+		render(Spinner, { showLabel: true, messages: { label: 'Saving' } });
+		const status = page.getByRole('status', { name: 'Saving' });
+
+		await expect.element(status.getByText('Saving')).toBeVisible();
+	});
+
+	it('shows the app-wide label', async () => {
+		setMessages({ spinner: { label: 'Chargement' } });
+		render(Spinner, { showLabel: true });
+
+		await expect.element(spinner().getByText('Chargement')).toBeVisible();
+	});
+
+	it('puts the label below the ring, centred on it', async () => {
+		render(Spinner, { showLabel: true, messages: { label: 'Saving your changes' } });
+		const circle = ring().getBoundingClientRect();
+		const label = spinner().getByText('Saving your changes').element().getBoundingClientRect();
+
+		expect(label.top).toBeGreaterThan(circle.bottom);
+		expect(label.left + label.width / 2).toBeCloseTo(circle.left + circle.width / 2, 0);
+	});
+
+	it('keeps a square ring that grows with its size', async () => {
+		const screen = await render(Spinner, { showLabel: true, size: 'sm' });
+		const small = ring().getBoundingClientRect();
+
+		await screen.rerender({ size: 'lg' });
+		const large = ring().getBoundingClientRect();
+
+		expect(small.width).toBe(small.height);
+		expect(large.width).toBe(large.height);
+		expect(large.width).toBeGreaterThan(small.width);
+	});
+
+	it('merges a custom class and native attributes on the status', async () => {
+		render(Spinner, { showLabel: true, class: 'extra', id: 'busy' });
+
+		await expect.element(spinner()).toHaveClass('extra');
+		await expect.element(spinner()).toHaveAttribute('id', 'busy');
+	});
+
+	it('lets a consumer restyle the ring through its tokens', async () => {
+		render(Spinner, { showLabel: true, style: '--spinner-color: rgb(255, 0, 0)' });
+
+		expect(getComputedStyle(ring()).borderTopColor).toBe('rgb(255, 0, 0)');
+	});
+
+	it('turns the ring and not the label', async () => {
+		render(Spinner, { showLabel: true });
+
+		expect(getComputedStyle(ring()).animationName).toBe('spinner-rotate');
+		expect(getComputedStyle(spinner().element()).animationName).toBe('none');
+	});
+
+	it('can be toggled', async () => {
+		const screen = await render(Spinner);
+
+		await screen.rerender({ showLabel: true });
+		await expect.element(spinner().getByText('Loading')).toBeVisible();
+
+		await screen.rerender({ showLabel: false });
+		await expect.element(spinner()).toHaveTextContent('');
 	});
 });
 

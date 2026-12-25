@@ -80,7 +80,7 @@ export type SidebarToggleMessages = {
 
 /** Texts built into `Spinner`. */
 export type SpinnerMessages = {
-	/** Accessible name of the spinner. */
+	/** Accessible name of the spinner, also shown with `showLabel`. */
 	label: string;
 };
 

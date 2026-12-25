@@ -687,6 +687,7 @@
 				<Spinner size="sm" />
 				<Spinner />
 				<Spinner size="lg" />
+				<Spinner showLabel />
 			</div>
 		{/snippet}
 

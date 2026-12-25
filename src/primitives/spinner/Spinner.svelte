@@ -19,12 +19,14 @@
 	 * <\/script>
 	 *
 	 * <Button disabled><Spinner size="sm" messages={{ label: 'Saving' }} /> Saving</Button>
-	 * <Spinner size="lg" messages={{ label: 'Loading the report' }} />
+	 * <Spinner size="lg" showLabel messages={{ label: 'Loading the report' }} />
 	 * ```
 	 */
 	export type SpinnerProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
 		/** Size of the spinner; `'sm'` is as tall as a line of text. Defaults to `'md'`. */
 		size?: SpinnerSize;
+		/** Shows the label below the ring. Defaults to `false`. */
+		showLabel?: boolean;
 		/** Texts of the component, to translate or reword. */
 		messages?: Partial<SpinnerMessages>;
 	};
@@ -32,14 +34,30 @@
 
 <script lang="ts">
 	import { resolveMessages } from '#lib/utils/messages.svelte';
-	let { size = 'md', messages, class: className, ...rest }: SpinnerProps = $props();
+	let {
+		size = 'md',
+		showLabel = false,
+		messages,
+		class: className,
+		...rest
+	}: SpinnerProps = $props();
 
 	const text = $derived(
 		resolveMessages<SpinnerMessages>('spinner', { label: 'Loading' }, messages)
 	);
 </script>
 
-<span role="status" aria-label={text.label} class={['spinner', size, className]} {...rest}></span>
+<span
+	role="status"
+	aria-label={text.label}
+	class={[showLabel ? 'labelled' : 'spinner', size, className]}
+	{...rest}
+>
+	{#if showLabel}
+		<span class="spinner" aria-hidden="true"></span>
+		<span>{text.label}</span>
+	{/if}
+</span>
 
 <style>
 	@layer bd.components {
@@ -53,6 +71,15 @@
 
 		.lg {
 			--spinner-size: var(--spinner-size-lg);
+		}
+
+		.labelled {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: var(--gap-sm);
+			vertical-align: middle;
+			text-align: center;
 		}
 
 		.spinner {

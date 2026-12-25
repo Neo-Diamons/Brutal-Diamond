@@ -10,6 +10,7 @@
 		component: Spinner,
 		argTypes: {
 			size: { control: 'select', options: ['sm', 'md', 'lg'] },
+			showLabel: { control: 'boolean' },
 			messages: { control: 'object' }
 		}
 	});
@@ -32,7 +33,15 @@
 	{/snippet}
 </Story>
 
-<Story name="Custom messages" args={{ messages: { label: 'Saving your changes' } }} />
+<Story
+	name="With label"
+	args={{ showLabel: true, messages: { label: 'Saving your changes' } }}
+	play={async ({ canvasElement }) => {
+		const status = within(canvasElement).getByRole('status', { name: 'Saving your changes' });
+
+		await expect(within(status).getByText('Saving your changes')).toBeVisible();
+	}}
+/>
 
 <Story name="In a button">
 	{#snippet template()}
