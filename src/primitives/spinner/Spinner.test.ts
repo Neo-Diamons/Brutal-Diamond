@@ -163,6 +163,27 @@ describe('Spinner colour', () => {
 	});
 });
 
+describe.each([
+	['disabled', ''],
+	['aria-disabled', 'true']
+])('Spinner inside a `%s` element', (attribute, value) => {
+	let button: HTMLButtonElement;
+
+	beforeEach(() => {
+		button = document.body.appendChild(document.createElement('button'));
+		button.setAttribute(attribute, value);
+	});
+
+	afterEach(() => button.remove());
+
+	it.each([false, true])('has a muted arc with `showLabel` set to %s', async (showLabel) => {
+		await render(Spinner, { props: { showLabel }, target: button });
+		const arc = showLabel ? ring() : spinner().element();
+
+		expect(getComputedStyle(arc).borderTopColor).toBe(token('--color-disabled'));
+	});
+});
+
 describe('Spinner motion', () => {
 	const setMotion = (value: 'reduce' | 'no-preference') =>
 		cdp().send('Emulation.setEmulatedMedia', {

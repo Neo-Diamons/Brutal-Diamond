@@ -11,6 +11,7 @@
 	 *
 	 * Use it when the duration is unknown and no bar fits. The `'sm'` size follows the font size, so
 	 * it fits inside a button or next to a line of text.
+	 * Inside a disabled element, the ring is muted.
 	 *
 	 * @example
 	 * ```svelte
@@ -94,6 +95,10 @@
 			border-top-color: var(--spinner-color);
 			border-radius: 50%;
 			animation: var(--spinner-animation);
+		}
+
+		:global(:is(:disabled, [aria-disabled='true'])) .spinner {
+			border-top-color: var(--spinner-disabled-color);
 		}
 
 		@media (prefers-reduced-motion: reduce) {

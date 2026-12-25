@@ -387,6 +387,7 @@
 		--spinner-thickness: 0.16;
 		--spinner-track: color-mix(in srgb, var(--color-ink) 15%, transparent);
 		--spinner-color: var(--bg-primary);
+		--spinner-disabled-color: var(--color-disabled);
 		--spinner-duration: 0.8s;
 		--spinner-animation: spinner-rotate var(--spinner-duration) linear infinite;
 
