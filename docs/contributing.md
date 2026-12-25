@@ -1,6 +1,6 @@
 # Contributing
 
-Requires Node 24.22 or later 24.x, and npm 11.
+Requires Node 26 and npm 11 or later.
 
 ```sh
 npm install
