@@ -233,30 +233,46 @@
 
 		.bottom-start {
 			--bd-panel-origin: top left;
-			position-area: bottom span-right;
+			position-area: self-block-end span-self-inline-end;
 			margin-block-start: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom-end {
 			--bd-panel-origin: top right;
-			position-area: bottom span-left;
+			position-area: self-block-end span-self-inline-start;
 			margin-block-start: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-start {
 			--bd-panel-origin: bottom left;
-			position-area: top span-right;
+			position-area: self-block-start span-self-inline-end;
 			margin-block-end: var(--gap-md);
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-end {
 			--bd-panel-origin: bottom right;
-			position-area: top span-left;
+			position-area: self-block-start span-self-inline-start;
 			margin-block-end: var(--gap-md);
 			position-try-fallbacks: flip-block;
+		}
+
+		.bottom-start:dir(rtl) {
+			--bd-panel-origin: top right;
+		}
+
+		.bottom-end:dir(rtl) {
+			--bd-panel-origin: top left;
+		}
+
+		.top-start:dir(rtl) {
+			--bd-panel-origin: bottom right;
+		}
+
+		.top-end:dir(rtl) {
+			--bd-panel-origin: bottom left;
 		}
 
 		.right-start {

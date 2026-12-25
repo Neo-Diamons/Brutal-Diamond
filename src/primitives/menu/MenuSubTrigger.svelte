@@ -65,6 +65,7 @@
 
 	function handleSelect(event: MouseEvent): void {
 		onselect?.(event);
+		readDirection(event.currentTarget as HTMLElement);
 		const isKeyboard = event.detail === 0;
 		if (menu.open) {
 			if (isKeyboard) focusFirstItem();
@@ -78,6 +79,7 @@
 		onpointerenter?.(event);
 		if (disabled || menu.open) return;
 
+		readDirection(event.currentTarget);
 		origin = { x: event.clientX, y: event.clientY };
 		menu.show('pointer');
 	}
@@ -86,6 +88,7 @@
 		onkeydown?.(event);
 		if (event.defaultPrevented || disabled) return;
 
+		readDirection(event.currentTarget);
 		const openKey = menu.rtl ? 'ArrowLeft' : 'ArrowRight';
 		if (event.key !== openKey) return;
 
