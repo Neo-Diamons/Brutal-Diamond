@@ -320,7 +320,7 @@
 </script>
 
 {#snippet tile(file: File)}
-	{@const preview = previews.get(file)}
+	{const preview = $derived(previews.get(file))}
 	{#if preview?.kind === 'image'}
 		<img class="thumb" src={preview.url} alt="" />
 	{:else if preview?.kind === 'video'}
@@ -348,7 +348,7 @@
 {/snippet}
 
 {#snippet fileRow(file: File, index: number)}
-	{@const state = status?.(file)}
+	{const state = $derived(status?.(file))}
 	<li class={['file', { failed: !!state?.error }]}>
 		{@render tile(file)}
 		<span class="meta">
