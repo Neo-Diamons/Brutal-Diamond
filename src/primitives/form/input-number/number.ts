@@ -250,3 +250,20 @@ export function fitToRules(text: string, rules: TextRules): string {
 	const rounded = Number(`${whole}.${fraction}`).toFixed(decimals);
 	return sign + (decimals > 0 ? rounded.replace('.', separator) : rounded);
 }
+
+/**
+ * Tells whether a number can still move one step in a direction.
+ *
+ * @param value - Current number, or `null` for an empty field.
+ * @param direction - `1` to increase, `-1` to decrease.
+ * @param bounds - Lowest and highest number accepted.
+ */
+export function canStep(
+	value: number | null,
+	direction: 1 | -1,
+	{ min, max }: { min?: number; max?: number }
+): boolean {
+	if (value === null) return true;
+	if (direction === 1) return !(max !== undefined && value >= max);
+	return !(min !== undefined && value <= min);
+}

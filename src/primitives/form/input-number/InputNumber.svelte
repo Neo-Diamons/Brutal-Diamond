@@ -51,25 +51,12 @@
 	import { untrack } from 'svelte';
 
 	import { Label } from '#lib/primitives/typography';
-	import { floating } from '#lib/utils/floating.svelte';
 	import { getLocale } from '#lib/utils/locale.svelte';
-	import { Slider } from '#lib/primitives/form/slider';
-	import {
-		caretAfterGrouping,
-		clamp,
-		decimalSeparator,
-		decimalsOfStep,
-		formatNumber,
-		groupSeparator,
-		groupText,
-		fitToRules,
-		isAllowedText,
-		normalizePasted,
-		parseText,
-		stepNumber,
-		stripGrouping,
-		toEditableText
-	} from './number';
+	import { editBeforeInput, editingFormat, editInput, readText, typingText } from './editing';
+	import EndButtons from './internal/EndButtons.svelte';
+	import FieldSuffix from './internal/FieldSuffix.svelte';
+	import SliderPanel from './internal/SliderPanel.svelte';
+	import { canStep, clamp, decimalsOfStep, formatNumber, stepNumber } from './number';
 
 	let {
 		label,
@@ -115,32 +102,22 @@
 	const stepSize = $derived(step === 'any' || Number(step) <= 0 ? 1 : Number(step));
 	const maxDecimals = $derived(decimals ?? decimalsOfStep(step));
 	const locale = $derived(localeProp ?? getLocale());
-	const separator = $derived(decimalSeparator(locale));
-	const localeGroup = $derived(groupSeparator(locale));
-	const group = $derived(formatOptions?.useGrouping === false ? '' : localeGroup);
-	const rules = $derived({
-		separator,
-		decimals: maxDecimals,
-		allowNegative: minValue === undefined || minValue < 0
-	});
+	const format = $derived(
+		editingFormat({
+			locale,
+			decimals: maxDecimals,
+			min: minValue,
+			grouping: formatOptions?.useGrouping
+		})
+	);
 
 	/**
-	 * Writes a number as it is shown while editing: grouped, with the locale's decimal separator.
+	 * Writes a number as it is shown when the field is not focused.
 	 *
 	 * @param current - Number to write.
 	 */
-	function toTypingText(current: number): string {
-		const plain = toEditableText(current, separator);
-		return group ? groupText(plain, separator, locale) : plain;
-	}
-
-	/**
-	 * Reads the number held by the text of the field, ignoring its grouping.
-	 *
-	 * @param written - Text of the field.
-	 */
-	function read(written: string): number | null {
-		return parseText(stripGrouping(written, group), separator);
+	function display(current: number): string {
+		return formatNumber(current, { locale, decimals: maxDecimals, intl: formatOptions });
 	}
 
 	let input = $state<HTMLInputElement>();
@@ -151,38 +128,23 @@
 	let sliderOpen = $state(false);
 
 	const isLocked = $derived(!!disabled || !!readonly);
-	const canDecrease = $derived(
-		!isLocked && !(minValue !== undefined && value !== null && value <= minValue)
-	);
-	const canIncrease = $derived(
-		!isLocked && !(maxValue !== undefined && value !== null && value >= maxValue)
-	);
-	const readableValue = $derived(
-		value === null
-			? undefined
-			: formatNumber(value, { locale, decimals: maxDecimals, intl: formatOptions })
-	);
+	const bounds = $derived({ min: minValue, max: maxValue });
+	const canDecrease = $derived(!isLocked && canStep(value, -1, bounds));
+	const canIncrease = $derived(!isLocked && canStep(value, 1, bounds));
+	const readableValue = $derived(value === null ? undefined : display(value));
 
 	$effect(() => {
 		const current = value;
-		const written = untrack(() => read(text));
+		const written = untrack(() => readText(text, format));
 		if (written === current) return;
 
 		const editing = untrack(() => isFocused);
-		text =
-			current === null
-				? ''
-				: editing
-					? toTypingText(current)
-					: formatNumber(current, { locale, decimals: maxDecimals, intl: formatOptions });
+		text = current === null ? '' : editing ? typingText(current, format) : display(current);
 	});
 
 	$effect(() => {
 		if (isFocused) return;
-		text =
-			value === null
-				? ''
-				: formatNumber(value, { locale, decimals: maxDecimals, intl: formatOptions });
+		text = value === null ? '' : display(value);
 	});
 
 	/**
@@ -192,118 +154,24 @@
 	 */
 	function setText(next: string): void {
 		text = next;
-		value = read(next);
+		value = readText(next, format);
 	}
 
-	/**
-	 * Replaces a range of the field with text, groups the result and publishes the number, unless
-	 * the result is not a number the field accepts.
-	 *
-	 * @param field - Input to change.
-	 * @param start - Start of the range to replace.
-	 * @param end - End of the range to replace.
-	 * @param inserted - Text to put in place of the range.
-	 */
-	function replaceRange(
-		field: HTMLInputElement,
-		start: number,
-		end: number,
-		inserted: string
-	): void {
-		const before = stripGrouping(field.value.slice(0, start) + inserted, group);
-		const plain = before + stripGrouping(field.value.slice(end), group);
-		if (!isAllowedText(plain, rules)) return;
-
-		const grouped = group ? groupText(plain, separator, locale) : plain;
-		field.value = grouped;
-		setText(grouped);
-
-		const caret = caretAfterGrouping(grouped, before.length, group);
-		field.setSelectionRange(caret, caret);
-	}
-
-	/**
-	 * Keeps the typed character only when the text stays a number, and turns `.` or `,` into the
-	 * locale's decimal separator.
-	 */
 	function handleBeforeInput(event: InputEvent & { currentTarget: HTMLInputElement }): void {
 		onbeforeinput?.(event);
-		if (event.defaultPrevented) return;
-
-		const field = event.currentTarget;
-		const start = field.selectionStart as number;
-		const end = field.selectionEnd as number;
-
-		const deletesBackward = event.inputType === 'deleteContentBackward';
-		if (group && start === end && (deletesBackward || event.inputType === 'deleteContentForward')) {
-			const next = deletesBackward ? start - 1 : start;
-			if (field.value[next] === group) {
-				event.preventDefault();
-				if (deletesBackward) replaceRange(field, Math.max(next - 1, 0), start, '');
-				else replaceRange(field, start, Math.min(start + 2, field.value.length), '');
-			}
-			return;
-		}
-
-		if (!event.data) return;
-
-		if (event.inputType === 'insertFromPaste') {
-			event.preventDefault();
-			const cleaned = fitToRules(normalizePasted(event.data, separator, localeGroup), rules);
-			if (cleaned) replaceRange(field, start, end, cleaned);
-			return;
-		}
-		if (event.inputType !== 'insertText') return;
-
-		const isSeparatorKey = event.data === '.' || event.data === ',';
-		const typed = isSeparatorKey ? separator : event.data;
-		const next = stripGrouping(field.value.slice(0, start) + typed + field.value.slice(end), group);
-
-		if (group && stripGrouping(typed, group) === '') {
-			event.preventDefault();
-			return;
-		}
-
-		if (typed !== event.data) {
-			event.preventDefault();
-			if (!isAllowedText(next, rules)) return;
-			if (!document.execCommand('insertText', false, typed)) replaceRange(field, start, end, typed);
-			return;
-		}
-
-		if (!isAllowedText(next, rules)) event.preventDefault();
+		if (!event.defaultPrevented) editBeforeInput(event, format, setText);
 	}
 
-	/**
-	 * Reverts any change that left something other than a number, such as a paste or a drop, and
-	 * regroups the digits of the others while keeping the caret next to the same digit.
-	 */
 	function handleInput(event: Event & { currentTarget: HTMLInputElement }): void {
 		oninput?.(event);
-
-		const field = event.currentTarget;
-		const plain = stripGrouping(field.value, group);
-		if (!isAllowedText(plain, rules)) {
-			field.value = text;
-			return;
-		}
-
-		const caret = field.selectionStart as number;
-		const significant = stripGrouping(field.value.slice(0, caret), group).length;
-		const grouped = group ? groupText(plain, separator, locale) : plain;
-		setText(grouped);
-		if (field.value === grouped) return;
-
-		field.value = grouped;
-		const next = caretAfterGrouping(grouped, significant, group);
-		field.setSelectionRange(next, next);
+		editInput(event.currentTarget, text, format, setText);
 	}
 
 	function handleFocus(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
 		onfocus?.(event);
 
 		isFocused = true;
-		if (value !== null) text = toTypingText(value);
+		if (value !== null) text = typingText(value, format);
 	}
 
 	function handleBlur(event: FocusEvent & { currentTarget: HTMLInputElement }): void {
@@ -315,7 +183,7 @@
 			return;
 		}
 		value = clamp(value, minValue, maxValue);
-		text = formatNumber(value, { locale, decimals: maxDecimals, intl: formatOptions });
+		text = display(value);
 	}
 
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }): void {
@@ -336,18 +204,7 @@
 	 */
 	function stepBy(direction: 1 | -1): void {
 		value = stepNumber(value, direction, { step: stepSize, min: minValue, max: maxValue });
-		text = toTypingText(value);
-	}
-
-	/** Publishes the number picked on the slider, rounded to the digits the field keeps. */
-	function handleSlide(event: Event & { currentTarget: HTMLInputElement }): void {
-		const picked = Number(event.currentTarget.value);
-		value = Number(picked.toFixed(maxDecimals));
-	}
-
-	/** Stops a press on a button from taking the focus, and so the editing state, away from the field. */
-	function keepFocus(event: MouseEvent): void {
-		event.preventDefault();
+		text = typingText(value, format);
 	}
 
 	/**
@@ -400,76 +257,35 @@
 				<input type="hidden" {name} value={value ?? ''} {disabled} />
 			{/if}
 			{#if suffix}
-				<span id={suffixId} class="suffix" bind:offsetWidth={suffixWidth}>{suffix}</span>
+				<FieldSuffix id={suffixId} text={suffix} bind:width={suffixWidth} />
 			{/if}
-			{#if hasStepper}
-				<span class="stepper" bind:offsetWidth={stepperWidth}>
-					<button
-						type="button"
-						class="step"
-						tabindex="-1"
-						aria-label="Increase"
-						disabled={!canIncrease}
-						onmousedown={keepFocus}
-						onclick={() => stepFromButton(1)}
-					>
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
-					</button>
-					<button
-						type="button"
-						class="step"
-						tabindex="-1"
-						aria-label="Decrease"
-						disabled={!canDecrease}
-						onmousedown={keepFocus}
-						onclick={() => stepFromButton(-1)}
-					>
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-					</button>
-				</span>
-			{:else if slider}
-				<span class="stepper" bind:offsetWidth={stepperWidth}>
-					<button
-						type="button"
-						class="step"
-						aria-label="Show slider"
-						aria-expanded={sliderOpen}
-						aria-controls={sliderId}
-						popovertarget={sliderId}
-						disabled={isLocked}
-					>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M4 8h16M4 16h16" />
-							<path d="M9 5v6M15 13v6" />
-						</svg>
-					</button>
-				</span>
+			{#if hasEnd}
+				<EndButtons
+					bind:width={stepperWidth}
+					{slider}
+					open={sliderOpen}
+					panelId={sliderId}
+					locked={isLocked}
+					{canDecrease}
+					{canIncrease}
+					onstep={stepFromButton}
+				/>
 			{/if}
 		</div>
 		{#if slider}
-			<div
-				{@attach floating({
-					open: () => sliderOpen,
-					anchor: () => input?.closest('.surface') as HTMLElement | null,
-					onchange: (isOpen) => (sliderOpen = isOpen)
-				})}
+			<SliderPanel
+				bind:open={sliderOpen}
 				id={sliderId}
-				class="panel"
-				style:position-anchor={anchorName}
-				popover="auto"
-				role="dialog"
-				aria-label={label ? `${label} slider` : 'Slider'}
-			>
-				<Slider
-					aria-label={label ? `${label} value` : 'Value'}
-					aria-invalid={invalid}
-					min={minValue}
-					max={maxValue}
-					{step}
-					value={value ?? undefined}
-					oninput={handleSlide}
-				/>
-			</div>
+				anchor={() => input?.closest('.surface') as HTMLElement | null}
+				{anchorName}
+				{label}
+				{invalid}
+				min={minValue}
+				max={maxValue}
+				{step}
+				value={value ?? undefined}
+				onpick={(picked) => (value = Number(picked.toFixed(maxDecimals)))}
+			/>
 		{/if}
 	</div>
 </div>
@@ -512,106 +328,15 @@
 			box-shadow: var(--shadow-focus-destructive);
 		}
 
-		.panel {
-			inset: auto;
-			position-area: bottom;
-			position-try-fallbacks: flip-block;
-			width: anchor-size(width);
-			margin: 0;
-			margin-block: var(--gap-xs);
-			padding: var(--padding-control);
-			--margin-field: 0;
-			background-color: var(--bg-main);
-			color: var(--color-on-surface);
-			border: var(--border-thin);
-			border-radius: var(--radius);
-			box-shadow: var(--shadow-flat);
-			transform-origin: top center;
-			--bd-panel-scale-x: 1;
-			--bd-panel-scale-y: 0.94;
-		}
-
-		.panel:popover-open {
-			transition:
-				opacity var(--duration-overlay) ease,
-				transform var(--duration-overlay) var(--ease-pop);
-
-			@starting-style {
-				opacity: 0;
-				transform: scale(var(--bd-panel-scale-x), var(--bd-panel-scale-y));
-			}
-		}
-
-		.stepper {
-			position: absolute;
-			inset-block: 0;
-			inset-inline-end: 0;
-			display: flex;
-			flex-direction: column;
-			width: calc(var(--input-number-stepper-width) + var(--border-width-thin) * 2);
-			border: var(--border-thin);
-			border-radius: var(--radius);
-		}
-
-		.input[aria-invalid='true'] ~ .stepper {
+		.input[aria-invalid='true'] ~ :global(.stepper) {
 			border-color: var(--color-border-invalid);
 		}
 
-		.input:disabled ~ .stepper {
+		.input:disabled ~ :global(.stepper) {
 			border-color: var(--color-border-disabled);
 		}
 
-		.step {
-			display: flex;
-			flex: 1;
-			align-items: center;
-			justify-content: center;
-			padding: 0;
-			color: var(--color-on-surface);
-			background: none;
-			border: 0;
-			cursor: pointer;
-			transition:
-				color var(--duration-press) ease,
-				background-color var(--duration-press) ease;
-		}
-
-		.step:hover:not(:disabled) {
-			color: var(--input-number-stepper-hover-fg);
-			background-color: var(--input-number-stepper-hover-bg);
-		}
-
-		.step:active:not(:disabled) {
-			background-color: var(--input-number-stepper-active-bg);
-		}
-
-		.step:disabled {
-			color: var(--color-disabled);
-			cursor: not-allowed;
-		}
-
-		.step > svg {
-			width: var(--icon-size-md);
-			height: var(--icon-size-md);
-			fill: none;
-			stroke: currentColor;
-			stroke-width: 3.5;
-			stroke-linecap: square;
-			stroke-linejoin: miter;
-		}
-
-		.suffix {
-			position: absolute;
-			inset-block: 0;
-			inset-inline-end: calc(var(--space-8) + var(--bd-stepper-width, var(--size-none)));
-			display: flex;
-			align-items: center;
-			color: var(--color-muted);
-			font: var(--font-field);
-			pointer-events: none;
-		}
-
-		.input:disabled ~ .suffix {
+		.input:disabled ~ :global(.suffix) {
 			color: var(--color-disabled);
 		}
 
