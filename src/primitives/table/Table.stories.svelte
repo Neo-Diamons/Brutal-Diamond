@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/svelte-vite';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 	import Caption from '#lib/primitives/typography/caption/Caption.svelte';

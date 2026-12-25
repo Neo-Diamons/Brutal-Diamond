@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/svelte-vite';
 
 	import Button from '#lib/primitives/button/Button.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';

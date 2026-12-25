@@ -61,7 +61,6 @@ const preview: Preview = {
 	parameters: {
 		layout: 'centered',
 		options: {
-			storySort: { method: 'alphabetical', order: ['Overview'] },
 			showPanel: true
 		},
 		viewport: {

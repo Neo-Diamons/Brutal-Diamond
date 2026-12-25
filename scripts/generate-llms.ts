@@ -107,7 +107,7 @@ function listComponentLinks(docs: ApiDoc[], cdn: string): string[] {
 		.filter(({ path }) => path.endsWith('.svelte'))
 		.map((doc) => {
 			const name = basename(doc.path, '.svelte');
-			const url = `${cdn}/${doc.path.replace(/^src\//, 'dist/')}`;
+			const url = `${cdn}/${doc.path.replace(/^src\//, 'dist/src/')}`;
 			return `- [${name}](${url}): ${summarize(doc)}`;
 		});
 }
@@ -124,7 +124,7 @@ function buildIndex(groups: GroupDoc[], pkg: PackageInfo): string {
 		groups.flatMap(({ docs }) => docs),
 		cdn
 	);
-	const themeApiUrl = `${cdn}/${THEME_API.replace(/^src\//, 'dist/').replace(/\.ts$/, '.d.ts')}`;
+	const themeApiUrl = `${cdn}/${THEME_API.replace(/^src\//, 'dist/types/').replace(/\.ts$/, '.d.ts')}`;
 
 	const docLinks = [
 		`- [Full documentation](${cdn}/dist/llms-full.txt): usage guide, props and examples of every component`,

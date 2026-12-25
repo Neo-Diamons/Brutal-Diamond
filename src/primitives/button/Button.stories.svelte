@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { createRawSnippet } from 'svelte';
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/svelte-vite';
 	import { expect, fn, userEvent, within } from 'storybook/test';
 
 	import ListIcon from 'phosphor-svelte/lib/ListIcon';

@@ -6,12 +6,8 @@ const coverageDir = path.join(import.meta.dirname, '../coverage');
 
 const config: StorybookConfig = {
 	stories: ['../src/**/*.stories.@(js|ts|svelte)'],
-	addons: [
-		'@storybook/addon-svelte-csf',
-		'@storybook/addon-vitest',
-		'@storybook/addon-a11y',
-		'@storybook/addon-docs'
-	],
+	storySorts: [{ method: 'alphabetical', order: ['Overview'] }],
+	addons: ['@storybook/addon-vitest', '@storybook/addon-a11y', '@storybook/addon-docs'],
 	staticDirs: existsSync(coverageDir) ? [{ from: coverageDir, to: '/coverage' }] : [],
 	framework: '@storybook/svelte-vite',
 	core: {
