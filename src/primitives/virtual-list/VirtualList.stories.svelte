@@ -313,7 +313,7 @@
 			key={(day) => day.label}
 		>
 			{#snippet item(day, index, metrics)}
-				{@const { columns, cardHeight } = gridOf(metrics)}
+				{const { columns, cardHeight } = $derived(gridOf(metrics))}
 				<li
 					aria-posinset={index + 1}
 					aria-setsize={days.length}
