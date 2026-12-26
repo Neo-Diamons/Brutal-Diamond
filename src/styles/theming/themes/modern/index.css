@@ -1,0 +1,129 @@
+@layer bd.tokens, bd.base, bd.components;
+
+@import './components.css';
+
+@layer bd.tokens {
+	[data-theme='modern'],
+	[data-theme='modern'] [data-mode]:not([data-theme]) {
+		--color-ink: #0a0a0a;
+		--color-ink-inverse: #fafafa;
+		--color-muted: #6b6b6b;
+		--color-required: #e7000b;
+		--color-line: #e5e5e5;
+		--color-input: #e5e5e5;
+		--color-ring: #a1a1a1;
+		--color-on-accent: #fafafa;
+
+		--bg-main: #ffffff;
+		--bg-canvas: #ffffff;
+		--bg-surface-muted: #f5f5f5;
+		--bg-disabled: #f5f5f5;
+		--bg-notice: #ffffff;
+		--bg-notice-error: #ffffff;
+		--bg-overlay: rgba(0, 0, 0, 0.5);
+		--bg-surface: #ffffff;
+		--bg-input: transparent;
+		--bg-primary: #171717;
+		--bg-secondary: #525252;
+		--bg-destructive: #e7000b;
+		--bg-destructive-fill: var(--bg-destructive);
+
+		--focus-ring-color: color-mix(in srgb, var(--color-ring) 50%, transparent);
+		--focus-ring-destructive-color: color-mix(in srgb, var(--bg-destructive) 20%, transparent);
+		--color-border-focus: var(--color-ring);
+		--color-border-invalid: var(--bg-destructive);
+
+		--font-family: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+		--font-size-xs: 12px;
+		--font-size-sm: 14px;
+		--font-size-md: 14px;
+		--font-size-lg: 18px;
+		--line-height-normal: 1.4286;
+		--font-weight-regular: 400;
+		--font-weight-medium: 400;
+		--font-weight-bold: 500;
+		--font-weight-black: 600;
+		--tracking-wide: 0em;
+		--text-transform: none;
+
+		--radius: 0.625rem;
+		--blur-overlay: 0px;
+		--disabled-opacity: 0.5;
+		--duration-press: 0.15s;
+
+		--shadow-color: rgb(0 0 0 / 0.1);
+		--shadow-color-badge: transparent;
+		--shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+		--shadow-flat: var(--shadow-control);
+		--shadow-hover: var(--shadow-control);
+		--shadow-raised: 0 1px 3px 0 var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
+		--shadow-overlay: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -2px var(--shadow-color);
+		--shadow-focus: 0 0 0 3px var(--focus-ring-color);
+		--shadow-focus-destructive: 0 0 0 3px var(--focus-ring-destructive-color);
+		--shadow-pressed: var(--shadow-none);
+
+		--outline-focus: 3px solid var(--focus-ring-color);
+		--outline-focus-offset: 0px;
+
+		--padding-badge: 1px var(--space-4);
+		--padding-action-block: 5px;
+		--padding-action: var(--padding-action-block) var(--space-8);
+		--padding-control: var(--padding-action-block) var(--space-6);
+		--padding-item: var(--space-4);
+
+		--font-h1: 800 36px / 1.11 var(--font-family);
+		--font-h2: 600 30px / 1.2 var(--font-family);
+		--font-h3: 600 16px / 1.5 var(--font-family);
+		--font-label: 500 14px / 1 var(--font-family);
+		--font-caption: 500 var(--font-size-xs) / var(--line-height-normal) var(--font-family);
+	}
+
+	[data-theme='modern'][data-mode='dark'],
+	[data-theme='modern'] [data-mode='dark']:not([data-theme]) {
+		--color-ink: #fafafa;
+		--color-ink-inverse: #171717;
+		--color-muted: #a1a1a1;
+		--color-required: #ff6467;
+		--color-line: rgb(255 255 255 / 0.1);
+		--color-input: rgb(255 255 255 / 0.15);
+		--color-ring: #737373;
+		--color-on-accent: #171717;
+
+		--bg-main: #0a0a0a;
+		--bg-canvas: #0a0a0a;
+		--bg-surface: #171717;
+		--bg-surface-muted: #262626;
+		--bg-disabled: #262626;
+		--bg-notice: #171717;
+		--bg-notice-error: #171717;
+		--bg-overlay: rgba(0, 0, 0, 0.5);
+		--bg-input: color-mix(in srgb, var(--color-input) 30%, transparent);
+		--bg-primary: #e5e5e5;
+		--bg-secondary: #a1a1a1;
+		--bg-destructive: #ff6467;
+		--bg-destructive-fill: color-mix(in srgb, var(--bg-destructive) 60%, var(--bg-main));
+
+		--focus-ring-destructive-color: color-mix(in srgb, var(--bg-destructive) 40%, transparent);
+		--shadow-color: rgb(0 0 0 / 0.1);
+		--progress-track-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
+
+		--button-secondary-bg: #262626;
+		--button-secondary-fg: #fafafa;
+		--list-secondary-bg: #262626;
+		--list-secondary-fg: #fafafa;
+		--layout-sidebar-bg: #171717;
+		--layout-rail-bg: #171717;
+		--layout-rail-current-bg: #262626;
+		--layout-rail-current-fg: #fafafa;
+	}
+
+	@media (prefers-contrast: more) {
+		[data-theme='modern'],
+		[data-theme='modern'] [data-mode]:not([data-theme]) {
+			--color-muted: var(--color-ink);
+			--color-line: var(--color-muted);
+			--color-input: var(--color-muted);
+			--color-ring: var(--color-ink);
+		}
+	}
+}

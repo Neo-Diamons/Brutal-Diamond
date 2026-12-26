@@ -36,6 +36,12 @@ export const themes = {
 		mode: 'light',
 		load: () => import('./themes/neo-brutalism/index.css')
 	},
+	modern: {
+		label: 'Modern',
+		mode: 'dark',
+		faintLines: true,
+		load: () => import('./themes/modern/index.css')
+	},
 	outline: {
 		label: 'Outline',
 		mode: 'dark',

@@ -6,6 +6,7 @@ Themes set the design (borders, shadows, type); modes set the colours. Both are 
 Base and light are built into `styles.css`. Other themes and modes are separate files:
 
 ```ts
+import 'brutal-diamond/themes/modern.css';
 import 'brutal-diamond/themes/neo-brutalism.css';
 import 'brutal-diamond/themes/outline.css';
 import 'brutal-diamond/modes/dark.css';

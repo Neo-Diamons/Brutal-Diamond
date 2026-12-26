@@ -1,0 +1,354 @@
+@layer bd.tokens, bd.base, bd.components;
+
+@layer bd.tokens {
+	[data-theme='modern'],
+	[data-theme='modern'] [data-mode]:not([data-theme]) {
+		--button-min-width: 0px;
+		--button-shadow: none;
+		--button-duration-color: 0.15s;
+		--button-hover-filter: opacity(0.8);
+		--button-destructive-hover-filter: none;
+		--button-pressed-transform: translateY(1px);
+		--button-padding: var(--padding-action-block) 10px;
+		--button-secondary-hover-filter: none;
+		--button-outline-hover-filter: none;
+		--button-pressed-filter: none;
+		--button-filled-border-color: transparent;
+		--button-filled-shadow: none;
+		--button-icon-size: 1rem;
+		--button-icon-margin: -2px;
+		--button-icon-end-margin: -2px;
+		--button-sm-gap: var(--space-2);
+		--button-square-size: 2rem;
+		--button-sm-padding: 3px 10px;
+		--button-sm-font-size: 0.8rem;
+		--button-sm-radius: calc(var(--radius) * 0.8);
+		--button-lg-padding: 7px 10px;
+		--button-lg-font-size: var(--font-size-sm);
+		--button-outline-hover-bg: var(--bg-surface-muted);
+		--button-outline-pressed-bg: var(--bg-surface-muted);
+		--button-outline-border-color: var(--color-input);
+		--button-secondary-bg: #f5f5f5;
+		--button-secondary-fg: #171717;
+		--button-secondary-hover-bg: color-mix(
+			in oklch,
+			var(--button-secondary-bg),
+			var(--color-ink) 5%
+		);
+		--button-secondary-hover-border-color: transparent;
+		--button-secondary-active-border-color: transparent;
+		--button-secondary-hover-shadow: none;
+		--button-secondary-pressed-shadow: none;
+
+		--accordion-gap: 0px;
+		--accordion-border: 0px none;
+		--accordion-border-block-end: var(--border-thin);
+		--accordion-bg: transparent;
+		--accordion-shadow: none;
+		--accordion-hover-shadow: none;
+		--accordion-pressed-shadow: none;
+		--accordion-hover-bg: transparent;
+		--accordion-hover-decoration: underline;
+		--accordion-chevron-color: var(--color-muted);
+		--accordion-chevron-size: 0.45em;
+		--accordion-duration: 0.2s;
+		--accordion-summary-padding: var(--space-8) 0;
+		--accordion-panel-padding: 0 0 var(--space-8);
+		--accordion-panel-border: 0px none;
+
+		--card-bg: var(--bg-surface);
+		--card-padding: calc(3 * var(--space-6)) calc(3 * var(--space-4));
+		--card-padding-edge: calc(3 * var(--space-4));
+		--card-padding-join: calc(3 * var(--space-4));
+		--card-footer-gap: var(--space-4);
+		--card-footer-divider-border: var(--border-width-thin) solid transparent;
+
+		--card-focus-shadow: var(--shadow-focus);
+
+		--tabs-border: var(--border-width-thin) solid transparent;
+		--tabs-list-bg: var(--bg-surface-muted);
+		--tabs-list-padding: 3px;
+		--tabs-list-gap: 0px;
+		--tabs-list-margin: var(--space-4);
+		--tabs-list-width: fit-content;
+
+		--menu-bg: var(--bg-surface);
+		--menu-padding: var(--space-2);
+		--menu-shadow: var(--shadow-overlay);
+		--menu-item-active-bg: var(--bg-surface-muted);
+		--menu-item-active-fg: var(--color-ink);
+		--menu-item-destructive-fg: var(--bg-destructive);
+		--menu-min-width: 8rem;
+
+		--select-item-active-bg: var(--bg-surface-muted);
+		--select-item-active-fg: var(--color-ink);
+		--select-item-check: '✓';
+		--select-chevron-size: 1rem;
+		--select-chevron-color: var(--color-muted);
+		--select-chevron-border-block: 0px none;
+		--select-chevron-border-inline: 0px none;
+		--select-chevron-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+
+		--checkbox-mark: polygon(13% 50%, 22% 41%, 40% 59%, 78% 21%, 87% 30%, 40% 77%);
+		--radio-radius: 50%;
+		--radio-dot: circle(25% at 50% 50%);
+
+		--switch-thumb-bg: var(--bg-main);
+		--switch-thumb-radius: 999px;
+
+		--slider-track-height: 0.375rem;
+		--slider-track-bg: var(--bg-surface-muted);
+		--slider-track-border: 0px none;
+		--slider-thumb-bg: #ffffff;
+
+		--progress-height: 0.5rem;
+		--progress-track-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
+		--progress-border: 0px none;
+
+		--separator-color: var(--color-line);
+
+		--skeleton-bg: var(--bg-surface-muted);
+
+		--spinner-track: currentColor;
+		--spinner-color: transparent;
+		--spinner-disabled-color: transparent;
+		--spinner-thickness: 0.125;
+		--spinner-size-md: 1.5em;
+		--spinner-size-lg: 2em;
+
+		--tooltip-bg: var(--color-ink);
+		--tooltip-fg: var(--bg-main);
+
+		--popover-bg: var(--bg-surface);
+		--popover-padding: var(--space-8);
+		--popover-shadow: var(--shadow-overlay);
+
+		--kbd-bg: var(--bg-surface-muted);
+		--kbd-fg: var(--color-muted);
+		--kbd-border: 0px none;
+		--kbd-shadow: none;
+
+		--avatar-bg: var(--bg-surface-muted);
+		--avatar-fg: var(--color-muted);
+		--avatar-border: 0px none;
+		--avatar-shadow: none;
+		--avatar-size-sm: 1.5rem;
+		--avatar-size-md: 2rem;
+		--avatar-size-lg: 2.5rem;
+
+		--toast-border: var(--border-thin);
+		--toast-icon-fg-accent: 1;
+		--toast-timer-height: 2px;
+
+		--table-bg: transparent;
+		--table-border: 0px none;
+		--table-shadow: none;
+		--table-head-bg: transparent;
+		--table-row-hover-bg: color-mix(in srgb, var(--bg-surface-muted) 50%, transparent);
+		--table-row-selected-bg: var(--bg-surface-muted);
+		--table-row-selected-marker: none;
+
+		--link-primary-fg: var(--color-ink);
+
+		--list-secondary-bg: #f5f5f5;
+		--list-secondary-fg: #171717;
+		--list-secondary-border: var(--border-width-md) solid transparent;
+		--list-item-border: var(--border-width-md) solid transparent;
+		--list-current: var(--bg-surface-muted);
+		--list-current-fg: var(--color-ink);
+		--list-gap: var(--space-2);
+
+		--layout-bg: var(--bg-main);
+		--layout-sidebar-bg: #fafafa;
+		--layout-rail-bg: #fafafa;
+		--layout-rail-current-bg: #f5f5f5;
+		--layout-rail-current-fg: #171717;
+
+		--drawer-shadow: none;
+		--sheet-border: var(--border-thin);
+		--sheet-shadow: var(--shadow-overlay);
+		--sheet-scrim-bg: rgba(0, 0, 0, 0.5);
+		--layout-scrim-bg: rgba(0, 0, 0, 0.5);
+
+		--button-radius: var(--radius);
+		--button-gap: 6px;
+		--button-outline-bg: var(--bg-main);
+		--button-outline-focus-border-color: var(--color-ring);
+		--button-outline-shadow: none;
+		--button-secondary-border-color: transparent;
+		--button-destructive-bg: color-mix(in srgb, var(--bg-destructive) 10%, var(--bg-main));
+		--button-destructive-hover-bg: color-mix(in srgb, var(--bg-destructive) 20%, var(--bg-main));
+		--color-on-destructive: color-mix(in srgb, var(--bg-destructive) 85%, var(--color-ink));
+
+		--button-primary-disabled-bg: var(--button-primary-bg);
+		--button-primary-disabled-fg: var(--button-primary-fg);
+		--button-primary-disabled-border-color: transparent;
+		--button-secondary-disabled-bg: var(--button-secondary-bg);
+		--button-secondary-disabled-fg: var(--button-secondary-fg);
+		--button-secondary-disabled-border-color: transparent;
+		--button-outline-disabled-bg: var(--button-outline-bg);
+		--button-outline-disabled-fg: var(--color-ink);
+		--button-outline-disabled-border-color: var(--color-input);
+		--button-destructive-disabled-bg: var(--button-destructive-bg);
+		--button-destructive-disabled-fg: var(--color-on-destructive);
+		--button-destructive-disabled-border-color: transparent;
+
+		--card-radius: calc(var(--radius) * 1.4);
+		--card-footer-button-border: var(--border-width-thin) solid transparent;
+		--card-footer-outline-border: var(--border-width-thin) solid var(--color-input);
+
+		--field-radius: var(--radius);
+		--field-border: var(--border-width-thin) solid var(--color-input);
+		--field-bg: var(--bg-input);
+		--field-disabled-bg: var(--bg-input);
+		--field-disabled-fg: var(--color-ink);
+		--field-disabled-border-color: var(--color-input);
+		--textarea-min-height: calc(
+			1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin)
+		);
+		--dropzone-border: var(--border-width-thin) dashed var(--color-input);
+		--dropzone-invalid-shadow:
+			0 0 0 1px var(--bg-destructive), 0 0 0 3px var(--focus-ring-destructive-color);
+
+		--checkbox-size: 1rem;
+		--checkbox-radius: calc(var(--radius) * 0.4);
+		--checkbox-border: var(--border-width-md) solid var(--color-input);
+		--checkbox-bg: var(--bg-input);
+		--checkbox-checked-border-color: var(--bg-primary);
+		--checkbox-disabled-bg: var(--bg-input);
+		--checkbox-disabled-fg: var(--color-ink);
+		--checkbox-disabled-border-color: var(--color-input);
+		--checkbox-disabled-checked-bg: var(--bg-primary);
+		--checkbox-disabled-checked-fg: var(--color-on-accent);
+
+		--radio-border: var(--border-width-md) solid var(--color-input);
+		--radio-bg: var(--bg-input);
+		--radio-checked-bg: var(--bg-input);
+		--radio-dot-color: var(--bg-primary);
+		--radio-disabled-bg: var(--bg-input);
+		--radio-disabled-fg: var(--color-ink);
+		--radio-disabled-border-color: var(--color-input);
+
+		--switch-height: 1.15rem;
+		--switch-width: 2rem;
+		--switch-radius: 999px;
+		--switch-border: var(--border-width-md) solid transparent;
+		--switch-bg: var(--color-input);
+		--switch-thumb-inset: 0px;
+		--switch-disabled-bg: var(--color-input);
+		--switch-disabled-fg: var(--bg-main);
+		--switch-disabled-border-color: transparent;
+		--switch-disabled-checked-bg: var(--bg-primary);
+
+		--slider-thumb-size: 1rem;
+		--slider-radius: 999px;
+		--slider-thumb-border: var(--border-width-md) solid var(--bg-primary);
+		--slider-disabled-bg: var(--bg-surface-muted);
+		--slider-disabled-border-color: var(--bg-primary);
+
+		--badge-radius: 999px;
+		--badge-padding: 6px var(--space-4);
+		--badge-border: var(--border-width-sm) solid transparent;
+		--avatar-radius: 999px;
+		--progress-radius: 999px;
+		--skeleton-radius: calc(var(--radius) * 0.8);
+		--kbd-radius: calc(var(--radius) * 0.6);
+		--accordion-radius: 0px;
+		--popover-radius: calc(var(--radius) * 0.8);
+		--menu-radius: calc(var(--radius) * 0.8);
+		--drawer-radius: var(--radius);
+		--sheet-radius: var(--radius);
+
+		--menu-item-radius: calc(var(--radius) * 0.6);
+		--menu-item-bg: transparent;
+		--menu-item-padding: 6px var(--space-4);
+		--menu-item-height: calc(1lh + 12px + var(--border-width-thin));
+		--menu-item-divider-color: transparent;
+		--menu-item-disabled-bg: transparent;
+		--menu-item-disabled-fg: var(--color-ink);
+
+		--select-panel-bg: var(--bg-surface);
+		--select-panel-shadow: var(--shadow-overlay);
+		--select-item-check: '✓';
+		--select-item-selected-bg: transparent;
+		--select-item-selected-fg: var(--color-ink);
+		--select-item-selected-active-bg: var(--bg-surface-muted);
+
+		--tooltip-radius: calc(var(--radius) * 0.6);
+		--tooltip-border: 0px none;
+		--tooltip-shadow: none;
+		--tooltip-padding: 6px var(--space-6);
+		--tooltip-font-size: 12px;
+
+		--toast-radius: calc(var(--radius) * 0.8);
+		--toast-bg: var(--bg-surface);
+		--toast-shadow: var(--shadow-overlay);
+
+		--notice-radius: var(--radius);
+		--notice-border: var(--border-thin);
+		--notice-padding: var(--space-6);
+		--notice-error-fg: var(--bg-destructive);
+
+		--table-head-font: 500 14px / 1.7 var(--font-family);
+		--table-header-border: var(--border-thin);
+		--table-cell-padding: var(--space-4);
+
+		--tabs-list-radius: var(--radius);
+		--tabs-tab-radius: calc(var(--radius) * 0.8);
+		--tabs-tab-padding: 2px var(--space-4);
+		--tabs-tab-fg: var(--color-muted);
+		--tabs-tab-active-bg: var(--bg-main);
+		--tabs-tab-active-fg: var(--color-ink);
+		--tabs-tab-active-shadow: var(--shadow-raised);
+	}
+
+	[data-theme='modern'][data-mode='dark'],
+	[data-theme='modern'] [data-mode='dark']:not([data-theme]) {
+		--button-destructive-bg: color-mix(in srgb, var(--bg-destructive) 20%, var(--bg-main));
+		--button-destructive-hover-bg: color-mix(in srgb, var(--bg-destructive) 30%, var(--bg-main));
+		--color-on-destructive: var(--bg-destructive);
+		--button-outline-bg: var(--bg-input);
+		--button-outline-hover-bg: color-mix(in srgb, var(--color-input) 50%, transparent);
+	}
+
+	[data-theme='modern'] [data-part='button'] {
+		--spinner-size-md: 1rem;
+	}
+
+	[data-theme='modern'] [data-part='tab'] {
+		--button-radius: var(--tabs-tab-radius);
+		--button-padding: var(--tabs-tab-padding);
+		--button-shadow: none;
+		--button-outline-shadow: none;
+		--button-hover-filter: none;
+		--button-pressed-filter: none;
+		--button-outline-bg: transparent;
+		--button-outline-fg: var(--tabs-tab-fg);
+		--button-outline-hover-fg: var(--tabs-tab-active-fg);
+		--button-outline-hover-bg: transparent;
+		--button-outline-pressed-bg: transparent;
+		--button-outline-border-color: transparent;
+		--button-primary-bg: var(--tabs-tab-active-bg);
+		--button-primary-fg: var(--tabs-tab-active-fg);
+		--button-secondary-bg: var(--tabs-tab-active-bg);
+		--button-secondary-fg: var(--tabs-tab-active-fg);
+		--button-secondary-hover-bg: var(--tabs-tab-active-bg);
+		--button-filled-shadow: var(--tabs-tab-active-shadow);
+		--button-secondary-hover-shadow: var(--tabs-tab-active-shadow);
+		--button-secondary-pressed-shadow: var(--tabs-tab-active-shadow);
+	}
+
+	[data-theme='modern'] [data-part='list-item'],
+	[data-theme='modern'] [data-part='layout-button'] {
+		--button-outline-shadow: none;
+		--button-outline-bg: transparent;
+		--button-outline-border-color: transparent;
+	}
+
+	[data-theme='modern'] [data-part='list-item'] {
+		--list-item-bg: transparent;
+		--list-current: var(--bg-surface-muted);
+		--list-current-fg: var(--color-ink);
+	}
+}

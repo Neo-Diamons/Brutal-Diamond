@@ -110,7 +110,7 @@ export default defineConfig({
 							}
 						}
 					] satisfies TestProjectConfiguration[])
-				: (['base', 'neo-brutalism', 'outline'].flatMap((theme) =>
+				: (['base', 'modern', 'neo-brutalism', 'outline'].flatMap((theme) =>
 						['light', 'dark'].map((mode) => ({
 							extends: true,
 							define: {

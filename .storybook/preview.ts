@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 import '../src/styles/theming/font';
 import '../src/styles/index.css';
+import '@fontsource-variable/geist';
+import '../src/styles/theming/themes/modern/index.css';
 import '../src/styles/theming/themes/neo-brutalism/index.css';
 import '../src/styles/theming/themes/outline/index.css';
 import '../src/styles/theming/modes/dark.css';

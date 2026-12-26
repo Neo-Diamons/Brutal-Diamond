@@ -65,6 +65,7 @@
 			"default": "./dist/src/index.js"
 		},
 		"./styles.css": "./dist/src/styles/index.css",
+		"./themes/modern.css": "./dist/src/styles/theming/themes/modern/index.css",
 		"./themes/neo-brutalism.css": "./dist/src/styles/theming/themes/neo-brutalism/index.css",
 		"./themes/outline.css": "./dist/src/styles/theming/themes/outline/index.css",
 		"./modes/dark.css": "./dist/src/styles/theming/modes/dark.css",
@@ -94,6 +95,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@fontsource-variable/geist": "^6.0.0",
 		"@fontsource-variable/karla": "^6.0.0",
 		"@storybook/addon-a11y": "^11.1.0",
 		"@storybook/addon-docs": "^11.1.0",

@@ -4,10 +4,13 @@ import { createRawSnippet } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
+import './themes/modern/index.css';
+import './themes/neo-brutalism/index.css';
 import Badge from '#lib/primitives/badge/Badge.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
 import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 import Input from '#lib/primitives/form/input/Input.svelte';
+import { setTheme } from './theme';
 
 const label = createRawSnippet(() => ({ render: () => '<span>Go</span>' }));
 const added: Element[] = [];
@@ -25,6 +28,49 @@ const button = () => page.getByRole('button', { name: 'Go' }).element();
 
 afterEach(() => {
 	added.splice(0).forEach((el) => el.remove());
+	delete document.documentElement.dataset.theme;
+	delete document.documentElement.dataset.mode;
+});
+
+describe('customising the modern theme', () => {
+	it('squares the controls with a --radius override on :root', async () => {
+		await setTheme('modern');
+		override(':root { --radius: 0px; }');
+		render(Button, { children: label });
+		render(Input, { label: 'Name' });
+		render(Checkbox, { label: 'Agree' });
+
+		for (const el of [
+			button(),
+			page.getByRole('textbox').element(),
+			page.getByRole('checkbox').element()
+		]) {
+			expect(styleOf(el).borderTopLeftRadius).toBe('0px');
+		}
+	});
+
+	it('lets one component radius differ from the others', async () => {
+		await setTheme('modern');
+		override(':root { --button-radius: 3px; }');
+		render(Button, { children: label });
+		render(Input, { label: 'Name' });
+
+		expect(styleOf(button()).borderTopLeftRadius).toBe('3px');
+		expect(styleOf(page.getByRole('textbox').element()).borderTopLeftRadius).toBe('10px');
+	});
+
+	it('does not pass its component tokens to a nested theme', async () => {
+		await setTheme('modern');
+		const nested = document.createElement('div');
+		nested.dataset.theme = 'neo-brutalism';
+		document.body.append(nested);
+		added.push(nested);
+
+		for (const token of ['--button-radius', '--field-bg', '--checkbox-border']) {
+			expect(styleOf(document.documentElement).getPropertyValue(token)).not.toBe('');
+			expect(styleOf(nested).getPropertyValue(token)).toBe('');
+		}
+	});
 });
 
 describe('corner radius', () => {
