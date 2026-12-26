@@ -13,6 +13,7 @@
 		--padding-action: var(--padding-action-block) var(--space-6);
 		--padding-item: var(--space-3) var(--space-5);
 		--padding-control: var(--padding-action);
+		--input-icon-inset: var(--space-6);
 
 		--accordion-gap: var(--gap-md);
 

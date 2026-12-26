@@ -642,6 +642,7 @@
 		--padding-action: var(--padding-action-block) var(--space-8);
 		--padding-item: var(--space-5) var(--space-7);
 		--padding-control: var(--padding-action);
+		--input-icon-inset: var(--space-8);
 
 		--margin-button: 0px;
 		--margin-field: var(--margin-button);

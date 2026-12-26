@@ -13,6 +13,7 @@
 		[data-theme='modern']:not([data-density]):not([data-density='comfortable'] *) {
 		--padding-action-block: calc(var(--space-unit) * 1.5);
 		--padding-control: var(--padding-action-block) var(--space-4);
+		--input-icon-inset: var(--space-4);
 		--padding-item: var(--space-2) var(--space-3);
 
 		--accordion-gap: 0px;

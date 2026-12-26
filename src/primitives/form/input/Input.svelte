@@ -140,10 +140,11 @@
 		.icon {
 			position: absolute;
 			inset-block: 0 var(--margin-field);
-			inset-inline-start: var(--space-8);
+			inset-inline-start: calc(var(--input-icon-inset) + var(--border-width-thin));
 			display: flex;
 			align-items: center;
-			color: var(--color-muted);
+			font: var(--font-field);
+			color: var(--color-on-surface-muted);
 			pointer-events: none;
 		}
 
@@ -155,10 +156,11 @@
 		.toggle {
 			position: absolute;
 			inset-block: 0 var(--margin-field);
-			inset-inline-end: var(--space-8);
+			inset-inline-end: calc(var(--input-icon-inset) + var(--border-width-thin));
 			display: flex;
 			align-items: center;
 			padding: 0;
+			font: var(--font-field);
 			color: var(--color-on-surface-muted);
 			background: none;
 			border: 0;
@@ -199,11 +201,11 @@
 		}
 
 		.input.with-icon {
-			padding-inline-start: calc(var(--space-8) + 1.25em + var(--gap-xs));
+			padding-inline-start: calc(var(--input-icon-inset) + var(--icon-size-md) + var(--gap-sm));
 		}
 
 		.input.with-toggle {
-			padding-inline-end: calc(var(--space-8) + 1.25em + var(--gap-xs));
+			padding-inline-end: calc(var(--input-icon-inset) + var(--icon-size-md) + var(--gap-sm));
 		}
 
 		.input {

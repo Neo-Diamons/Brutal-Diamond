@@ -4,6 +4,9 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/neo-brutalism/index.css';
+import '#lib/styles/theming/themes/modern/index.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
 import Input from './Input.svelte';
 
@@ -200,5 +203,38 @@ describe('Input', () => {
 
 			expect(toggle.getBoundingClientRect().left).toBeGreaterThanOrEqual(textEnd - 1);
 		});
+	});
+});
+
+describe('the spacing of an input icon', () => {
+	const icon = createRawSnippet(() => ({ render: () => '<svg></svg>' }));
+
+	it.each(
+		['base', 'neo-brutalism', 'modern', 'outline'].flatMap((theme) =>
+			['comfortable', 'compact'].map((density) => [theme, density])
+		)
+	)('lines up with plain text in the %s theme, %s', async (theme, density) => {
+		Object.assign(document.documentElement.dataset, { theme, density });
+		try {
+			await render(Input, { label: 'Plain' });
+			await render(Input, { label: 'Search', icon });
+
+			const plain = page.getByRole('textbox', { name: 'Plain' }).element();
+			const field = page.getByRole('textbox', { name: 'Search' }).element();
+			const mark = document.querySelector('.icon svg')!.getBoundingClientRect();
+			const box = field.getBoundingClientRect();
+			const textStart = (element: Element) => {
+				const style = getComputedStyle(element);
+				return parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+			};
+			const gap = box.left + textStart(field) - mark.right;
+
+			expect(Math.abs(mark.left - box.left - textStart(plain))).toBeLessThan(0.5);
+			expect(gap).toBeGreaterThanOrEqual(5.5);
+			expect(gap).toBeLessThanOrEqual(8.5);
+		} finally {
+			delete document.documentElement.dataset.theme;
+			delete document.documentElement.dataset.density;
+		}
 	});
 });

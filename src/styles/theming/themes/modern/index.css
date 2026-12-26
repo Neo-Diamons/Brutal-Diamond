@@ -81,6 +81,7 @@
 		--padding-action-block: 5px;
 		--padding-action: var(--padding-action-block) var(--space-8);
 		--padding-control: var(--padding-action-block) var(--space-5);
+		--input-icon-inset: var(--space-5);
 		--padding-item: var(--space-4);
 	}
 
