@@ -109,7 +109,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--field-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 
 			outline: var(--outline-hidden);

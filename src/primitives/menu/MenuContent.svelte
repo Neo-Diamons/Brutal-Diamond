@@ -179,7 +179,7 @@
 			background-color: var(--menu-bg);
 			color: var(--menu-fg);
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--menu-radius, var(--radius));
 			box-shadow: var(--menu-shadow);
 			outline: none;
 			transform-origin: var(--bd-panel-origin);

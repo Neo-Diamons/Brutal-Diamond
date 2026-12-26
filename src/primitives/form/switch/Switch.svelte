@@ -84,7 +84,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-md);
-			border-radius: var(--radius);
+			border-radius: var(--switch-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 
 			cursor: pointer;
@@ -102,6 +102,7 @@
 			width: var(--bd-switch-thumb-size);
 			height: var(--bd-switch-thumb-size);
 			background-color: var(--switch-thumb-bg);
+			border-radius: var(--switch-thumb-radius, 0);
 			transition: inset-inline-start var(--duration-state) var(--ease-pop);
 		}
 

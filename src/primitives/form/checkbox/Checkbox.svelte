@@ -89,7 +89,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-md);
-			border-radius: var(--radius);
+			border-radius: var(--checkbox-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 
 			cursor: pointer;

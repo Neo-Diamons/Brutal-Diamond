@@ -120,7 +120,7 @@
 			text-decoration: none;
 
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--button-radius, var(--radius));
 			box-shadow: var(--button-shadow, var(--shadow-flat));
 			outline: var(--outline-hidden);
 			transition:

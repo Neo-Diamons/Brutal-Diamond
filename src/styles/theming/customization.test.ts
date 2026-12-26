@@ -6,6 +6,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import Badge from '#lib/primitives/badge/Badge.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
+import Input from '#lib/primitives/form/input/Input.svelte';
 
 const label = createRawSnippet(() => ({ render: () => '<span>Go</span>' }));
 const added: Element[] = [];
@@ -23,6 +24,17 @@ const button = () => page.getByRole('button', { name: 'Go' }).element();
 
 afterEach(() => {
 	added.splice(0).forEach((el) => el.remove());
+});
+
+describe('corner radius', () => {
+	it('lets one component radius differ from the others', () => {
+		override(':root { --radius: 8px; --button-radius: 3px; }');
+		render(Button, { children: label });
+		render(Input, { label: 'Name' });
+
+		expect(styleOf(button()).borderTopLeftRadius).toBe('3px');
+		expect(styleOf(page.getByRole('textbox').element()).borderTopLeftRadius).toBe('8px');
+	});
 });
 
 describe('text colour per accent', () => {

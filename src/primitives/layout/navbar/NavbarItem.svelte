@@ -133,7 +133,7 @@
 			background: none;
 			border-block: 0;
 			border-inline: var(--navbar-item-border);
-			border-radius: 0;
+			border-radius: var(--navbar-item-radius, var(--radius));
 			outline: var(--outline-hidden);
 			cursor: pointer;
 		}

@@ -120,7 +120,7 @@
 			background-color: var(--menu-bg);
 			border: 0;
 			border-block-end: var(--border-width-thin) solid transparent;
-			border-radius: 0;
+			border-radius: var(--menu-item-radius, 0);
 			outline: var(--outline-hidden);
 			outline-offset: var(--outline-inset-offset);
 			cursor: pointer;

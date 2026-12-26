@@ -64,7 +64,7 @@
 			letter-spacing: var(--tracking-wide);
 			text-transform: var(--text-transform);
 			border: var(--border-sm);
-			border-radius: var(--radius);
+			border-radius: var(--badge-radius, var(--radius));
 			box-shadow: var(--shadow-badge);
 		}
 

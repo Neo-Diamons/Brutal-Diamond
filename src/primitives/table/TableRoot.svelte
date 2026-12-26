@@ -107,7 +107,7 @@
 			color: var(--color-ink);
 
 			border: var(--table-border);
-			border-radius: var(--radius);
+			border-radius: var(--table-radius, var(--radius));
 			box-shadow: var(--table-shadow);
 		}
 		.scroll:focus-visible {

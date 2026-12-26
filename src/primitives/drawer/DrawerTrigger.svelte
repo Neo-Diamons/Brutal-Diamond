@@ -107,18 +107,26 @@
 
 		:global(.drawer[data-side='start']) .trigger {
 			border-inline-start: none;
+			border-start-end-radius: var(--drawer-radius, var(--radius));
+			border-end-end-radius: var(--drawer-radius, var(--radius));
 		}
 
 		:global(.drawer[data-side='end']) .trigger {
 			border-inline-end: none;
+			border-start-start-radius: var(--drawer-radius, var(--radius));
+			border-end-start-radius: var(--drawer-radius, var(--radius));
 		}
 
 		:global(.drawer[data-side='top']) .trigger {
 			border-block-start: none;
+			border-end-start-radius: var(--drawer-radius, var(--radius));
+			border-end-end-radius: var(--drawer-radius, var(--radius));
 		}
 
 		:global(.drawer[data-side='bottom']) .trigger {
 			border-block-end: none;
+			border-start-start-radius: var(--drawer-radius, var(--radius));
+			border-start-end-radius: var(--drawer-radius, var(--radius));
 		}
 
 		.outline {

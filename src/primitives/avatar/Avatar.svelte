@@ -68,7 +68,7 @@
 			align-items: center;
 			justify-content: center;
 			overflow: hidden;
-			border-radius: var(--radius);
+			border-radius: var(--avatar-radius, var(--radius));
 			box-sizing: border-box;
 			vertical-align: middle;
 			background-color: var(--avatar-bg);

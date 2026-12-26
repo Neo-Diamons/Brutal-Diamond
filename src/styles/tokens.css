@@ -433,6 +433,31 @@
 		--color-on-primary: initial;
 		--color-on-secondary: initial;
 
+		--accordion-radius: initial;
+		--avatar-radius: initial;
+		--badge-radius: initial;
+		--button-radius: initial;
+		--card-radius: initial;
+		--checkbox-radius: initial;
+		--drawer-radius: initial;
+		--field-radius: initial;
+		--kbd-radius: initial;
+		--menu-radius: initial;
+		--menu-item-radius: initial;
+		--navbar-radius: initial;
+		--navbar-item-radius: initial;
+		--notice-radius: initial;
+		--popover-radius: initial;
+		--progress-radius: initial;
+		--sheet-radius: initial;
+		--skeleton-radius: initial;
+		--slider-radius: initial;
+		--switch-radius: initial;
+		--switch-thumb-radius: initial;
+		--table-radius: initial;
+		--toast-radius: initial;
+		--tooltip-radius: initial;
+
 		--video-bg: #000000;
 		--video-border: var(--border-thick);
 		--video-controls-fg: #ffffff;

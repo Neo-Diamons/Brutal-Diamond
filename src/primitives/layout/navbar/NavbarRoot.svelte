@@ -101,6 +101,7 @@
 			background: var(--navbar-bg);
 			color: var(--navbar-fg);
 			border-block-start: var(--navbar-border);
+			border-radius: var(--navbar-radius, 0);
 			box-shadow: var(--navbar-shadow);
 		}
 

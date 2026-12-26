@@ -150,7 +150,7 @@
 			--color-muted: var(--color-on-surface-muted);
 
 			border: var(--border-width-thin) dashed var(--color-line);
-			border-radius: var(--radius);
+			border-radius: var(--field-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 			transition:
 				transform var(--duration-press) ease,

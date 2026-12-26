@@ -148,7 +148,7 @@
 			--color-muted: var(--color-on-surface-muted);
 			color: var(--color-ink);
 			border: var(--border-thick);
-			border-radius: var(--radius);
+			border-radius: var(--card-radius, var(--radius));
 			box-shadow: var(--shadow-raised);
 		}
 

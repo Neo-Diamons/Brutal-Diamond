@@ -181,7 +181,7 @@
 			min-block-size: calc(1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin));
 			background-color: var(--bg-main);
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--field-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 			transition:
 				transform var(--duration-press) ease,
@@ -259,7 +259,7 @@
 			background-color: var(--bg-main);
 
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--field-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 
 			outline: var(--outline-hidden);

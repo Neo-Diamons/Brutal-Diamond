@@ -117,7 +117,7 @@
 			overflow: hidden;
 			background: var(--progress-track-bg);
 			border: var(--progress-border);
-			border-radius: var(--radius);
+			border-radius: var(--progress-radius, var(--radius));
 			box-shadow: var(--progress-shadow);
 		}
 

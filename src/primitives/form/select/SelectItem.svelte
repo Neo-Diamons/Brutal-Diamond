@@ -125,6 +125,7 @@
 			overflow: hidden;
 			color: var(--color-ink);
 			background-color: var(--bg-main);
+			border-radius: var(--menu-item-radius, 0);
 			border-block-end: var(--border-width-thin) solid transparent;
 			outline: var(--outline-hidden);
 			outline-offset: var(--outline-inset-offset);

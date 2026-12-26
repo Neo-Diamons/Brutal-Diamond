@@ -95,6 +95,19 @@ single instance:
 Svelte scopes `<style>` to the component that declares it, so use `:global(...)` (or a
 stylesheet) to reach the rule of a library component.
 
+### Corners
+
+`--radius` sets the corners of every component. To change one kind only, set its
+`--<component>-radius` token, such as `--button-radius`. Text inputs and selects share
+`--field-radius`. The full list is in
+`src/styles/tokens.css`.
+
+```css
+:root {
+	--button-radius: 999px;
+}
+```
+
 ### Text on accent colours
 
 `--color-on-accent` is the text on the primary, secondary and destructive fills. `--color-on-primary`,

@@ -162,7 +162,7 @@
 			background-color: var(--popover-bg);
 			color: var(--popover-fg);
 			border: var(--border-thick);
-			border-radius: var(--radius);
+			border-radius: var(--popover-radius, var(--radius));
 			box-shadow: var(--popover-shadow);
 			transform-origin: var(--bd-panel-origin);
 		}

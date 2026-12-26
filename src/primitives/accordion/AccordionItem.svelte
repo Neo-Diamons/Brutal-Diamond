@@ -104,7 +104,7 @@
 			background-color: var(--bg-main);
 			color: var(--color-on-surface);
 			border: var(--accordion-border);
-			border-radius: var(--radius);
+			border-radius: var(--accordion-radius, var(--radius));
 			box-shadow: var(--accordion-shadow);
 			interpolate-size: allow-keywords;
 			transition:

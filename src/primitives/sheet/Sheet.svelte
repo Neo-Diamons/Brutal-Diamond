@@ -161,6 +161,8 @@
 			background: var(--sheet-bg);
 			color: var(--sheet-fg);
 			border-block-start: var(--sheet-border);
+			border-start-start-radius: var(--sheet-radius, var(--radius));
+			border-start-end-radius: var(--sheet-radius, var(--radius));
 			box-shadow: var(--sheet-shadow);
 			outline: var(--outline-hidden);
 			transform: translateY(0);

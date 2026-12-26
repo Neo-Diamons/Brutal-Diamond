@@ -121,7 +121,7 @@
 			background-color: var(--tooltip-bg);
 			color: var(--tooltip-fg);
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--tooltip-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 			font: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-body)
 				var(--font-family);

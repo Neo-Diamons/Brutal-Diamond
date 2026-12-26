@@ -53,7 +53,7 @@
 			background-color: var(--kbd-bg);
 			color: var(--kbd-fg);
 			border: var(--kbd-border);
-			border-radius: var(--radius);
+			border-radius: var(--kbd-radius, var(--radius));
 			box-shadow: var(--kbd-shadow);
 		}
 	}

@@ -131,7 +131,7 @@
 				var(--slider-track-bg) var(--bd-slider-fill)
 			);
 			border: var(--border-md);
-			border-radius: var(--radius);
+			border-radius: var(--slider-radius, var(--radius));
 		}
 
 		.slider::-moz-range-track {
@@ -142,7 +142,7 @@
 				var(--slider-track-bg) var(--bd-slider-fill)
 			);
 			border: var(--border-md);
-			border-radius: var(--radius);
+			border-radius: var(--slider-radius, var(--radius));
 			box-sizing: border-box;
 		}
 
@@ -154,7 +154,7 @@
 			margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
 			background: var(--slider-thumb-bg);
 			border: var(--border-md);
-			border-radius: var(--radius);
+			border-radius: var(--slider-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 		}
 
@@ -164,7 +164,7 @@
 			height: var(--slider-thumb-size);
 			background: var(--slider-thumb-bg);
 			border: var(--border-md);
-			border-radius: var(--radius);
+			border-radius: var(--slider-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 		}
 

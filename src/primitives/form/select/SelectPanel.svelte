@@ -59,7 +59,7 @@
 			background-color: var(--bg-main);
 			color: inherit;
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-radius: var(--menu-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 			transform-origin: top center;
 			--bd-panel-scale-x: 1;
