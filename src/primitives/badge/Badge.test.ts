@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import '#lib/styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { contrast } from '#lib/testing/contrast';

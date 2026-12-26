@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import '#lib/styles/index.css';
-import './themes/neo-brutalism.css';
-import './themes/outline.css';
+import './themes/neo-brutalism/index.css';
+import './themes/outline/index.css';
 import './modes/dark.css';
 import './font';
 import { modes, themes } from './registry';
@@ -186,10 +186,10 @@ describe('theme', () => {
 });
 
 const files = (glob: Record<string, string>) =>
-	Object.entries(glob).map(([path, css]) => [path.split('/').pop()!, css] as const);
+	Object.entries(glob).map(([path, css]) => [path.split('/').slice(2).join('/'), css] as const);
 
 const themeFiles = files(
-	import.meta.glob('./themes/*.css', { query: '?raw', import: 'default', eager: true })
+	import.meta.glob('./themes/*/index.css', { query: '?raw', import: 'default', eager: true })
 );
 const modeFiles = files(
 	import.meta.glob('./modes/*.css', { query: '?raw', import: 'default', eager: true })

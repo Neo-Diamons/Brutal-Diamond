@@ -116,7 +116,9 @@ Wrap everything in the component layer, and only use tokens:
   a component sets for its own use, not for consumers, starts with `--bd-` (`--bd-ratio`).
 - **Where they live:** layout, derived tokens (shadows, composite borders) and the default value of
   every component token in `src/styles/tokens.css`; per-theme primitives in
-  `src/styles/theming/themes/`; neutrals per colour mode in `src/styles/theming/modes/`.
+  `src/styles/theming/themes/<name>/`; neutrals per colour mode in `src/styles/theming/modes/`.
+- **Theme folders:** `themes/<name>/index.css` is the entry. It holds the theme's root tokens and
+  imports its other files, such as `components.css` for tokens scoped to one component.
 - **Order in `tokens.css`:** tokens are grouped by family, one group per blank line, with no comments.
   The `:root` block holds the scales (widths, spacing, motion, type) that themes don't override.
   The `:where(:root, [data-theme], [data-mode])` block holds the defaults that themes and modes

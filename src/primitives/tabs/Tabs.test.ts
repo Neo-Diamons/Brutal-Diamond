@@ -4,8 +4,8 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet, getContext, mount, unmount, type Component, type Snippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism.css';
-import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/themes/neo-brutalism/index.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import '#lib/styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';

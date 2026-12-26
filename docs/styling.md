@@ -141,7 +141,7 @@ To change a token for one theme or mode only, scope it with the attribute:
 
 ## Build your own theme
 
-Copy a file from `themes/` (and `modes/` for colours) as a starting point: a theme is a set of
+Copy a theme's `themes/<name>/index.css` (and a file from `modes/` for colours) as a starting point: a theme is a set of
 primitives (accent colours, `--shadow-offset`, font weights, tracking) plus the component tokens
 that differ. Declare it with your own attribute value:
 

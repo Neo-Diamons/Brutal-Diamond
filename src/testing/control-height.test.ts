@@ -6,8 +6,8 @@ import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/theming/font';
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism.css';
-import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/themes/neo-brutalism/index.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import '#lib/styles/theming/modes/dark.css';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';

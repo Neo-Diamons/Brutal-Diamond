@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import '#lib/styles/theming/modes/dark.css';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import Input from '#lib/primitives/form/input/Input.svelte';

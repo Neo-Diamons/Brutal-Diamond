@@ -19,12 +19,12 @@ export const themes = {
 	'neo-brutalism': {
 		label: 'Neo-Brutalism',
 		mode: 'light',
-		load: () => import('./themes/neo-brutalism.css')
+		load: () => import('./themes/neo-brutalism/index.css')
 	},
 	outline: {
 		label: 'Outline',
 		mode: 'dark',
-		load: () => import('./themes/outline.css')
+		load: () => import('./themes/outline/index.css')
 	}
 } satisfies Record<
 	string,

@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
 import '../src/styles/theming/font';
 import '../src/styles/index.css';
-import '../src/styles/theming/themes/neo-brutalism.css';
-import '../src/styles/theming/themes/outline.css';
+import '../src/styles/theming/themes/neo-brutalism/index.css';
+import '../src/styles/theming/themes/outline/index.css';
 import '../src/styles/theming/modes/dark.css';
 import './preview.css';
 import {

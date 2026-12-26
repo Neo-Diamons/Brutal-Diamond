@@ -4,7 +4,7 @@ import { cleanup, render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import { setTheme } from '#lib/styles/theming/theme';
 import { tabTo } from '#lib/testing/focus';
 import FlushHarness from './CardFooterFlushHarness.test.svelte';

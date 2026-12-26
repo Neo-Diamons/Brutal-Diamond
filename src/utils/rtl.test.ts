@@ -4,7 +4,7 @@ import { cdp, page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism.css';
+import '#lib/styles/theming/themes/neo-brutalism/index.css';
 import { InputFile } from '#lib/primitives/form/input-file';
 import { InputNumber } from '#lib/primitives/form/input-number';
 import { Slider } from '#lib/primitives/form/slider';
