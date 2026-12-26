@@ -104,6 +104,13 @@
 		--tabs-panel-focus-outline: var(--outline-focus);
 		--tabs-panel-focus-offset: var(--outline-focus-offset);
 
+		--select-chevron-size: 1.25rem;
+		--select-chevron-color: var(--color-ink);
+		--select-chevron-border-block: 0px none;
+		--select-chevron-border-inline: 0px none;
+		--select-chevron-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+
 		--toast-icon-fg-accent: 0;
 		--toast-icon-border-width: var(--border-width-sm);
 		--toast-timer-height: var(--space-2);
