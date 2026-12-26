@@ -97,14 +97,14 @@
 	@layer bd.components {
 		.stepper {
 			position: absolute;
-			inset-block: 0;
-			inset-inline-end: 0;
+			inset-block: var(--border-width-thin);
+			inset-inline-end: var(--border-width-thin);
 			display: flex;
 			flex-direction: column;
-			width: calc(var(--input-number-stepper-width) + var(--border-width-thin) * 2);
-			border: var(--border-thin);
-			border-start-end-radius: var(--field-radius, var(--radius));
-			border-end-end-radius: var(--field-radius, var(--radius));
+			width: var(--input-number-stepper-width);
+			border-inline-start: var(--field-border, var(--border-thin));
+			border-start-end-radius: calc(var(--field-radius, var(--radius)) - var(--border-width-thin));
+			border-end-end-radius: calc(var(--field-radius, var(--radius)) - var(--border-width-thin));
 		}
 
 		.step {
@@ -113,7 +113,7 @@
 			align-items: center;
 			justify-content: center;
 			padding: 0;
-			color: var(--color-on-surface);
+			color: var(--input-number-stepper-fg);
 			background: none;
 			border: 0;
 			cursor: pointer;
@@ -140,18 +140,18 @@
 		}
 
 		.step:disabled {
-			color: var(--color-disabled);
+			color: var(--input-number-stepper-disabled-fg);
 			cursor: not-allowed;
 		}
 
 		.step > svg {
-			width: var(--icon-size-md);
-			height: var(--icon-size-md);
+			width: 1em;
+			height: 1em;
 			fill: none;
 			stroke: currentColor;
-			stroke-width: 3.5;
-			stroke-linecap: square;
-			stroke-linejoin: miter;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
 		}
 	}
 </style>

@@ -3,6 +3,10 @@ import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
+import '#lib/styles/theming/themes/neo-brutalism/index.css';
+import '#lib/styles/theming/modes/dark.css';
+import '#lib/styles/theming/themes/modern/index.css';
+import '#lib/styles/theming/themes/outline/index.css';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
 import InputNumber from './InputNumber.svelte';
 
@@ -233,15 +237,15 @@ describe('InputNumber', () => {
 			expect(page.getByRole('button', { name: 'Increase' }).elements()).toHaveLength(0);
 		});
 
-		it('rounds only its outer corners, like the field', async () => {
+		it('rounds only its outer corners, just inside the border of the field', async () => {
 			document.documentElement.style.setProperty('--field-radius', '8px');
 			onTestFinished(() => void document.documentElement.style.removeProperty('--field-radius'));
 			render(InputNumber, { label: 'Qty' });
 			const up = page.getByRole('button', { name: 'Increase' }).element();
 			const down = page.getByRole('button', { name: 'Decrease' }).element();
 
-			expect(getComputedStyle(up).borderTopRightRadius).toBe('8px');
-			expect(getComputedStyle(down).borderBottomRightRadius).toBe('8px');
+			expect(getComputedStyle(up).borderTopRightRadius).toBe('7px');
+			expect(getComputedStyle(down).borderBottomRightRadius).toBe('7px');
 			expect(getComputedStyle(up.parentElement!).borderTopLeftRadius).toBe('0px');
 		});
 
@@ -340,5 +344,78 @@ describe('InputNumber', () => {
 				.element(page.getByRole('spinbutton', { name: 'Price' }))
 				.not.toHaveAccessibleDescription();
 		});
+	});
+});
+
+describe('the outline around the stepper', () => {
+	it.each(
+		['base', 'neo-brutalism', 'modern', 'outline'].flatMap((theme) =>
+			['rest', 'focus', 'invalid', 'disabled'].map((state) => [theme, state])
+		)
+	)('is the border of the field in the %s theme, %s', async (theme, state) => {
+		document.documentElement.dataset.theme = theme;
+		try {
+			await render(InputNumber, {
+				label: 'Seats',
+				value: 3,
+				disabled: state === 'disabled',
+				'aria-invalid': state === 'invalid'
+			});
+			const field = page.getByRole('spinbutton').element() as HTMLElement;
+			if (state === 'focus') field.focus();
+			const stepper = document.querySelector('.stepper')!;
+
+			await expect
+				.poll(() => {
+					const input = getComputedStyle(field);
+					const own = getComputedStyle(stepper);
+					const outer = field.getBoundingClientRect();
+					const inner = stepper.getBoundingClientRect();
+					const edge = parseFloat(input.borderTopWidth);
+					return {
+						outline: [own.borderTopWidth, own.borderRightWidth, own.borderBottomWidth],
+						divider: own.borderLeftColor === input.borderTopColor,
+						inside:
+							inner.top - outer.top >= edge - 0.5 &&
+							outer.bottom - inner.bottom >= edge - 0.5 &&
+							outer.right - inner.right >= edge - 0.5
+					};
+				})
+				.toEqual({ outline: ['0px', '0px', '0px'], divider: true, inside: true });
+		} finally {
+			delete document.documentElement.dataset.theme;
+		}
+	});
+});
+
+describe('the arrows of the stepper in the neo-brutalism theme', () => {
+	it.each(
+		['light', 'dark'].flatMap((mode) =>
+			['rest', 'invalid', 'disabled'].map((state) => [mode, state])
+		)
+	)('take the colour of the border, never the invalid red, in %s mode, %s', async (mode, state) => {
+		Object.assign(document.documentElement.dataset, { theme: 'neo-brutalism', mode });
+		try {
+			await render(InputNumber, {
+				label: 'Seats',
+				value: 3,
+				disabled: state === 'disabled',
+				'aria-invalid': state === 'invalid'
+			});
+			const field = page.getByRole('spinbutton').element();
+			const probe = document.body.appendChild(document.createElement('span'));
+			probe.style.color =
+				state === 'disabled' ? getComputedStyle(field).borderTopColor : 'var(--color-line)';
+			const expected = getComputedStyle(probe).color;
+			probe.remove();
+
+			for (const name of ['Increase', 'Decrease']) {
+				const button = page.getByRole('button', { name }).element();
+				await expect.poll(() => getComputedStyle(button).color).toBe(expected);
+			}
+		} finally {
+			delete document.documentElement.dataset.theme;
+			delete document.documentElement.dataset.mode;
+		}
 	});
 });

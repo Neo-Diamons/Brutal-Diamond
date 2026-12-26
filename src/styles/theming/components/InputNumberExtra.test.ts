@@ -18,16 +18,18 @@ const box = (element: Element) => element.getBoundingClientRect();
 describe.each(THEMES.flatMap((theme) => MODES.map((mode) => [theme, mode] as const)))(
 	'InputNumber layout in %s %s',
 	(theme, mode) => {
-		it('covers the right, top and bottom border with the arrow column', async () => {
+		it('keeps the arrow column inside the border of the field', async () => {
 			await setTheme(theme);
 			await setMode(mode);
 			render(InputNumber, { label: 'Qty', suffix: 'kg' });
-			const input = box(page.getByRole('spinbutton', { name: 'Qty' }).element());
+			const field = page.getByRole('spinbutton', { name: 'Qty' }).element();
+			const input = box(field);
+			const edge = parseFloat(getComputedStyle(field).borderTopWidth);
 			const column = box(page.getByRole('button', { name: 'Increase' }).element().parentElement!);
 
-			expect(column.right).toBeCloseTo(input.right, 1);
-			expect(column.top).toBeCloseTo(input.top, 1);
-			expect(column.bottom).toBeCloseTo(input.bottom, 1);
+			expect(column.right).toBeCloseTo(input.right - edge, 1);
+			expect(column.top).toBeCloseTo(input.top + edge, 1);
+			expect(column.bottom).toBeCloseTo(input.bottom - edge, 1);
 		});
 
 		it('splits the column between two buttons that fill its inside', async () => {

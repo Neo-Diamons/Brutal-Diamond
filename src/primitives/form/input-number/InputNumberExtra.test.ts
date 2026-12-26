@@ -48,11 +48,15 @@ describe('InputNumber right to left', () => {
 	it('puts the arrows and the suffix at the start edge and keeps the number clear of them', async () => {
 		document.documentElement.setAttribute('dir', 'rtl');
 		render(InputNumber, { label: 'Qty', suffix: 'kg' });
-		const input = box(page.getByRole('spinbutton', { name: 'Qty' }).element());
+		const field = page.getByRole('spinbutton', { name: 'Qty' }).element();
+		const input = box(field);
 		const column = box(page.getByRole('button', { name: 'Increase' }).element().parentElement!);
 		const suffix = box(page.getByText('kg').element());
 
-		expect(column.left).toBeCloseTo(input.left, 1);
+		expect(column.left).toBeCloseTo(
+			input.left + parseFloat(getComputedStyle(field).borderLeftWidth),
+			1
+		);
 		expect(suffix.left).toBeGreaterThanOrEqual(column.right);
 	});
 });

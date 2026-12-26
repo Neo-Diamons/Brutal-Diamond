@@ -331,7 +331,8 @@
 		}
 
 		.input:disabled ~ :global(.stepper) {
-			border-color: var(--color-border-disabled);
+			opacity: var(--disabled-opacity, 1);
+			border-color: var(--field-disabled-border-color, var(--color-border-disabled));
 		}
 
 		.input:disabled ~ :global(.suffix) {
@@ -362,7 +363,6 @@
 			padding: var(--padding-control);
 			font: var(--font-field);
 			font-variant-numeric: tabular-nums;
-
 			color: var(--color-ink);
 			background-color: var(--field-bg, var(--bg-main));
 			--color-ink: var(--color-on-surface);

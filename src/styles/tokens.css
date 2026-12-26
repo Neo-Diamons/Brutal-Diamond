@@ -208,6 +208,8 @@
 		--input-file-compact-progress-width: 6em;
 
 		--input-number-stepper-width: 2.25em;
+		--input-number-stepper-fg: var(--color-on-surface);
+		--input-number-stepper-disabled-fg: var(--color-disabled);
 		--input-number-stepper-hover-bg: var(--bg-primary);
 		--input-number-stepper-hover-fg: var(--color-on-primary, var(--color-on-accent));
 		--input-number-stepper-active-bg: color-mix(in srgb, var(--bg-primary) 75%, var(--color-ink));
