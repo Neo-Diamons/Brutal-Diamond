@@ -1,0 +1,14 @@
+<script lang="ts">
+	import type { ComponentProps } from 'svelte';
+	import { Navbar } from '#lib/primitives/layout/navbar/index';
+
+	let args: ComponentProps<typeof Navbar.Root> = $props();
+
+	let value = $state('home');
+</script>
+
+<Navbar.Root {...args} bind:value>
+	<Navbar.Item href="#home" value="home">Home</Navbar.Item>
+	<Navbar.Item href="#search" value="search">Search</Navbar.Item>
+	<Navbar.Item href="#settings" value="settings">Settings</Navbar.Item>
+</Navbar.Root>

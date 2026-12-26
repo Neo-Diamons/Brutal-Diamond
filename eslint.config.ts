@@ -117,11 +117,11 @@ export default defineConfig(
 	},
 	{
 		files: ['src/**/*.{ts,svelte}', 'scripts/**/*.ts'],
-		ignores: ['**/*.test.*', '**/*.stories.svelte'],
+		ignores: ['**/*.test.*', '**/*.stories.ts', '**/stories/**'],
 		rules: { 'max-lines': ['error', 400] }
 	},
 	{
-		files: ['src/Gallery.stories.svelte'],
+		files: ['src/stories/GalleryAllPrimitives.svelte'],
 		plugins: { local },
 		rules: { 'local/gallery-sorted': 'error' }
 	}

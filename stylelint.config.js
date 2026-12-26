@@ -9,7 +9,7 @@ export default {
 		'coverage/**',
 		'storybook-static/**',
 		'.examples/**',
-		'**/*.stories.svelte',
+		'**/stories/**',
 		'**/*.test.svelte'
 	],
 	overrides: [

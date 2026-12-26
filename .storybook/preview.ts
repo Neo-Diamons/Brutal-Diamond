@@ -19,7 +19,9 @@ import {
 } from '../src/styles/theming/theme';
 import { svelte } from './svelte-language';
 import { SyntaxHighlighter } from 'storybook/internal/components';
-import type { Preview } from '@storybook/svelte-vite';
+import { definePreview } from '@storybook/svelte-vite';
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
 
 SyntaxHighlighter.registerLanguage('svelte', svelte);
 
@@ -60,7 +62,8 @@ const alignSpreadProps = (code: string): string => {
 	return aligned.join('\n');
 };
 
-const preview: Preview = {
+export default definePreview({
+	addons: [addonA11y(), addonDocs()],
 	tags: ['autodocs'],
 	parameters: {
 		layout: 'centered',
@@ -81,7 +84,7 @@ const preview: Preview = {
 		a11y: {
 			test: 'error'
 		},
-		docs: { source: { language: 'svelte', transform: alignSpreadProps } }
+		docs: { source: { language: 'svelte' as 'html', transform: alignSpreadProps } }
 	},
 	globalTypes: {
 		theme: {
@@ -145,6 +148,4 @@ const preview: Preview = {
 			return story();
 		}
 	]
-};
-
-export default preview;
+});

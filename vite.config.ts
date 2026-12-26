@@ -10,15 +10,6 @@ const browserProvider = () => playwright({ contextOptions: { reducedMotion: 'red
 
 const logicProject = 'storybook-neo-brutalism-light';
 
-const withoutPlay = () => ({
-	name: 'bd-without-play',
-	enforce: 'pre' as const,
-	transform(code: string, id: string) {
-		if (!id.endsWith('.stories.svelte')) return;
-		return code.replace(/(\s)play=\{/g, '$1data-without-play={');
-	}
-});
-
 const serialTests = ['src/primitives/toast/Toast.test.ts'];
 
 export default defineConfig({
@@ -32,7 +23,13 @@ export default defineConfig({
 			reporter: ['text-summary', 'html', 'json-summary'],
 			thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
 			include: ['src/**/*.{ts,svelte}'],
-			exclude: ['src/**/*.{test,stories}.*', 'src/testing/**', 'src/**/index.ts', 'src/index.ts']
+			exclude: [
+				'src/**/*.{test,stories}.*',
+				'src/**/stories/**',
+				'src/testing/**',
+				'src/**/index.ts',
+				'src/index.ts'
+			]
 		},
 		expect: {
 			requireAssertions: true,
@@ -112,9 +109,9 @@ export default defineConfig({
 								'import.meta.env.VITE_STORYBOOK_MODE': JSON.stringify(mode)
 							},
 							plugins: [
-								...(`storybook-${theme}-${mode}` === logicProject ? [] : [withoutPlay()]),
 								storybookTest({
-									configDir: path.join(import.meta.dirname, '.storybook')
+									configDir: path.join(import.meta.dirname, '.storybook'),
+									tags: `storybook-${theme}-${mode}` === logicProject ? {} : { skip: ['test-fn'] }
 								})
 							],
 							test: {
