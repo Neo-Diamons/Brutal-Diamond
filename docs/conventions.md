@@ -152,7 +152,16 @@ Wrap everything in the component layer, and only use tokens:
 | Extra   | assert behaviour, not markup             | `play` functions run as tests                  |
 
 Component tests run on the default styles and name no theme. A test that needs a theme, or runs in
-every theme, goes in `src/styles/theming/components/`.
+every theme, goes in `src/styles/theming/` and imports `#lib/testing/themes`, which loads every theme
+folder:
+
+- `components/`: invariants of every theme. Check what the theme renders, never its name.
+- `traits/`: behaviour only some themes have. `traitTests` detects the trait from tokens, skips the
+  themes without it and fails when none has it.
+
+Tests of theming itself (loading, overriding) stay at the root of `theming/` and may name a theme. To
+lower the contrast floors for a theme that draws faint lines on purpose, set `faintLines` on its
+`ThemeDefinition` in `registry.ts`; never branch on its name.
 
 Use `getByText` only for an element with no ARIA role (`Label`, `Caption`), and `getByTestId` for decorations hidden from assistive technology.
 
