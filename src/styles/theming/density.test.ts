@@ -11,6 +11,7 @@ import CardContent from '#lib/primitives/card/CardContent.svelte';
 import Notice from '#lib/primitives/notice/Notice.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
 import Input from '#lib/primitives/form/input/Input.svelte';
+import Toast from '#lib/primitives/toast/Toast.svelte';
 import { THEMES, getDensity, setDensity, setTheme } from './theme';
 
 const sheets = import.meta.glob<string>(
@@ -64,14 +65,17 @@ describe('density', () => {
 			await setTheme(theme);
 			render(CardContent, { 'data-testid': 'card', children: label('Body') });
 			render(Notice, { 'data-testid': 'notice', children: label('Saved') });
+			render(Toast, { 'data-testid': 'toast', duration: 0, children: label('Sent') });
+			const toast = page.getByTestId('toast').element() as HTMLElement;
 			const card = page.getByTestId('card').element();
 			const notice = page.getByTestId('notice').element();
-			const comfortable = [height(card), height(notice)];
+			const comfortable = [height(card), height(notice), toast.offsetHeight];
 
 			setDensity('compact');
 
 			expect(height(card)).toBeLessThan(comfortable[0]);
 			expect(height(notice)).toBeLessThan(comfortable[1]);
+			expect(toast.offsetHeight).toBeLessThan(comfortable[2]);
 		});
 
 		it('tightens one region only, whatever mode is set inside it', async () => {

@@ -86,7 +86,7 @@
 			overflow-y: auto;
 			display: flex;
 			flex-direction: column;
-			padding: var(--layout-padding) var(--space-3);
+			padding: var(--layout-padding) var(--layout-rail-padding-inline);
 			background: var(--layout-rail-bg);
 			border-inline-end: var(--layout-border);
 			box-shadow: var(--layout-shadow);

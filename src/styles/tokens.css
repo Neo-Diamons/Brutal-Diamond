@@ -219,6 +219,7 @@
 		--layout-bg: var(--bg-canvas);
 		--layout-main-bg: transparent;
 		--layout-rail-bg: var(--bg-main);
+		--layout-rail-padding-inline: var(--space-3);
 		--layout-rail-fg: initial;
 		--layout-rail-hover-bg: initial;
 		--layout-rail-hover-fg: initial;
@@ -227,6 +228,7 @@
 		--layout-sidebar-title-fg: initial;
 		--layout-sidebar-title-font: initial;
 		--layout-sidebar-title-tracking: initial;
+		--layout-sidebar-title-padding: var(--space-2) 0;
 		--layout-sidebar-bg: var(--bg-main);
 		--layout-border: var(--border-thin);
 		--layout-shadow: none;
@@ -597,7 +599,6 @@
 		--video-controls-hover-bg: color-mix(in srgb, currentColor 20%, transparent);
 		--video-controls-icon-size: 1.5em;
 		--video-controls-inset: var(--space-6);
-		--video-controls-padding: var(--space-3);
 		--video-controls-scrim: color-mix(in srgb, #000000 65%, transparent);
 		--video-feedback-duration: 0.5s;
 		--video-feedback-padding: var(--space-6);
@@ -606,7 +607,6 @@
 		--video-menu-edge: var(--video-controls-inset);
 		--video-menu-icon-size: 1.25em;
 		--video-menu-max-height: 20rem;
-		--video-menu-padding: var(--space-3);
 		--video-menu-width: 16rem;
 		--video-progress-bg: color-mix(in srgb, currentColor 30%, transparent);
 		--video-progress-fill-bg: var(--bg-primary);
@@ -681,9 +681,13 @@
 
 		--textarea-min-height: initial;
 
+		--toast-padding: var(--space-5) var(--space-6) var(--space-5) var(--space-5);
+
 		--video-controls-gap: var(--gap-xs);
+		--video-controls-padding: var(--space-3);
 		--video-menu-gap: var(--gap-xs);
 		--video-menu-item-padding: var(--space-4) var(--space-5);
+		--video-menu-padding: var(--space-3);
 
 		--virtual-grid-gap: calc(var(--shadow-offset) * 2 + var(--gap-md));
 		--virtual-region-padding: calc(var(--shadow-offset) * 2 + var(--gap-md));

@@ -141,7 +141,7 @@
 			gap: var(--gap-md);
 			width: max-content;
 			max-width: 100%;
-			padding: var(--space-5) var(--space-6) var(--space-5) var(--space-5);
+			padding: var(--toast-padding);
 			box-sizing: border-box;
 			overflow: hidden;
 			pointer-events: auto;

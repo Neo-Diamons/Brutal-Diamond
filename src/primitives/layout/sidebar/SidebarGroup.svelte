@@ -98,7 +98,7 @@
 			align-items: center;
 			justify-content: space-between;
 			gap: var(--gap-sm);
-			padding: var(--space-2) 0;
+			padding: var(--layout-sidebar-title-padding);
 			background: none;
 			border: 0;
 			color: var(--layout-sidebar-title-fg, var(--color-ink));

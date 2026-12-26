@@ -46,9 +46,13 @@
 		--table-cell-padding: var(--padding-item);
 		--table-cell-padding-compact: var(--space-2) var(--space-4);
 
+		--toast-padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+
 		--video-controls-gap: var(--gap-xs);
+		--video-controls-padding: var(--space-2);
 		--video-menu-gap: var(--gap-xs);
 		--video-menu-item-padding: var(--space-3) var(--space-4);
+		--video-menu-padding: var(--space-2);
 
 		--virtual-grid-gap: calc(var(--shadow-offset) * 2 + var(--gap-md));
 		--virtual-region-padding: calc(var(--shadow-offset) * 2 + var(--gap-md));
