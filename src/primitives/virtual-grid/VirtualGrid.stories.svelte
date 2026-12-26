@@ -3,7 +3,6 @@
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 	import { deviceActions } from '#lib/testing/devices';
-	import { withScript } from '#lib/docs/source';
 	import { primaryImage } from '#lib/testing/primary-image.svelte';
 	import { coveredByScrollbar } from '#lib/testing/scrollbar';
 
@@ -15,7 +14,6 @@
 	import { Spinner } from '#lib/primitives/spinner';
 
 	import VirtualGrid from './VirtualGrid.svelte';
-	import storyFile from './VirtualGrid.stories.svelte?raw';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/VirtualGrid',
@@ -177,11 +175,7 @@
 	play={keepsTheDomSmall}
 	parameters={{
 		docs: {
-			canvas: { additionalActions: deviceActions() },
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, ['captionHeight', 'cardHeight'])
-			}
+			canvas: { additionalActions: deviceActions() }
 		}
 	}}
 >
@@ -213,11 +207,7 @@
 	play={adaptsToTheWidth}
 	parameters={{
 		docs: {
-			canvas: { additionalActions: deviceActions() },
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, ['captionHeight', 'cardHeight'])
-			}
+			canvas: { additionalActions: deviceActions() }
 		}
 	}}
 >
@@ -273,19 +263,7 @@
 	play={loadsOnClick}
 	parameters={{
 		docs: {
-			canvas: { additionalActions: deviceActions() },
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, [
-					'captionHeight',
-					'pageSize',
-					'total',
-					'fetchPage',
-					'loaded',
-					'loading',
-					'loadMore'
-				])
-			}
+			canvas: { additionalActions: deviceActions() }
 		}
 	}}
 >
@@ -336,20 +314,7 @@
 	play={loadsOnScroll}
 	parameters={{
 		docs: {
-			canvas: { additionalActions: deviceActions() },
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, [
-					'ratios',
-					'captionHeight',
-					'cardHeight',
-					'pageSize',
-					'fetchPage',
-					'streamed',
-					'streaming',
-					'streamMore'
-				])
-			}
+			canvas: { additionalActions: deviceActions() }
 		}
 	}}
 >

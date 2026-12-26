@@ -7,7 +7,6 @@
 	import { Card } from '#lib/primitives/card';
 	import { deviceActions } from '#lib/testing/devices';
 	import { primaryImage } from '#lib/testing/primary-image.svelte';
-	import { withScript } from '#lib/docs/source';
 	import { coveredByScrollbar } from '#lib/testing/scrollbar';
 	import { List } from '#lib/primitives/list';
 	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
@@ -17,7 +16,6 @@
 	import { Spinner } from '#lib/primitives/spinner';
 
 	import VirtualList, { type VirtualListMetrics } from './VirtualList.svelte';
-	import storyFile from './VirtualList.stories.svelte?raw';
 
 	const { Story } = defineMeta({
 		title: 'Primitives/VirtualList',
@@ -265,13 +263,7 @@
 	{/snippet}
 </Story>
 
-<Story
-	name="Computed heights"
-	play={skipsToTheEnd}
-	parameters={{
-		docs: { source: { language: 'svelte', transform: withScript(storyFile, ['messageHeight']) } }
-	}}
->
+<Story name="Computed heights" play={skipsToTheEnd}>
 	{#snippet template()}
 		<VirtualList
 			label="Messages"
@@ -295,11 +287,7 @@
 	play={groupedRows}
 	parameters={{
 		docs: {
-			canvas: { additionalActions: deviceActions() },
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, ['minCardWidth', 'gridOf', 'groupHeight'])
-			}
+			canvas: { additionalActions: deviceActions() }
 		}
 	}}
 >
@@ -313,7 +301,6 @@
 			key={(day) => day.label}
 		>
 			{#snippet item(day, index, metrics)}
-				{const { columns, cardHeight } = $derived(gridOf(metrics))}
 				<li
 					aria-posinset={index + 1}
 					aria-setsize={days.length}
@@ -323,7 +310,10 @@
 						{day.label}
 						<Badge variant="outline">{day.cards.length}</Badge>
 					</h3>
-					<div style:--columns={columns} style:--card-height="{cardHeight}px">
+					<div
+						style:--columns={gridOf(metrics).columns}
+						style:--card-height="{gridOf(metrics).cardHeight}px"
+					>
 						{#each day.cards as card (card.id)}
 							<Card.Root>
 								<Card.Media src={placeholder.src} alt={card.title} />
@@ -337,25 +327,7 @@
 	{/snippet}
 </Story>
 
-<Story
-	name="Load more"
-	play={loadsOnClick}
-	parameters={{
-		docs: {
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, [
-					'pageSize',
-					'total',
-					'fetchPage',
-					'loaded',
-					'loading',
-					'loadMore'
-				])
-			}
-		}
-	}}
->
+<Story name="Load more" play={loadsOnClick}>
 	{#snippet template()}
 		<VirtualList
 			label="People"
@@ -398,24 +370,7 @@
 	{/snippet}
 </Story>
 
-<Story
-	name="Load on scroll"
-	play={loadsOnScroll}
-	parameters={{
-		docs: {
-			source: {
-				language: 'svelte',
-				transform: withScript(storyFile, [
-					'pageSize',
-					'fetchPage',
-					'streamed',
-					'streaming',
-					'streamMore'
-				])
-			}
-		}
-	}}
->
+<Story name="Load on scroll" play={loadsOnScroll}>
 	{#snippet template()}
 		<VirtualList
 			label="People"
