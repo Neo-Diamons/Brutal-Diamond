@@ -8,7 +8,7 @@ process.setMaxListeners(20);
 
 const browserProvider = () => playwright({ contextOptions: { reducedMotion: 'reduce' } });
 
-const logicProject = 'storybook-neo-brutalism-light';
+const logicProject = 'storybook-base-light';
 
 const serialTests = ['src/primitives/toast/Toast.test.ts'];
 

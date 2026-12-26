@@ -162,7 +162,7 @@ Wrap everything in the component layer, and only use tokens:
 | Extra   | assert behaviour, not markup             | `.test()` for interactions, never `play`       |
 
 Every story renders and is checked for accessibility in each theme and mode. Its `.test()` runs only
-on `neo-brutalism-light`, while a `play` function would run in all eight.
+on `base-light`, while a `play` function would run in all eight.
 
 A story that needs its own markup puts it in `stories/<Name><Story>.svelte` and spreads
 `demo(Component, source)` from `#lib/testing/demo` before its `args`, with the source imported with
