@@ -95,6 +95,11 @@ single instance:
 Svelte scopes `<style>` to the component that declares it, so use `:global(...)` (or a
 stylesheet) to reach the rule of a library component.
 
+### Text on accent colours
+
+`--color-on-accent` is the text on the primary, secondary and destructive fills. `--color-on-primary`,
+`--color-on-secondary` and `--color-on-destructive` override it for one of them.
+
 ## Scope a change to a subtree
 
 Tokens inherit, so a token set on a wrapper applies to every component inside it:

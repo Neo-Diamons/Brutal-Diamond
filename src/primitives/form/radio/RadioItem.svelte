@@ -82,7 +82,7 @@
 			height: var(--checkbox-size);
 			margin: 0;
 
-			color: var(--color-on-accent);
+			color: var(--color-on-primary, var(--color-on-accent));
 			background-color: var(--bg-main);
 
 			border: var(--border-md);

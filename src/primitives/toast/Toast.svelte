@@ -177,7 +177,7 @@
 			color: color-mix(
 				in srgb,
 				var(--toast-accent) var(--bd-toast-icon-fg),
-				var(--color-on-accent)
+				var(--color-on-primary, var(--color-on-accent))
 			);
 			border: var(--toast-icon-border-width) solid
 				color-mix(in srgb, var(--toast-accent) var(--bd-toast-icon-fg), var(--color-line));

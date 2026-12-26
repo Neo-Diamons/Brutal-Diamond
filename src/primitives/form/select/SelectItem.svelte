@@ -156,7 +156,7 @@
 
 		.item[aria-selected='true'] {
 			background-color: var(--bg-primary);
-			color: var(--color-on-accent);
+			color: var(--color-on-primary, var(--color-on-accent));
 		}
 
 		.item:active:not([aria-disabled='true']) {

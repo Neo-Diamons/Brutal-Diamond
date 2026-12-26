@@ -172,7 +172,7 @@
 		--button-secondary-hover-fg: initial;
 		--button-secondary-hover-border-color: initial;
 		--button-primary-bg: var(--bg-primary);
-		--button-primary-fg: var(--color-on-accent);
+		--button-primary-fg: var(--color-on-primary, var(--color-on-accent));
 		--button-duration-color: 0s;
 		--button-hover-filter: brightness(0.9);
 		--button-pressed-filter: brightness(0.8);
@@ -233,7 +233,7 @@
 
 		--input-number-stepper-width: 2.25em;
 		--input-number-stepper-hover-bg: var(--bg-primary);
-		--input-number-stepper-hover-fg: var(--color-on-accent);
+		--input-number-stepper-hover-fg: var(--color-on-primary, var(--color-on-accent));
 		--input-number-stepper-active-bg: color-mix(in srgb, var(--bg-primary) 75%, var(--color-ink));
 
 		--kbd-bg: var(--bg-surface-muted);
@@ -316,7 +316,7 @@
 		--navbar-item-icon-only-min-height: calc(20 * var(--space-unit));
 		--navbar-item-hover-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
 		--navbar-item-current-bg: var(--bg-primary);
-		--navbar-item-current-fg: var(--color-on-accent);
+		--navbar-item-current-fg: var(--color-on-primary, var(--color-on-accent));
 		--navbar-item-current-border: var(--border-thin);
 
 		--pagination-size: calc(var(--button-icon-size) * 2);
@@ -428,6 +428,10 @@
 		--tooltip-bg: var(--bg-main);
 		--tooltip-fg: var(--color-on-surface);
 		--tooltip-max-width: 20rem;
+
+		--color-on-destructive: initial;
+		--color-on-primary: initial;
+		--color-on-secondary: initial;
 
 		--video-bg: #000000;
 		--video-border: var(--border-thick);

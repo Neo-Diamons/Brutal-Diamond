@@ -123,8 +123,11 @@
 		li > :global(.item.active) {
 			--button-outline-hover-bg: var(--list-current, var(--bg-primary));
 			--button-outline-pressed-bg: var(--list-current, var(--bg-primary));
-			--button-outline-fg: var(--list-current-fg, var(--color-on-accent));
-			--button-outline-hover-fg: var(--list-current-fg, var(--color-on-accent));
+			--button-outline-fg: var(--list-current-fg, var(--color-on-primary, var(--color-on-accent)));
+			--button-outline-hover-fg: var(
+				--list-current-fg,
+				var(--color-on-primary, var(--color-on-accent))
+			);
 		}
 
 		li > :global(.item.active:not(:is(:disabled, [aria-disabled='true']))) {

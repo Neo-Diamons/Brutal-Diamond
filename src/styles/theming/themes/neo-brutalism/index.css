@@ -39,7 +39,7 @@
 		--button-outline-hover-bg: var(--bg-surface-muted);
 		--button-outline-pressed-bg: var(--button-outline-hover-bg);
 		--button-secondary-bg: var(--bg-secondary);
-		--button-secondary-fg: var(--color-on-accent);
+		--button-secondary-fg: var(--color-on-secondary, var(--color-on-accent));
 		--button-secondary-hover-bg: var(--bg-secondary);
 
 		--card-focus-shadow: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
@@ -60,7 +60,7 @@
 		--list-badge-active-bg: initial;
 		--list-badge-active-fg: initial;
 		--list-secondary-bg: var(--bg-secondary);
-		--list-secondary-fg: var(--color-on-accent);
+		--list-secondary-fg: var(--color-on-secondary, var(--color-on-accent));
 
 		--progress-height: 1.25em;
 		--progress-border: var(--border-md);
@@ -75,7 +75,7 @@
 		--progress-pattern-size: var(--space-8);
 
 		--select-item-active-bg: var(--bg-secondary);
-		--select-item-active-fg: var(--color-on-accent);
+		--select-item-active-fg: var(--color-on-secondary, var(--color-on-accent));
 		--select-item-active-shadow: inset var(--shadow-offset) 0 0 var(--color-line);
 		--select-item-pressed-shadow: inset calc(var(--shadow-offset) * 2) 0 0 var(--color-line);
 		--select-item-active-shadow-rtl: inset calc(var(--shadow-offset) * -1) 0 0 var(--color-line);

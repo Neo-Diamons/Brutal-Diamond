@@ -138,7 +138,7 @@
 
 		.destructive {
 			background-color: var(--bg-destructive);
-			color: var(--color-on-accent);
+			color: var(--color-on-destructive, var(--color-on-accent));
 		}
 
 		.title > :global(svg) {
