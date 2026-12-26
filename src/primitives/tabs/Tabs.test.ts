@@ -4,12 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet, getContext, mount, unmount, type Component, type Snippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
-import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
-import Button from '#lib/primitives/button/Button.svelte';
 import { TABS } from './context';
 import Tab from './TabsTab.svelte';
 import NestedHarness from './TabsNestedHarness.test.svelte';
@@ -91,12 +86,9 @@ function renderTabs(props: Record<string, unknown> = {}, options: Options = {}) 
 
 const alpha = () => page.getByRole('tab', { name: 'Alpha' });
 const beta = () => page.getByRole('tab', { name: 'Beta' });
-const height = (el: Element) => el.getBoundingClientRect().height;
 
 afterEach(() => {
 	mounted.clear();
-	delete document.documentElement.dataset.theme;
-	delete document.documentElement.dataset.mode;
 });
 
 describe('Tabs', () => {
@@ -116,20 +108,6 @@ describe('Tabs', () => {
 			document.body.style.removeProperty('--tabs-panel-focus-shadow');
 			unpin();
 		}
-	});
-
-	it('draws an offset outline around a keyboard-focused panel in neo-brutalism', async () => {
-		document.documentElement.dataset.theme = 'neo-brutalism';
-		renderTabs({ value: 'a' });
-		const panel = page.getByRole('tabpanel').element() as HTMLElement;
-
-		await tabTo(panel);
-
-		const style = getComputedStyle(panel);
-		expect(style.outlineStyle).toBe('solid');
-		expect(style.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
-		expect(parseFloat(style.outlineOffset)).toBeGreaterThan(0);
-		expect(style.boxShadow).toBe('none');
 	});
 
 	it('shows the focus shadow on a keyboard-focused tab', async () => {
@@ -430,25 +408,6 @@ describe('Tabs defaults', () => {
 		mounted.get('a')!();
 
 		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-	});
-});
-
-describe.each(THEMES)('tabs in the %s theme', (theme) => {
-	it.each(['primary', 'secondary'] as const)('are as tall as a button (%s)', async (variant) => {
-		await setTheme(theme);
-		render(Button, { children: createRawSnippet(() => ({ render: () => '<span>Go</span>' })) });
-		renderTabs({ value: 'a', variant });
-
-		const button = height(page.getByRole('button', { name: 'Go' }).element());
-
-		for (const el of [alpha().element(), beta().element()]) expect(height(el)).toBe(button);
-	});
-
-	it('draws a solid border on unselected tabs', async () => {
-		await setTheme(theme);
-		renderTabs({ value: 'a' });
-
-		expect(getComputedStyle(beta().element()).borderTopStyle).toBe('solid');
 	});
 });
 

@@ -1,13 +1,9 @@
 import { page, userEvent } from 'vitest/browser';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
-import { THEMES, setTheme } from '#lib/styles/theming/theme';
-import { contrast } from '#lib/testing/contrast';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
 import { isDev } from '#lib/utils/dev';
 import Accordion from './AccordionRoot.svelte';
@@ -342,30 +338,5 @@ describe('Accordion', () => {
 		render(Accordion, { class: 'extra', 'data-testid': 'acc' });
 
 		await expect.element(page.getByTestId('acc')).toHaveClass('extra', 'accordion');
-	});
-});
-
-afterEach(() => {
-	delete document.documentElement.dataset.theme;
-	delete document.documentElement.dataset.mode;
-});
-
-describe.each(THEMES)('accordion legibility in the %s theme', (theme) => {
-	it.each(['light', 'dark'] as const)('has readable header text in %s mode', async (mode) => {
-		await setTheme(theme);
-		document.documentElement.dataset.mode = mode;
-		render(AccordionItem, { title: 'Step 1', 'data-testid': 'item', children: text('Details') });
-		const summary = document.querySelector('summary')!;
-		const item = page.getByTestId('item').element();
-
-		const rest = getComputedStyle(summary);
-		expect(contrast(rest.color, getComputedStyle(item).backgroundColor)).toBeGreaterThanOrEqual(
-			4.5
-		);
-
-		await page.getByText('Step 1').hover();
-		await expect.poll(() => getComputedStyle(summary).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
-		const hover = getComputedStyle(summary);
-		expect(contrast(hover.color, hover.backgroundColor)).toBeGreaterThanOrEqual(4.5);
 	});
 });

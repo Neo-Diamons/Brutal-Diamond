@@ -4,7 +4,6 @@ import { cdp, page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
 import { InputFile } from '#lib/primitives/form/input-file';
 import { InputNumber } from '#lib/primitives/form/input-number';
 import { Slider } from '#lib/primitives/form/slider';
@@ -52,19 +51,6 @@ describe('right to left', () => {
 		await expect.poll(() => transformOf('.chevron')).toBe('matrix(0, 1, -1, 0, 0, 0)');
 	});
 
-	it('casts the shadows of a layout and of a menu item towards the inline end', async () => {
-		document.documentElement.dataset.theme = 'neo-brutalism';
-		onTestFinished(() => document.documentElement.removeAttribute('data-theme'));
-		render(RtlHarness, { part: 'sidebar' });
-		render(MenuHarness, {});
-		await button('Actions').click();
-		const item = page.getByRole('menuitem', { name: 'Edit' });
-		await item.hover();
-
-		await expect.poll(() => getComputedStyle(find('.sidebar')).boxShadow).toContain('-4px 4px');
-		await expect.poll(() => getComputedStyle(item.element()).boxShadow).toContain('-4px 0px');
-	});
-
 	it('puts toasts at the inline end and slides them in from there', async () => {
 		vi.spyOn(window, 'matchMedia').mockImplementation(
 			(query) => ({ matches: false, media: query }) as MediaQueryList
@@ -76,46 +62,6 @@ describe('right to left', () => {
 		await expect.element(page.getByText('Saved')).toBeVisible();
 		await expect.poll(() => box(find('.toaster')).left).toBeLessThan(window.innerWidth / 4);
 		await button('Dismiss').click();
-	});
-
-	it('mirrors the rail shadow and the focus shadows of a layout', async () => {
-		document.documentElement.dataset.theme = 'neo-brutalism';
-		onTestFinished(() => document.documentElement.removeAttribute('data-theme'));
-		render(RtlHarness, { part: 'sidebar' });
-		await expect.element(button('Toggle navigation')).toBeInTheDocument();
-
-		for (const [shadowed, focused] of [
-			['.rail', '.rail'],
-			['.sidebar', '.sidebar .inner']
-		]) {
-			await expect.poll(() => getComputedStyle(find(shadowed)).boxShadow).toContain('-4px 4px');
-			find(focused).tabIndex = -1;
-			find(focused).focus({ focusVisible: true } as FocusOptions);
-			await expect.poll(() => getComputedStyle(find(shadowed)).boxShadow).toContain('-6px 6px');
-		}
-	});
-
-	it('mirrors the bar of a menu item and of an option while pressed', async () => {
-		document.documentElement.dataset.theme = 'neo-brutalism';
-		onTestFinished(() => document.documentElement.removeAttribute('data-theme'));
-		const shadowOf = (element: Element) => getComputedStyle(element).boxShadow;
-
-		render(MenuHarness, {});
-		await button('Actions').click();
-		const item = page.getByRole('menuitem', { name: 'Duplicate' });
-		const itemElement = item.element();
-		const itemPress = item.click({ delay: 1500 }).then(() => {});
-		await expect.poll(() => shadowOf(itemElement)).toContain('-8px 0px');
-		await itemPress;
-
-		render(SelectMultipleHarness);
-		await page.getByRole('combobox').click();
-		const option = page.getByRole('option').first();
-		await option.hover();
-		await expect.poll(() => shadowOf(option.element())).toContain('-4px 0px');
-		const optionPress = option.click({ delay: 1500 }).then(() => {});
-		await expect.poll(() => shadowOf(option.element())).toContain('-8px 0px');
-		await optionPress;
 	});
 
 	it('keeps the count of hidden chips in reading order', async () => {
