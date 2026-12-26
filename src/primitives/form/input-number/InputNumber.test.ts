@@ -1,5 +1,5 @@
 import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
@@ -231,6 +231,18 @@ describe('InputNumber', () => {
 			render(InputNumber, { label: 'A', stepper: false });
 
 			expect(page.getByRole('button', { name: 'Increase' }).elements()).toHaveLength(0);
+		});
+
+		it('rounds only its outer corners, like the field', async () => {
+			document.documentElement.style.setProperty('--field-radius', '8px');
+			onTestFinished(() => void document.documentElement.style.removeProperty('--field-radius'));
+			render(InputNumber, { label: 'Qty' });
+			const up = page.getByRole('button', { name: 'Increase' }).element();
+			const down = page.getByRole('button', { name: 'Decrease' }).element();
+
+			expect(getComputedStyle(up).borderTopRightRadius).toBe('8px');
+			expect(getComputedStyle(down).borderBottomRightRadius).toBe('8px');
+			expect(getComputedStyle(up.parentElement!).borderTopLeftRadius).toBe('0px');
 		});
 
 		it('reacts to the pointer only over the field itself', async () => {

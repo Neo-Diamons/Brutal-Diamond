@@ -103,7 +103,8 @@
 			flex-direction: column;
 			width: calc(var(--input-number-stepper-width) + var(--border-width-thin) * 2);
 			border: var(--border-thin);
-			border-radius: var(--radius);
+			border-start-end-radius: var(--field-radius, var(--radius));
+			border-end-end-radius: var(--field-radius, var(--radius));
 		}
 
 		.step {
@@ -119,6 +120,14 @@
 			transition:
 				color var(--duration-press) ease,
 				background-color var(--duration-press) ease;
+		}
+
+		.step:first-child {
+			border-start-end-radius: inherit;
+		}
+
+		.step:last-child {
+			border-end-end-radius: inherit;
 		}
 
 		.step:hover:not(:disabled) {
