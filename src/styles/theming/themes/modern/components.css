@@ -80,7 +80,9 @@
 
 		--select-item-active-bg: var(--bg-surface-muted);
 		--select-item-active-fg: var(--color-ink);
-		--select-item-check: '✓';
+		--select-item-check: '';
+		--select-item-check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
 		--select-chevron-size: 1rem;
 		--select-chevron-color: var(--color-muted);
 		--select-chevron-border-block: 0px none;
@@ -296,7 +298,9 @@
 
 		--select-panel-bg: var(--bg-surface);
 		--select-panel-shadow: var(--shadow-overlay);
-		--select-item-check: '✓';
+		--select-item-check: '';
+		--select-item-check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
 		--select-item-selected-bg: transparent;
 		--select-item-selected-fg: var(--color-ink);
 		--select-item-selected-active-bg: var(--bg-surface-muted);

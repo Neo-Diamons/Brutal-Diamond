@@ -21,6 +21,11 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 - **Font:** `brutal-diamond/font` is gone, and `@fontsource-variable/karla` is no longer a peer
   dependency. Install it and `import '@fontsource-variable/karla'` instead.
+- **Select check mark:** the mark is now drawn with a mask. `--select-item-check` only turns it on
+  (`''`); if you set it to another character, set the shape with `--select-item-check-mask` instead.
+- **Select and combobox items:** the content of an item is now
+  wrapped in one element, and unselected items keep room for the check mark. Update CSS that targets
+  direct children of an item.
 
 ### 0.6.0
 

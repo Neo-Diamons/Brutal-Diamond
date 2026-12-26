@@ -107,11 +107,13 @@
 	onmousemove={handleMousemove}
 	onclick={handleClick}
 >
-	{#if children}
-		{@render children({ selected, active })}
-	{:else}
-		{label ?? value}
-	{/if}
+	<span class="content">
+		{#if children}
+			{@render children({ selected, active })}
+		{:else}
+			{label ?? value}
+		{/if}
+	</span>
 </li>
 
 <style>
@@ -140,9 +142,25 @@
 				box-shadow var(--duration-press) ease;
 		}
 
-		.item[aria-selected='true']::after {
+		.content {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			gap: var(--gap-xs);
+			min-width: 0;
+		}
+
+		.item::after {
 			content: var(--select-item-check, none);
-			margin-inline-start: auto;
+			flex-shrink: 0;
+			width: 1em;
+			height: 1em;
+			background-color: currentcolor;
+			mask: var(--select-item-check-mask, none);
+		}
+
+		.item:not([aria-selected='true'])::after {
+			visibility: hidden;
 		}
 
 		.item[hidden] {
