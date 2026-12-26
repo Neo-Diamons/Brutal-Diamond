@@ -385,3 +385,55 @@ describe('Button theming', () => {
 		});
 	});
 });
+
+describe.each(['ghost', 'link'] as const)('the %s variant', (variant) => {
+	const transparent = 'rgba(0, 0, 0, 0)';
+	const styleOfButton = () => getComputedStyle(page.getByRole('button').element());
+
+	it('draws no surface, border or shadow at rest', () => {
+		render(Button, { children: label('Skip'), variant });
+
+		expect(styleOfButton().backgroundColor).toBe(transparent);
+		expect(styleOfButton().borderTopColor).toBe(transparent);
+		expect(styleOfButton().boxShadow).toBe('none');
+	});
+
+	it('stays flat and still under the pointer', async () => {
+		render(Button, { children: label('Skip'), variant });
+		await page.getByRole('button').hover();
+
+		expect(styleOfButton().transform).toBe('none');
+		expect(styleOfButton().boxShadow).toBe('none');
+	});
+
+	it('stays without a surface when disabled', () => {
+		render(Button, { children: label('Skip'), variant, disabled: true });
+
+		expect(styleOfButton().backgroundColor).toBe(transparent);
+		expect(styleOfButton().borderTopColor).toBe(transparent);
+	});
+});
+
+describe('ghost and link feedback', () => {
+	it('fills a ghost button from its hover token', async () => {
+		render(Button, {
+			children: label('Skip'),
+			variant: 'ghost',
+			style: '--button-ghost-hover-bg: rgb(1, 2, 3)'
+		});
+		await page.getByRole('button').hover();
+
+		await expect
+			.poll(() => getComputedStyle(page.getByRole('button').element()).backgroundColor)
+			.toBe('rgb(1, 2, 3)');
+	});
+
+	it('underlines a link button under the pointer only', async () => {
+		render(Button, { children: label('Help'), variant: 'link' });
+		const line = () => getComputedStyle(page.getByRole('button').element()).textDecorationLine;
+
+		expect(line()).toBe('none');
+		await page.getByRole('button').hover();
+		expect(line()).toBe('underline');
+	});
+});

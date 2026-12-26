@@ -1,5 +1,4 @@
 <script module lang="ts">
-	import { createRawSnippet } from 'svelte';
 	import { defineMeta } from '@storybook/svelte-vite';
 	import { expect, fn, userEvent, within } from 'storybook/test';
 
@@ -7,24 +6,23 @@
 
 	import Button from './Button.svelte';
 
-	const label = (text: string) =>
-		createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
-
 	const { Story } = defineMeta({
 		title: 'Primitives/Button',
 		component: Button,
 		argTypes: {
 			variant: {
 				control: 'select',
-				options: ['primary', 'secondary', 'outline', 'destructive']
+				options: ['primary', 'secondary', 'outline', 'destructive', 'ghost', 'link']
 			},
 			size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
 			block: { control: 'boolean' },
 			children: { control: false }
 		},
-		args: { children: label('Click me'), onclick: fn() }
+		args: { children: clickMe, onclick: fn() }
 	});
 </script>
+
+{#snippet clickMe()}<span>Click me</span>{/snippet}
 
 <Story
 	name="Primary"
@@ -39,6 +37,10 @@
 <Story name="Outline" args={{ variant: 'outline' }} />
 
 <Story name="Destructive" args={{ variant: 'destructive' }} />
+
+<Story name="Ghost" args={{ variant: 'ghost' }} />
+
+<Story name="Link" args={{ variant: 'link' }} />
 
 <Story name="Sizes">
 	{#snippet template()}

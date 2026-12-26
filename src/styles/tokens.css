@@ -472,6 +472,8 @@
 		--button-destructive-disabled-border-color: initial;
 		--button-destructive-disabled-fg: initial;
 		--button-gap: initial;
+		--button-ghost-hover-bg: initial;
+		--button-link-fg: initial;
 		--button-destructive-hover-bg: initial;
 		--button-destructive-hover-filter: initial;
 		--button-pressed-transform: initial;

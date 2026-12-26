@@ -3,7 +3,8 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 	/** Visual style of a button. */
-	export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'destructive';
+	export type ButtonVariant =
+		'primary' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link';
 
 	/** Size of a button: its padding and text. */
 	export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -54,6 +55,8 @@
 	 * <Button variant="destructive" disabled>Delete</Button>
 	 * <Button variant="outline" href="/docs">Read the docs</Button>
 	 * <Button size="sm" variant="secondary">Cancel</Button>
+	 * <Button variant="ghost">Skip</Button>
+	 * <Button variant="link">Forgot your password?</Button>
 	 * <Button size="lg" block>Create account</Button>
 	 * <Button icon aria-label="Menu">
 	 * 	<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" /></svg>
@@ -211,7 +214,9 @@
 					}
 				}
 
-				&:is(.primary, .secondary, .outline, .destructive):focus-visible:not(:active) {
+				&:is(.primary, .secondary, .outline, .destructive, .ghost, .link):focus-visible:not(
+						:active
+					) {
 					z-index: 1;
 					box-shadow: var(--shadow-focus);
 				}
@@ -275,6 +280,50 @@
 			border-color: var(--button-filled-border-color, var(--color-line));
 		}
 
+		.ghost,
+		.link {
+			background-color: transparent;
+			border-color: transparent;
+			box-shadow: none;
+		}
+
+		.ghost {
+			color: var(--color-on-surface);
+		}
+
+		.link {
+			color: var(--button-link-fg, var(--link-primary-fg));
+			text-underline-offset: var(--space-2);
+		}
+
+		.btn:is(.ghost, .link):not(:disabled, [aria-disabled='true']):is(
+				:hover,
+				:focus-visible,
+				:active,
+				[aria-current='page'],
+				[aria-selected='true'],
+				[aria-pressed='true']
+			) {
+			transform: none;
+			filter: none;
+		}
+
+		.btn:is(.ghost, .link):not(:disabled, [aria-disabled='true']):not(:focus-visible) {
+			box-shadow: none;
+		}
+
+		.btn.ghost:not(:disabled, [aria-disabled='true']):is(:hover, [aria-current='page']),
+		.btn.ghost:not(:disabled, [aria-disabled='true']):is(
+				[aria-selected='true'],
+				[aria-pressed='true']
+			) {
+			background-color: var(--button-ghost-hover-bg, var(--button-outline-hover-bg));
+		}
+
+		.btn.link:not(:disabled, [aria-disabled='true']):is(:hover, :focus-visible) {
+			text-decoration: underline;
+		}
+
 		.sm {
 			padding: var(--button-sm-padding);
 			font-size: var(--button-sm-font-size);
@@ -316,6 +365,11 @@
 			background-color: var(--button-outline-disabled-bg, var(--bg-disabled));
 			color: var(--button-outline-disabled-fg, var(--color-disabled));
 			border-color: var(--button-outline-disabled-border-color, var(--color-border-disabled));
+		}
+
+		.btn:is(.ghost, .link):is(:disabled, [aria-disabled='true']) {
+			background-color: transparent;
+			border-color: transparent;
 		}
 
 		.btn.destructive:is(:disabled, [aria-disabled='true']) {

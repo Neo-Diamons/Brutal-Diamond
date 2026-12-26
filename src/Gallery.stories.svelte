@@ -244,6 +244,8 @@
 				<Button variant="destructive" onclick={() => toaster.push('Destructive clicked')}>
 					Destructive
 				</Button>
+				<Button variant="ghost" onclick={() => toaster.push('Ghost clicked')}>Ghost</Button>
+				<Button variant="link" onclick={() => toaster.push('Link clicked')}>Link</Button>
 			</div>
 		{/snippet}
 

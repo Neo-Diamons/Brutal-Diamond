@@ -68,6 +68,10 @@
 			border: var(--card-footer-button-border);
 		}
 
+		.card-footer :global(.btn:is(.ghost, .link)) {
+			border-color: transparent;
+		}
+
 		.card-footer :global(.btn + .btn) {
 			border-inline-start: var(--card-footer-divider-border);
 		}
