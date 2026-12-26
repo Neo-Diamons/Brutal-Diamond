@@ -307,7 +307,6 @@
 		--tooltip-padding: 6px var(--space-6);
 		--tooltip-font-size: 12px;
 
-		--toast-radius: calc(var(--radius) * 1.8);
 		--toast-bg: var(--bg-surface);
 		--toast-shadow: var(--shadow-overlay);
 
