@@ -269,6 +269,12 @@
 			display: none;
 		}
 
+		.layout[data-narrow]:has(> :global(.navbar.shell)) > :global(.main)::after {
+			content: var(--navbar-clearance-content, none);
+			display: block;
+			block-size: var(--navbar-clearance, 0);
+		}
+
 		@media (scripting: none) {
 			.layout[data-narrow]:has(> :global(.navbar.shell)) {
 				grid-template-rows: auto auto auto;
@@ -287,6 +293,7 @@
 
 			.layout[data-narrow]:has(> :global(.navbar.shell)) > :global(.navbar) {
 				grid-row: 3;
+				position: static;
 			}
 
 			.layout[data-narrow]:has(> :global(.navbar.shell)):has(

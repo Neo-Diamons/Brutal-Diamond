@@ -159,6 +159,12 @@
 		--list-current-fg: var(--color-ink);
 		--list-gap: var(--space-2);
 
+		--navbar-item-hover-bg: var(--bg-surface-muted);
+		--navbar-item-current-bg: var(--bg-surface-muted);
+		--navbar-item-current-fg: var(--color-ink);
+		--navbar-item-current-border: var(--border-width-thin) solid transparent;
+		--navbar-border: var(--border-thin);
+
 		--layout-bg: var(--bg-main);
 		--layout-sidebar-bg: #fafafa;
 		--layout-rail-bg: #fafafa;
@@ -259,6 +265,26 @@
 		--menu-radius: calc(var(--radius) * 0.8);
 		--drawer-radius: var(--radius);
 		--sheet-radius: var(--radius);
+		--navbar-item-radius: calc(var(--radius) * 0.8);
+		--navbar-item-margin: var(--space-2);
+		--navbar-inline-size: auto;
+		--navbar-margin: var(--space-6) var(--space-6)
+			calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+		--navbar-grid-row: auto;
+		--navbar-position: absolute;
+		--navbar-inset-inline: 0;
+		--navbar-inset-block-end: 0;
+		--navbar-height: calc(
+			var(--navbar-item-min-height) + 2 * var(--navbar-item-margin) + 2 * var(--border-width-thin)
+		);
+		--navbar-clearance: calc(
+			var(--navbar-height) + 2 * var(--space-6) + env(safe-area-inset-bottom, 0px)
+		);
+		--navbar-clearance-content: '';
+		--navbar-padding-block-end: 0px;
+		--navbar-outline-border: var(--border-thin);
+		--navbar-radius: calc(var(--radius) * 1.4);
+		--navbar-shadow: var(--shadow-overlay);
 
 		--menu-item-radius: calc(var(--radius) * 0.6);
 		--menu-item-bg: transparent;

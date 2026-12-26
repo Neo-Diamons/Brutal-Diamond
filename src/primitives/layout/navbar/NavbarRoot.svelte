@@ -96,10 +96,12 @@
 	@layer bd.components {
 		.navbar {
 			box-sizing: border-box;
-			inline-size: 100%;
-			padding-block-end: env(safe-area-inset-bottom, 0);
+			inline-size: var(--navbar-inline-size, 100%);
+			margin: var(--navbar-margin, 0);
+			padding-block-end: var(--navbar-padding-block-end, env(safe-area-inset-bottom, 0));
 			background: var(--navbar-bg);
 			color: var(--navbar-fg);
+			border: var(--navbar-outline-border, 0 none);
 			border-block-start: var(--navbar-border);
 			border-radius: var(--navbar-radius, 0);
 			box-shadow: var(--navbar-shadow);
@@ -115,8 +117,14 @@
 		.navbar.shell {
 			display: none;
 			grid-column: 1 / -1;
-			grid-row: 2;
+			grid-row: var(--navbar-grid-row, 2);
 			z-index: 3;
+		}
+
+		.navbar.shell:not(.fixed) {
+			position: var(--navbar-position, static);
+			inset-inline: var(--navbar-inset-inline, auto);
+			inset-block-end: var(--navbar-inset-block-end, auto);
 		}
 
 		.navbar.shell.narrow {

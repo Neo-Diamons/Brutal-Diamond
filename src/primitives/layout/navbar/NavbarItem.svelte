@@ -134,6 +134,7 @@
 			border-block: 0;
 			border-inline: var(--navbar-item-border);
 			border-radius: var(--navbar-item-radius, var(--radius));
+			margin: var(--navbar-item-margin, 0);
 			outline: var(--outline-hidden);
 			cursor: pointer;
 		}
