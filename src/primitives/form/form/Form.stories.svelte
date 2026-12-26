@@ -10,7 +10,8 @@
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Form/Form',
-		component: Form
+		component: Form,
+		args: { onsubmit: fn() }
 	});
 </script>
 
@@ -68,7 +69,6 @@
 
 <Story
 	name="Default"
-	args={{ onsubmit: fn() }}
 	play={async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
 		const nameInput = canvas.getByRole('textbox', { name: /Name/ });
@@ -100,7 +100,6 @@
 
 <Story
 	name="Reserved error space"
-	args={{ onsubmit: fn() }}
 	play={async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const submit = canvas.getByRole('button', { name: 'Send message' });

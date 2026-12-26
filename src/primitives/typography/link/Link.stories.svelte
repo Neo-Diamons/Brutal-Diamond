@@ -1,13 +1,9 @@
 <script module lang="ts">
-	import { createRawSnippet } from 'svelte';
 	import { defineMeta } from '@storybook/svelte-vite';
 	import { expect, fn, userEvent, within } from 'storybook/test';
 
 	import { P } from '#lib/primitives/typography/p';
 	import Link from './Link.svelte';
-
-	const label = (text: string) =>
-		createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
 
 	const { Story } = defineMeta({
 		title: 'Primitives/Typography/Link',
@@ -17,12 +13,14 @@
 			children: { control: false }
 		},
 		args: {
-			children: label('Read the docs'),
+			children: readTheDocs,
 			href: '#docs',
 			onclick: fn((event: MouseEvent) => event.preventDefault())
 		}
 	});
 </script>
+
+{#snippet readTheDocs()}<span>Read the docs</span>{/snippet}
 
 <Story
 	name="Primary"
