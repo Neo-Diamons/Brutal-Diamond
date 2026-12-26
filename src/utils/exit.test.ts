@@ -24,6 +24,7 @@ describe('playExit', () => {
 		host.innerHTML =
 			'<div popover="manual" id="original" style="margin:0;inset:auto;top:100px;left:60px;width:80px;height:30px">Body</div>';
 		document.body.append(host);
+		onTestFinished(() => host.remove());
 		const original = host.querySelector<HTMLElement>('#original')!;
 		original.style.setProperty('--duration-overlay', '200ms');
 		original.showPopover();
@@ -46,7 +47,6 @@ describe('playExit', () => {
 		expect(after.top).toBe(before.top);
 
 		await expect.poll(() => host.querySelector('[data-exit-copy]')).toBeNull();
-		host.remove();
 	});
 
 	describe('edge cases', () => {
