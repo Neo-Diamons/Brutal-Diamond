@@ -234,6 +234,12 @@
 </div>
 
 <style>
+	@property --bd-sheet-away {
+		syntax: '<number>';
+		inherits: false;
+		initial-value: 0;
+	}
+
 	@layer bd.components {
 		.layout {
 			container: bd-shell / inline-size;
@@ -273,6 +279,30 @@
 			content: var(--navbar-clearance-content, none);
 			display: block;
 			block-size: var(--navbar-clearance, 0);
+		}
+
+		.layout[data-sheet] > :global(.sheet:not(.fixed, :has(> .sidebar-sheet))) {
+			z-index: var(--sidebar-sheet-z-index, var(--sheet-z-index));
+		}
+
+		.layout[data-sheet] > :global(.sheet:not(.fixed, :has(> .sidebar-sheet)) > .panel) {
+			margin-block-end: var(--navbar-clearance, 0);
+		}
+
+		.layout[data-sheet] > :global(.sheet:not(.fixed) > .panel) {
+			transform: translateY(calc(var(--bd-sheet-away) * 100%));
+			clip-path: inset(-100% -100% calc(var(--bd-sheet-away) * 100%));
+			transition:
+				--bd-sheet-away var(--motion-slide),
+				visibility var(--sheet-visibility-duration);
+		}
+
+		.layout[data-sheet] > :global(.sheet:not(.fixed) > .panel[inert]) {
+			--bd-sheet-away: 1;
+
+			transition:
+				--bd-sheet-away var(--motion-slide),
+				visibility var(--motion-slide);
 		}
 
 		@media (scripting: none) {
