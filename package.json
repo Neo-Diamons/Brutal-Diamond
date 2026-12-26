@@ -46,6 +46,7 @@
 		"dist",
 		"!dist/**/*.test.*",
 		"!dist/**/*.stories.*",
+		"!dist/**/stories",
 		"!dist/**/testing",
 		"!dist/*/docs"
 	],
