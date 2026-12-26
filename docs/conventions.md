@@ -8,7 +8,8 @@ How to write code in Brutal Diamond.
 src/primitives/<name>/
   <Name>.svelte           component
   <Name>.stories.ts       stories, title 'Primitives/<Name>' ('Primitives/<Group>/<Name>' in a group)
-  <Name>.test.ts          browser tests
+  tests/<Name>.test.ts    browser tests
+  tests/harness/<Topic>.test.svelte  components that only tests render
   stories/<Name><Story>.svelte  markup of a story that args alone can't render
   <topic>.ts              logic moved out of the component
   internal/<Part>.svelte  private components, only used by this folder

@@ -9,11 +9,11 @@ import '#lib/styles/index.css';
 import { readToken } from '#lib/testing/themes';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
-import AccordionBadgeHarness from '#lib/primitives/accordion/AccordionBadgeHarness.test.svelte';
+import AccordionBadgeHarness from '#lib/primitives/accordion/tests/harness/AccordionBadge.test.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
 import Input from '#lib/primitives/form/input/Input.svelte';
 import Select from '#lib/primitives/form/select/SelectNative.svelte';
-import SelectParts from '#lib/primitives/form/select/SelectSizeHarness.test.svelte';
+import SelectParts from '#lib/primitives/form/select/tests/harness/SelectSize.test.svelte';
 import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
 import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
 

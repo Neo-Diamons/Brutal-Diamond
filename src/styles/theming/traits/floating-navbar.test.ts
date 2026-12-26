@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
 import { readToken, traitTests } from '#lib/testing/themes';
-import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import Harness from '#lib/primitives/layout/tests/harness/Layout.test.svelte';
 
 const navbar = () => page.getByRole('navigation', { name: 'Quick links' });
 const box = (el: Element) => el.getBoundingClientRect();

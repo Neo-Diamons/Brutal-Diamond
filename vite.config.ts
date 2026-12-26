@@ -10,7 +10,7 @@ const browserProvider = () => playwright({ contextOptions: { reducedMotion: 'red
 
 const logicProject = 'storybook-base-light';
 
-const serialTests = ['src/primitives/toast/Toast.test.ts'];
+const serialTests = ['src/primitives/toast/tests/Toast.test.ts'];
 
 export default defineConfig({
 	logLevel: process.env.VITEST ? 'warn' : 'info',

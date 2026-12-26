@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
-import Cases from '#lib/primitives/skeleton/SkeletonCases.test.svelte';
+import Cases from '#lib/primitives/skeleton/tests/harness/SkeletonCases.test.svelte';
 
 const cases = [
 	'button-primary',

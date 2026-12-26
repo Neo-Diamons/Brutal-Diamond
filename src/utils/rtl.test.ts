@@ -7,13 +7,13 @@ import '#lib/styles/index.css';
 import { InputFile } from '#lib/primitives/form/input-file';
 import { InputNumber } from '#lib/primitives/form/input-number';
 import { Slider } from '#lib/primitives/form/slider';
-import MenuHarness from '#lib/primitives/menu/MenuHarness.test.svelte';
+import MenuHarness from '#lib/primitives/menu/tests/harness/Menu.test.svelte';
 import { Pagination } from '#lib/primitives/pagination';
 import { Popover } from '#lib/primitives/popover';
 import { Progress } from '#lib/primitives/progress';
 import { Toaster, toaster } from '#lib/primitives/toast';
-import SelectMultipleHarness from '#lib/primitives/form/select/SelectMultipleHarness.test.svelte';
-import VideoPlayerHarness from '#lib/primitives/video/player/VideoPlayerHarness.test.svelte';
+import SelectMultipleHarness from '#lib/primitives/form/select/tests/harness/SelectMultiple.test.svelte';
+import VideoPlayerHarness from '#lib/primitives/video/player/tests/harness/VideoPlayer.test.svelte';
 
 import RtlHarness from './RtlHarness.test.svelte';
 

@@ -6,9 +6,9 @@ import { createRawSnippet } from 'svelte';
 
 import { Tooltip } from '#lib/primitives';
 import ToggleHarness from './DialogToggleHarness.test.svelte';
-import SelectHarness from '#lib/primitives/form/select/SelectCustomHarness.test.svelte';
+import SelectHarness from '#lib/primitives/form/select/tests/harness/SelectCustom.test.svelte';
 import Harness from './ExitHarness.test.svelte';
-import MenuHarness from '#lib/primitives/menu/MenuHarness.test.svelte';
+import MenuHarness from '#lib/primitives/menu/tests/harness/Menu.test.svelte';
 
 const copies = () => document.querySelectorAll('[data-exit-copy]');
 const settled = (element: Element) => element.getAnimations({ subtree: true }).length === 0;

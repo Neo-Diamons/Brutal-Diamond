@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
 import { readToken, traitTests } from '#lib/testing/themes';
-import FlushHarness from '#lib/primitives/card/CardFooterFlushHarness.test.svelte';
+import FlushHarness from '#lib/primitives/card/tests/harness/CardFooterFlush.test.svelte';
 
 describe('a theme whose flush card buttons share a divider', () => {
 	const itTrait = traitTests(

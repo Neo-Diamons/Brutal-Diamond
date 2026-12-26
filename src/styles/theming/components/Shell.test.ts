@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import { shadowOffset } from '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
-import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
+import Harness from '#lib/primitives/layout/tests/harness/Layout.test.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });

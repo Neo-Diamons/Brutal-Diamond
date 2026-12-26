@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import { readToken, traitTests } from '#lib/testing/themes';
 import Skeleton from '#lib/primitives/skeleton/Skeleton.svelte';
-import SkeletonHarness from '#lib/primitives/skeleton/SkeletonHarness.test.svelte';
+import SkeletonHarness from '#lib/primitives/skeleton/tests/harness/Skeleton.test.svelte';
 
 const skeleton = () => page.getByTestId('skeleton');
 const content = () => page.getByTestId('content');

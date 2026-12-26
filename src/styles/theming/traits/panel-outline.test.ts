@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import { readToken, traitTests } from '#lib/testing/themes';
 import { tabTo } from '#lib/testing/focus';
-import PanelHarness from '#lib/primitives/tabs/TabsPanelHarness.test.svelte';
+import PanelHarness from '#lib/primitives/tabs/tests/harness/TabsPanel.test.svelte';
 
 describe('a theme that outlines the focused tab panel', () => {
 	const itTrait = traitTests(() => readToken('--tabs-panel-focus-shadow') === 'none');

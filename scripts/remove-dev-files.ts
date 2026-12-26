@@ -5,6 +5,7 @@ const DEV_FILES = [
 	'dist/**/*.test.*',
 	'dist/**/*.stories.*',
 	'dist/**/stories',
+	'dist/**/tests',
 	'dist/*/testing',
 	'dist/*/docs'
 ];

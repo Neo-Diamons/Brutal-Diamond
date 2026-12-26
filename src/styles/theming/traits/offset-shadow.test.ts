@@ -7,9 +7,9 @@ import '#lib/styles/index.css';
 import { shadowOffset, traitTests } from '#lib/testing/themes';
 import Input from '#lib/primitives/form/input/Input.svelte';
 import InputNumber from '#lib/primitives/form/input-number/InputNumber.svelte';
-import SelectMultipleHarness from '#lib/primitives/form/select/SelectMultipleHarness.test.svelte';
-import MenuHarness from '#lib/primitives/menu/MenuHarness.test.svelte';
-import SkeletonHarness from '#lib/primitives/skeleton/SkeletonHarness.test.svelte';
+import SelectMultipleHarness from '#lib/primitives/form/select/tests/harness/SelectMultiple.test.svelte';
+import MenuHarness from '#lib/primitives/menu/tests/harness/Menu.test.svelte';
+import SkeletonHarness from '#lib/primitives/skeleton/tests/harness/Skeleton.test.svelte';
 import RtlHarness from '#lib/utils/RtlHarness.test.svelte';
 
 const find = (selector: string) => document.querySelector<HTMLElement>(selector)!;

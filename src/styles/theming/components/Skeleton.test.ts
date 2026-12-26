@@ -7,7 +7,7 @@ import { hasFaintLines } from '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
 import Skeleton from '#lib/primitives/skeleton/Skeleton.svelte';
-import SkeletonHarness from '#lib/primitives/skeleton/SkeletonHarness.test.svelte';
+import SkeletonHarness from '#lib/primitives/skeleton/tests/harness/Skeleton.test.svelte';
 
 const skeleton = () => page.getByTestId('skeleton');
 

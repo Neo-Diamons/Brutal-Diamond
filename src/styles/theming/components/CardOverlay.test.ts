@@ -6,7 +6,7 @@ import '#lib/styles/index.css';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
 import '#lib/testing/themes';
-import Harness from '#lib/primitives/card/CardOverlayHarness.test.svelte';
+import Harness from '#lib/primitives/card/tests/harness/CardOverlay.test.svelte';
 
 /** The opaque colour seen when `layers` are painted in order. */
 const flatten = (layers: string[]): string => {

@@ -30,8 +30,9 @@ to CI.
 ## Layout
 
 - `src/primitives/<name>/`: one folder per component with `<Name>.svelte`, `<Name>.stories.ts`,
-  `<Name>.test.ts` and `index.ts`. Each folder is re-exported from `src/primitives/index.ts`.
-  Private components go in its `internal/` folder, the components that render stories in `stories/`. Source files have at most 400 lines.
+  `tests/<Name>.test.ts` and `index.ts`. Each folder is re-exported from `src/primitives/index.ts`.
+  Private components go in its `internal/` folder, the components that render stories in `stories/`, tests in `tests/` and their harness
+  components in `tests/harness/`. Source files have at most 400 lines.
 - `src/styles/tokens.css`: layout, derived tokens and default component tokens, grouped by family
   (see [docs/conventions.md](docs/conventions.md)).
 - `src/styles/theming/themes/` and `src/styles/theming/modes/`: per-theme primitives and per-mode
