@@ -29,9 +29,9 @@ to CI.
 
 ## Layout
 
-- `src/primitives/<name>/`: one folder per component with `<Name>.svelte`, `<Name>.stories.svelte`,
+- `src/primitives/<name>/`: one folder per component with `<Name>.svelte`, `<Name>.stories.ts`,
   `<Name>.test.ts` and `index.ts`. Each folder is re-exported from `src/primitives/index.ts`.
-  Private components go in its `internal/` folder. Source files have at most 400 lines.
+  Private components go in its `internal/` folder, the components that render stories in `stories/`. Source files have at most 400 lines.
 - `src/styles/tokens.css`: layout, derived tokens and default component tokens, grouped by family
   (see [docs/conventions.md](docs/conventions.md)).
 - `src/styles/theming/themes/` and `src/styles/theming/modes/`: per-theme primitives and per-mode
@@ -44,7 +44,8 @@ to CI.
 - Styles go inside `@layer bd.components` and use tokens only; no literal colour, spacing, border,
   shadow, font or duration.
 - Import siblings in the same folder and private parts (`./internal/`) with `./`, everything else with
-  `#lib/` (maps to `src/`); no `../`.
+  `#lib/` (maps to `src/`); no `../`. Stories and their `stories/` files import everything from `src/`
+  with `#lib/`, so that the examples on the docs pages show real paths.
 - Components stay theme-agnostic. Theme differences are component tokens overridden per theme.
 - Every component handles compact density: see **Density** in
   [docs/conventions.md](docs/conventions.md).
@@ -54,7 +55,7 @@ to CI.
 - Select states on ARIA attributes, and guard interactions against every way an element can be
   disabled.
 - Keep the Storybook a11y addon clean; fix violations rather than disabling rules.
-- Keep the showcases of `src/Gallery.stories.svelte` alphabetical by full name, as in the Storybook tree
+- Keep the showcases of `src/stories/GalleryAllPrimitives.svelte` alphabetical by full name, as in the Storybook tree
   (`Form/Input` sits among the `F`s); the `local/gallery-sorted` lint rule enforces it.
 - Tests use `page.getByRole`, assert behaviour rather than markup, and run in real Chromium.
 

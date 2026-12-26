@@ -7,8 +7,9 @@ How to write code in Brutal Diamond.
 ```
 src/primitives/<name>/
   <Name>.svelte           component
-  <Name>.stories.svelte   stories, title 'Primitives/<Name>' ('Primitives/<Group>/<Name>' in a group)
+  <Name>.stories.ts       stories, title 'Primitives/<Name>' ('Primitives/<Group>/<Name>' in a group)
   <Name>.test.ts          browser tests
+  stories/<Name><Story>.svelte  markup of a story that args alone can't render
   <topic>.ts              logic moved out of the component
   internal/<Part>.svelte  private components, only used by this folder
   index.ts                export { default as Name, type NameProps, ... } from './Name.svelte';
@@ -25,6 +26,8 @@ src/primitives/<name>/
   parent folder with `#lib/`. No `../` paths. The alias is declared in `package.json` (`imports`,
   which `svelte-package` rewrites to relative paths in `dist`) and in `tsconfig.json` (`paths`, for
   the type checker).
+  Stories are the exception: they and their `stories/` files import everything from `src/` with
+  `#lib/`, because their imports appear in the examples on the docs pages.
 - **File size:** a source file has at most 400 lines (`max-lines`, tests and stories excluded). Move
   logic into `.ts` modules next to the component, and markup with its styles into private components in
   an `internal/` folder, which is neither exported nor documented (`scripts/public-api.ts` skips it).
@@ -39,7 +42,7 @@ src/primitives/<name>/
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
 - **Every public component is listed** in the `docs/components.md` components table (each part of a compound
-  component too) and shown in `src/Gallery.stories.svelte`. Update both when you add, rename or
+  component too) and shown in `src/stories/GalleryAllPrimitives.svelte`. Update both when you add, rename or
   remove a component, and check that no exported component is missing from either.
   Keep the showcases alphabetical by full name, as in the Storybook tree (`Form/Input` sits among the
   `F`s); `npm run lint` fails otherwise.
@@ -151,12 +154,19 @@ Wrap everything in the component layer, and only use tokens:
 
 ## Tests & stories
 
-|         | Tests (`*.test.ts`)                      | Stories (`*.stories.svelte`)                   |
+|         | Tests (`*.test.ts`)                      | Stories (`*.stories.ts`)                       |
 | ------- | ---------------------------------------- | ---------------------------------------------- |
-| Tooling | `vitest-browser-svelte`, real Chromium   | `defineMeta` + `<Story>`                       |
+| Tooling | `vitest-browser-svelte`, real Chromium   | `preview.meta` + `meta.story`                  |
 | Query   | `page.getByRole(role, { name })`         | `within(canvasElement).getByRole(...)`         |
 | Cover   | default, each variant/prop, events, ARIA | one story per variant, `argTypes` for controls |
-| Extra   | assert behaviour, not markup             | `play` functions run as tests                  |
+| Extra   | assert behaviour, not markup             | `.test()` for interactions, never `play`       |
+
+Every story renders and is checked for accessibility in each theme and mode. Its `.test()` runs only
+on `neo-brutalism-light`, while a `play` function would run in all eight.
+
+A story that needs its own markup puts it in `stories/<Name><Story>.svelte` and spreads
+`demo(Component, source)` from `#lib/testing/demo` before its `args`, with the source imported with
+`?raw` so that the docs page shows it.
 
 Component tests run on the default styles and name no theme. A test that needs a theme, or runs in
 every theme, goes in `src/styles/theming/` and imports `#lib/testing/themes`, which loads every theme
