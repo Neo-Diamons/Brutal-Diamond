@@ -50,8 +50,7 @@
 		"!dist/*/docs"
 	],
 	"sideEffects": [
-		"**/*.css",
-		"./dist/src/styles/theming/font.js"
+		"**/*.css"
 	],
 	"imports": {
 		"#lib/*": "./src/*"
@@ -68,20 +67,10 @@
 		"./themes/modern.css": "./dist/src/styles/theming/themes/modern/index.css",
 		"./themes/neo-brutalism.css": "./dist/src/styles/theming/themes/neo-brutalism/index.css",
 		"./themes/outline.css": "./dist/src/styles/theming/themes/outline/index.css",
-		"./modes/dark.css": "./dist/src/styles/theming/modes/dark.css",
-		"./font": {
-			"types": "./dist/types/styles/theming/font.d.ts",
-			"default": "./dist/src/styles/theming/font.js"
-		}
+		"./modes/dark.css": "./dist/src/styles/theming/modes/dark.css"
 	},
 	"peerDependencies": {
-		"@fontsource-variable/karla": "^5.0.0 || ^6.0.0",
 		"svelte": "^5.56.0"
-	},
-	"peerDependenciesMeta": {
-		"@fontsource-variable/karla": {
-			"optional": true
-		}
 	},
 	"prettier": {
 		"useTabs": true,

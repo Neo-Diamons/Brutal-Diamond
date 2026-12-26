@@ -22,8 +22,8 @@
 npm install brutal-diamond
 ```
 
-Requires `svelte@^5.56`. The default font, Karla, is an optional peer dependency
-(`npm install @fontsource-variable/karla`).
+Requires `svelte@^5.56`. No font is included; the recommended one is Karla
+(see [Fonts](docs/styling.md#fonts)).
 
 ## Documentation
 

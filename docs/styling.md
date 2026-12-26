@@ -222,9 +222,8 @@ transitions are up to your app. In SvelteKit, add a
 
 ## Fonts
 
-The default font is Karla, loaded by `import 'brutal-diamond/font'` (needs
-`@fontsource-variable/karla`). To use another font, load it yourself and set `--font-family`; you can
-skip the `font` import and the peer dependency.
+The library loads no font, so text falls back to the system one. Each theme has a
+[recommended font](theming.md). To use another one, load it yourself and set `--font-family`.
 
 ## Accessibility when restyling
 

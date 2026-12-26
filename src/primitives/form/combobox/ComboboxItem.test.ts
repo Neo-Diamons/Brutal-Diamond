@@ -1,4 +1,4 @@
-import '#lib/styles/theming/font';
+import '@fontsource-variable/karla';
 import '#lib/styles/index.css';
 import { page } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';

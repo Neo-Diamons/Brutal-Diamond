@@ -12,6 +12,13 @@ import 'brutal-diamond/themes/outline.css';
 import 'brutal-diamond/modes/dark.css';
 ```
 
+Themes don't load fonts. Install the recommended one and import it at your app root:
+
+| Theme                              | Font  | Import                       |
+| ---------------------------------- | ----- | ---------------------------- |
+| `base`, `neo-brutalism`, `outline` | Karla | `@fontsource-variable/karla` |
+| `modern`                           | Geist | `@fontsource-variable/geist` |
+
 ```html
 <html data-theme="outline" data-mode="dark"></html>
 ```

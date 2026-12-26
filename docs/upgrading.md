@@ -17,6 +17,11 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ## Breaking changes by release
 
+### 0.7.0
+
+- **Font:** `brutal-diamond/font` is gone, and `@fontsource-variable/karla` is no longer a peer
+  dependency. Install it and `import '@fontsource-variable/karla'` instead.
+
 ### 0.6.0
 
 - **Built-in texts:** the props that each replaced one built-in text are gone. Pass the text in

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import '#lib/styles/index.css';
 import '#lib/testing/themes';
-import './font';
+import '@fontsource-variable/karla';
 import { modes, themes } from './registry';
 import { MODES, followSystemMode, getMode, getTheme, setMode, setTheme } from './theme';
 

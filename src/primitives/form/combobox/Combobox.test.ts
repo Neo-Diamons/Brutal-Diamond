@@ -1,4 +1,4 @@
-import '#lib/styles/theming/font';
+import '@fontsource-variable/karla';
 import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';

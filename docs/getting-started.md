@@ -6,7 +6,8 @@
 npm install brutal-diamond
 ```
 
-Requires `svelte@^5.56`. The default font, Karla, is an optional peer dependency:
+Requires `svelte@^5.56`. No font is included; the recommended one is Karla (see
+[Fonts](styling.md#fonts)):
 
 ```sh
 npm install @fontsource-variable/karla
@@ -18,7 +19,7 @@ Import the base styles once, at your app root:
 
 ```ts
 import 'brutal-diamond/styles.css';
-import 'brutal-diamond/font'; // optional: loads Karla
+import '@fontsource-variable/karla'; // recommended font
 ```
 
 Then use the components:
@@ -48,7 +49,7 @@ In SvelteKit, import the styles once in the root layout, `src/routes/+layout.sve
 ```svelte
 <script lang="ts">
 	import 'brutal-diamond/styles.css';
-	import 'brutal-diamond/font'; // optional: loads Karla
+	import '@fontsource-variable/karla'; // recommended font
 
 	let { children } = $props();
 </script>

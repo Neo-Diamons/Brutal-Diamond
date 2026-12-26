@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import '../src/styles/theming/font';
+import '@fontsource-variable/karla';
 import '../src/styles/index.css';
 import '@fontsource-variable/geist';
 import '../src/styles/theming/themes/modern/index.css';

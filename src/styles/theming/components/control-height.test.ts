@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createRawSnippet } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 
-import '#lib/styles/theming/font';
+import '@fontsource-variable/karla';
 import '#lib/styles/index.css';
 import { readToken } from '#lib/testing/themes';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
