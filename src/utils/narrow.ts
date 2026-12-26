@@ -7,6 +7,9 @@ import type { Attachment } from 'svelte/attachments';
  * probe element sized by the property, and compared with the width of the element. Both are
  * observed, so the answer follows a change of the element or of the property.
  *
+ * The probe is styled through `cssText`: an element can mount while a scroll event is handled,
+ * where Firefox reports `top` or `right` set one by one as a scroll-linked positioning effect.
+ *
  * @param breakpoint - Name of the custom property holding the width, such as `--card-breakpoint`.
  * @param onchange - Called with the first measure and whenever the answer changes.
  */
@@ -20,13 +23,7 @@ export function trackNarrow(
 		const probe = document.createElement('span');
 		probe.setAttribute('aria-hidden', 'true');
 		probe.dataset.probe = '';
-		probe.style.position = 'fixed';
-		probe.style.top = '0';
-		probe.style.right = '100%';
-		probe.style.visibility = 'hidden';
-		probe.style.pointerEvents = 'none';
-		probe.style.blockSize = '0';
-		probe.style.inlineSize = `var(${breakpoint})`;
+		probe.style.cssText = `position: fixed; top: 0; right: 100%; visibility: hidden; pointer-events: none; block-size: 0; inline-size: var(${breakpoint})`;
 		element.append(probe);
 
 		const measure = () => {
