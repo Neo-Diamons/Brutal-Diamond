@@ -108,7 +108,7 @@ describe.each(THEMES)('Skeleton in the %s theme', (theme) => {
 				return;
 			}
 
-			const stripe = pattern.match(/color-mix\([^)]*\)/)![0];
+			const stripe = pattern.match(/color-mix\((?:[^()]|\([^()]*\))*\)/)![0];
 			const probe = document.createElement('i');
 			probe.style.color = stripe;
 			document.body.append(probe);
