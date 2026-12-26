@@ -13,7 +13,9 @@ import {
 	themeOptions,
 	modeOptions,
 	isMode,
-	isTheme
+	isTheme,
+	isDensity,
+	setDensity
 } from '../src/styles/theming/theme';
 import { svelte } from './svelte-language';
 import { SyntaxHighlighter } from 'storybook/internal/components';
@@ -103,6 +105,18 @@ const preview: Preview = {
 				dynamicTitle: true
 			}
 		},
+		density: {
+			description: 'Density',
+			toolbar: {
+				title: 'Density',
+				icon: 'component',
+				items: [
+					{ value: 'comfortable', title: 'Comfortable' },
+					{ value: 'compact', title: 'Compact' }
+				],
+				dynamicTitle: true
+			}
+		},
 		direction: {
 			description: 'Text direction',
 			toolbar: {
@@ -118,6 +132,7 @@ const preview: Preview = {
 	},
 	initialGlobals: {
 		direction: 'ltr',
+		density: 'comfortable',
 		theme: import.meta.env.VITE_STORYBOOK_THEME ?? 'neo-brutalism',
 		mode: import.meta.env.VITE_STORYBOOK_MODE ?? 'auto'
 	},
@@ -125,6 +140,7 @@ const preview: Preview = {
 		(story, { globals }) => {
 			document.documentElement.dir = globals.direction === 'rtl' ? 'rtl' : 'ltr';
 			if (isTheme(globals.theme)) setTheme(globals.theme).catch(console.error);
+			if (isDensity(globals.density)) setDensity(globals.density);
 			setMode(isMode(globals.mode) ? globals.mode : null).catch(console.error);
 			return story();
 		}
