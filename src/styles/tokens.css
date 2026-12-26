@@ -368,6 +368,14 @@
 		--separator-border: var(--border-width-thin) solid var(--separator-color);
 		--separator-margin: 0;
 
+		--sidebar-sheet-z-index: initial;
+		--sidebar-sheet-flex: initial;
+		--sidebar-sheet-inline-size: initial;
+		--sidebar-sheet-block-size: initial;
+		--sidebar-sheet-margin: initial;
+		--sidebar-sheet-border: initial;
+		--sidebar-sheet-radius: initial;
+
 		--sheet-bg: var(--bg-main);
 		--sheet-fg: var(--color-ink);
 		--sheet-border: var(--border-thick);

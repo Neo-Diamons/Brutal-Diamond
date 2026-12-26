@@ -281,6 +281,13 @@
 			var(--navbar-height) + 2 * var(--space-6) + env(safe-area-inset-bottom, 0px)
 		);
 		--navbar-clearance-content: '';
+		--sidebar-sheet-z-index: 2;
+		--sidebar-sheet-flex: 1 1 0;
+		--sidebar-sheet-inline-size: auto;
+		--sidebar-sheet-block-size: auto;
+		--sidebar-sheet-margin: var(--space-6) var(--space-6) var(--navbar-clearance);
+		--sidebar-sheet-border: var(--border-thin);
+		--sidebar-sheet-radius: calc(var(--radius) * 1.4);
 		--navbar-padding-block-end: 0px;
 		--navbar-outline-border: var(--border-thin);
 		--navbar-radius: calc(var(--radius) * 1.4);

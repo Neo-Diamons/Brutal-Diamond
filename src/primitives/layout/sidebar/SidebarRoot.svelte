@@ -143,7 +143,7 @@
 </div>
 
 {#if layout.sheet}
-	<Sheet {label} bind:open={layout.navOpen} full>
+	<Sheet {label} bind:open={layout.navOpen} full class="sidebar-sheet">
 		<div bind:this={slot} class="slot"></div>
 	</Sheet>
 {/if}
@@ -152,6 +152,22 @@
 	@layer bd.components {
 		.host {
 			display: contents;
+		}
+
+		:global(.sheet:has(> .sidebar-sheet)) {
+			z-index: var(--sidebar-sheet-z-index, var(--sheet-z-index));
+		}
+
+		:global(.sheet.full > .panel.sidebar-sheet) {
+			flex: var(--sidebar-sheet-flex, 0 1 auto);
+			inline-size: var(--sidebar-sheet-inline-size, 100%);
+			block-size: var(--sidebar-sheet-block-size, 100%);
+			margin: var(--sidebar-sheet-margin, 0);
+			border-inline: var(--sidebar-sheet-border, 0 none);
+			border-block-end: var(--sidebar-sheet-border, 0 none);
+			border-radius: var(--sidebar-sheet-radius, var(--sheet-radius, var(--radius)))
+				var(--sidebar-sheet-radius, var(--sheet-radius, var(--radius)))
+				var(--sidebar-sheet-radius, 0) var(--sidebar-sheet-radius, 0);
 		}
 
 		.slot {
