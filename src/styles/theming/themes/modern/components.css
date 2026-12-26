@@ -52,16 +52,27 @@
 		--accordion-chevron-color: var(--color-muted);
 		--accordion-chevron-size: 0.45em;
 		--accordion-duration: 0.2s;
-		--accordion-summary-padding: var(--space-8) 0;
-		--accordion-panel-padding: 0 0 var(--space-8);
+		--accordion-summary-padding: var(--space-5) 0;
+		--accordion-panel-padding: 0 0 var(--space-5);
 		--accordion-panel-border: 0px none;
 
 		--card-bg: var(--bg-surface);
-		--card-padding: calc(3 * var(--space-6)) calc(3 * var(--space-4));
-		--card-padding-edge: calc(3 * var(--space-4));
-		--card-padding-join: calc(3 * var(--space-4));
+		--card-padding: var(--space-8);
+		--card-padding-edge: var(--space-8);
+		--card-padding-join: var(--space-8);
 		--card-footer-gap: var(--space-4);
 		--card-footer-divider-border: var(--border-width-thin) solid transparent;
+		--card-footer-border: var(--border-thin);
+		--card-footer-bg: color-mix(in srgb, var(--bg-surface-muted) 50%, transparent);
+		--card-footer-join-padding: var(--space-8);
+		--card-header-bg: var(--card-footer-bg);
+		--card-shadow: none;
+		--card-content-gap: var(--space-8);
+		--card-description-fg: var(--color-muted);
+		--card-description-margin: var(--space-2);
+		--card-actions-join-padding: 0px;
+		--card-media-border: 0px none;
+		--card-media-bg: var(--bg-surface-muted);
 
 		--card-focus-shadow: var(--shadow-focus);
 
@@ -97,13 +108,13 @@
 		--switch-thumb-bg: var(--bg-main);
 		--switch-thumb-radius: 999px;
 
-		--slider-track-height: 0.375rem;
+		--slider-track-height: 0.25rem;
 		--slider-track-bg: var(--bg-surface-muted);
 		--slider-track-border: 0px none;
 		--slider-thumb-bg: #ffffff;
 
-		--progress-height: 0.5rem;
-		--progress-track-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
+		--progress-height: 0.25rem;
+		--progress-track-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
 		--progress-border: 0px none;
 
 		--separator-color: var(--color-line);
@@ -121,7 +132,7 @@
 		--tooltip-fg: var(--bg-main);
 
 		--popover-bg: var(--bg-surface);
-		--popover-padding: var(--space-8);
+		--popover-padding: var(--space-5);
 		--popover-shadow: var(--shadow-overlay);
 
 		--kbd-bg: var(--bg-surface-muted);
@@ -174,8 +185,8 @@
 		--drawer-shadow: none;
 		--sheet-border: var(--border-thin);
 		--sheet-shadow: var(--shadow-overlay);
-		--sheet-scrim-bg: rgba(0, 0, 0, 0.5);
-		--layout-scrim-bg: rgba(0, 0, 0, 0.5);
+		--sheet-scrim-bg: rgba(0, 0, 0, 0.1);
+		--layout-scrim-bg: rgba(0, 0, 0, 0.1);
 
 		--button-radius: var(--radius);
 		--button-gap: 6px;
@@ -207,7 +218,7 @@
 		--field-radius: var(--radius);
 		--field-border: var(--border-width-thin) solid var(--color-input);
 		--field-bg: var(--bg-input);
-		--field-disabled-bg: var(--bg-input);
+		--field-disabled-bg: color-mix(in srgb, var(--color-input) 50%, transparent);
 		--field-disabled-fg: var(--color-ink);
 		--field-disabled-border-color: var(--color-input);
 		--textarea-min-height: calc(
@@ -247,9 +258,9 @@
 		--switch-disabled-border-color: transparent;
 		--switch-disabled-checked-bg: var(--bg-primary);
 
-		--slider-thumb-size: 1rem;
+		--slider-thumb-size: 0.75rem;
 		--slider-radius: 999px;
-		--slider-thumb-border: var(--border-width-md) solid var(--bg-primary);
+		--slider-thumb-border: var(--border-width-thin) solid var(--color-ring);
 		--slider-disabled-bg: var(--bg-surface-muted);
 		--slider-disabled-border-color: var(--bg-primary);
 
@@ -261,10 +272,10 @@
 		--skeleton-radius: calc(var(--radius) * 0.8);
 		--kbd-radius: calc(var(--radius) * 0.6);
 		--accordion-radius: 0px;
-		--popover-radius: calc(var(--radius) * 0.8);
-		--menu-radius: calc(var(--radius) * 0.8);
-		--drawer-radius: var(--radius);
-		--sheet-radius: var(--radius);
+		--popover-radius: var(--radius);
+		--menu-radius: var(--radius);
+		--drawer-radius: calc(var(--radius) * 1.4);
+		--sheet-radius: calc(var(--radius) * 1.4);
 		--navbar-item-radius: calc(var(--radius) * 0.8);
 		--navbar-item-margin: var(--space-2);
 		--navbar-inline-size: auto;
@@ -293,10 +304,10 @@
 		--navbar-radius: calc(var(--radius) * 1.4);
 		--navbar-shadow: var(--shadow-overlay);
 
-		--menu-item-radius: calc(var(--radius) * 0.6);
+		--menu-item-radius: calc(var(--radius) * 0.8);
 		--menu-item-bg: transparent;
-		--menu-item-padding: 6px var(--space-4);
-		--menu-item-height: calc(1lh + 12px + var(--border-width-thin));
+		--menu-item-padding: var(--space-2) var(--space-3);
+		--menu-item-height: calc(1lh + 2 * var(--space-2) + var(--border-width-thin));
 		--menu-item-divider-color: transparent;
 		--menu-item-disabled-bg: transparent;
 		--menu-item-disabled-fg: var(--color-ink);
@@ -308,19 +319,19 @@
 		--select-item-selected-fg: var(--color-ink);
 		--select-item-selected-active-bg: var(--bg-surface-muted);
 
-		--tooltip-radius: calc(var(--radius) * 0.6);
+		--tooltip-radius: calc(var(--radius) * 0.8);
 		--tooltip-border: 0px none;
 		--tooltip-shadow: none;
 		--tooltip-padding: 6px var(--space-6);
 		--tooltip-font-size: 12px;
 
-		--toast-radius: calc(var(--radius) * 0.8);
+		--toast-radius: calc(var(--radius) * 1.8);
 		--toast-bg: var(--bg-surface);
 		--toast-shadow: var(--shadow-overlay);
 
 		--notice-radius: var(--radius);
 		--notice-border: var(--border-thin);
-		--notice-padding: var(--space-6);
+		--notice-padding: var(--space-4) var(--space-5);
 		--notice-error-fg: var(--bg-destructive);
 
 		--table-head-font: 500 14px / 1.7 var(--font-family);
@@ -329,7 +340,7 @@
 
 		--tabs-list-radius: var(--radius);
 		--tabs-tab-radius: calc(var(--radius) * 0.8);
-		--tabs-tab-padding: 2px var(--space-4);
+		--tabs-tab-padding: 2px var(--space-3);
 		--tabs-tab-fg: var(--color-muted);
 		--tabs-tab-active-bg: var(--bg-main);
 		--tabs-tab-active-fg: var(--color-ink);
@@ -343,6 +354,7 @@
 		--color-on-destructive: var(--bg-destructive);
 		--button-outline-bg: var(--bg-input);
 		--button-outline-hover-bg: color-mix(in srgb, var(--color-input) 50%, transparent);
+		--field-disabled-bg: color-mix(in srgb, var(--color-input) 80%, transparent);
 	}
 
 	[data-theme='modern'] [data-part='button'] {
