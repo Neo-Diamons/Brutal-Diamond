@@ -30,7 +30,7 @@ src/primitives/<name>/
   the type checker).
   Stories are the exception: they and their `stories/` files import everything from `src/` with
   `#lib/`, because their imports appear in the examples on the docs pages.
-- **File size:** a source file has at most 400 lines (`max-lines`, tests and stories excluded). Move
+- **File size:** a source file has at most 400 lines (`max-lines`, stories excluded; tests included). Move
   logic into `.ts` modules next to the component, and markup with its styles into private components in
   an `internal/` folder, which is neither exported nor documented (`scripts/public-api.ts` skips it).
   A private part takes its styles with it; a rule that depends on the parent's state uses `:global()`

@@ -117,7 +117,7 @@ export default defineConfig(
 	},
 	{
 		files: ['src/**/*.{ts,svelte}', 'scripts/**/*.ts'],
-		ignores: ['**/*.test.*', '**/*.stories.ts', '**/stories/**'],
+		ignores: ['**/*.stories.ts', '**/stories/**'],
 		rules: { 'max-lines': ['error', 400] }
 	},
 	{
