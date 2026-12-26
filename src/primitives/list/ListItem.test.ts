@@ -45,6 +45,30 @@ describe('ListItem', () => {
 		}
 	});
 
+	it('centres an icon and its label in a spaced row', () => {
+		const withIcon = createRawSnippet(() => ({
+			render: () => '<span style="display: contents"><svg width="16" height="16"></svg>Inbox</span>'
+		}));
+		render(ListItem, { children: withIcon });
+
+		const content = document.querySelector('svg')!.closest('.content')!;
+		const icon = content.querySelector('svg')!;
+		icon.parentElement!.replaceWith(...icon.parentElement!.childNodes);
+
+		const style = getComputedStyle(content);
+		expect(style.display).toBe('flex');
+		expect(style.alignItems).toBe('center');
+		expect(parseFloat(style.columnGap)).toBeGreaterThan(0);
+	});
+
+	it('keeps content without an icon inline', () => {
+		render(ListItem, { children });
+
+		expect(getComputedStyle(page.getByText('Inbox').element().parentElement!).display).not.toBe(
+			'flex'
+		);
+	});
+
 	it('lays its content out with the --list-content-* tokens', async () => {
 		document.body.style.setProperty('--list-content-display', 'flex');
 		document.body.style.setProperty('--list-content-align', 'center');

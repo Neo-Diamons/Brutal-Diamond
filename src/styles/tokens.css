@@ -248,9 +248,9 @@
 		--list-secondary-item-bg: var(--bg-main);
 		--list-secondary-fg: var(--color-ink);
 		--list-secondary-border: var(--border-md);
-		--list-content-display: inline;
-		--list-content-align: normal;
-		--list-content-gap: normal;
+		--list-content-display: initial;
+		--list-content-align: initial;
+		--list-content-gap: initial;
 		--list-badge-order: 1;
 		--list-badge-bg: transparent;
 		--list-badge-fg: var(--color-muted);

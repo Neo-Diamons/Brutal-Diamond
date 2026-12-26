@@ -174,9 +174,19 @@
 		}
 
 		.content {
-			display: var(--list-content-display);
-			align-items: var(--list-content-align);
-			gap: var(--list-content-gap);
+			display: var(--list-content-display, inline);
+			align-items: var(--list-content-align, normal);
+			gap: var(--list-content-gap, normal);
+		}
+
+		.content:has(> :global(:is(svg, img))) {
+			display: var(--list-content-display, flex);
+			align-items: var(--list-content-align, center);
+			gap: var(--list-content-gap, var(--gap-sm));
+		}
+
+		.content > :global(svg) {
+			flex-shrink: 0;
 		}
 
 		.description {
