@@ -80,13 +80,18 @@
 	$effect(() => unregister);
 
 	if (open !== undefined) layout.navOpen = open;
+	let synced = untrack(() => open);
 
 	$effect.pre(() => {
-		if (open !== undefined) layout.navOpen = open;
+		if (open === undefined || open === synced) return;
+
+		synced = open;
+		layout.navOpen = open;
 	});
 
 	$effect(() => {
-		open = layout.navOpen;
+		synced = layout.navOpen;
+		open = synced;
 	});
 
 	const collapsed = $derived(!layout.navOpen);
