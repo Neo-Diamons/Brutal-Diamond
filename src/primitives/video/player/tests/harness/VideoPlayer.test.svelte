@@ -2,7 +2,7 @@
 	import { VideoControl } from '#lib/primitives/video/control';
 	import { VideoMenu } from '#lib/primitives/video/menu';
 	import { VideoPlayer } from '#lib/primitives/video/player/index';
-	import sampleClip from '#lib/primitives/video/testing/sample-clip.webm?url';
+	import sampleClip from '#lib/testing/sample-clip.webm?url';
 
 	let looped = $state(false);
 	let muted = $state(false);

@@ -2,7 +2,7 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
-import Video from '#lib/primitives/video/video/Video.svelte';
+import Video from '#lib/primitives/video/Video.svelte';
 import { video, player } from './helpers';
 
 describe('Video', () => {

@@ -2,11 +2,11 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
-import Video from '#lib/primitives/video/video/Video.svelte';
+import Video from '#lib/primitives/video/Video.svelte';
 import VideoCenterHarness from './harness/VideoPlayerCenter.test.svelte';
 import VideoUnboundToggle from './harness/VideoUnboundToggle.test.svelte';
 import VideoCustomHarness from './harness/VideoCustom.test.svelte';
-import sampleClip from '#lib/primitives/video/testing/sample-clip.webm?url';
+import sampleClip from '#lib/testing/sample-clip.webm?url';
 import { state } from './helpers';
 
 const video = () => page.getByTestId('video').element() as HTMLVideoElement;

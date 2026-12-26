@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps } from 'svelte';
 	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
-	import Video from '#lib/primitives/video/video/Video.svelte';
+	import Video from '#lib/primitives/video/Video.svelte';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 	import { VideoMenu } from '#lib/primitives/video/menu';
 

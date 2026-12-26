@@ -18,7 +18,7 @@ src/primitives/<name>/
 ```
 
 - One kebab-case folder per component. Public sub-parts (`CardHeader`) stay in the parent folder;
-  related components share a group folder (`typography/`).
+  related components share a group folder (`typography/`). A ready-made component built from the parts of its group sits at the root of the group folder (`video/Video.svelte`), not in a subfolder of the same name.
 - Stories of a group component are titled `Primitives/<Group>/<Name>`, e.g.
   `Primitives/Typography/Link`.
 - Export every public type of the component (props, variants) next to it.

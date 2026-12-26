@@ -1,16 +1,16 @@
 import { demo } from '#lib/testing/demo';
 import { expect, within } from 'storybook/test';
-import Video from '#lib/primitives/video/video/Video.svelte';
-import sampleVideo from '#lib/primitives/video/testing/sample-clip.webm?url';
-import preview from '../../../../.storybook/preview';
-import VideoDefault from '#lib/primitives/video/video/stories/VideoDefault.svelte';
-import VideoDefaultSource from '#lib/primitives/video/video/stories/VideoDefault.svelte?raw';
-import VideoSquareCropped from '#lib/primitives/video/video/stories/VideoSquareCropped.svelte';
-import VideoSquareCroppedSource from '#lib/primitives/video/video/stories/VideoSquareCropped.svelte?raw';
-import VideoCustomControlsAndSettings from '#lib/primitives/video/video/stories/VideoCustomControlsAndSettings.svelte';
-import VideoCustomControlsAndSettingsSource from '#lib/primitives/video/video/stories/VideoCustomControlsAndSettings.svelte?raw';
-import VideoControlsWithoutTheVideoStyle from '#lib/primitives/video/video/stories/VideoControlsWithoutTheVideoStyle.svelte';
-import VideoControlsWithoutTheVideoStyleSource from '#lib/primitives/video/video/stories/VideoControlsWithoutTheVideoStyle.svelte?raw';
+import Video from '#lib/primitives/video/Video.svelte';
+import sampleVideo from '#lib/testing/sample-clip.webm?url';
+import preview from '../../../.storybook/preview';
+import VideoDefault from '#lib/primitives/video/stories/VideoDefault.svelte';
+import VideoDefaultSource from '#lib/primitives/video/stories/VideoDefault.svelte?raw';
+import VideoSquareCropped from '#lib/primitives/video/stories/VideoSquareCropped.svelte';
+import VideoSquareCroppedSource from '#lib/primitives/video/stories/VideoSquareCropped.svelte?raw';
+import VideoCustomControlsAndSettings from '#lib/primitives/video/stories/VideoCustomControlsAndSettings.svelte';
+import VideoCustomControlsAndSettingsSource from '#lib/primitives/video/stories/VideoCustomControlsAndSettings.svelte?raw';
+import VideoControlsWithoutTheVideoStyle from '#lib/primitives/video/stories/VideoControlsWithoutTheVideoStyle.svelte';
+import VideoControlsWithoutTheVideoStyleSource from '#lib/primitives/video/stories/VideoControlsWithoutTheVideoStyle.svelte?raw';
 
 const documentedProps = [
 	'src',

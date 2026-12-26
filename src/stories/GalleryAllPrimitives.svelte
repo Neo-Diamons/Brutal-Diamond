@@ -69,7 +69,7 @@
 	import ArchiveIcon from 'phosphor-svelte/lib/ArchiveIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
-	import sampleVideo from '#lib/primitives/video/testing/sample-clip.webm?url';
+	import sampleVideo from '#lib/testing/sample-clip.webm?url';
 	import type { Snippet } from 'svelte';
 	import type { BadgeVariant } from '#lib/primitives';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
