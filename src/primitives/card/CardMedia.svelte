@@ -59,7 +59,19 @@
 			}}
 		/>
 	{:else}
-		<div class="fallback" role="img" aria-label={alt}>{`📷 ${alt}`}</div>
+		<div class="fallback" role="img" aria-label={alt}>
+			<svg
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+			>
+				<path d="M3 7h5l2-3h4l2 3h5v13H3z" />
+				<circle cx="12" cy="13" r="4" />
+			</svg>
+			<span>{alt}</span>
+		</div>
 	{/if}
 </div>
 
@@ -141,8 +153,15 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			gap: var(--gap-xs);
 			color: var(--color-muted);
 			font: var(--font-field);
+		}
+
+		.fallback svg {
+			flex-shrink: 0;
+			width: 1.25em;
+			height: 1.25em;
 		}
 	}
 </style>

@@ -437,12 +437,12 @@ describe('CardMedia', () => {
 
 	it('falls back to a placeholder when there is no src', async () => {
 		render(Card.Media, { alt: 'Preview' });
-		await expect.element(page.getByText('📷 Preview')).toBeVisible();
+		await expect.element(page.getByText('Preview')).toBeVisible();
 	});
 
 	it('falls back to a placeholder when the image fails to load', async () => {
 		render(Card.Media, { src: '/definitely-missing.jpg', alt: 'Preview' });
-		await expect.element(page.getByText('📷 Preview')).toBeVisible();
+		await expect.element(page.getByText('Preview')).toBeVisible();
 	});
 
 	it('sizes the media from the ratio', async () => {
@@ -475,7 +475,7 @@ describe('CardMedia', () => {
 
 		await rerender({ alt: 'Cover' });
 
-		await expect.element(page.getByText('📷 Cover')).toBeVisible();
+		await expect.element(page.getByText('Cover')).toBeVisible();
 	});
 });
 
