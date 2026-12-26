@@ -19,6 +19,7 @@ export function trackNarrow(
 
 		const probe = document.createElement('span');
 		probe.setAttribute('aria-hidden', 'true');
+		probe.dataset.probe = '';
 		probe.style.position = 'fixed';
 		probe.style.top = '0';
 		probe.style.right = '100%';

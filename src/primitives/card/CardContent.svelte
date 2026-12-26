@@ -86,7 +86,7 @@
 		}
 
 		.card-content:has(+ :global(.card-footer)),
-		.card-content:last-child {
+		.card-content:nth-last-child(1 of :not([data-probe])) {
 			padding-bottom: var(--card-padding-edge);
 		}
 	}

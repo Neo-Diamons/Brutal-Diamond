@@ -96,3 +96,23 @@ describe('a flush footer', () => {
 		expect(styleOf(footer).backgroundColor).toBe('rgba(0, 0, 0, 0)');
 	});
 });
+
+describe('the last part of a card', () => {
+	it('pads the content when nothing follows it', () => {
+		render(Card.Content, { 'data-testid': 'content' });
+		const card = cardWith([byId('content')]);
+		card.style.setProperty('--card-padding', '10px');
+		card.style.setProperty('--card-padding-edge', '30px');
+
+		expect(styleOf(byId('content')).paddingBottom).toBe('30px');
+	});
+
+	it('pads the end of the footer when nothing follows it', () => {
+		render(Card.Footer, { 'data-testid': 'footer' });
+		const card = cardWith([byId('footer')]);
+		card.style.setProperty('--card-footer-padding', '10px');
+		card.style.setProperty('--card-footer-padding-end', '30px');
+
+		expect(styleOf(byId('footer')).paddingBottom).toBe('30px');
+	});
+});

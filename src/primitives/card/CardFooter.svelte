@@ -51,7 +51,7 @@
 			padding-top: var(--card-footer-join-padding, 0);
 		}
 
-		.card-footer:last-child {
+		.card-footer:nth-last-child(1 of :not([data-probe])) {
 			padding-bottom: var(--card-footer-padding-end);
 		}
 
