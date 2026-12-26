@@ -318,8 +318,8 @@ describe('Video', () => {
 
 			const frame = page.getByRole('group', { name: 'Demo' }).element();
 			const play = page.getByRole('button', { name: 'Play' }).element();
-			expect(getComputedStyle(frame).backgroundColor).toBe('rgb(0, 0, 0)');
-			expect(getComputedStyle(play).color).toBe('rgb(255, 255, 255)');
+			expect(getComputedStyle(frame).backgroundColor).toBe('oklch(0 0 0)');
+			expect(getComputedStyle(play).color).toBe('oklch(1 0 0)');
 			unmount();
 		}
 		delete document.documentElement.dataset.mode;

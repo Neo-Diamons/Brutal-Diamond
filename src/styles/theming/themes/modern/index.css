@@ -6,27 +6,27 @@
 @layer bd.tokens {
 	[data-theme='modern'],
 	[data-theme='modern'] [data-mode]:not([data-theme]) {
-		--color-ink: #0a0a0a;
-		--color-ink-inverse: #fafafa;
-		--color-muted: #6b6b6b;
-		--color-required: #e7000b;
-		--color-line: #e5e5e5;
-		--color-input: #e5e5e5;
-		--color-ring: #a1a1a1;
-		--color-on-accent: #fafafa;
+		--color-ink: oklch(0.14 0 0);
+		--color-ink-inverse: oklch(0.99 0 0);
+		--color-muted: oklch(0.53 0 0);
+		--color-required: oklch(0.58 0.24 30);
+		--color-line: oklch(0.92 0 0);
+		--color-input: oklch(0.92 0 0);
+		--color-ring: oklch(0.71 0 0);
+		--color-on-accent: oklch(0.99 0 0);
 
-		--bg-main: #ffffff;
-		--bg-canvas: #ffffff;
-		--bg-surface-muted: #f5f5f5;
-		--bg-disabled: #f5f5f5;
-		--bg-notice: #ffffff;
-		--bg-notice-error: #ffffff;
-		--bg-overlay: rgba(0, 0, 0, 0.1);
-		--bg-surface: #ffffff;
+		--bg-main: oklch(1 0 0);
+		--bg-canvas: oklch(1 0 0);
+		--bg-surface-muted: oklch(0.97 0 0);
+		--bg-disabled: oklch(0.97 0 0);
+		--bg-notice: oklch(1 0 0);
+		--bg-notice-error: oklch(1 0 0);
+		--bg-overlay: oklch(0 0 0 / 0.1);
+		--bg-surface: oklch(1 0 0);
 		--bg-input: transparent;
-		--bg-primary: #171717;
-		--bg-secondary: #525252;
-		--bg-destructive: #e7000b;
+		--bg-primary: oklch(0.2 0 0);
+		--bg-secondary: oklch(0.44 0 0);
+		--bg-destructive: oklch(0.58 0.24 30);
 		--bg-destructive-fill: var(--bg-destructive);
 
 		--focus-ring-color: color-mix(in srgb, var(--color-ring) 50%, transparent);
@@ -52,9 +52,9 @@
 		--disabled-opacity: 0.5;
 		--duration-press: 0.15s;
 
-		--shadow-color: rgb(0 0 0 / 0.1);
+		--shadow-color: oklch(0 0 0 / 0.1);
 		--shadow-color-badge: transparent;
-		--shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+		--shadow-control: 0 1px 2px 0 oklch(0 0 0 / 0.05);
 		--shadow-flat: var(--shadow-control);
 		--shadow-hover: var(--shadow-control);
 		--shadow-raised: 0 1px 3px 0 var(--shadow-color), 0 1px 2px -1px var(--shadow-color);
@@ -86,40 +86,40 @@
 
 	[data-theme='modern'][data-mode='dark'],
 	[data-theme='modern'] [data-mode='dark']:not([data-theme]) {
-		--color-ink: #fafafa;
-		--color-ink-inverse: #171717;
-		--color-muted: #a1a1a1;
-		--color-required: #ff6467;
-		--color-line: rgb(255 255 255 / 0.1);
-		--color-input: rgb(255 255 255 / 0.15);
-		--color-ring: #737373;
-		--color-on-accent: #171717;
+		--color-ink: oklch(0.99 0 0);
+		--color-ink-inverse: oklch(0.2 0 0);
+		--color-muted: oklch(0.71 0 0);
+		--color-required: oklch(0.7 0.19 20);
+		--color-line: oklch(1 0 0 / 0.1);
+		--color-input: oklch(1 0 0 / 0.15);
+		--color-ring: oklch(0.56 0 0);
+		--color-on-accent: oklch(0.2 0 0);
 
-		--bg-main: #0a0a0a;
-		--bg-canvas: #0a0a0a;
-		--bg-surface: #171717;
-		--bg-surface-muted: #262626;
-		--bg-disabled: #262626;
-		--bg-notice: #171717;
-		--bg-notice-error: #171717;
-		--bg-overlay: rgba(0, 0, 0, 0.1);
+		--bg-main: oklch(0.14 0 0);
+		--bg-canvas: oklch(0.14 0 0);
+		--bg-surface: oklch(0.2 0 0);
+		--bg-surface-muted: oklch(0.27 0 0);
+		--bg-disabled: oklch(0.27 0 0);
+		--bg-notice: oklch(0.2 0 0);
+		--bg-notice-error: oklch(0.2 0 0);
+		--bg-overlay: oklch(0 0 0 / 0.1);
 		--bg-input: color-mix(in srgb, var(--color-input) 30%, transparent);
-		--bg-primary: #e5e5e5;
-		--bg-secondary: #a1a1a1;
-		--bg-destructive: #ff6467;
+		--bg-primary: oklch(0.92 0 0);
+		--bg-secondary: oklch(0.71 0 0);
+		--bg-destructive: oklch(0.7 0.19 20);
 		--bg-destructive-fill: color-mix(in srgb, var(--bg-destructive) 60%, var(--bg-main));
 
 		--focus-ring-destructive-color: color-mix(in srgb, var(--bg-destructive) 40%, transparent);
-		--shadow-color: rgb(0 0 0 / 0.1);
+		--shadow-color: oklch(0 0 0 / 0.1);
 
-		--button-secondary-bg: #262626;
-		--button-secondary-fg: #fafafa;
-		--list-secondary-bg: #262626;
-		--list-secondary-fg: #fafafa;
-		--layout-sidebar-bg: #171717;
-		--layout-rail-bg: #171717;
-		--layout-rail-current-bg: #262626;
-		--layout-rail-current-fg: #fafafa;
+		--button-secondary-bg: oklch(0.27 0 0);
+		--button-secondary-fg: oklch(0.99 0 0);
+		--list-secondary-bg: oklch(0.27 0 0);
+		--list-secondary-fg: oklch(0.99 0 0);
+		--layout-sidebar-bg: oklch(0.2 0 0);
+		--layout-rail-bg: oklch(0.2 0 0);
+		--layout-rail-current-bg: oklch(0.27 0 0);
+		--layout-rail-current-fg: oklch(0.99 0 0);
 	}
 
 	@media (prefers-contrast: more) {

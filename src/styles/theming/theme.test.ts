@@ -24,7 +24,7 @@ describe('theme', () => {
 		expect(getTheme()).toBe('outline');
 		expect(document.documentElement.dataset.theme).toBe('outline');
 		expect(getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim()).toBe(
-			'#f2f1ee'
+			'oklch(0.96 0 0)'
 		);
 	});
 

@@ -96,7 +96,7 @@ describe('Card', () => {
 			const media = page.getByRole('img', { name: 'Cover' }).element().parentElement!;
 			page.getByTestId('card').element().prepend(media, footer);
 
-			expect(getComputedStyle(footer).color).toBe('rgb(255, 255, 255)');
+			expect(getComputedStyle(footer).color).toBe('oklch(1 0 0)');
 			expect(colours('primary inside')).toEqual(colours('primary outside'));
 			expect(colours('outline inside')).toEqual(colours('outline outside'));
 		});

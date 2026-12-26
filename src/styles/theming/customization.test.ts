@@ -96,7 +96,7 @@ describe('text colour per accent', () => {
 		render(Badge, { variant: 'destructive', children: label, 'data-testid': 'badge' });
 
 		expect(styleOf(button()).color).toBe('rgb(0, 128, 0)');
-		expect(styleOf(page.getByTestId('badge').element()).color).toBe('rgb(255, 255, 255)');
+		expect(styleOf(page.getByTestId('badge').element()).color).toBe('oklch(1 0 0)');
 	});
 
 	it('falls back to --color-on-accent', () => {

@@ -2,18 +2,18 @@
 	:where(:root, [data-mode='light']) {
 		color-scheme: light;
 
-		--color-ink: #000000;
-		--color-ink-inverse: #ffffff;
-		--color-muted: #656c78;
-		--color-required: #b91c1c;
+		--color-ink: oklch(0 0 0);
+		--color-ink-inverse: oklch(1 0 0);
+		--color-muted: oklch(0.53 0.02 260);
+		--color-required: oklch(0.51 0.19 30);
 
-		--bg-main: #ffffff;
-		--bg-canvas: #f3f4f6;
-		--bg-surface-muted: #e5e7eb;
-		--bg-disabled: #d1d5db;
-		--bg-notice: #fafafa;
-		--bg-notice-error: #fecaca;
-		--bg-overlay: rgba(0, 0, 0, 0.5);
+		--bg-main: oklch(1 0 0);
+		--bg-canvas: oklch(0.97 0 0);
+		--bg-surface-muted: oklch(0.93 0.01 265);
+		--bg-disabled: oklch(0.87 0.01 260);
+		--bg-notice: oklch(0.99 0 0);
+		--bg-notice-error: oklch(0.88 0.06 20);
+		--bg-overlay: oklch(0 0 0 / 0.5);
 	}
 
 	@media (prefers-contrast: more) {
