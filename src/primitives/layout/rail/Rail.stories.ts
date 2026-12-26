@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import RailRoot from '#lib/primitives/layout/rail/RailRoot.svelte';
 import preview from '../../../../.storybook/preview';

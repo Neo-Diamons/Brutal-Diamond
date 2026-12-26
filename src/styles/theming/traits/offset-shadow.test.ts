@@ -10,7 +10,7 @@ import InputNumber from '#lib/primitives/form/input-number/InputNumber.svelte';
 import SelectMultipleHarness from '#lib/primitives/form/select/tests/harness/SelectMultiple.test.svelte';
 import MenuHarness from '#lib/primitives/menu/tests/harness/Menu.test.svelte';
 import SkeletonHarness from '#lib/primitives/skeleton/tests/harness/Skeleton.test.svelte';
-import RtlHarness from '#lib/utils/RtlHarness.test.svelte';
+import RtlHarness from '#lib/tests/harness/Rtl.test.svelte';
 
 const find = (selector: string) => document.querySelector<HTMLElement>(selector)!;
 const button = (name: string) => page.getByRole('button', { name, exact: true });

@@ -1,7 +1,7 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, within } from 'storybook/test';
 import Video from '#lib/primitives/video/Video.svelte';
-import sampleVideo from '#lib/testing/sample-clip.webm?url';
+import sampleVideo from '#lib/testing/story/sample-clip.webm?url';
 import preview from '../../../.storybook/preview';
 import VideoDefault from '#lib/primitives/video/stories/VideoDefault.svelte';
 import VideoDefaultSource from '#lib/primitives/video/stories/VideoDefault.svelte?raw';

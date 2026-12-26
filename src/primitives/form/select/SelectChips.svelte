@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolveMessages, type SelectMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages, type SelectMessages } from '#lib/utils/i18n/messages.svelte';
 	import { Badge } from '#lib/primitives/badge';
 	import { getSelect } from './context';
 

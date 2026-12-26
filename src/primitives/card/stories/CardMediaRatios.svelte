@@ -1,6 +1,6 @@
 <script lang="ts">
 	import P from '#lib/primitives/typography/p/P.svelte';
-	import { primaryImage } from '#lib/testing/primary-image.svelte';
+	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import { Card } from '#lib/primitives/card';
 
 	const square = primaryImage(400, 400);

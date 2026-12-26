@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { PaginationMessages } from '#lib/utils/messages.svelte';
+	import type { PaginationMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
 	type CommonProps = {
@@ -53,7 +53,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { getPageItems } from './pages';
 

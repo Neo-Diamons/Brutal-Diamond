@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { InputNumberMessages } from '#lib/utils/messages.svelte';
+	import type { InputNumberMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	/**
@@ -54,7 +54,7 @@
 	import { untrack } from 'svelte';
 
 	import { Label } from '#lib/primitives/typography';
-	import { getLocale } from '#lib/utils/locale.svelte';
+	import { getLocale } from '#lib/utils/i18n/locale.svelte';
 	import { editBeforeInput, editingFormat, editInput, readText, typingText } from './editing';
 	import EndButtons from './internal/EndButtons.svelte';
 	import FieldSuffix from './internal/FieldSuffix.svelte';

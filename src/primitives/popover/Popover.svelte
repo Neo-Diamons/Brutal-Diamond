@@ -70,7 +70,7 @@
 
 <script lang="ts">
 	import { isDev } from '#lib/utils/dev';
-	import { floating } from '#lib/utils/floating.svelte';
+	import { floating } from '#lib/utils/overlay/floating.svelte';
 
 	let {
 		open = $bindable(false),

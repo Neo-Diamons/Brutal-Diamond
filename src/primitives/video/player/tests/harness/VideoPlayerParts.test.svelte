@@ -2,7 +2,7 @@
 	import { VideoMenu } from '#lib/primitives/video/menu';
 	import { VideoPlayer } from '#lib/primitives/video/player/index';
 	import type { VideoPlayerState } from '#lib/primitives/video/player/player.svelte';
-	import sampleClip from '#lib/testing/sample-clip.webm?url';
+	import sampleClip from '#lib/testing/story/sample-clip.webm?url';
 
 	let {
 		dir = 'ltr',

@@ -1,6 +1,6 @@
 export * from './primitives';
 export * from './styles/theming/theme';
-export { getNarrow, type Narrow } from './utils/narrow-context';
+export { getNarrow, type Narrow } from './utils/narrow/narrow-context';
 export {
 	getMessages,
 	setMessages,
@@ -17,4 +17,4 @@ export {
 	type ToasterMessages,
 	type ToastMessages,
 	type VideoMessages
-} from './utils/messages.svelte';
+} from './utils/i18n/messages.svelte';

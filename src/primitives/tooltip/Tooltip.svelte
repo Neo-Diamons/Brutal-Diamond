@@ -41,7 +41,7 @@
 </script>
 
 <script lang="ts">
-	import { floating } from '#lib/utils/floating.svelte';
+	import { floating } from '#lib/utils/overlay/floating.svelte';
 
 	let {
 		placement = 'top',

@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, within } from 'storybook/test';
 import Progress from '#lib/primitives/progress/Progress.svelte';
 import preview from '../../../.storybook/preview';

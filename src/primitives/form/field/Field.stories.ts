@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import Field from '#lib/primitives/form/field/Field.svelte';
 import preview from '../../../../.storybook/preview';

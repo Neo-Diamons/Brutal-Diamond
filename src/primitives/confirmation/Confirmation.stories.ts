@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within, fn } from 'storybook/test';
 
 import Confirmation from '#lib/primitives/confirmation/Confirmation.svelte';

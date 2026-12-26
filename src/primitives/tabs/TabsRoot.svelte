@@ -46,8 +46,8 @@
 <script lang="ts">
 	import { setContext, untrack } from 'svelte';
 
-	import { trackNarrow } from '#lib/utils/narrow';
-	import { provideNarrow } from '#lib/utils/narrow-context';
+	import { trackNarrow } from '#lib/utils/narrow/narrow';
+	import { provideNarrow } from '#lib/utils/narrow/narrow-context';
 
 	import { TABS, type TabEntry, type TabsContext } from './context';
 

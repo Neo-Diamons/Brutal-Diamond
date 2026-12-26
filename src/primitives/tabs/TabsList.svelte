@@ -29,7 +29,7 @@
 </script>
 
 <script lang="ts">
-	import { moveFocus } from '#lib/utils/keys';
+	import { moveFocus } from '#lib/utils/keyboard/keys';
 	import { getTabs } from './context';
 
 	let { class: className, children, onkeydown, ...rest }: TabsListProps = $props();

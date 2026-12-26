@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	import type { ListRootProps } from '#lib/primitives/list';
-	import type { ReachEndOptions, ScrollRegionOptions } from '#lib/utils/scroll';
+	import type { ReachEndOptions, ScrollRegionOptions } from '#lib/utils/scroll/scroll';
 
 	/** What `VirtualList` measured about its list, for items whose height depends on it. */
 	export type VirtualListMetrics = {
@@ -159,7 +159,7 @@
 	import { untrack } from 'svelte';
 
 	import { List } from '#lib/primitives/list';
-	import ScrollRegion from '#lib/utils/ScrollRegion.svelte';
+	import ScrollRegion from '#lib/utils/scroll/ScrollRegion.svelte';
 	import {
 		distanceToEnd,
 		endNotifier,
@@ -167,7 +167,7 @@
 		scrollParent,
 		scrollPosition,
 		trackScroll
-	} from '#lib/utils/scroll';
+	} from '#lib/utils/scroll/scroll';
 	import {
 		offsetsOf,
 		rangeFromOffsets,

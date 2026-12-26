@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { canStep } from '#lib/primitives/form/input-number/number';
-	import { resolveMessages, type InputNumberMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages, type InputNumberMessages } from '#lib/utils/i18n/messages.svelte';
 
 	let {
 		width = $bindable(0),

@@ -28,7 +28,7 @@
 
 <script lang="ts">
 	import { isDev } from '#lib/utils/dev';
-	import { moveFocus } from '#lib/utils/keys';
+	import { moveFocus } from '#lib/utils/keyboard/keys';
 	import { setAccordionContext } from './context';
 
 	let {

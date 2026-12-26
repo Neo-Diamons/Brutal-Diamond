@@ -1,7 +1,7 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import Tabs from '#lib/primitives/tabs/TabsRoot.svelte';
-import { deviceActions } from '#lib/testing/devices';
+import { deviceActions } from '#lib/testing/story/devices';
 import preview from '../../../.storybook/preview';
 import TabsDefault from '#lib/primitives/tabs/stories/TabsDefault.svelte';
 import TabsDefaultSource from '#lib/primitives/tabs/stories/TabsDefault.svelte?raw';

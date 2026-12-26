@@ -4,4 +4,4 @@ export {
 	type VirtualListProps,
 	type VirtualListSizing
 } from './VirtualList.svelte';
-export type { ScrollRegionOptions } from '#lib/utils/scroll';
+export type { ScrollRegionOptions } from '#lib/utils/scroll/scroll';

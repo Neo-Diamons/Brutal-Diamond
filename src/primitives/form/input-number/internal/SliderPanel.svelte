@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { resolveMessages, type InputNumberMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages, type InputNumberMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	import { Slider } from '#lib/primitives/form/slider';
-	import { floating } from '#lib/utils/floating.svelte';
+	import { floating } from '#lib/utils/overlay/floating.svelte';
 
 	let {
 		open = $bindable(false),

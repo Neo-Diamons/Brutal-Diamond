@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { SelectMessages } from '#lib/utils/messages.svelte';
+	import type { SelectMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
@@ -58,7 +58,7 @@
 </script>
 
 <script lang="ts">
-	import { isCharacterKey } from '#lib/utils/keys';
+	import { isCharacterKey } from '#lib/utils/keyboard/keys';
 	import { getSelect } from './context';
 	import { navigate } from './navigate';
 	import { joinLabels } from './selection';

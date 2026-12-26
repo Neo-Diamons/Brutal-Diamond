@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import SidebarRoot from '#lib/primitives/layout/sidebar/SidebarRoot.svelte';
 import preview from '../../../../.storybook/preview';

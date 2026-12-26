@@ -2,7 +2,7 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
-import { setLocale } from '#lib/utils/locale.svelte';
+import { setLocale } from '#lib/utils/i18n/locale.svelte';
 import InputNumber from '#lib/primitives/form/input-number/InputNumber.svelte';
 import { paste, field } from './helpers';
 

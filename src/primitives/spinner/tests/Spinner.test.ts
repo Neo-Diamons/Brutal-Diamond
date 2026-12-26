@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import '#lib/styles/theming/modes/dark.css';
 import { token } from '#lib/testing/contrast';
-import { setMessages } from '#lib/utils/messages.svelte';
+import { setMessages } from '#lib/utils/i18n/messages.svelte';
 import Spinner from '#lib/primitives/spinner/Spinner.svelte';
 
 const spinner = () => page.getByRole('status');

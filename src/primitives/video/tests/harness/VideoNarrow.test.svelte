@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Video from '#lib/primitives/video/Video.svelte';
-	import sampleClip from '#lib/testing/sample-clip.webm?url';
+	import sampleClip from '#lib/testing/story/sample-clip.webm?url';
 
 	let { width }: { width: string } = $props();
 </script>

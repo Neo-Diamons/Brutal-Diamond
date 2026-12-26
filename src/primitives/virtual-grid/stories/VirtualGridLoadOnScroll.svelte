@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ComponentProps } from 'svelte';
-	import { primaryImage } from '#lib/testing/primary-image.svelte';
+	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { Spinner } from '#lib/primitives/spinner';
 	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';

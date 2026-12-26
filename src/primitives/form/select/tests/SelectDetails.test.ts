@@ -2,7 +2,7 @@ import '@fontsource-variable/karla';
 import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { TYPEAHEAD_DELAY } from '#lib/utils/typeahead';
+import { TYPEAHEAD_DELAY } from '#lib/utils/keyboard/typeahead';
 import { render } from 'vitest-browser-svelte';
 import Harness from './harness/SelectKeys.test.svelte';
 import { trigger, openWithClick } from './helpers';

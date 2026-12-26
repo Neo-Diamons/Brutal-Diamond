@@ -4,7 +4,7 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
-import { setMessages } from '#lib/utils/messages.svelte';
+import { setMessages } from '#lib/utils/i18n/messages.svelte';
 
 import Harness from './harness/ComboboxMultiple.test.svelte';
 

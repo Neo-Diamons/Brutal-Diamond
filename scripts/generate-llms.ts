@@ -14,7 +14,7 @@ type PackageInfo = {
 
 const TITLE = 'Brutal Diamond';
 const OUTPUT_DIR = 'dist';
-const MESSAGES_API = 'src/utils/messages.svelte.ts';
+const MESSAGES_API = 'src/utils/i18n/messages.svelte.ts';
 const INTRO =
 	'Import components from `brutal-diamond` and the base styles from `brutal-diamond/styles.css`. Every component accepts a `class` and the native attributes of its element.';
 

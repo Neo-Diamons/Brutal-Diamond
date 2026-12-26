@@ -111,7 +111,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import { tick, untrack } from 'svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 

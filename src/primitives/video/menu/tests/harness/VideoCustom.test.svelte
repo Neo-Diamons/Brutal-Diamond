@@ -2,7 +2,7 @@
 	import Video from '#lib/primitives/video/Video.svelte';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 	import { VideoMenu } from '#lib/primitives/video/menu/index';
-	import sampleClip from '#lib/testing/sample-clip.webm?url';
+	import sampleClip from '#lib/testing/story/sample-clip.webm?url';
 
 	let looped = $state(false);
 	let reports = $state(0);

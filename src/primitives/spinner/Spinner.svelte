@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { HTMLAttributes } from 'svelte/elements';
-	import type { SpinnerMessages } from '#lib/utils/messages.svelte';
+	import type { SpinnerMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/** Size of a spinner. */
 	export type SpinnerSize = 'sm' | 'md' | 'lg';
@@ -34,7 +34,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	let {
 		size = 'md',
 		showLabel = false,

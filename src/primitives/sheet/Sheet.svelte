@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { SheetMessages } from '#lib/utils/messages.svelte';
+	import type { SheetMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
@@ -39,7 +39,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	let {
 		label,
 		open = $bindable(false),

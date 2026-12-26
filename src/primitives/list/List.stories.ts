@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import List from '#lib/primitives/list/ListRoot.svelte';
 import preview from '../../../.storybook/preview';

@@ -1,6 +1,6 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { deviceActions } from '#lib/testing/devices';
+import { deviceActions } from '#lib/testing/story/devices';
 import { Table } from '#lib/primitives/table';
 import preview from '../../../.storybook/preview';
 import TableBasic from '#lib/primitives/table/stories/TableBasic.svelte';

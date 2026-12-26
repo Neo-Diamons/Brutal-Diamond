@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import type { ToastMessages } from '#lib/utils/messages.svelte';
+	import type { ToastMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/** Visual and semantic flavour of a toast. */
 	export type ToastVariant = 'info' | 'error';
@@ -38,7 +38,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { fade, fly, type FlyParams } from 'svelte/transition';
 

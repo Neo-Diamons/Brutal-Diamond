@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	import type { SelectContentProps } from '#lib/primitives/form/select/SelectContent.svelte';
-	import type { ComboboxMessages } from '#lib/utils/messages.svelte';
+	import type { ComboboxMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/**
 	 * Props of `Combobox.Content`, the framed panel that holds the items the typed text leaves.
@@ -31,7 +31,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import SelectPanel from '#lib/primitives/form/select/SelectPanel.svelte';
 	import { getSelect } from '#lib/primitives/form/select/context';
 

@@ -130,7 +130,7 @@
 	import SelectProxy from './internal/SelectProxy.svelte';
 	import { enabledValues, stepped } from './navigate';
 	import { SELECT, type SelectContext } from './context';
-	import { createTypeahead } from '#lib/utils/typeahead';
+	import { createTypeahead } from '#lib/utils/keyboard/typeahead';
 	import { matchesQuery } from './search';
 	import { toValues, toggleValue, withLabels } from './selection';
 

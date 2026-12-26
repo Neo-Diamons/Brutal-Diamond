@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { ROOT } from './public-api.ts';
 
-const OUTPUT = join(ROOT, 'src/testing/sample-clip.webm');
+const OUTPUT = join(ROOT, 'src/testing/story/sample-clip.webm');
 
 const result = spawnSync(
 	'ffmpeg',

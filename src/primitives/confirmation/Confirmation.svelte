@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ConfirmationMessages } from '#lib/utils/messages.svelte';
+	import type { ConfirmationMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/**
 	 * Props of `Confirmation`, a delete button that asks for confirmation in a dialog.
@@ -30,7 +30,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Dialog from '#lib/primitives/dialog/Dialog.svelte';

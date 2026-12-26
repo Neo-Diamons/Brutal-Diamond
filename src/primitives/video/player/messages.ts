@@ -1,6 +1,6 @@
 import { getContext } from 'svelte';
 
-import { resolveMessages, type VideoMessages } from '#lib/utils/messages.svelte';
+import { resolveMessages, type VideoMessages } from '#lib/utils/i18n/messages.svelte';
 
 /** Context key under which `VideoPlayer.Root` shares its texts with the parts. */
 export const VIDEO_MESSAGES = Symbol.for('bd-video-messages');

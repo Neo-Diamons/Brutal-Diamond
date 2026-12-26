@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { HTMLInputAttributes } from 'svelte/elements';
-	import type { SelectMessages } from '#lib/utils/messages.svelte';
+	import type { SelectMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/**
 	 * Props of `Combobox.Input`, the text field that filters and shows the chosen item, or the chosen

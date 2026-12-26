@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
-	import type { SidebarToggleMessages } from '#lib/utils/messages.svelte';
+	import type { SidebarToggleMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/**
 	 * Props of `Sidebar.Toggle`, an icon button that collapses and expands the sidebar. Also accepts any `<button>` attribute.
@@ -32,7 +32,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import { Button } from '#lib/primitives/button';
 	import { getLayout } from '#lib/primitives/layout/context';
 

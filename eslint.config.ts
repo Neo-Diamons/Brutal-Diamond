@@ -121,7 +121,7 @@ export default defineConfig(
 		rules: { 'max-lines': ['error', 400] }
 	},
 	{
-		files: ['src/stories/GalleryAllPrimitives.svelte'],
+		files: ['src/gallery/stories/GalleryAllPrimitives.svelte'],
 		plugins: { local },
 		rules: { 'local/gallery-sorted': 'error' }
 	}

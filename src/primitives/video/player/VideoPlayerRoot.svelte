@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { VideoMessages } from '#lib/utils/messages.svelte';
+	import type { VideoMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 

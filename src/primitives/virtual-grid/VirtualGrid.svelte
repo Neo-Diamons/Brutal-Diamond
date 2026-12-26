@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	import type { ReachEndOptions, ScrollRegionOptions } from '#lib/utils/scroll';
+	import type { ReachEndOptions, ScrollRegionOptions } from '#lib/utils/scroll/scroll';
 
 	/**
 	 * How `VirtualGrid` learns the height of each item: the `size` of each one, which allows masonry
@@ -167,7 +167,7 @@
 <script lang="ts" generics="T">
 	import { untrack } from 'svelte';
 
-	import ScrollRegion from '#lib/utils/ScrollRegion.svelte';
+	import ScrollRegion from '#lib/utils/scroll/ScrollRegion.svelte';
 	import {
 		distanceToEnd,
 		endNotifier,
@@ -175,7 +175,7 @@
 		scrollParent,
 		scrollPosition,
 		trackScroll
-	} from '#lib/utils/scroll';
+	} from '#lib/utils/scroll/scroll';
 	import {
 		columnsOf,
 		layoutGrid,

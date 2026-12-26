@@ -40,11 +40,11 @@ src/primitives/<name>/
   opposite offset.
 - **Built-in texts:** English only, and never hardcoded in markup. They go through
   `resolveMessages` and a `messages` prop, never a prop per text. Their types live in
-  `src/utils/messages.svelte.ts`. Don't select elements by a text that can be replaced.
+  `src/utils/i18n/messages.svelte.ts`. Don't select elements by a text that can be replaced.
 - Re-export each folder from `src/primitives/index.ts`. Export components individually (no barrel
   object) so bundlers can tree-shake.
 - **Every public component is listed** in the `docs/components.md` components table (each part of a compound
-  component too) and shown in `src/stories/GalleryAllPrimitives.svelte`. Update both when you add, rename or
+  component too) and shown in `src/gallery/stories/GalleryAllPrimitives.svelte`. Update both when you add, rename or
   remove a component, and check that no exported component is missing from either.
   Keep the showcases alphabetical by full name, as in the Storybook tree (`Form/Input` sits among the
   `F`s); `npm run lint` fails otherwise.
@@ -52,6 +52,15 @@ src/primitives/<name>/
   from `index.ts`: `export const Card = { Root, Header, ... }`, used as `<Card.Root>` and
   `<Card.Header>`. Part files are named `CardRoot.svelte`, `CardHeader.svelte`; their prop types
   `CardRootProps`, `CardHeaderProps` are exported next to the namespace.
+
+Shared code follows the same `tests/` and `tests/harness/` layout:
+
+```
+src/utils/<topic>/   i18n, keyboard, narrow, overlay, scroll; dev.ts and text.ts stay in utils/
+src/testing/         helpers for tests
+src/testing/story/   helpers for stories
+src/tests/           tests of the whole library
+```
 
 ## Components
 
@@ -167,7 +176,7 @@ Every story renders and is checked for accessibility in each theme and mode. Its
 on `base-light`, while a `play` function would run in all eight.
 
 A story that needs its own markup puts it in `stories/<Name><Story>.svelte` and spreads
-`demo(Component, source)` from `#lib/testing/demo` before its `args`, with the source imported with
+`demo(Component, source)` from `#lib/testing/story/demo` before its `args`, with the source imported with
 `?raw` so that the docs page shows it.
 
 Component tests run on the default styles and name no theme. A test that needs a theme, or runs in

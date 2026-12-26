@@ -1,7 +1,7 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { deviceActions } from '#lib/testing/devices';
-import { coveredByScrollbar } from '#lib/testing/scrollbar';
+import { deviceActions } from '#lib/testing/story/devices';
+import { coveredByScrollbar } from '#lib/testing/story/scrollbar';
 import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
 import preview from '../../../.storybook/preview';
 import VirtualListDefault from '#lib/primitives/virtual-list/stories/VirtualListDefault.svelte';

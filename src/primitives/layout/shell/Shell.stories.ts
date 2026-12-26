@@ -1,7 +1,7 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Shell } from '#lib/primitives/layout/shell/index';
-import { deviceActions } from '#lib/testing/devices';
+import { deviceActions } from '#lib/testing/story/devices';
 import {} from '#lib/primitives/badge';
 import preview from '../../../../.storybook/preview';
 import ShellDefault from '#lib/primitives/layout/shell/stories/ShellDefault.svelte';

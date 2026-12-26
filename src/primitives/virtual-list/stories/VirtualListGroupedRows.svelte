@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Badge } from '#lib/primitives/badge';
 	import { Card } from '#lib/primitives/card';
-	import { primaryImage } from '#lib/testing/primary-image.svelte';
+	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
 	import { type VirtualListMetrics } from '#lib/primitives/virtual-list/VirtualList.svelte';
 

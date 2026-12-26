@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import Popover from '#lib/primitives/popover/Popover.svelte';
 import preview from '../../../.storybook/preview';

@@ -67,8 +67,8 @@
 		type LayoutContext,
 		type LayoutRegion
 	} from '#lib/primitives/layout/context';
-	import { trackNarrow } from '#lib/utils/narrow';
-	import { provideNarrow } from '#lib/utils/narrow-context';
+	import { trackNarrow } from '#lib/utils/narrow/narrow';
+	import { provideNarrow } from '#lib/utils/narrow/narrow-context';
 
 	let {
 		open = true,

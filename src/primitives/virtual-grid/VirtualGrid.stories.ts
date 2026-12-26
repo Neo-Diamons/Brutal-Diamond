@@ -1,7 +1,7 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { deviceActions } from '#lib/testing/devices';
-import { coveredByScrollbar } from '#lib/testing/scrollbar';
+import { deviceActions } from '#lib/testing/story/devices';
+import { coveredByScrollbar } from '#lib/testing/story/scrollbar';
 import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
 import preview from '../../../.storybook/preview';
 import VirtualGridDefault from '#lib/primitives/virtual-grid/stories/VirtualGridDefault.svelte';

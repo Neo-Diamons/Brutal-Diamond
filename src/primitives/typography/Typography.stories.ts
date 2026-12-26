@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import preview from '../../../.storybook/preview';
 import TypographyScale from '#lib/primitives/typography/stories/TypographyScale.svelte';
 import TypographyScaleSource from '#lib/primitives/typography/stories/TypographyScale.svelte?raw';

@@ -49,8 +49,8 @@
 </script>
 
 <script lang="ts">
-	import { trackNarrow } from '#lib/utils/narrow';
-	import { provideNarrow } from '#lib/utils/narrow-context';
+	import { trackNarrow } from '#lib/utils/narrow/narrow';
+	import { provideNarrow } from '#lib/utils/narrow/narrow-context';
 
 	let {
 		regionLabel,

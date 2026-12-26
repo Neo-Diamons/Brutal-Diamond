@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ToasterMessages } from '#lib/utils/messages.svelte';
+	import type { ToasterMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/**
 	 * Props of `Toaster`, the stack that displays every toast pushed to the `toaster`.
@@ -23,7 +23,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import { flip } from 'svelte/animate';
 
 	import Toast from './Toast.svelte';

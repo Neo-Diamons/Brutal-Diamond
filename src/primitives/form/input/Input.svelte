@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { InputMessages } from '#lib/utils/messages.svelte';
+	import type { InputMessages } from '#lib/utils/i18n/messages.svelte';
 	import type { Snippet } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
@@ -37,7 +37,7 @@
 </script>
 
 <script lang="ts">
-	import { resolveMessages } from '#lib/utils/messages.svelte';
+	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import { Label } from '#lib/primitives/typography';
 
 	let {

@@ -1,4 +1,4 @@
-import { demo } from '#lib/testing/demo';
+import { demo } from '#lib/testing/story/demo';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import Link from '#lib/primitives/typography/link/Link.svelte';
 import preview from '../../../../.storybook/preview';

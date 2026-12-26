@@ -1,5 +1,5 @@
-import { demo } from '#lib/testing/demo';
-import { deviceActions } from '#lib/testing/devices';
+import { demo } from '#lib/testing/story/demo';
+import { deviceActions } from '#lib/testing/story/devices';
 import { Card } from '#lib/primitives/card';
 import preview from '../../../.storybook/preview';
 import CardBasic from '#lib/primitives/card/stories/CardBasic.svelte';

@@ -6,7 +6,7 @@ import '#lib/styles/index.css';
 import '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
-import { setMessages } from '#lib/utils/messages.svelte';
+import { setMessages } from '#lib/utils/i18n/messages.svelte';
 import Spinner from '#lib/primitives/spinner/Spinner.svelte';
 
 const spinner = () => page.getByRole('status');
