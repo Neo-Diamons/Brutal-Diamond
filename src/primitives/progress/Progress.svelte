@@ -65,6 +65,7 @@
 	{/if}
 	<div
 		role="progressbar"
+		data-part="progress"
 		class={['bar', className, { indeterminate: isIndeterminate }]}
 		style={barStyle}
 		aria-labelledby={label ? labelId : undefined}

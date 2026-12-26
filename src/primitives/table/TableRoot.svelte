@@ -81,6 +81,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	bind:this={scroll}
+	data-part="table"
 	class="scroll"
 	data-narrow={narrow ? '' : undefined}
 	{@attach measure}

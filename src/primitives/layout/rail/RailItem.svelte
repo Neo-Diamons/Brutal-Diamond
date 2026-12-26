@@ -105,6 +105,7 @@
 					{rel}
 					{disabled}
 					icon
+					data-part="layout-button"
 					class="bd-layout-icon"
 					variant={selected ? 'primary' : 'outline'}
 					aria-label={label}
@@ -119,6 +120,7 @@
 				<Button
 					{disabled}
 					icon
+					data-part="layout-button"
 					class="bd-layout-icon"
 					variant={selected ? 'primary' : 'outline'}
 					aria-label={label}

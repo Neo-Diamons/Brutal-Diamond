@@ -106,7 +106,13 @@
 		{/each}
 	</div>
 {:else}
-	<div class={['skeleton', shape, className]} style={sizeStyle} aria-hidden="true" {...rest}></div>
+	<div
+		data-part="skeleton"
+		class={['skeleton', shape, className]}
+		style={sizeStyle}
+		aria-hidden="true"
+		{...rest}
+	></div>
 {/if}
 
 <style>

@@ -87,6 +87,7 @@
 	type="button"
 	{role}
 	tabindex="-1"
+	data-part="menu-item"
 	class={['item', variant, className]}
 	aria-disabled={disabled || undefined}
 	aria-checked={checked}

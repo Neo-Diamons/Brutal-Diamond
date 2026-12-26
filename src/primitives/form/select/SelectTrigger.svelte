@@ -115,6 +115,7 @@
 	id={select.triggerId}
 	type="button"
 	role="combobox"
+	data-part="field"
 	class={['trigger', className]}
 	data-multiple={(select.multiple && !children) || undefined}
 	data-compact={compact || undefined}

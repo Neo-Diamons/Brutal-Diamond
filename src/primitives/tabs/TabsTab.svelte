@@ -66,6 +66,7 @@
 
 <Button
 	{...rest}
+	data-part="tab"
 	role="tab"
 	id={tabs.tabId(value)}
 	data-value={value}

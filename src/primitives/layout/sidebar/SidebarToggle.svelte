@@ -82,6 +82,7 @@
 	{...rest}
 	icon
 	variant="outline"
+	data-part="layout-button"
 	class={['bd-layout-icon', className]}
 	aria-label={text.label}
 	aria-expanded={expanded}

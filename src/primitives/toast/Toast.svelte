@@ -97,6 +97,7 @@
 
 <div
 	role={variant === 'error' ? 'alert' : 'status'}
+	data-part="toast"
 	class={['toast', variant, className]}
 	style:--toast-duration={`${duration}ms`}
 	in:slideIn|global={reducedMotion() ? { duration: 0 } : { duration: 300, easing: cubicOut }}

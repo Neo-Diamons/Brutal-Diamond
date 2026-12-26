@@ -69,6 +69,7 @@
 {#snippet field()}
 	<input
 		id={inputId}
+		data-part="field"
 		class={['input', icon && 'with-icon', hasToggle && 'with-toggle', className]}
 		bind:value
 		{required}

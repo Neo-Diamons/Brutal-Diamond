@@ -33,7 +33,13 @@
 	const indicators: Record<TableSort, string> = { ascending: '▲', descending: '▼', none: '↕' };
 </script>
 
-<th class={['head', align, className]} scope="col" aria-sort={onsort ? sort : undefined} {...rest}>
+<th
+	data-part="table-head"
+	class={['head', align, className]}
+	scope="col"
+	aria-sort={onsort ? sort : undefined}
+	{...rest}
+>
 	{#if onsort}
 		<button type="button" class="sort" onclick={onsort}>
 			{@render children?.()}

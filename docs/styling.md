@@ -113,6 +113,17 @@ stylesheet) to reach the rule of a library component.
 `--color-on-accent` is the text on the primary, secondary and destructive fills. `--color-on-primary`,
 `--color-on-secondary` and `--color-on-destructive` override it for one of them.
 
+## Target a part
+
+Controls and surfaces carry a `data-part` attribute. It is a stable hook, while class names are
+internal and can change. Inspect an element to find its value.
+
+```css
+[data-part='field'] {
+	font-variant-numeric: tabular-nums;
+}
+```
+
 ## Scope a change to a subtree
 
 Tokens inherit, so a token set on a wrapper applies to every component inside it:

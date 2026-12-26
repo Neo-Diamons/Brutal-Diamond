@@ -82,6 +82,7 @@
 	{#if href}
 		<Button
 			variant="outline"
+			data-part="list-item"
 			class={['item', { active }]}
 			{href}
 			{target}
@@ -95,6 +96,7 @@
 	{:else}
 		<Button
 			variant="outline"
+			data-part="list-item"
 			class={['item', { active }]}
 			aria-pressed={active}
 			{disabled}

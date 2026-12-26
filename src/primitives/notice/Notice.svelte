@@ -32,6 +32,7 @@
 
 <div
 	role={variant === 'error' ? 'alert' : 'status'}
+	data-part="notice"
 	class={['notice', variant, className]}
 	{...rest}
 >

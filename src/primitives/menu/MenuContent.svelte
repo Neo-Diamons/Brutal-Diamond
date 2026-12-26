@@ -132,6 +132,7 @@
 		onchange: syncState
 	})}
 	id={menu.menuId}
+	data-part="menu"
 	class={['panel', menu.placement, className]}
 	style:position-anchor={menu.anchorName}
 	role="menu"

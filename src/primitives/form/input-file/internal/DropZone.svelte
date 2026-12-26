@@ -82,6 +82,7 @@
 </script>
 
 <div
+	data-part="dropzone"
 	class={[
 		'dropzone',
 		{

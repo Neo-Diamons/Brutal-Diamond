@@ -30,7 +30,7 @@
 	let { variant = 'key', class: className, children, ...rest }: KbdProps = $props();
 </script>
 
-<kbd {...rest} class={['kbd', variant, className]}>{@render children?.()}</kbd>
+<kbd {...rest} data-part="kbd" class={['kbd', variant, className]}>{@render children?.()}</kbd>
 
 <style>
 	@layer bd.components {

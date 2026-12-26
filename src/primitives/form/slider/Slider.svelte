@@ -68,6 +68,7 @@
 	<input
 		id={inputId}
 		type="range"
+		data-part="slider"
 		class={['slider', className]}
 		style={fillStyle}
 		{min}

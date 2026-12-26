@@ -113,6 +113,7 @@
 {#if href !== undefined}
 	<a
 		{href}
+		data-part="card"
 		class={['card', 'link', className]}
 		data-orientation={orientation}
 		data-narrow={narrow ? '' : undefined}
@@ -125,6 +126,7 @@
 	</a>
 {:else}
 	<div
+		data-part="card"
 		class={['card', className]}
 		data-orientation={orientation}
 		data-narrow={narrow ? '' : undefined}

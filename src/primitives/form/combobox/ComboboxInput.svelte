@@ -129,6 +129,7 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
+	data-part="field-group"
 	class="field"
 	data-open={select.open || undefined}
 	data-multiple={select.multiple || undefined}
@@ -145,6 +146,7 @@
 		id={select.triggerId}
 		type="text"
 		role="combobox"
+		data-part="field"
 		class={['input', className]}
 		autocomplete="off"
 		aria-autocomplete="list"

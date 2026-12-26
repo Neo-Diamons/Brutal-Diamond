@@ -45,6 +45,7 @@
 	<input
 		id={inputId}
 		type="radio"
+		data-part="radio"
 		class={['mark', className]}
 		name={radio.name}
 		{value}

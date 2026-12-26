@@ -131,6 +131,7 @@
 		onchange: syncState
 	})}
 	id={popoverId}
+	data-part="popover"
 	class={['panel', placement]}
 	style:position-anchor={anchorName}
 	role="dialog"

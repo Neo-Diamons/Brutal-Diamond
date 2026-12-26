@@ -6,6 +6,7 @@ import { render } from 'vitest-browser-svelte';
 import '#lib/styles/index.css';
 import Badge from '#lib/primitives/badge/Badge.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
+import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 import Input from '#lib/primitives/form/input/Input.svelte';
 
 const label = createRawSnippet(() => ({ render: () => '<span>Go</span>' }));
@@ -52,5 +53,17 @@ describe('text colour per accent', () => {
 		render(Button, { children: label });
 
 		expect(styleOf(button()).color).toBe('rgb(0, 0, 128)');
+	});
+});
+
+describe('styling hooks', () => {
+	it('names controls with data-part', () => {
+		render(Button, { children: label });
+		render(Input, { label: 'Name' });
+		render(Checkbox, { label: 'Agree' });
+
+		expect(button().getAttribute('data-part')).toBe('button');
+		expect(page.getByRole('textbox').element().getAttribute('data-part')).toBe('field');
+		expect(page.getByRole('checkbox').element().getAttribute('data-part')).toBe('checkbox');
 	});
 });

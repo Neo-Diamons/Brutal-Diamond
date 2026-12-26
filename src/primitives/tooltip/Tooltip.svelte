@@ -95,6 +95,7 @@
 	<span
 		{@attach floating({ open: () => shown, exitScale: 0.92 })}
 		id={tooltipId}
+		data-part="tooltip"
 		class={['tip', placement]}
 		style:position-anchor={anchorName}
 		role="tooltip"

@@ -24,6 +24,7 @@
 		open: () => select.open,
 		anchor: () => document.getElementById(select.triggerId)
 	})}
+	data-part="listbox"
 	class={['panel', className]}
 	style:position-anchor={select.anchorName}
 	popover="manual"

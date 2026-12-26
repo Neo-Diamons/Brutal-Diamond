@@ -67,6 +67,7 @@
 	bind:this={list}
 	role="tablist"
 	aria-orientation={tabs.orientation}
+	data-part="tab-list"
 	class={['tablist', { narrow: tabs.narrow }, className]}
 	onkeydown={handleKeydown}
 >

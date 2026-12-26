@@ -51,7 +51,14 @@
 		<Label for={selectId} required={!!required}>{label}</Label>
 	{/if}
 	<div class="control">
-		<select id={selectId} class={['select', className]} bind:value {required} {...rest}>
+		<select
+			id={selectId}
+			data-part="field"
+			class={['select', className]}
+			bind:value
+			{required}
+			{...rest}
+		>
 			{#each options as entry (('options' in entry ? 'group:' : 'option:') + ('options' in entry ? entry.label : entry.value))}
 				{#if 'options' in entry}
 					<optgroup label={entry.label} disabled={entry.disabled}>

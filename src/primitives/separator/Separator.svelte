@@ -45,6 +45,7 @@
 </script>
 
 <div
+	data-part="separator"
 	class={['separator', orientation, className]}
 	role={decorative ? 'none' : 'separator'}
 	aria-orientation={decorative ? undefined : orientation}

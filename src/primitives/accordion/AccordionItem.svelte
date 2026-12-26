@@ -76,6 +76,7 @@
 
 <details
 	{...rest}
+	data-part="accordion-item"
 	class={['item', className]}
 	name={accordion ? accordion.name : rest.name}
 	bind:open

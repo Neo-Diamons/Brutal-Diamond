@@ -50,6 +50,7 @@
 	<input
 		id={inputId}
 		type="checkbox"
+		data-part="checkbox"
 		class={['box', className]}
 		bind:checked
 		bind:indeterminate

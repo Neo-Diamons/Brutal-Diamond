@@ -230,6 +230,7 @@
 				role="spinbutton"
 				inputmode={maxDecimals > 0 ? 'decimal' : 'numeric'}
 				autocomplete="off"
+				data-part="field"
 				class={['input', suffix && 'with-suffix', hasEnd && 'with-stepper', className]}
 				value={text}
 				{required}
@@ -359,7 +360,6 @@
 		.input {
 			width: 100%;
 			padding: var(--padding-control);
-
 			font: var(--font-field);
 			font-variant-numeric: tabular-nums;
 

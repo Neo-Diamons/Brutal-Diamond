@@ -46,6 +46,7 @@
 	{/if}
 	<textarea
 		id={inputId}
+		data-part="field"
 		class={['input', className]}
 		bind:value
 		{required}

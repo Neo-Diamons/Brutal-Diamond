@@ -46,6 +46,7 @@
 </script>
 
 <span
+	data-part="avatar"
 	class={['avatar', size, { image: showImage }, className]}
 	role={label ? 'img' : undefined}
 	aria-label={label || undefined}

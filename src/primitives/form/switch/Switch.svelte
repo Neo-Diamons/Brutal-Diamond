@@ -43,6 +43,7 @@
 		id={inputId}
 		type="checkbox"
 		role="switch"
+		data-part="switch"
 		class={['track', className]}
 		bind:checked
 		aria-checked={checked ?? false}

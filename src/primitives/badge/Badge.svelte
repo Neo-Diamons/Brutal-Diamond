@@ -44,6 +44,7 @@
 </script>
 
 <span
+	data-part="badge"
 	class={['badge', variant, { custom: fill }, className]}
 	style={[fill ? `--bd-badge-fill: ${fill}` : '', style].filter(Boolean).join(';') || undefined}
 	{...rest}

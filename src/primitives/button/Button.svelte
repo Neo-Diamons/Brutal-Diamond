@@ -92,13 +92,20 @@
 		class={classes}
 		aria-disabled={disabled ? 'true' : undefined}
 		tabindex={disabled ? -1 : undefined}
+		data-part="button"
 		{...rest as HTMLAnchorAttributes}
 		onclickcapture={disabled ? blockWhenDisabled : (rest as HTMLAnchorAttributes).onclickcapture}
 	>
 		{@render children?.()}
 	</a>
 {:else}
-	<button type="button" class={classes} {disabled} {...rest as HTMLButtonAttributes}>
+	<button
+		type="button"
+		class={classes}
+		{disabled}
+		data-part="button"
+		{...rest as HTMLButtonAttributes}
+	>
 		{@render children?.()}
 	</button>
 {/if}

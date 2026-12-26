@@ -97,6 +97,7 @@
 	bind:this={element}
 	id={select.optionId(value)}
 	role="option"
+	data-part="option"
 	class={['item', className]}
 	data-value={value}
 	hidden={!matches}
