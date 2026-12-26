@@ -46,6 +46,8 @@ to CI.
 - Import siblings in the same folder and private parts (`./internal/`) with `./`, everything else with
   `#lib/` (maps to `src/`); no `../`.
 - Components stay theme-agnostic. Theme differences are component tokens overridden per theme.
+- Every component handles compact density: see **Density** in
+  [docs/conventions.md](docs/conventions.md).
 - Only JSDoc, lint suppressions and TypeScript directives are allowed as comments. Every exported
   type and prop gets a one-sentence JSDoc, and each component's main props type has a complete
   `@example` (write `<\/script>` inside it).

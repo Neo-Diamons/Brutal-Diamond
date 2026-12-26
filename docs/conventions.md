@@ -125,6 +125,13 @@ Wrap everything in the component layer, and only use tokens:
   override: shared families first (borders, colours, shadows, outlines, gaps, paddings, margins,
   fonts), then component tokens in alphabetical order. Add a token to its family's group, or start a
   new group in its place, and keep each component's tokens together.
+- **Density:** every component handles `data-density="compact"`, so check it for each new component,
+  part or spacing token. Take paddings and gaps from the `--gap-*` and `--padding-*` families, or
+  from a component token with its compact value in `density.css` (and in a theme's own
+  `density.css` when the theme overrides it); a literal `--space-*` never gets tighter. A token set
+  in a `density.css` is declared, in `tokens.css` and in every theme, in the rule that also matches
+  a `comfortable` element inside a compact one. Keep touch targets at least 24px, and cover the
+  component in `src/styles/theming/density.test.ts`.
 - **Theme files:** a theme starts from the primitives (accent palette, `--shadow-offset`, font
   weights, tracking) and the shadows and composite borders derived from them. It may override any
   token when its design calls for it (`--shadow-pressed`, `--border-outline-style`, a component token).
