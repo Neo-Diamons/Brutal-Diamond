@@ -66,8 +66,10 @@
 			flex-grow: 1;
 			display: flex;
 			flex-direction: column;
+			min-height: 0;
+			overflow-y: auto;
 			padding: var(--card-padding);
-			gap: var(--gap-sm);
+			gap: var(--card-content-gap, var(--gap-sm));
 		}
 
 		.card-content:first-child,

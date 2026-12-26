@@ -27,14 +27,16 @@
 		children?: Snippet;
 		/** Controls shown at the end of the header, beside the title; kept on one line. */
 		actions?: Snippet;
+		/** Draws a line between the header and the rest of the card. Defaults to `false`. */
+		divided?: boolean;
 	};
 </script>
 
 <script lang="ts">
-	let { class: className, children, actions, ...rest }: CardHeaderProps = $props();
+	let { class: className, children, actions, divided = false, ...rest }: CardHeaderProps = $props();
 </script>
 
-<div class={['card-header', { 'has-actions': actions }, className]} {...rest}>
+<div class={['card-header', { 'has-actions': actions, divided }, className]} {...rest}>
 	{#if actions}
 		<div class="title">{@render children?.()}</div>
 		<div class="actions">{@render actions()}</div>
@@ -54,6 +56,11 @@
 			padding: var(--card-padding);
 		}
 
+		.card-header :global(p) {
+			margin-block: var(--card-description-margin, 0) 0;
+			color: var(--card-description-fg, inherit);
+		}
+
 		.card-header.has-actions {
 			display: flex;
 			align-items: center;
@@ -62,7 +69,7 @@
 		}
 
 		.card-header.has-actions:has(+ :global(.card-content)) {
-			padding-bottom: var(--card-padding-join);
+			padding-bottom: var(--card-actions-join-padding, var(--card-padding-join));
 		}
 
 		.title {
@@ -80,6 +87,23 @@
 
 		.card-header:has(+ :global(.card-content)) {
 			padding-bottom: 0;
+		}
+
+		.card-header.divided,
+		.card-header.divided:has(+ :global(.card-content)) {
+			padding-bottom: var(--card-padding-join);
+			border-block-end: var(--card-header-border, var(--border-thin));
+			background-color: var(--card-header-bg, transparent);
+		}
+
+		.card-header.divided:first-child {
+			border-start-start-radius: inherit;
+			border-start-end-radius: inherit;
+		}
+
+		:global(.card[data-orientation='horizontal']:not([data-narrow]) > .card-media)
+			+ .card-header.divided {
+			border-start-end-radius: inherit;
 		}
 
 		.card-header:first-child,

@@ -151,7 +151,7 @@
 			color: var(--color-ink);
 			border: var(--card-border, var(--border-thick));
 			border-radius: var(--card-radius, var(--radius));
-			box-shadow: var(--shadow-raised);
+			box-shadow: var(--card-shadow, var(--shadow-raised));
 		}
 
 		.card.link {

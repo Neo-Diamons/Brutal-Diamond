@@ -8,6 +8,11 @@ import './themes/modern/index.css';
 import './themes/neo-brutalism/index.css';
 import Badge from '#lib/primitives/badge/Badge.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
+import CardContent from '#lib/primitives/card/CardContent.svelte';
+import CardHeader from '#lib/primitives/card/CardHeader.svelte';
+import CardMedia from '#lib/primitives/card/CardMedia.svelte';
+import CardRoot from '#lib/primitives/card/CardRoot.svelte';
+import CardFooter from '#lib/primitives/card/CardFooter.svelte';
 import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 import Input from '#lib/primitives/form/input/Input.svelte';
 import { setTheme } from './theme';
@@ -111,5 +116,63 @@ describe('styling hooks', () => {
 		expect(button().getAttribute('data-part')).toBe('button');
 		expect(page.getByRole('textbox').element().getAttribute('data-part')).toBe('field');
 		expect(page.getByRole('checkbox').element().getAttribute('data-part')).toBe('checkbox');
+	});
+});
+
+describe('card surface', () => {
+	it('takes its shadow and footer fill from tokens', () => {
+		override(':root { --card-shadow: none; --card-footer-bg: rgb(1, 2, 3); }');
+		render(CardRoot, { 'data-testid': 'card' });
+		render(CardFooter, { 'data-testid': 'footer' });
+		const card = page.getByTestId('card').element() as HTMLElement;
+		card.style.borderRadius = '8px';
+		card.append(page.getByTestId('footer').element(), document.createElement('span'));
+
+		expect(styleOf(page.getByTestId('card').element()).boxShadow).toBe('none');
+		expect(styleOf(page.getByTestId('footer').element()).backgroundColor).toBe('rgb(1, 2, 3)');
+		expect(styleOf(page.getByTestId('footer').element()).borderBottomLeftRadius).toBe('8px');
+	});
+});
+
+describe('card parts', () => {
+	const paragraph = createRawSnippet(() => ({ render: () => '<p>Text</p>' }));
+	const byId = (id: string) => page.getByTestId(id).element();
+
+	it('takes the look of its header, description and content from tokens', () => {
+		override(`:root {
+			--card-header-bg: rgb(1, 2, 3); --card-header-border: 3px solid rgb(4, 5, 6);
+			--card-description-fg: rgb(7, 8, 9); --card-description-margin: 5px;
+			--card-content-gap: 11px;
+		}`);
+		render(CardHeader, { 'data-testid': 'header', divided: true, children: paragraph });
+		render(CardContent, { 'data-testid': 'content' });
+		const description = byId('header').querySelector('p')!;
+
+		expect(styleOf(byId('header')).backgroundColor).toBe('rgb(1, 2, 3)');
+		expect(styleOf(byId('header')).borderBottomWidth).toBe('3px');
+		expect(styleOf(description).color).toBe('rgb(7, 8, 9)');
+		expect(styleOf(description).marginTop).toBe('5px');
+		expect(styleOf(byId('content')).rowGap).toBe('11px');
+	});
+
+	it('takes the padding where parts meet from tokens', () => {
+		override(':root { --card-actions-join-padding: 7px; --card-footer-join-padding: 9px; }');
+		render(CardRoot, { 'data-testid': 'card' });
+		render(CardHeader, { 'data-testid': 'header', actions: paragraph });
+		render(CardContent, { 'data-testid': 'content' });
+		render(CardFooter, { 'data-testid': 'footer' });
+		byId('card').prepend(byId('header'), byId('content'), byId('footer'));
+
+		expect(styleOf(byId('header')).paddingBottom).toBe('7px');
+		expect(styleOf(byId('footer')).paddingTop).toBe('9px');
+	});
+
+	it('takes the media fill and border from tokens', () => {
+		override(':root { --card-media-bg: rgb(1, 2, 3); --card-media-border: 3px solid red; }');
+		render(CardMedia, { alt: 'Cover' });
+		const media = page.getByRole('img', { name: 'Cover' }).element().parentElement!;
+
+		expect(styleOf(media).backgroundColor).toBe('rgb(1, 2, 3)');
+		expect(styleOf(media).borderBottomWidth).toBe('3px');
 	});
 });

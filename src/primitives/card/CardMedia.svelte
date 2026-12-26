@@ -67,8 +67,14 @@
 	@layer bd.components {
 		.card-media {
 			width: 100%;
-			border-bottom: var(--border-thick);
-			background-color: var(--bg-canvas);
+			border-bottom: var(--card-media-border, var(--border-thick));
+			background-color: var(--card-media-bg, var(--bg-canvas));
+		}
+
+		.card-media:first-child {
+			overflow: hidden;
+			border-start-start-radius: inherit;
+			border-start-end-radius: inherit;
 		}
 
 		.card-media[data-ratio] {
@@ -86,7 +92,12 @@
 			position: relative;
 			min-height: var(--card-media-height);
 			border-bottom: var(--border-none);
-			border-inline-end: var(--border-thick);
+			border-inline-end: var(--card-media-border, var(--border-thick));
+		}
+
+		:global(.card[data-orientation='horizontal']:not([data-narrow])) > .card-media:first-child {
+			border-start-end-radius: 0;
+			border-end-start-radius: inherit;
 		}
 
 		:global(.card[data-orientation='horizontal']:not([data-narrow])) > .card-media img,

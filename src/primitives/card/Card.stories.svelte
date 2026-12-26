@@ -29,7 +29,10 @@
 	{#snippet template()}
 		<div style="width: 24rem">
 			<Card.Root>
-				<Card.Header><H3>Card title</H3></Card.Header>
+				<Card.Header>
+					<H3>Card title</H3>
+					<P>A short description of the card.</P>
+				</Card.Header>
 				<Card.Content><P>Cards compose a header, content and footer slot.</P></Card.Content>
 				<Card.Footer>
 					<Button variant="outline">Cancel</Button>
@@ -40,11 +43,37 @@
 	{/snippet}
 </Story>
 
+<Story name="Scrolling content">
+	{#snippet template()}
+		<Card.Root style="max-height: 21rem; max-width: 24rem">
+			<Card.Header divided>
+				<H3>Terms of Service</H3>
+				<P>Review the terms before accepting the agreement.</P>
+			</Card.Header>
+			<Card.Content aria-label="Terms">
+				<P>
+					We may update features or limits as the service evolves. When those changes materially
+					affect your workflow, we will notify your workspace administrators.
+				</P>
+				<P>
+					By continuing, you agree to keep your account credentials secure and to follow your
+					organization's acceptable use policies.
+				</P>
+			</Card.Content>
+			<Card.Footer>
+				<Button variant="outline">Decline</Button>
+				<Button>Accept</Button>
+			</Card.Footer>
+		</Card.Root>
+	{/snippet}
+</Story>
+
 <Story name="Header actions">
 	{#snippet template()}
 		<Card.Root style="width: 24rem">
 			<Card.Header>
 				<H3>Project</H3>
+				<P>Updated today.</P>
 				{#snippet actions()}
 					<Button size="sm" variant="outline">Edit</Button>
 				{/snippet}
@@ -110,7 +139,7 @@
 	parameters={{ docs: { canvas: { additionalActions: deviceActions('40rem') } } }}
 >
 	{#snippet template()}
-		<div style="width: 36rem; max-width: 100%; margin-inline: auto">
+		<div style="width: 46rem; max-width: 100%; margin-inline: auto">
 			<Card.Root orientation="horizontal" style="--card-horizontal-max-height: 18rem">
 				<Card.Media src={tall.src} alt="Cover" />
 				<Card.Header><H3>Release notes</H3></Card.Header>

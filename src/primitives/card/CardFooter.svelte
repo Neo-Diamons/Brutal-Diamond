@@ -44,14 +44,20 @@
 			padding: var(--card-footer-padding);
 			gap: var(--card-footer-gap);
 			border-top: var(--card-footer-border);
+			background-color: var(--card-footer-bg, transparent);
 		}
 
 		:global(.card-content) + .card-footer {
-			padding-top: 0;
+			padding-top: var(--card-footer-join-padding, 0);
 		}
 
 		.card-footer:last-child {
 			padding-bottom: var(--card-footer-padding-end);
+		}
+
+		.card-footer:not(:has(~ :global(:is(.card-header, .card-content, .card-media, .card-footer)))) {
+			border-end-start-radius: inherit;
+			border-end-end-radius: inherit;
 		}
 
 		.card-footer :global(.btn) {
@@ -84,6 +90,10 @@
 			--card-footer-border: var(--border-none);
 			--card-footer-button-border: var(--border-none);
 			--card-footer-divider-border: var(--border-thick);
+			--card-footer-bg: transparent;
+			--card-footer-join-padding: var(--size-none);
+			--button-radius: var(--size-none);
+			--button-sm-radius: var(--size-none);
 			display: grid;
 			grid-auto-flow: column;
 			grid-auto-columns: 1fr;
@@ -94,8 +104,17 @@
 			width: auto;
 			border-top: var(--border-thick);
 			border-inline: none;
+			border-block-end: none;
 			box-shadow: var(--shadow-none);
 			outline-offset: calc(var(--border-width-thin) * -1);
+		}
+
+		.card-footer.flush :global(.btn:first-child) {
+			border-end-start-radius: inherit;
+		}
+
+		.card-footer.flush :global(.btn:last-child) {
+			border-end-end-radius: inherit;
 		}
 
 		.card-footer.flush :global(.btn + .btn) {

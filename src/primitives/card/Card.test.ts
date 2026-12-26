@@ -486,3 +486,30 @@ describe('Card.Header actions', () => {
 		await expect.element(page.getByTestId('header')).toHaveClass('card-header', 'mine');
 	});
 });
+
+describe('Card with a long body', () => {
+	const text = (content: string) => createRawSnippet(() => ({ render: () => `<p>${content}</p>` }));
+
+	it('scrolls the content instead of spilling out of a card of limited height', async () => {
+		render(Card.Root, { 'data-testid': 'card', style: 'height: 8rem' });
+		render(Card.Content, { 'aria-label': 'Terms', children: text('Long. '.repeat(400)) });
+		const content = page.getByLabelText('Terms').element() as HTMLElement;
+		page.getByTestId('card').element().append(content);
+
+		expect(content.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			page.getByTestId('card').element().getBoundingClientRect().bottom
+		);
+		await expect.poll(() => content.getAttribute('tabindex')).toBe('0');
+	});
+
+	it('separates the header only when it is divided', async () => {
+		render(Card.Header, { 'data-testid': 'plain', children: text('Plain') });
+		render(Card.Header, { 'data-testid': 'divided', divided: true, children: text('Divided') });
+
+		const border = (id: string) =>
+			getComputedStyle(page.getByTestId(id).element()).borderBottomStyle;
+
+		expect(border('plain')).toBe('none');
+		expect(border('divided')).not.toBe('none');
+	});
+});
