@@ -61,7 +61,7 @@
 	let hovered = $state(false);
 	let focused = $state(false);
 	const paused = $derived(hovered || focused);
-	const icon = $derived(variant === 'error' ? '!' : 'i');
+	const icon = $derived(variant === 'error' ? 'M12 4v11M12 17v3' : 'M12 4v3M12 9v11');
 
 	let remaining = 0;
 	let lastDuration: number | undefined;
@@ -120,10 +120,16 @@
 		onfocusout?.(event);
 	}}
 >
-	<span class="icon" aria-hidden="true">{icon}</span>
+	<span class="icon" aria-hidden="true">
+		<svg viewBox="0 0 24 24">
+			<path d={icon} fill="none" stroke="currentColor" stroke-width="3.5" />
+		</svg>
+	</span>
 	<div class="message">{@render children?.()}</div>
 	<button type="button" class="dismiss" aria-label={text.dismiss} onclick={() => ondismiss?.()}>
-		×
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.5" />
+		</svg>
 	</button>
 	{#if duration > 0}
 		{#key duration}
@@ -182,7 +188,14 @@
 			);
 			border: var(--toast-icon-border-width) solid
 				color-mix(in srgb, var(--toast-accent) var(--bd-toast-icon-fg), var(--color-line));
-			font: var(--font-weight-bold) var(--font-size-md) / 1 var(--font-family);
+		}
+
+		.icon svg,
+		.dismiss svg {
+			width: 1em;
+			height: 1em;
+			max-width: 100%;
+			max-height: 100%;
 		}
 
 		.message {
@@ -198,7 +211,6 @@
 			width: calc(6 * var(--space-unit));
 			aspect-ratio: 1 / 1;
 			cursor: pointer;
-			font: var(--font-weight-bold) var(--font-size-lg) / 1 var(--font-family);
 
 			&:hover {
 				background: var(--button-outline-hover-bg);
