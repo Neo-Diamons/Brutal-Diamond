@@ -30,7 +30,11 @@
 		...rest
 	}: TableHeadProps = $props();
 
-	const indicators: Record<TableSort, string> = { ascending: '▲', descending: '▼', none: '↕' };
+	const indicators: Record<TableSort, string> = {
+		ascending: 'M6 15l6-6 6 6',
+		descending: 'M6 9l6 6 6-6',
+		none: 'M7 9l5-5 5 5M7 15l5 5 5-5'
+	};
 </script>
 
 <th
@@ -43,7 +47,9 @@
 	{#if onsort}
 		<button type="button" class="sort" onclick={onsort}>
 			{@render children?.()}
-			<span class="indicator" aria-hidden="true">{indicators[sort]}</span>
+			<svg class="indicator" viewBox="0 0 24 24" aria-hidden="true">
+				<path d={indicators[sort]} fill="none" stroke="currentColor" stroke-width="3" />
+			</svg>
 		</button>
 	{:else}
 		{@render children?.()}
@@ -86,6 +92,9 @@
 			box-shadow: var(--table-sort-focus-shadow);
 		}
 		.indicator {
+			flex-shrink: 0;
+			width: 1.25em;
+			height: 1.25em;
 			color: var(--color-muted);
 		}
 		.head[aria-sort='ascending'] .indicator,

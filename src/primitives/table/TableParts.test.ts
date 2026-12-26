@@ -50,7 +50,7 @@ describe('Table parts', () => {
 			const indicators = document.querySelectorAll('.indicator');
 			const headers = document.querySelectorAll('thead th');
 			expect(headers[headers.length - 2]).toHaveAttribute('aria-sort', sort);
-			arrows.push(indicators[indicators.length - 1]?.textContent ?? '');
+			arrows.push(indicators[indicators.length - 1]?.innerHTML ?? '');
 		}
 		expect(new Set(arrows).size).toBe(3);
 	});
