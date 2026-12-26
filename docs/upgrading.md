@@ -26,6 +26,9 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 - **Select and combobox items:** the content of an item is now
   wrapped in one element, and unselected items keep room for the check mark. Update CSS that targets
   direct children of an item.
+- **Icon buttons:** `<Button icon>` is now as tall as a text button of the same `size`, instead of
+  one size for all. It no longer reads `--padding-icon`, and the modern theme no longer sets
+  `--button-square-size`. Set `--button-square-size` to choose the side yourself.
 
 ### 0.6.0
 

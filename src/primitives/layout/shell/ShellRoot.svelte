@@ -335,12 +335,13 @@
 		}
 
 		:global(.btn.icon.bd-layout-icon) {
-			--padding-icon: var(--layout-icon-padding);
+			--button-square-size: auto;
 
 			--button-outline-fg: var(--layout-rail-fg);
 			--button-outline-hover-bg: var(--layout-rail-hover-bg);
 			--button-outline-hover-fg: var(--layout-rail-hover-fg);
 
+			padding: var(--layout-icon-padding);
 			font-size: var(--layout-icon-size);
 		}
 

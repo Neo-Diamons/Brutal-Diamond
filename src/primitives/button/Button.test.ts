@@ -254,6 +254,22 @@ describe('Button theming', () => {
 		expect(width).toBe(height);
 	});
 
+	it.each(['sm', 'md', 'lg'] as const)(
+		'makes a %s icon button as tall as the text button',
+		async (size) => {
+			const icon = createRawSnippet(() => ({
+				render: () => '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>'
+			}));
+			await render(Button, { size, children: label('Menu') });
+			await render(Button, { size, icon: true, children: icon, 'aria-label': 'Open' });
+
+			const text = page.getByRole('button', { name: 'Menu' }).element().getBoundingClientRect();
+			const square = page.getByRole('button', { name: 'Open' }).element().getBoundingClientRect();
+			expect(square.height).toBeCloseTo(text.height, 0);
+			expect(square.width).toBeCloseTo(square.height, 0);
+		}
+	);
+
 	it.each([
 		['primary', '--button-primary-bg'],
 		['secondary', '--button-secondary-bg'],

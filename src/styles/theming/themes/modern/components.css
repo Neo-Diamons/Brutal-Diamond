@@ -338,9 +338,10 @@
 		--accordion-panel-padding: 0 0 var(--space-5);
 
 		--button-padding: var(--padding-action-block) 10px;
-		--button-square-size: 2rem;
-		--button-sm-padding: 3px 10px;
-		--button-lg-padding: 7px 10px;
+		--button-sm-padding-block: 3px;
+		--button-sm-padding: var(--button-sm-padding-block) 10px;
+		--button-lg-padding-block: 7px;
+		--button-lg-padding: var(--button-lg-padding-block) 10px;
 
 		--card-padding: var(--space-8);
 		--card-padding-edge: var(--space-8);

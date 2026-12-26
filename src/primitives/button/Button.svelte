@@ -6,17 +6,17 @@
 	export type ButtonVariant =
 		'primary' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link';
 
-	/** Size of a button: its padding and text. */
+	/** Size of a button. */
 	export type ButtonSize = 'sm' | 'md' | 'lg';
 
 	type CommonProps = {
 		/** Visual style. Defaults to `'primary'`. */
 		variant?: ButtonVariant;
-		/** Padding and text size. Defaults to `'md'`. */
+		/** Size of the button. Defaults to `'md'`. */
 		size?: ButtonSize;
 		/** Stretches the button to the full width of its container. Defaults to `false`. */
 		block?: boolean;
-		/** Renders a square button sized for a single icon. Defaults to `false`. */
+		/** Renders a square button for a single icon. Defaults to `false`. */
 		icon?: boolean;
 		/**
 		 * Content of the button. An `<svg>` placed next to the text is sized by `--button-icon-size`
@@ -116,6 +116,8 @@
 <style>
 	@layer bd.components {
 		.btn {
+			--button-block-padding: var(--padding-action-block);
+
 			position: relative;
 			display: inline-flex;
 			align-items: center;
@@ -325,6 +327,8 @@
 		}
 
 		.sm {
+			--button-block-padding: var(--button-sm-padding-block);
+
 			padding: var(--button-sm-padding);
 			font-size: var(--button-sm-font-size);
 			border-radius: var(--button-sm-radius, var(--button-radius, var(--radius)));
@@ -332,6 +336,8 @@
 		}
 
 		.lg {
+			--button-block-padding: var(--button-lg-padding-block);
+
 			padding: var(--button-lg-padding);
 			font-size: var(--button-lg-font-size);
 		}
@@ -343,10 +349,20 @@
 
 		.icon {
 			width: fit-content;
-			min-width: var(--button-square-size, auto);
-			min-height: var(--button-square-size, var(--button-min-height));
+			min-width: var(--button-square-size, var(--button-side));
+			min-height: var(--button-square-size, var(--button-side));
 			aspect-ratio: 1 / 1;
-			padding: var(--padding-icon);
+			padding: 0;
+
+			--button-side: max(
+				var(--button-min-height),
+				1lh + 2 * var(--button-block-padding) + 2 * var(--border-width-thin)
+			);
+		}
+
+		.icon > :global(svg:not([width])) {
+			width: var(--button-icon-size);
+			height: var(--button-icon-size);
 		}
 
 		.btn.primary:is(:disabled, [aria-disabled='true']) {

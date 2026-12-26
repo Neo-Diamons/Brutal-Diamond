@@ -17,8 +17,10 @@
 
 		--accordion-gap: var(--gap-md);
 
-		--button-sm-padding: var(--space-2) var(--space-5);
-		--button-lg-padding: var(--space-5) var(--space-7);
+		--button-sm-padding-block: var(--space-2);
+		--button-sm-padding: var(--button-sm-padding-block) var(--space-5);
+		--button-lg-padding-block: var(--space-5);
+		--button-lg-padding: var(--button-lg-padding-block) var(--space-7);
 
 		--card-content-min-height: 6rem;
 		--card-footer-padding: var(--card-padding-edge);

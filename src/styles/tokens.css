@@ -652,8 +652,10 @@
 		--accordion-panel-padding: initial;
 		--accordion-summary-padding: initial;
 
-		--button-sm-padding: var(--space-3) var(--space-6);
-		--button-lg-padding: var(--space-7) var(--space-9);
+		--button-sm-padding-block: var(--space-3);
+		--button-sm-padding: var(--button-sm-padding-block) var(--space-6);
+		--button-lg-padding-block: var(--space-7);
+		--button-lg-padding: var(--button-lg-padding-block) var(--space-9);
 		--button-square-size: initial;
 		--button-padding: initial;
 
