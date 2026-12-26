@@ -183,6 +183,7 @@
 		.sidebar {
 			--layout-sidebar-full: var(--width-sidebar);
 			--layout-sidebar-width: var(--layout-sidebar-full);
+			--select-max-width: none;
 
 			grid-column: 2;
 			position: relative;

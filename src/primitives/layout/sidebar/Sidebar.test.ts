@@ -8,6 +8,7 @@ import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/te
 import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
 import ScrollHarness from '#lib/primitives/layout/LayoutScrollHarness.test.svelte';
 import Nested from '#lib/primitives/layout/sidebar/SidebarNested.test.svelte';
+import Field from '#lib/primitives/layout/sidebar/SidebarField.test.svelte';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
 const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
@@ -331,5 +332,18 @@ describe('a sidebar inside a sidebar', () => {
 
 		await expect.element(page.getByRole('navigation', { name: 'Outer' })).toBeVisible();
 		await expect.element(page.getByRole('navigation', { name: 'Inner' })).toBeVisible();
+	});
+});
+
+describe('fields in a sidebar', () => {
+	it('lets a Select fill a sidebar wider than --select-max-width', async () => {
+		render(Field);
+		const select = page.getByRole('combobox', { name: 'Status' });
+		const row = page.getByTestId('row').element();
+
+		await expect
+			.poll(() => select.element().getBoundingClientRect().width)
+			.toBeCloseTo(row.getBoundingClientRect().width, 0);
+		expect(row.getBoundingClientRect().width).toBeGreaterThan(400);
 	});
 });
