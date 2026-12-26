@@ -149,6 +149,10 @@
 				margin-inline-start: var(--button-icon-margin);
 			}
 
+			&:not(.icon) > :global(svg:first-child ~ :last-child) {
+				margin-inline-end: var(--button-icon-end-margin, 0);
+			}
+
 			&:is(:disabled, [aria-disabled='true']) {
 				opacity: var(--disabled-opacity, 1);
 				background-color: var(--bg-disabled);
@@ -169,7 +173,10 @@
 					transform: translate(var(--offset-hover), var(--offset-hover));
 				}
 				&:active {
-					transform: translate(var(--offset-press), var(--offset-press));
+					transform: var(
+						--button-pressed-transform,
+						translate(var(--offset-press), var(--offset-press))
+					);
 					box-shadow: var(--shadow-pressed);
 					filter: var(--button-pressed-filter);
 				}
@@ -182,6 +189,7 @@
 					&:hover {
 						background-color: var(--button-secondary-hover-bg);
 						color: var(--button-secondary-hover-fg, var(--button-secondary-fg));
+						filter: var(--button-secondary-hover-filter, var(--button-hover-filter));
 						border-color: var(--button-secondary-hover-border-color, var(--color-line));
 						box-shadow: var(--button-secondary-hover-shadow, var(--shadow-hover));
 					}
@@ -195,6 +203,7 @@
 					&:hover {
 						background-color: var(--button-outline-hover-bg);
 						color: var(--button-outline-hover-fg, var(--button-outline-fg, var(--color-ink)));
+						filter: var(--button-outline-hover-filter, var(--button-hover-filter));
 					}
 					&:active,
 					&:is([aria-current='page'], [aria-selected='true'], [aria-pressed='true']) {
@@ -208,6 +217,14 @@
 				}
 				&.destructive:focus-visible:not(:active) {
 					box-shadow: var(--shadow-focus-destructive);
+				}
+
+				&.destructive:hover {
+					background-color: var(
+						--button-destructive-hover-bg,
+						var(--button-destructive-bg, var(--bg-destructive))
+					);
+					filter: var(--button-destructive-hover-filter, var(--button-hover-filter));
 				}
 
 				&:is(.primary, .destructive) {
@@ -245,6 +262,13 @@
 			box-shadow: var(--button-outline-shadow, var(--button-shadow, var(--shadow-flat)));
 		}
 
+		.btn.outline:focus-visible:not(:disabled, [aria-disabled='true']) {
+			border-color: var(
+				--button-outline-focus-border-color,
+				var(--button-outline-border-color, var(--color-line))
+			);
+		}
+
 		.destructive {
 			background-color: var(--button-destructive-bg, var(--bg-destructive));
 			color: var(--color-on-destructive, var(--color-on-accent));
@@ -254,6 +278,8 @@
 		.sm {
 			padding: var(--button-sm-padding);
 			font-size: var(--button-sm-font-size);
+			border-radius: var(--button-sm-radius, var(--button-radius, var(--radius)));
+			gap: var(--button-sm-gap, var(--button-gap, var(--gap-xs)));
 		}
 
 		.lg {

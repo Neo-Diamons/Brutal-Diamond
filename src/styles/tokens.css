@@ -452,6 +452,15 @@
 		--button-destructive-disabled-border-color: initial;
 		--button-destructive-disabled-fg: initial;
 		--button-gap: initial;
+		--button-destructive-hover-bg: initial;
+		--button-destructive-hover-filter: initial;
+		--button-pressed-transform: initial;
+		--button-sm-radius: initial;
+		--button-icon-end-margin: initial;
+		--button-outline-focus-border-color: initial;
+		--button-outline-hover-filter: initial;
+		--button-secondary-hover-filter: initial;
+		--button-sm-gap: initial;
 		--button-outline-disabled-bg: initial;
 		--button-outline-disabled-border-color: initial;
 		--button-outline-disabled-fg: initial;
@@ -569,6 +578,12 @@
 		--tabs-list-padding: initial;
 		--tabs-list-radius: initial;
 		--tabs-list-width: initial;
+		--tabs-tab-active-bg: initial;
+		--tabs-tab-active-fg: initial;
+		--tabs-tab-active-shadow: initial;
+		--tabs-tab-fg: initial;
+		--tabs-tab-padding: initial;
+		--tabs-tab-radius: initial;
 
 		--textarea-min-height: initial;
 
