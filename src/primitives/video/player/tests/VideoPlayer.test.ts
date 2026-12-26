@@ -1,11 +1,10 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import VideoPlayerHarness from './harness/VideoPlayer.test.svelte';
+import { video } from './helpers';
 
-const video = () => page.getByTestId('video').element() as HTMLVideoElement;
 const state = () => page.getByTestId('state').element().textContent;
 
 describe('VideoPlayer parts', () => {

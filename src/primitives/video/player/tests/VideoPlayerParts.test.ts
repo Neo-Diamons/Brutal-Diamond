@@ -1,15 +1,15 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import { VideoPlayer } from '#lib/primitives/video/player/index';
 import VideoPlayerOutsideHarness from './harness/VideoPlayerOutside.test.svelte';
 import VideoPlayerPartsHarness from './harness/VideoPlayerParts.test.svelte';
-import type { VideoPlayerState } from '#lib/primitives/video/player/player.svelte';
+import { type VideoPlayerState } from '#lib/primitives/video/player/player.svelte';
+import { video } from './helpers';
 
-const video = () => page.getByTestId('video').element() as HTMLVideoElement;
 const root = () => page.getByTestId('root').element() as HTMLElement;
+
 const sound = () => page.getByTestId('sound').element() as HTMLElement;
 
 afterEach(() => vi.restoreAllMocks());

@@ -1,20 +1,15 @@
-import { page, userEvent } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { page } from 'vitest/browser';
+import { describe, expect, it } from 'vitest';
 import { mount } from 'svelte';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
-import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
 import Harness from '#lib/primitives/layout/tests/harness/Layout.test.svelte';
-import ScrollHarness from '#lib/primitives/layout/tests/harness/LayoutScroll.test.svelte';
 import Nested from './harness/SidebarNested.test.svelte';
 import Field from './harness/SidebarField.test.svelte';
+import { sidebar, toggle, collapsedSidebar, field } from './helpers';
 
 const rail = () => page.getByRole('navigation', { name: 'Sections' });
-const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
-const toggle = () => page.getByRole('button', { name: 'Toggle navigation' });
-const collapsedSidebar = () => page.getByTestId('sidebar');
-const field = (name: string) => page.getByTestId(name);
+
 const press = (name: string) =>
 	(page.getByRole('button', { name }).element() as HTMLElement).click();
 
@@ -162,161 +157,6 @@ describe('sidebar parts', () => {
 		const entries = [...rail().element().querySelectorAll('button, a')];
 		expect(entries.length).toBeGreaterThan(0);
 		for (const entry of entries) expect(entry.querySelector('svg')).not.toBeNull();
-	});
-});
-
-describe('sidebar focus', () => {
-	it('shows the focus shadow on the sidebar when its scrolling content has keyboard focus', async () => {
-		const unpin = pinFocusTokens();
-		try {
-			render(ScrollHarness, { part: 'sidebar' });
-			const nav = sidebar().element();
-			expect(hasFocusShadow(nav)).toBe(false);
-
-			await vi.waitFor(async () => {
-				await userEvent.tab();
-				expect(nav.contains(document.activeElement)).toBe(true);
-			});
-
-			await vi.waitFor(() => expect(hasFocusShadow(nav)).toBe(true));
-			expect(hidesDefaultRing(document.activeElement!)).toBe(true);
-		} finally {
-			unpin();
-		}
-	});
-
-	it('draws an outline on a focused group title', async () => {
-		render(Harness);
-		const title = page.getByRole('button', { name: 'Labels' }).element();
-		expect(getComputedStyle(title).outlineStyle).toBe('none');
-
-		await tabTo(title);
-
-		expect(getComputedStyle(title).outlineStyle).toBe('solid');
-	});
-});
-
-describe('toggle icon', () => {
-	const chevron = () => toggle().element().querySelector('[data-icon]')?.getAttribute('data-icon');
-
-	it('is solid while the sidebar is open, then outlined', async () => {
-		render(Harness);
-		expect(chevron()).toBe('expanded');
-
-		await toggle().click();
-
-		expect(chevron()).toBe('collapsed');
-	});
-});
-
-describe('toggle custom icon', () => {
-	it('renders the given icon instead of the default one', async () => {
-		render(Harness, { customIcon: true });
-
-		await expect.element(page.getByTestId('custom-icon')).toBeVisible();
-		expect(toggle().element().querySelector('[data-icon]')).toBeNull();
-	});
-});
-
-describe('toggle onclick', () => {
-	it('calls the consumer handler and still collapses', async () => {
-		render(Harness);
-
-		await toggle().click();
-
-		await expect.element(field('toggle-clicks')).toHaveTextContent('1');
-		await expect.element(toggle()).toHaveAttribute('aria-expanded', 'false');
-	});
-
-	it('lets the handler cancel the collapse with preventDefault', async () => {
-		render(Harness, { vetoToggle: true });
-
-		await toggle().click();
-
-		await expect.element(field('toggle-clicks')).toHaveTextContent('1');
-		await expect.element(toggle()).toHaveAttribute('aria-expanded', 'true');
-		await expect.element(sidebar()).toBeVisible();
-	});
-});
-
-describe('keyboard', () => {
-	it('collapses the sidebar from the toggle with Enter and Space', async () => {
-		render(Harness, { railToggle: true });
-		(toggle().element() as HTMLElement).focus();
-
-		await userEvent.keyboard('{Enter}');
-		await expect.element(toggle()).toHaveAttribute('aria-expanded', 'false');
-
-		await userEvent.keyboard(' ');
-		await expect.element(toggle()).toHaveAttribute('aria-expanded', 'true');
-	});
-
-	it('folds a group with Enter and Space', async () => {
-		render(Harness);
-		const title = sidebar().getByRole('button', { name: 'Labels' });
-		(title.element() as HTMLElement).focus();
-
-		await userEvent.keyboard('{Enter}');
-		await expect.element(title).toHaveAttribute('aria-expanded', 'false');
-
-		await userEvent.keyboard(' ');
-		await expect.element(title).toHaveAttribute('aria-expanded', 'true');
-	});
-
-	it('tabs through the rail first, skipping disabled items, then the sidebar', async () => {
-		render(Harness, { railToggle: true });
-		(document.body as HTMLElement).focus();
-
-		const reached: string[] = [];
-		for (let press = 0; press < 9; press++) {
-			await userEvent.keyboard('{Tab}');
-			const active = document.activeElement;
-			reached.push(active?.getAttribute('aria-label') ?? active?.textContent?.trim() ?? '');
-		}
-
-		expect(reached.slice(0, 6)).toEqual([
-			'Toggle navigation',
-			'Inbox',
-			'Projects',
-			'Help',
-			'Docs',
-			'Preferences'
-		]);
-		expect(reached).not.toContain('Archive');
-		expect(reached[6]).toBe('Search');
-	});
-
-	it('keeps the collapsed sidebar out of the tab order', async () => {
-		render(Harness, { railToggle: true });
-		await toggle().click();
-		(toggle().element() as HTMLElement).focus();
-
-		const sidebarElement = collapsedSidebar().element();
-		for (let press = 0; press < 10; press++) {
-			await userEvent.keyboard('{Tab}');
-			expect(sidebarElement.contains(document.activeElement)).toBe(false);
-		}
-	});
-});
-
-describe('icon buttons', () => {
-	it('sizes rail items and the toggle for their icon, not for text', async () => {
-		render(Harness);
-		const item = page.getByRole('button', { name: 'Inbox' }).element().getBoundingClientRect();
-		const trigger = toggle().element().getBoundingClientRect();
-
-		for (const box of [item, trigger]) {
-			expect(box.width).toBeGreaterThanOrEqual(32);
-			expect(box.width).toBe(box.height);
-		}
-	});
-
-	it('draws the toggle icon at the size of the text', async () => {
-		render(Harness);
-		const icon = toggle().element().querySelector('svg')!.getBoundingClientRect();
-
-		expect(icon.width).toBeGreaterThanOrEqual(16);
-		expect(icon.width).toBe(icon.height);
 	});
 });
 

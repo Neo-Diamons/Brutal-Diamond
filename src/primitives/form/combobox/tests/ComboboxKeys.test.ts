@@ -3,11 +3,11 @@ import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import Harness from './harness/ComboboxEvents.test.svelte';
+import { input } from './helpers';
 
 const field = () => input().element() as HTMLInputElement;
-const input = () => page.getByRole('combobox', { name: 'Produce' });
+
 const activeOption = () => {
 	const id = input().element().getAttribute('aria-activedescendant');
 	return id ? document.getElementById(id)?.textContent?.trim() : undefined;

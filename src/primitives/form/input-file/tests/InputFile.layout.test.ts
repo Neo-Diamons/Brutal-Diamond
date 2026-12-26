@@ -1,16 +1,16 @@
 import { page } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import '#lib/styles/theming/modes/dark.css';
 import Input from '#lib/primitives/form/input/Input.svelte';
 import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
+import { text } from './helpers';
 
-const text = (name: string, content = 'hello') => new File([content], name, { type: 'text/plain' });
 const longName = `${'very-long-file-name-'.repeat(8)}.txt`;
 
 const zone = () => document.querySelector('.dropzone') as HTMLElement;
+
 const box = (el: Element) => el.getBoundingClientRect();
 
 describe('InputFile height token', () => {

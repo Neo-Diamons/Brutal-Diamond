@@ -1,22 +1,13 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import Harness from '#lib/primitives/layout/tests/harness/Layout.test.svelte';
+import { navbar, sidebar, field, root, settle, resize, rail } from './helpers';
 
-const rail = () => page.getByRole('navigation', { name: 'Sections' });
-const navbar = () => page.getByRole('navigation', { name: 'Quick links' });
-const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
-const field = (name: string) => page.getByTestId(name);
-const root = () => page.getByTestId('root').element() as HTMLElement;
-const frame = () => root().parentElement as HTMLElement;
-const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
-const resize = (width: string) => {
-	frame().style.width = width;
-};
 const display = (selector: string) =>
 	getComputedStyle(document.querySelector(selector) as HTMLElement).display;
+
 const openSheet = async () => {
 	await page.getByRole('link', { name: 'Inbox' }).click();
 	await expect.element(field('open')).toHaveTextContent('true');

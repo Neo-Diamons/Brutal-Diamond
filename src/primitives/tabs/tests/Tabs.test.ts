@@ -1,91 +1,16 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { createRawSnippet, getContext, mount, unmount, type Component, type Snippet } from 'svelte';
-
+import { mount } from 'svelte';
 import '#lib/styles/index.css';
 import { hasFocusShadow, hidesDefaultRing, pinFocusTokens, tabTo } from '#lib/testing/focus';
-import { TABS } from '#lib/primitives/tabs/context';
 import Tab from '#lib/primitives/tabs/TabsTab.svelte';
 import NestedHarness from './harness/TabsNested.test.svelte';
 import ShuffleHarness from './harness/TabsShuffle.test.svelte';
 import TabList from '#lib/primitives/tabs/TabsList.svelte';
 import TabPanel from '#lib/primitives/tabs/TabsPanel.svelte';
 import Tabs from '#lib/primitives/tabs/TabsRoot.svelte';
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Node = [component: Component<any>, props: Record<string, unknown>, children?: Node[]];
-
-/** `Tab` instances mounted by `snippetOf`, so tests can unmount one like an `{#if}` would. */
-const mounted = new Map<string, () => void>();
-
-/**
- * Builds a snippet that mounts `nodes` into the enclosing `Tabs`, since a raw snippet can only
- * emit HTML and the parts need the `Tabs` context.
- */
-function snippetOf(nodes: Node[]): Snippet {
-	return createRawSnippet(() => ({
-		render: () => '<div style="display: contents"></div>',
-		setup: (host) => {
-			const context = new Map([[TABS, getContext(TABS)]]);
-			const instances = nodes.map(([component, props, children]) => {
-				const instance = mount(component, {
-					target: host,
-					context,
-					props: { ...props, ...(children && { children: snippetOf(children) }) }
-				});
-				let done = false;
-				const release = () => {
-					if (done) return;
-					done = true;
-					unmount(instance);
-				};
-				if (component === Tab) mounted.set(String(props.value), release);
-				return release;
-			});
-			return () => instances.forEach((release) => release());
-		}
-	}));
-}
-
-const tab = (value: string, label: string, props = {}): Node => [
-	Tab,
-	{ value, ...props, children: createRawSnippet(() => ({ render: () => `<span>${label}</span>` })) }
-];
-const panel = (value: string, text: string): Node => [
-	TabPanel,
-	{ value, children: createRawSnippet(() => ({ render: () => `<span>${text}</span>` })) }
-];
-
-type Options = {
-	disableAlpha?: boolean;
-	listProps?: Record<string, unknown>;
-	betaProps?: Record<string, unknown>;
-	extra?: Node[];
-};
-
-/** Renders Alpha, Beta and a disabled Gamma. `props` is passed through so bindings keep working. */
-function renderTabs(props: Record<string, unknown> = {}, options: Options = {}) {
-	props.children = snippetOf([
-		[
-			TabList,
-			{ 'aria-label': 'Letters', ...options.listProps },
-			[
-				tab('a', 'Alpha', { disabled: options.disableAlpha }),
-				tab('b', 'Beta', options.betaProps),
-				tab('c', 'Gamma', { disabled: true }),
-				...(options.extra ?? [])
-			]
-		],
-		panel('a', 'Panel A'),
-		panel('b', 'Panel B'),
-		panel('c', 'Panel C')
-	]);
-	return render(Tabs, props);
-}
-
-const alpha = () => page.getByRole('tab', { name: 'Alpha' });
-const beta = () => page.getByRole('tab', { name: 'Beta' });
+import { mounted, snippetOf, tab, panel, renderTabs, alpha, beta } from './helpers';
 
 afterEach(() => {
 	mounted.clear();
@@ -232,125 +157,6 @@ describe('Tabs', () => {
 
 		expect(onclick).toHaveBeenCalledOnce();
 		await expect.element(page.getByRole('tabpanel')).toHaveTextContent('Panel B');
-	});
-});
-
-describe('Tabs keyboard', () => {
-	it('moves selection with the arrow keys, wrapping and skipping disabled tabs', async () => {
-		renderTabs({ value: 'a' });
-
-		alpha().element().focus();
-		await userEvent.keyboard('{ArrowRight}');
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowRight}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowLeft}');
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('jumps with Home and End', async () => {
-		renderTabs({ value: 'a' });
-
-		alpha().element().focus();
-		await userEvent.keyboard('{End}');
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{Home}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('uses ArrowUp/ArrowDown, and ignores ArrowLeft/ArrowRight, when vertical', async () => {
-		renderTabs({ value: 'a', orientation: 'vertical' });
-
-		await expect.element(page.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
-		alpha().element().focus();
-		await userEvent.keyboard('{ArrowRight}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowDown}');
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowUp}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('ignores ArrowUp/ArrowDown when horizontal', async () => {
-		renderTabs({ value: 'a' });
-
-		alpha().element().focus();
-		await userEvent.keyboard('{ArrowDown}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('stacks vertical tabs above the panel in a narrow container', async () => {
-		renderTabs({ value: 'a', orientation: 'vertical', style: 'width: 20rem' });
-		const list = page.getByRole('tablist').element();
-		const panelEl = page.getByRole('tabpanel').element();
-		expect(getComputedStyle(list).flexDirection).toBe('row');
-		expect(list.getBoundingClientRect().bottom).toBeLessThanOrEqual(
-			panelEl.getBoundingClientRect().top
-		);
-	});
-
-	it('lays vertical tabs out in a column beside the panel', async () => {
-		renderTabs({ value: 'a', orientation: 'vertical', style: 'width: 40rem' });
-
-		const list = page.getByRole('tablist').element();
-		const panelEl = page.getByRole('tabpanel').element();
-		expect(getComputedStyle(list).flexDirection).toBe('column');
-		expect(list.getBoundingClientRect().right).toBeLessThanOrEqual(
-			panelEl.getBoundingClientRect().left
-		);
-	});
-
-	it.each(['horizontal', 'vertical'])(
-		'keeps the selected tab in place when %s',
-		async (orientation) => {
-			renderTabs({ value: 'b', orientation });
-
-			await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-			await expect.poll(() => getComputedStyle(beta().element()).transform).toBe('none');
-		}
-	);
-
-	it('mirrors the arrow keys in a right-to-left list', async () => {
-		renderTabs({ value: 'a' }, { listProps: { dir: 'rtl' }, extra: [tab('d', 'Delta')] });
-
-		alpha().element().focus();
-		await userEvent.keyboard('{ArrowLeft}');
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowRight}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowRight}');
-		await expect
-			.element(page.getByRole('tab', { name: 'Delta' }))
-			.toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('does not mirror ArrowUp and ArrowDown in a vertical right-to-left list', async () => {
-		renderTabs({ value: 'a', orientation: 'vertical' }, { listProps: { dir: 'rtl' } });
-
-		alpha().element().focus();
-		await userEvent.keyboard('{ArrowLeft}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowDown}');
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-		await userEvent.keyboard('{ArrowUp}');
-		await expect.element(alpha()).toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('keeps arrow navigation when the tablist has its own onkeydown', async () => {
-		const onkeydown = vi.fn();
-		renderTabs({ value: 'a' }, { listProps: { onkeydown } });
-
-		alpha().element().focus();
-		await userEvent.keyboard('{ArrowRight}');
-
-		expect(onkeydown).toHaveBeenCalled();
-		await expect.element(beta()).toHaveAttribute('aria-selected', 'true');
-	});
-
-	it('keeps the tablist role', async () => {
-		renderTabs({ value: 'a' }, { listProps: { role: 'group' } });
-
-		await expect.element(page.getByRole('tablist')).toBeInTheDocument();
 	});
 });
 

@@ -3,10 +3,8 @@ import '#lib/styles/index.css';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import Harness from './harness/Combobox.test.svelte';
-
-const input = () => page.getByRole('combobox', { name: 'Produce' });
+import { input } from './helpers';
 
 describe('Combobox', () => {
 	it('starts closed and empty, with its placeholder', async () => {

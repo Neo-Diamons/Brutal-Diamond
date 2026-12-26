@@ -1,17 +1,11 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import Harness from '#lib/primitives/layout/tests/harness/Layout.test.svelte';
+import { navbar, sidebar, field, root, settle, dialog } from './helpers';
 
 const phone = '390px';
-const navbar = () => page.getByRole('navigation', { name: 'Quick links' });
-const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
-const dialog = () => page.getByRole('dialog', { name: 'Navigation' });
-const field = (name: string) => page.getByTestId(name);
-const root = () => page.getByTestId('root').element() as HTMLElement;
-const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
 
 describe('the navbar on a phone', () => {
 	it('fits every item inside the width, without horizontal scroll', async () => {

@@ -1,13 +1,13 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import VideoMenuOutsideHarness from './harness/VideoMenuOutside.test.svelte';
 import VideoMenuPanelHarness from './harness/VideoMenuPanel.test.svelte';
+import { state } from './helpers';
 
-const state = () => page.getByTestId('state').element().textContent;
 const panel = () => page.getByRole('dialog', { name: 'Menu' });
+
 const row = (name: string | RegExp) => page.getByRole('button', { name });
 
 describe('VideoMenuPanel', () => {

@@ -26,6 +26,7 @@ export default defineConfig({
 			exclude: [
 				'src/**/*.{test,stories}.*',
 				'src/**/stories/**',
+				'src/**/tests/**',
 				'src/testing/**',
 				'src/**/index.ts',
 				'src/index.ts'

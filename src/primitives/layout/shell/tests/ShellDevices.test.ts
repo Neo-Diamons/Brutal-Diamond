@@ -1,18 +1,11 @@
 import { page, userEvent } from 'vitest/browser';
 import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-
 import '#lib/styles/index.css';
 import Harness from '#lib/primitives/layout/tests/harness/Layout.test.svelte';
 import Nested from '#lib/primitives/layout/tests/harness/LayoutNested.test.svelte';
+import { navbar, sidebar, field, root, frame, settle, inertMain } from './helpers';
 
-const navbar = () => page.getByRole('navigation', { name: 'Quick links' });
-const sidebar = () => page.getByRole('navigation', { name: 'Navigation', exact: true });
-const field = (name: string) => page.getByTestId(name);
-const root = () => page.getByTestId('root').element() as HTMLElement;
-const frame = () => root().parentElement as HTMLElement;
-const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
-const inertMain = () => page.getByRole('main').element().hasAttribute('inert');
 const rotate = (width: string, height: string) => {
 	frame().style.width = width;
 	frame().style.height = height;

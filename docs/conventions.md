@@ -9,6 +9,7 @@ src/primitives/<name>/
   <Name>.svelte           component
   <Name>.stories.ts       stories, title 'Primitives/<Name>' ('Primitives/<Group>/<Name>' in a group)
   tests/<Name>.test.ts    browser tests
+  tests/helpers.ts        locators and setup shared by several test files
   tests/harness/<Topic>.test.svelte  components that only tests render
   stories/<Name><Story>.svelte  markup of a story that args alone can't render
   <topic>.ts              logic moved out of the component
