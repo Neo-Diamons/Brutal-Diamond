@@ -149,7 +149,7 @@
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
 
-			border: var(--border-width-thin) dashed var(--color-line);
+			border: var(--dropzone-border, var(--border-width-thin) dashed var(--color-line));
 			border-radius: var(--field-radius, var(--radius));
 			box-shadow: var(--shadow-flat);
 			transition:
@@ -184,7 +184,7 @@
 
 		.dropzone.invalid {
 			border-color: var(--bg-destructive);
-			box-shadow: var(--shadow-focus-destructive);
+			box-shadow: var(--dropzone-invalid-shadow, var(--shadow-focus-destructive));
 		}
 
 		.dropzone.disabled,
@@ -246,7 +246,7 @@
 			height: auto;
 			padding: var(--padding-control);
 			text-align: start;
-			border: var(--border-thin);
+			border: var(--field-border, var(--border-thin));
 			box-shadow: var(--shadow-flat);
 		}
 
@@ -256,7 +256,7 @@
 
 		.dropzone.compact.invalid {
 			border-color: var(--bg-destructive);
-			box-shadow: var(--shadow-focus-destructive);
+			box-shadow: var(--dropzone-invalid-shadow, var(--shadow-focus-destructive));
 		}
 
 		.dropzone.flagged:not(.disabled),
@@ -266,7 +266,7 @@
 
 		.dropzone.flagged:not(.disabled):focus-within,
 		.dropzone.compact.flagged:not(.disabled):focus-within {
-			box-shadow: var(--shadow-focus-destructive);
+			box-shadow: var(--dropzone-invalid-shadow, var(--shadow-focus-destructive));
 		}
 
 		.dropzone.compact.disabled,

@@ -214,6 +214,7 @@
 		--drawer-inset-end: 0;
 		--drawer-width: min(var(--width-form), 85vw);
 		--drawer-border: var(--border-thin);
+		--drawer-radius: initial;
 		--drawer-shadow: var(--shadow-flat);
 		--drawer-trigger-bg: var(--bg-main);
 		--drawer-hover-bg: var(--button-outline-hover-bg);
@@ -309,6 +310,8 @@
 		--navbar-item-font: var(--font-action);
 		--navbar-item-font-size: var(--font-size-xs);
 		--navbar-item-border: var(--border-width-thin) solid transparent;
+		--navbar-radius: initial;
+		--navbar-item-radius: initial;
 		--navbar-item-padding: var(--space-3) var(--space-2);
 		--navbar-item-gap: var(--space-1);
 		--navbar-item-min-height: calc(26 * var(--space-unit));
@@ -356,6 +359,7 @@
 		--sheet-bg: var(--bg-main);
 		--sheet-fg: var(--color-ink);
 		--sheet-border: var(--border-thick);
+		--sheet-radius: initial;
 		--sheet-shadow: none;
 		--sheet-scrim-bg: color-mix(in srgb, var(--color-ink) 45%, transparent);
 		--sheet-height: auto;
@@ -429,34 +433,158 @@
 		--tooltip-fg: var(--color-on-surface);
 		--tooltip-max-width: 20rem;
 
+		--accordion-bg: initial;
+		--accordion-border-block-end: initial;
+		--accordion-hover-decoration: initial;
+		--accordion-panel-border: initial;
+		--accordion-panel-padding: initial;
+		--accordion-radius: initial;
+		--accordion-summary-padding: initial;
+
+		--avatar-radius: initial;
+
+		--badge-border: initial;
+		--badge-padding: initial;
+		--badge-radius: initial;
+
+		--button-destructive-bg: initial;
+		--button-destructive-disabled-bg: initial;
+		--button-destructive-disabled-border-color: initial;
+		--button-destructive-disabled-fg: initial;
+		--button-gap: initial;
+		--button-outline-disabled-bg: initial;
+		--button-outline-disabled-border-color: initial;
+		--button-outline-disabled-fg: initial;
+		--button-outline-shadow: initial;
+		--button-primary-disabled-bg: initial;
+		--button-primary-disabled-border-color: initial;
+		--button-primary-disabled-fg: initial;
+		--button-radius: initial;
+		--button-secondary-border-color: initial;
+		--button-secondary-disabled-bg: initial;
+		--button-secondary-disabled-border-color: initial;
+		--button-secondary-disabled-fg: initial;
+		--button-square-size: initial;
+
+		--card-bg: initial;
+		--card-border: initial;
+		--card-footer-outline-border: initial;
+		--card-radius: initial;
+
+		--checkbox-bg: initial;
+		--checkbox-border: initial;
+		--checkbox-checked-border-color: initial;
+		--checkbox-disabled-bg: initial;
+		--checkbox-disabled-border-color: initial;
+		--checkbox-disabled-checked-bg: initial;
+		--checkbox-disabled-checked-fg: initial;
+		--checkbox-disabled-fg: initial;
+		--checkbox-mark: initial;
+		--checkbox-radius: initial;
+
+		--color-border-focus: initial;
 		--color-on-destructive: initial;
 		--color-on-primary: initial;
 		--color-on-secondary: initial;
 
-		--accordion-radius: initial;
-		--avatar-radius: initial;
-		--badge-radius: initial;
-		--button-radius: initial;
-		--card-radius: initial;
-		--checkbox-radius: initial;
-		--drawer-radius: initial;
+		--disabled-opacity: initial;
+
+		--dropzone-border: initial;
+		--dropzone-invalid-shadow: initial;
+
+		--field-bg: initial;
+		--field-border: initial;
+		--field-disabled-bg: initial;
+		--field-disabled-border-color: initial;
+		--field-disabled-fg: initial;
 		--field-radius: initial;
+		--field-shadow: initial;
+
 		--kbd-radius: initial;
-		--menu-radius: initial;
+
+		--menu-item-bg: initial;
+		--menu-item-disabled-bg: initial;
+		--menu-item-disabled-fg: initial;
+		--menu-item-height: initial;
+		--menu-item-padding: initial;
 		--menu-item-radius: initial;
-		--navbar-radius: initial;
-		--navbar-item-radius: initial;
+		--menu-padding: initial;
+		--menu-radius: initial;
+
+		--notice-border: initial;
+		--notice-padding: initial;
 		--notice-radius: initial;
+
 		--popover-radius: initial;
+
 		--progress-radius: initial;
-		--sheet-radius: initial;
+
+		--radio-bg: initial;
+		--radio-border: initial;
+		--radio-checked-bg: initial;
+		--radio-disabled-bg: initial;
+		--radio-disabled-border-color: initial;
+		--radio-disabled-fg: initial;
+		--radio-dot-color: initial;
+		--radio-size: initial;
+
+		--select-chevron-border-block: initial;
+		--select-chevron-border-inline: initial;
+		--select-chevron-color: initial;
+		--select-chevron-mask: initial;
+		--select-chevron-size: initial;
+		--select-item-check: initial;
+		--select-item-selected-active-bg: initial;
+		--select-item-selected-bg: initial;
+		--select-item-selected-fg: initial;
+		--select-panel-bg: initial;
+		--select-panel-shadow: initial;
+
 		--skeleton-radius: initial;
+
+		--slider-disabled-bg: initial;
+		--slider-disabled-border-color: initial;
 		--slider-radius: initial;
+		--slider-thumb-border: initial;
+		--slider-track-border: initial;
+
+		--switch-bg: initial;
+		--switch-border: initial;
+		--switch-disabled-bg: initial;
+		--switch-disabled-border-color: initial;
+		--switch-disabled-checked-bg: initial;
+		--switch-disabled-fg: initial;
+		--switch-height: initial;
 		--switch-radius: initial;
+		--switch-thumb-inset: initial;
 		--switch-thumb-radius: initial;
+
+		--table-head-font: initial;
+		--table-header-border: initial;
 		--table-radius: initial;
+
+		--tabs-list-bg: initial;
+		--tabs-list-gap: initial;
+		--tabs-list-margin: initial;
+		--tabs-list-padding: initial;
+		--tabs-list-radius: initial;
+		--tabs-list-width: initial;
+
+		--textarea-min-height: initial;
+
+		--toast-bg: initial;
 		--toast-radius: initial;
+		--toast-shadow: initial;
+
+		--tooltip-border: initial;
+		--tooltip-font-size: initial;
+		--tooltip-padding: initial;
 		--tooltip-radius: initial;
+		--tooltip-shadow: initial;
+
+		--button-padding: initial;
+
+		--notice-error-fg: initial;
 
 		--video-bg: #000000;
 		--video-border: var(--border-thick);

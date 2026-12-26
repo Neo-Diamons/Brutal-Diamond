@@ -41,13 +41,13 @@
 <style>
 	@layer bd.components {
 		.notice {
-			padding: var(--space-5);
+			padding: var(--notice-padding, var(--space-5));
 			background: var(--bg-notice);
 			--color-ink: var(--color-on-surface);
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
 			color: var(--color-ink);
-			border: var(--border-dashed);
+			border: var(--notice-border, var(--border-dashed));
 			border-radius: var(--notice-radius, var(--radius));
 			font: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-body)
 				var(--font-family);
@@ -55,6 +55,7 @@
 
 		.error {
 			background: var(--bg-notice-error);
+			color: var(--notice-error-fg, var(--color-ink));
 		}
 	}
 </style>

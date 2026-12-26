@@ -119,12 +119,15 @@
 			display: flex;
 			align-items: center;
 			gap: var(--gap-xs);
-			padding: var(--padding-control);
+			padding: var(--menu-item-padding, var(--padding-control));
 			font: var(--font-field);
-			block-size: calc(1lh + 2 * var(--padding-action-block) + var(--border-width-thin));
+			block-size: var(
+				--menu-item-height,
+				calc(1lh + 2 * var(--padding-action-block) + var(--border-width-thin))
+			);
 			overflow: hidden;
 			color: var(--color-ink);
-			background-color: var(--bg-main);
+			background-color: var(--menu-item-bg, var(--bg-main));
 			border-radius: var(--menu-item-radius, 0);
 			border-block-end: var(--border-width-thin) solid transparent;
 			outline: var(--outline-hidden);
@@ -136,12 +139,17 @@
 				box-shadow var(--duration-press) ease;
 		}
 
+		.item[aria-selected='true']::after {
+			content: var(--select-item-check, none);
+			margin-inline-start: auto;
+		}
+
 		.item[hidden] {
 			display: none;
 		}
 
 		.item:not(:last-child) {
-			border-block-end-color: var(--color-line);
+			border-block-end-color: var(--menu-item-divider-color, var(--color-line));
 		}
 
 		.item[data-active] {
@@ -156,8 +164,15 @@
 		}
 
 		.item[aria-selected='true'] {
-			background-color: var(--bg-primary);
-			color: var(--color-on-primary, var(--color-on-accent));
+			background-color: var(--select-item-selected-bg, var(--bg-primary));
+			color: var(--select-item-selected-fg, var(--color-on-primary, var(--color-on-accent)));
+		}
+
+		.item[aria-selected='true'][data-active] {
+			background-color: var(
+				--select-item-selected-active-bg,
+				var(--select-item-selected-bg, var(--bg-primary))
+			);
 		}
 
 		.item:active:not([aria-disabled='true']) {
@@ -169,8 +184,9 @@
 		}
 
 		.item[aria-disabled='true'] {
-			background-color: var(--bg-disabled);
-			color: var(--color-disabled);
+			opacity: var(--disabled-opacity, 1);
+			background-color: var(--menu-item-disabled-bg, var(--bg-disabled));
+			color: var(--menu-item-disabled-fg, var(--color-disabled));
 			cursor: not-allowed;
 		}
 	}

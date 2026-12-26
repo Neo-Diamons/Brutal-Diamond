@@ -78,14 +78,19 @@
 		.tablist {
 			display: flex;
 			flex-wrap: wrap;
-			gap: var(--gap-md);
-			padding-bottom: var(--gap-md);
+			gap: var(--tabs-list-gap, var(--gap-md));
+			width: var(--tabs-list-width, auto);
+			max-width: 100%;
+			padding: var(--tabs-list-padding, 0 0 var(--gap-md));
+			margin-bottom: var(--tabs-list-margin, 0);
+			background: var(--tabs-list-bg, transparent);
+			border-radius: var(--tabs-list-radius, 0);
 		}
 		.tablist[aria-orientation='vertical']:not(.narrow) {
 			flex-direction: column;
 			flex-wrap: nowrap;
-			padding-bottom: 0;
-			padding-inline-end: var(--gap-md);
+			padding-block: var(--tabs-list-padding, 0);
+			padding-inline: var(--tabs-list-padding, 0 var(--gap-md));
 		}
 		.tablist > :global(.btn) {
 			width: auto;

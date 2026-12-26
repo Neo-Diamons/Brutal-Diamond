@@ -20,7 +20,7 @@
 		.header {
 			background: var(--table-head-bg);
 			color: var(--table-head-fg);
-			border-bottom: var(--table-border);
+			border-bottom: var(--table-header-border, var(--table-border));
 		}
 	}
 </style>

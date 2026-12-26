@@ -174,7 +174,7 @@
 			max-width: min(var(--width-dialog), 90vw);
 			max-height: var(--menu-max-height);
 			overflow-y: auto;
-			padding: 0;
+			padding: var(--menu-padding, 0);
 			flex-direction: column;
 			background-color: var(--menu-bg);
 			color: var(--menu-fg);

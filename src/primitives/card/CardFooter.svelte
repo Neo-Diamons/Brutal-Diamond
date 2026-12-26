@@ -71,6 +71,10 @@
 			border-inline-start-color: var(--button-filled-border-color, var(--color-line));
 		}
 
+		.card-footer:not(.flush) :global(.btn.outline) {
+			border: var(--card-footer-outline-border, var(--card-footer-button-border));
+		}
+
 		.card-footer.flush {
 			--card-footer-padding: var(--size-none);
 			--card-footer-padding-end: var(--size-none);

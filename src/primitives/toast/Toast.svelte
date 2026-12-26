@@ -146,7 +146,7 @@
 			pointer-events: auto;
 
 			--toast-accent: var(--bg-primary);
-			background: var(--bg-main);
+			background: var(--toast-bg, var(--bg-main));
 			--color-ink: var(--color-on-surface);
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
@@ -154,7 +154,7 @@
 
 			border: var(--toast-border);
 			border-radius: var(--toast-radius, var(--radius));
-			box-shadow: var(--shadow-raised);
+			box-shadow: var(--toast-shadow, var(--shadow-raised));
 
 			font: var(--font-weight-medium) var(--font-size-md) / var(--line-height-body)
 				var(--font-family);

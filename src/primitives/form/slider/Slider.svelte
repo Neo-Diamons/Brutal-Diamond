@@ -130,7 +130,7 @@
 				var(--slider-fill-bg) var(--bd-slider-fill),
 				var(--slider-track-bg) var(--bd-slider-fill)
 			);
-			border: var(--border-md);
+			border: var(--slider-track-border, var(--border-md));
 			border-radius: var(--slider-radius, var(--radius));
 		}
 
@@ -141,7 +141,7 @@
 				var(--slider-fill-bg) var(--bd-slider-fill),
 				var(--slider-track-bg) var(--bd-slider-fill)
 			);
-			border: var(--border-md);
+			border: var(--slider-track-border, var(--border-md));
 			border-radius: var(--slider-radius, var(--radius));
 			box-sizing: border-box;
 		}
@@ -153,7 +153,7 @@
 			height: var(--slider-thumb-size);
 			margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
 			background: var(--slider-thumb-bg);
-			border: var(--border-md);
+			border: var(--slider-thumb-border, var(--border-md));
 			border-radius: var(--slider-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 		}
@@ -163,7 +163,7 @@
 			width: var(--slider-thumb-size);
 			height: var(--slider-thumb-size);
 			background: var(--slider-thumb-bg);
-			border: var(--border-md);
+			border: var(--slider-thumb-border, var(--border-md));
 			border-radius: var(--slider-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 		}
@@ -219,28 +219,29 @@
 		}
 
 		.slider:disabled {
+			opacity: var(--disabled-opacity, 1);
 			cursor: not-allowed;
 		}
 
 		.slider:disabled::-webkit-slider-runnable-track {
-			background: var(--bg-disabled);
-			border-color: var(--color-border-disabled);
+			background: var(--slider-disabled-bg, var(--bg-disabled));
+			border-color: var(--slider-disabled-border-color, var(--color-border-disabled));
 		}
 
 		.slider:disabled::-moz-range-track {
-			background: var(--bg-disabled);
-			border-color: var(--color-border-disabled);
+			background: var(--slider-disabled-bg, var(--bg-disabled));
+			border-color: var(--slider-disabled-border-color, var(--color-border-disabled));
 		}
 
 		.slider:disabled::-webkit-slider-thumb {
-			background: var(--bg-disabled);
-			border-color: var(--color-border-disabled);
+			background: var(--slider-disabled-bg, var(--bg-disabled));
+			border-color: var(--slider-disabled-border-color, var(--color-border-disabled));
 			box-shadow: var(--shadow-none);
 		}
 
 		.slider:disabled::-moz-range-thumb {
-			background: var(--bg-disabled);
-			border-color: var(--color-border-disabled);
+			background: var(--slider-disabled-bg, var(--bg-disabled));
+			border-color: var(--slider-disabled-border-color, var(--color-border-disabled));
 			box-shadow: var(--shadow-none);
 		}
 	}

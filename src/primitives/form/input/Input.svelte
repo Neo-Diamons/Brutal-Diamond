@@ -213,14 +213,14 @@
 			font: var(--font-field);
 
 			color: var(--color-ink);
-			background-color: var(--bg-main);
+			background-color: var(--field-bg, var(--bg-main));
 			--color-ink: var(--color-on-surface);
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
 
-			border: var(--border-thin);
+			border: var(--field-border, var(--border-thin));
 			border-radius: var(--field-radius, var(--radius));
-			box-shadow: var(--shadow-flat);
+			box-shadow: var(--field-shadow, var(--shadow-flat));
 
 			outline: var(--outline-hidden);
 			transition:
@@ -233,6 +233,9 @@
 			box-shadow: var(--shadow-hover);
 		}
 
+		.input:focus:not(:disabled, [aria-invalid='true']) {
+			border-color: var(--color-border-focus, var(--color-line));
+		}
 		.input:focus:not(:disabled) {
 			transform: translate(var(--offset-hover), var(--offset-hover));
 			box-shadow: var(--shadow-focus);
@@ -247,9 +250,10 @@
 		}
 
 		.input:disabled {
-			background-color: var(--bg-disabled);
-			color: var(--color-disabled);
-			border-color: var(--color-border-disabled);
+			opacity: var(--disabled-opacity, 1);
+			background-color: var(--field-disabled-bg, var(--bg-disabled));
+			color: var(--field-disabled-fg, var(--color-disabled));
+			border-color: var(--field-disabled-border-color, var(--color-border-disabled));
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

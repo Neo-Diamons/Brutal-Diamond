@@ -70,20 +70,21 @@
 
 		.track {
 			--bd-switch-thumb-size: calc(
-				var(--checkbox-size) - 2 * var(--border-width-md) - 2 * var(--space-1)
+				var(--switch-height, var(--checkbox-size)) - 2 * var(--border-width-md) - 2 *
+					var(--switch-thumb-inset, var(--space-1))
 			);
 
 			appearance: none;
 			position: relative;
 			flex: none;
 			width: var(--switch-width);
-			height: var(--checkbox-size);
+			height: var(--switch-height, var(--checkbox-size));
 			margin: 0;
 
 			color: var(--color-on-surface);
-			background-color: var(--bg-main);
+			background-color: var(--switch-bg, var(--bg-main));
 
-			border: var(--border-md);
+			border: var(--switch-border, var(--border-md));
 			border-radius: var(--switch-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 
@@ -97,8 +98,8 @@
 		.track::after {
 			content: '';
 			position: absolute;
-			top: var(--space-1);
-			inset-inline-start: var(--space-1);
+			top: var(--switch-thumb-inset, var(--space-1));
+			inset-inline-start: var(--switch-thumb-inset, var(--space-1));
 			width: var(--bd-switch-thumb-size);
 			height: var(--bd-switch-thumb-size);
 			background-color: var(--switch-thumb-bg);
@@ -112,7 +113,9 @@
 		}
 
 		.track[aria-checked='true']::after {
-			inset-inline-start: calc(100% - var(--bd-switch-thumb-size) - var(--space-1));
+			inset-inline-start: calc(
+				100% - var(--bd-switch-thumb-size) - var(--switch-thumb-inset, var(--space-1))
+			);
 		}
 
 		.track:hover:not(:disabled) {
@@ -120,6 +123,9 @@
 			box-shadow: var(--shadow-hover);
 		}
 
+		.track:focus-visible:not(:disabled, [aria-invalid='true']) {
+			border-color: var(--color-border-focus, var(--color-line));
+		}
 		.track:focus-visible:not(:disabled) {
 			outline: var(--outline-hidden);
 			transform: translate(var(--offset-hover), var(--offset-hover));
@@ -140,12 +146,17 @@
 		}
 
 		.track:disabled {
+			opacity: var(--disabled-opacity, 1);
 			--switch-thumb-bg: currentColor;
-			color: var(--color-disabled);
-			background-color: var(--bg-disabled);
-			border-color: var(--color-border-disabled);
+			color: var(--switch-disabled-fg, var(--color-disabled));
+			background-color: var(--switch-disabled-bg, var(--bg-disabled));
+			border-color: var(--switch-disabled-border-color, var(--color-border-disabled));
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
+		}
+
+		.track[aria-checked='true']:disabled {
+			background-color: var(--switch-disabled-checked-bg, var(--bg-disabled));
 		}
 	}
 </style>

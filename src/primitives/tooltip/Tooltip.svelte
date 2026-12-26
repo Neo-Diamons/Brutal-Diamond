@@ -117,14 +117,14 @@
 			max-width: var(--tooltip-max-width);
 			text-align: start;
 			overflow: visible;
-			padding: var(--padding-badge);
+			padding: var(--tooltip-padding, var(--padding-badge));
 			background-color: var(--tooltip-bg);
 			color: var(--tooltip-fg);
-			border: var(--border-thin);
+			border: var(--tooltip-border, var(--border-thin));
 			border-radius: var(--tooltip-radius, var(--radius));
-			box-shadow: var(--shadow-flat);
-			font: var(--font-weight-medium) var(--font-size-sm) / var(--line-height-body)
-				var(--font-family);
+			box-shadow: var(--tooltip-shadow, var(--shadow-flat));
+			font: var(--font-weight-medium) var(--tooltip-font-size, var(--font-size-sm)) /
+				var(--line-height-body) var(--font-family);
 			pointer-events: none;
 			transform-origin: var(--bd-tip-origin, bottom center);
 		}

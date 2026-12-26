@@ -55,12 +55,12 @@
 			margin-block: var(--gap-xs);
 			max-height: var(--select-max-height);
 			overflow-y: auto;
-			padding: 0;
-			background-color: var(--bg-main);
+			padding: var(--menu-padding, 0);
+			background-color: var(--select-panel-bg, var(--bg-main));
 			color: inherit;
 			border: var(--border-thin);
 			border-radius: var(--menu-radius, var(--radius));
-			box-shadow: var(--shadow-flat);
+			box-shadow: var(--select-panel-shadow, var(--shadow-flat));
 			transform-origin: top center;
 			--bd-panel-scale-x: 1;
 			--bd-panel-scale-y: 0.94;

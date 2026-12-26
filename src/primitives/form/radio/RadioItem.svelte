@@ -78,14 +78,14 @@
 			appearance: none;
 			position: relative;
 			flex: none;
-			width: var(--checkbox-size);
-			height: var(--checkbox-size);
+			width: var(--radio-size, var(--checkbox-size));
+			height: var(--radio-size, var(--checkbox-size));
 			margin: 0;
 
 			color: var(--color-on-primary, var(--color-on-accent));
-			background-color: var(--bg-main);
+			background-color: var(--radio-bg, var(--bg-main));
 
-			border: var(--border-md);
+			border: var(--radio-border, var(--border-md));
 			border-radius: var(--radio-radius, var(--radius));
 			box-shadow: var(--shadow-control);
 
@@ -100,7 +100,7 @@
 			content: '';
 			position: absolute;
 			inset: 0;
-			background-color: currentColor;
+			background-color: var(--radio-dot-color, currentColor);
 			clip-path: var(--radio-dot, polygon(30% 30%, 70% 30%, 70% 70%, 30% 70%));
 			opacity: 0;
 			transform: scale(0.3);
@@ -110,7 +110,7 @@
 		}
 
 		.mark[aria-checked='true'] {
-			background-color: var(--bg-primary);
+			background-color: var(--radio-checked-bg, var(--bg-primary));
 		}
 
 		.mark[aria-checked='true']::after {
@@ -123,6 +123,9 @@
 			box-shadow: var(--shadow-hover);
 		}
 
+		.mark:focus-visible:not(:disabled, [aria-invalid='true']) {
+			border-color: var(--color-border-focus, var(--color-line));
+		}
 		.mark:focus-visible:not(:disabled) {
 			outline: var(--outline-hidden);
 			transform: translate(var(--offset-hover), var(--offset-hover));
@@ -145,9 +148,10 @@
 		}
 
 		.mark:disabled {
-			background-color: var(--bg-disabled);
-			color: var(--color-disabled);
-			border-color: var(--color-border-disabled);
+			opacity: var(--disabled-opacity, 1);
+			background-color: var(--radio-disabled-bg, var(--bg-disabled));
+			color: var(--radio-disabled-fg, var(--color-disabled));
+			border-color: var(--radio-disabled-border-color, var(--color-border-disabled));
 			box-shadow: var(--shadow-none);
 			cursor: not-allowed;
 		}

@@ -58,12 +58,12 @@
 			width: fit-content;
 			text-align: center;
 			text-box: trim-both cap alphabetic;
-			padding: var(--padding-badge);
+			padding: var(--badge-padding, var(--padding-badge));
 			font: var(--font-weight-bold) var(--font-size-xs) / var(--line-height-normal)
 				var(--font-family);
 			letter-spacing: var(--tracking-wide);
 			text-transform: var(--text-transform);
-			border: var(--border-sm);
+			border: var(--badge-border, var(--border-sm));
 			border-radius: var(--badge-radius, var(--radius));
 			box-shadow: var(--shadow-badge);
 		}
@@ -87,7 +87,7 @@
 		}
 
 		.destructive {
-			background-color: var(--bg-destructive);
+			background-color: var(--button-destructive-bg, var(--bg-destructive));
 			color: var(--color-on-destructive, var(--color-on-accent));
 			border-color: var(--button-filled-border-color, var(--color-line));
 		}

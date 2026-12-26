@@ -145,7 +145,7 @@
 		}
 
 		.destructive {
-			background-color: var(--bg-destructive);
+			background-color: var(--button-destructive-bg, var(--bg-destructive));
 			color: var(--color-on-destructive, var(--color-on-accent));
 		}
 
@@ -193,6 +193,7 @@
 		}
 
 		.trigger:disabled {
+			opacity: var(--disabled-opacity, 1);
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
 			border-color: var(--color-border-disabled);

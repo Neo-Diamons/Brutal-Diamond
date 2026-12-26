@@ -48,7 +48,7 @@
 	@layer bd.components {
 		.head {
 			padding: var(--table-cell-padding);
-			font: var(--font-label);
+			font: var(--table-head-font, var(--font-label));
 			vertical-align: middle;
 		}
 		.head :global(.field) {

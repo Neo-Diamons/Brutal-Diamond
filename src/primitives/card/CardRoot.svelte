@@ -142,12 +142,12 @@
 		.card {
 			display: flex;
 			flex-direction: column;
-			background-color: var(--bg-main);
+			background-color: var(--card-bg, var(--bg-main));
 			--color-ink: var(--color-on-surface);
 			--color-ink-inverse: var(--color-on-surface-inverse);
 			--color-muted: var(--color-on-surface-muted);
 			color: var(--color-ink);
-			border: var(--border-thick);
+			border: var(--card-border, var(--border-thick));
 			border-radius: var(--card-radius, var(--radius));
 			box-shadow: var(--shadow-raised);
 		}

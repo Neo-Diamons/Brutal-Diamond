@@ -101,9 +101,10 @@
 <style>
 	@layer bd.components {
 		.item {
-			background-color: var(--bg-main);
+			background-color: var(--accordion-bg, var(--bg-main));
 			color: var(--color-on-surface);
 			border: var(--accordion-border);
+			border-block-end: var(--accordion-border-block-end, var(--accordion-border));
 			border-radius: var(--accordion-radius, var(--radius));
 			box-shadow: var(--accordion-shadow);
 			interpolate-size: allow-keywords;
@@ -132,7 +133,7 @@
 			display: flex;
 			align-items: center;
 			gap: var(--gap-sm);
-			padding: var(--padding-action);
+			padding: var(--accordion-summary-padding, var(--padding-action));
 			font: var(--font-action);
 			cursor: pointer;
 			list-style: none;
@@ -149,6 +150,7 @@
 
 		.item:not(:has(> summary[aria-disabled='true'])) > summary:hover {
 			background-color: var(--accordion-hover-bg);
+			text-decoration: var(--accordion-hover-decoration, none);
 		}
 
 		.item:not(:has(> summary[aria-disabled='true'])):has(> summary:hover) {
@@ -167,6 +169,7 @@
 		}
 
 		.item:has(> summary[aria-disabled='true']) {
+			opacity: var(--disabled-opacity, 1);
 			background-color: var(--bg-disabled);
 			color: var(--color-disabled);
 			border-color: var(--color-border-disabled);
@@ -206,8 +209,8 @@
 		}
 
 		.panel {
-			padding: var(--padding-item);
-			border-top: var(--accordion-border);
+			padding: var(--accordion-panel-padding, var(--padding-item));
+			border-top: var(--accordion-panel-border, var(--accordion-border));
 		}
 	}
 </style>
