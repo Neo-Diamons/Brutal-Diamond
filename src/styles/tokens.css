@@ -179,6 +179,7 @@
 		--card-horizontal-max-height: 90dvh;
 		--card-media-height: 140px;
 		--card-media-width: 40%;
+		--card-overlay-peek: 4rem;
 
 		--checkbox-size: 1.75em;
 
@@ -474,6 +475,8 @@
 		--card-actions-join-padding: initial;
 		--card-media-border: initial;
 		--card-media-bg: initial;
+		--card-overlay-bg: color-mix(in srgb, #000000 65%, transparent);
+		--card-overlay-fg: #ffffff;
 		--card-shadow: initial;
 		--card-radius: initial;
 

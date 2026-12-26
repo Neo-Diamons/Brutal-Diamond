@@ -112,6 +112,27 @@
 			height: 100%;
 		}
 
+		:global(.card[data-overlay]) > .card-media {
+			position: relative;
+			align-self: stretch;
+			overflow: hidden;
+			min-height: var(--card-media-height);
+			border-radius: inherit;
+			border-bottom: var(--border-none);
+		}
+
+		:global(.card[data-overlay]) > .card-media img,
+		:global(.card[data-overlay]) > .card-media .fallback {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+		}
+
+		:global(.card[data-overlay]) > .card-media .fallback {
+			align-items: flex-start;
+			padding-top: var(--card-padding-edge);
+		}
+
 		img {
 			object-fit: var(--card-media-fit);
 		}

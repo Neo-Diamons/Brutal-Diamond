@@ -10,6 +10,8 @@
 		orientation?: CardOrientation;
 		/** Width of the media column of a horizontal card, any CSS length like `'12rem'` or `'30%'`. Defaults to `--card-media-width`. */
 		mediaWidth?: string;
+		/** Lays the other parts over the lower part of `Card.Media`, on a dark fade, for a more compact card. The card is then stacked, whatever `orientation` says. No effect without media. Defaults to `false`. */
+		overlay?: boolean;
 		/** Whether the component is narrower than `--card-breakpoint`. Bindable; the value you pass is the start before the browser measures, which the server cannot. Defaults to `false`. */
 		narrow?: boolean;
 		/** Card parts (`CardMedia`, `CardHeader`, `CardContent`, `CardFooter`). Receives whether the component is narrow. */
@@ -41,6 +43,11 @@
 	 * least `--card-content-min-height`. Size the media column with `mediaWidth`
 	 * or `--card-media-width`; a `ratio` on `Card.Media` makes the card at least as tall as that ratio
 	 * gives at that width.
+	 * With `overlay`, `Card.Media` fills the whole card and the other parts sit over its lower part,
+	 * leaving at least `--card-overlay-peek` of the image above them. They sit on a see-through shade
+	 * (`--card-overlay-bg`) that fades into the image, and their text takes `--card-overlay-fg`, so it
+	 * stays readable over any image. Links, `ghost` and `link` buttons take that
+	 * colour too, other buttons and fields keep their theme colours. Give the media a `ratio` to size the card from it.
 	 *
 	 * @example
 	 * ```svelte
@@ -56,6 +63,11 @@
 	 * 		<Button variant="outline">Cancel</Button>
 	 * 		<Button>Save</Button>
 	 * 	</Card.Footer>
+	 * </Card.Root>
+	 *
+	 * <Card.Root overlay>
+	 * 	<Card.Media src="/cover.jpg" alt="Cover" ratio="3 / 4" />
+	 * 	<Card.Content><H3>Title over the cover</H3></Card.Content>
 	 * </Card.Root>
 	 *
 	 * <Card.Root href="/manga/1">
@@ -88,6 +100,7 @@
 
 	let {
 		orientation = 'vertical',
+		overlay = false,
 		mediaWidth,
 		href,
 		style,
@@ -100,6 +113,7 @@
 	provideNarrow(() => narrow);
 	const measure = trackNarrow('--card-breakpoint', (value) => (narrow = value));
 
+	const layout = $derived(overlay ? 'vertical' : orientation);
 	const styleValue = $derived(
 		[mediaWidth && `--card-media-width: ${mediaWidth}`, style].filter(Boolean).join('; ') ||
 			undefined
@@ -115,7 +129,8 @@
 		{href}
 		data-part="card"
 		class={['card', 'link', className]}
-		data-orientation={orientation}
+		data-orientation={layout}
+		data-overlay={overlay ? '' : undefined}
 		data-narrow={narrow ? '' : undefined}
 		{@attach measure}
 		style={styleValue}
@@ -128,7 +143,8 @@
 	<div
 		data-part="card"
 		class={['card', className]}
-		data-orientation={orientation}
+		data-orientation={layout}
+		data-overlay={overlay ? '' : undefined}
 		data-narrow={narrow ? '' : undefined}
 		{@attach measure}
 		style={styleValue}
@@ -190,6 +206,88 @@
 
 		.card[data-orientation='horizontal']:not([data-narrow]) > :global(.card-footer) {
 			grid-row: 3;
+		}
+
+		.card[data-overlay]:has(> :global(.card-media)) {
+			--bd-card-overlay-bg: var(--card-overlay-bg);
+			--bd-card-link-fg: var(--link-primary-fg);
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(var(--card-overlay-peek), 1fr) auto minmax(0, auto) auto;
+		}
+
+		.card[data-overlay] > :global(.card-media) {
+			grid-area: 1 / 1 / -1;
+		}
+
+		.card[data-overlay]:has(> :global(.card-media)) > :global(:not(.card-media, [data-probe])) {
+			--color-ink: var(--card-overlay-fg);
+			--color-muted: var(--card-overlay-fg);
+			--card-description-fg: var(--card-overlay-fg);
+			--link-primary-fg: var(--card-overlay-fg);
+			--button-link-fg: var(--card-overlay-fg);
+			--button-ghost-hover-bg: color-mix(in srgb, var(--card-overlay-fg) 15%, transparent);
+			--field-bg: var(--bg-main);
+			color: var(--color-ink);
+			border-color: transparent;
+			position: relative;
+			grid-column: 1;
+			background-color: var(--bd-card-overlay-bg);
+		}
+
+		.card[data-overlay]:has(> :global(.card-media))
+			> :global(:not(.card-media))
+			:global(:is(a.link, .btn.link)) {
+			text-decoration-line: underline;
+			text-decoration-color: currentColor;
+		}
+
+		.card[data-overlay]:has(> :global(.card-media))
+			> :global(:not(.card-media))
+			:global(.btn.ghost:not(:disabled, [aria-disabled='true'])) {
+			color: var(--card-overlay-fg);
+		}
+
+		.card[data-overlay]:has(> :global(.card-media)) :global([popover]) {
+			--color-ink: var(--color-on-surface);
+			--color-muted: var(--color-on-surface-muted);
+			--card-description-fg: initial;
+			--link-primary-fg: var(--bd-card-link-fg);
+		}
+
+		.card[data-overlay]:has(> :global(.card-media))::before {
+			content: '';
+			z-index: 1;
+			grid-area: 1 / 1;
+			align-self: end;
+			height: 100%;
+			max-height: calc(var(--card-overlay-peek) * 2);
+			background: linear-gradient(
+				transparent,
+				color-mix(in srgb, var(--bd-card-overlay-bg) 10%, transparent) 20%,
+				color-mix(in srgb, var(--bd-card-overlay-bg) 35%, transparent) 40%,
+				color-mix(in srgb, var(--bd-card-overlay-bg) 65%, transparent) 60%,
+				color-mix(in srgb, var(--bd-card-overlay-bg) 90%, transparent) 80%,
+				var(--bd-card-overlay-bg)
+			);
+			pointer-events: none;
+		}
+
+		.card[data-overlay] > :global(.card-header) {
+			grid-row: 2;
+		}
+
+		.card[data-overlay] > :global(.card-content) {
+			grid-row: 3;
+		}
+
+		.card[data-overlay] > :global(.card-footer) {
+			grid-row: 4;
+		}
+
+		.card[data-overlay] > :global(:nth-last-child(1 of :not([data-probe]))) {
+			border-end-start-radius: inherit;
+			border-end-end-radius: inherit;
 		}
 
 		.card:focus-visible,
