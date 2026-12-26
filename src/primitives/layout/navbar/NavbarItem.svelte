@@ -139,8 +139,10 @@
 			cursor: pointer;
 		}
 
-		.item:hover {
-			background: var(--navbar-item-hover-bg);
+		@media (hover: hover) {
+			.item:hover {
+				background: var(--navbar-item-hover-bg);
+			}
 		}
 
 		.item:focus-visible {

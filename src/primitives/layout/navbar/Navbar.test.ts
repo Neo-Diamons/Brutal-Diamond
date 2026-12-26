@@ -328,3 +328,25 @@ describe('borders between current items', () => {
 		expect(startColor('Third')).not.toBe(clear);
 	});
 });
+
+describe('the hover highlight of a navbar item', () => {
+	it('only applies where the pointer can hover, so it does not stick after a tap', async () => {
+		await render(NavbarHarness);
+
+		const found: string[] = [];
+		const walk = (rules: CSSRuleList, media: string) => {
+			for (const rule of rules) {
+				if (rule instanceof CSSStyleRule && /\.item[^ ,]*:hover/.test(rule.selectorText)) {
+					if (rule.style.background.includes('--navbar-item-hover-bg')) found.push(media);
+				}
+				if ('cssRules' in rule) {
+					const inner = rule instanceof CSSMediaRule ? rule.conditionText : media;
+					walk(rule.cssRules as CSSRuleList, inner);
+				}
+			}
+		};
+		for (const sheet of document.styleSheets) walk(sheet.cssRules, '');
+
+		expect(found).toEqual(['(hover: hover)']);
+	});
+});
