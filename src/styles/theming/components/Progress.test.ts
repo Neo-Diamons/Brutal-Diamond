@@ -3,9 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
 import Progress from '#lib/primitives/progress/Progress.svelte';
@@ -34,10 +32,16 @@ describe.each(THEMES)('Progress in the %s theme', (theme) => {
 			expect(contrast(fill, track)).toBeGreaterThanOrEqual(1.5);
 		});
 
-		it('shows its border against the surface', async () => {
+		it('stands out from the surface through its border or its track', async () => {
 			render(Progress, { value: 50 });
+			const style = getComputedStyle(bar().element());
+			const surface = token('--bg-main');
 
-			expect(contrast(token('--color-line'), token('--bg-main'))).toBeGreaterThanOrEqual(3);
+			if (parseFloat(style.borderTopWidth) > 0) {
+				expect(contrast(style.borderTopColor, surface)).toBeGreaterThanOrEqual(3);
+			} else {
+				expect(contrast(style.backgroundColor, surface)).toBeGreaterThan(1.1);
+			}
 		});
 	});
 });

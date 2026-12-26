@@ -3,9 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import Cases from '#lib/primitives/skeleton/SkeletonCases.test.svelte';
 

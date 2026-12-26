@@ -4,11 +4,8 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet, getContext, mount, unmount, type Component, type Snippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import '#lib/testing/themes';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
-import { tabTo } from '#lib/testing/focus';
 import Button from '#lib/primitives/button/Button.svelte';
 import { TABS } from '#lib/primitives/tabs/context';
 import Tab from '#lib/primitives/tabs/TabsTab.svelte';
@@ -97,22 +94,6 @@ afterEach(() => {
 	delete document.documentElement.dataset.mode;
 });
 
-describe('Tabs', () => {
-	it('draws an offset outline around a keyboard-focused panel in neo-brutalism', async () => {
-		document.documentElement.dataset.theme = 'neo-brutalism';
-		renderTabs({ value: 'a' });
-		const panel = page.getByRole('tabpanel').element() as HTMLElement;
-
-		await tabTo(panel);
-
-		const style = getComputedStyle(panel);
-		expect(style.outlineStyle).toBe('solid');
-		expect(style.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
-		expect(parseFloat(style.outlineOffset)).toBeGreaterThan(0);
-		expect(style.boxShadow).toBe('none');
-	});
-});
-
 describe.each(THEMES)('tabs in the %s theme', (theme) => {
 	it.each(['primary', 'secondary'] as const)('are as tall as a button (%s)', async (variant) => {
 		await setTheme(theme);
@@ -121,7 +102,11 @@ describe.each(THEMES)('tabs in the %s theme', (theme) => {
 
 		const button = height(page.getByRole('button', { name: 'Go' }).element());
 
-		for (const el of [alpha().element(), beta().element()]) expect(height(el)).toBe(button);
+		const list = page.getByRole('tablist').element();
+		const isSegmented = getComputedStyle(list).backgroundColor !== 'rgba(0, 0, 0, 0)';
+		const controls = isSegmented ? [list] : [alpha().element(), beta().element()];
+
+		for (const el of controls) expect(height(el)).toBe(button);
 	});
 
 	it('draws a solid border on unselected tabs', async () => {

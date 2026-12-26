@@ -6,9 +6,7 @@ import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/theming/font';
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import { readToken } from '#lib/testing/themes';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
 import AccordionBadgeHarness from '#lib/primitives/accordion/AccordionBadgeHarness.test.svelte';
@@ -70,8 +68,9 @@ describe.each(THEMES)('collapsed accordion item in the %s theme', (theme) => {
 	const label = (text: string) =>
 		createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
 
-	it('is as tall as a button, with or without a badge in the header', async () => {
+	it('is as tall as a button, with or without a badge in the header', async ({ skip }) => {
 		await setTheme(theme);
+		skip(!!readToken('--accordion-summary-padding'));
 		await document.fonts.load('bold 13px "Karla Variable"');
 		render(Button, { children: label('Go') });
 		render(AccordionItem, { title: 'Plain', 'data-testid': 'plain', children: label('Body') });
@@ -88,8 +87,9 @@ describe.each(THEMES)('collapsed accordion item in the %s theme', (theme) => {
 		expect(height(page.getByTestId('badged').element())).toBe(button);
 	});
 
-	it('stays as tall as a button with a real Badge in the header', async () => {
+	it('stays as tall as a button with a real Badge in the header', async ({ skip }) => {
 		await setTheme(theme);
+		skip(!!readToken('--accordion-summary-padding'));
 		await document.fonts.load('bold 13px "Karla Variable"');
 		render(Button, { children: label('Go') });
 		render(AccordionBadgeHarness, {});

@@ -2,9 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import '#lib/styles/index.css';
-import './themes/neo-brutalism/index.css';
-import './themes/outline/index.css';
-import './modes/dark.css';
+import '#lib/testing/themes';
 import './font';
 import { modes, themes } from './registry';
 import { MODES, followSystemMode, getMode, getTheme, setMode, setTheme } from './theme';

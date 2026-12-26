@@ -3,9 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
 import { setMessages } from '#lib/utils/messages.svelte';
@@ -29,7 +27,10 @@ describe.each(THEMES)('Spinner in the %s theme', (theme) => {
 
 		it('keeps its arc visible against the surface', async () => {
 			render(Spinner);
-			const arc = getComputedStyle(spinner().element()).borderTopColor;
+			const style = getComputedStyle(spinner().element());
+			const arc = [style.borderTopColor, style.borderRightColor].find(
+				(color) => color !== 'rgba(0, 0, 0, 0)'
+			)!;
 
 			expect(contrast(arc, token('--bg-main'))).toBeGreaterThanOrEqual(1.5);
 		});

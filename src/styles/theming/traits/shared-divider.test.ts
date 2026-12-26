@@ -1,17 +1,16 @@
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import { setTheme } from '#lib/styles/theming/theme';
+import { readToken, traitTests } from '#lib/testing/themes';
 import FlushHarness from '#lib/primitives/card/CardFooterFlushHarness.test.svelte';
 
-describe('CardFooter flush in the outline theme', () => {
-	it('draws one divider, without overlapping its buttons', async () => {
-		await setTheme('outline');
-		onTestFinished(() => {
-			delete document.documentElement.dataset.theme;
-		});
+describe('a theme whose flush card buttons share a divider', () => {
+	const itTrait = traitTests(
+		() => readToken('--card-footer-divider-start-border') === readToken('--border-none')
+	);
+
+	itTrait('draws one divider, without overlapping its buttons', async () => {
 		render(FlushHarness);
 
 		const buttons = [...document.querySelectorAll('.btn')];

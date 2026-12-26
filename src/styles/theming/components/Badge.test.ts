@@ -4,8 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import { readToken } from '#lib/testing/themes';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { contrast } from '#lib/testing/contrast';
 import Badge from '#lib/primitives/badge/Badge.svelte';
@@ -35,7 +34,8 @@ describe.each(THEMES)('badge text alignment in the %s theme', (theme) => {
 
 	it.each(VARIANTS)('centres the capital letters vertically in the %s variant', async (variant) => {
 		const { el, style, text } = await renderBadge({ variant });
-		expect(style.fontFamily).toContain('Karla');
+		const [font] = readToken('--font-family').replaceAll(/["']/g, '').split(',');
+		expect(style.fontFamily).toContain(font);
 
 		const context = document.createElement('canvas').getContext('2d')!;
 		context.font = style.font;

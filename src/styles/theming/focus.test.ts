@@ -1,9 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import '#lib/styles/index.css';
-import './themes/neo-brutalism/index.css';
-import './themes/outline/index.css';
-import './modes/dark.css';
+import { readToken, shadowOffset } from '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from './theme';
 
 /** Computed `property` of a throwaway element styled with `css`. */
@@ -32,25 +30,29 @@ describe('focus shadow', () => {
 				it(`shows a ${name} ring that is not hidden on a ${name} element`, async () => {
 					await setTheme(theme);
 					await setMode(mode);
-					const ring = computed(`background-color: var(${token})`, 'backgroundColor');
-					const main = computed('background-color: var(--bg-main)', 'backgroundColor');
-					const shadow = computed(
-						`box-shadow: var(--shadow-focus${name === 'destructive' ? '-destructive' : ''})`,
-						'boxShadow'
+					const suffix = name === 'destructive' ? '-destructive' : '';
+					const softRing = `--focus-ring${suffix}-color`;
+					const isSoft = !!readToken(softRing);
+					const ring = computed(
+						`background-color: var(${isSoft ? softRing : token})`,
+						'backgroundColor'
 					);
+					const main = computed('background-color: var(--bg-main)', 'backgroundColor');
+					const shadow = computed(`box-shadow: var(--shadow-focus${suffix})`, 'boxShadow');
 
 					expect(shadow).toContain(ring);
-					if (theme !== 'neo-brutalism') expect(shadow).toContain(main);
+					if (!isSoft && !shadowOffset()) expect(shadow).toContain(main);
 				});
 			}
 
-			it('keeps the offset shadow of neo-brutalism', async () => {
+			it('offsets the focus shadow only in a theme with an offset', async () => {
 				await setTheme(theme);
 				await setMode(mode);
 				const shadow = computed('box-shadow: var(--shadow-focus)', 'boxShadow');
 
-				if (theme === 'neo-brutalism') expect(shadow).toMatch(/\) 6px 6px 0px 0px$/);
-				else expect(shadow).not.toMatch(/\) 6px 6px/);
+				const size = shadowOffset() * 1.5;
+				if (size) expect(shadow).toContain(`${size}px ${size}px 0px 0px`);
+				else expect(shadow).not.toContain('6px 6px');
 			});
 		}
 	);

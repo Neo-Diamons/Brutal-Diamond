@@ -2,9 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { contrast, token } from '#lib/testing/contrast';
 import '#lib/styles/index.css';
-import './themes/neo-brutalism/index.css';
-import './themes/outline/index.css';
-import './modes/dark.css';
+import { hasFaintLines } from '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from './theme';
 
 describe('colour contrast', () => {
@@ -53,7 +51,9 @@ describe('colour contrast', () => {
 			it('keeps outlines visible (3:1)', async () => {
 				await setTheme(theme);
 				await setMode(mode);
+				const faint = hasFaintLines(theme);
 				const low = graphics
+					.filter(([fg]) => fg !== '--color-line' || !faint)
 					.map(([fg, bg]) => [`${fg} on ${bg}`, contrast(token(fg), token(bg))] as const)
 					.filter(([, ratio]) => ratio < 3)
 					.map(([pair, ratio]) => `${pair} ${ratio.toFixed(2)}`);

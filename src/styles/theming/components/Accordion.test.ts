@@ -4,8 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import '#lib/testing/themes';
 import { THEMES, setTheme } from '#lib/styles/theming/theme';
 import { contrast } from '#lib/testing/contrast';
 import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
@@ -27,14 +26,21 @@ describe.each(THEMES)('accordion legibility in the %s theme', (theme) => {
 		const summary = document.querySelector('summary')!;
 		const item = page.getByTestId('item').element();
 
-		const rest = getComputedStyle(summary);
-		expect(contrast(rest.color, getComputedStyle(item).backgroundColor)).toBeGreaterThanOrEqual(
-			4.5
-		);
+		const clear = 'rgba(0, 0, 0, 0)';
+		const read = () => {
+			const { color, backgroundColor, textDecorationLine } = getComputedStyle(summary);
+			const behind = [backgroundColor, getComputedStyle(item).backgroundColor].find(
+				(fill) => fill !== clear
+			);
+			const surface = behind ?? getComputedStyle(document.body).backgroundColor;
+			return { look: `${backgroundColor} ${textDecorationLine}`, color, surface };
+		};
+		const readable = () => contrast(read().color, read().surface);
+		const rest = read().look;
+		expect(readable()).toBeGreaterThanOrEqual(4.5);
 
 		await page.getByText('Step 1').hover();
-		await expect.poll(() => getComputedStyle(summary).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
-		const hover = getComputedStyle(summary);
-		expect(contrast(hover.color, hover.backgroundColor)).toBeGreaterThanOrEqual(4.5);
+		await expect.poll(() => read().look).not.toBe(rest);
+		await expect.poll(readable).toBeGreaterThanOrEqual(4.5);
 	});
 });

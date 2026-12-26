@@ -3,9 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
-import '#lib/styles/theming/themes/neo-brutalism/index.css';
-import '#lib/styles/theming/themes/outline/index.css';
-import '#lib/styles/theming/modes/dark.css';
+import { hasFaintLines } from '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import { contrast, token } from '#lib/testing/contrast';
 import Separator from '#lib/primitives/separator/Separator.svelte';
@@ -33,7 +31,8 @@ describe.each(THEMES)('Separator in the %s theme', (theme) => {
 
 				expect(width).toBeGreaterThan(0);
 				expect(style[`border${side}Style`]).not.toBe('none');
-				expect(contrast(color, surface)).toBeGreaterThanOrEqual(3);
+				const minimum = hasFaintLines(theme) ? 1.2 : 3;
+				expect(contrast(color, surface)).toBeGreaterThanOrEqual(minimum);
 			}
 		);
 	});

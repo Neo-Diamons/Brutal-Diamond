@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import '#lib/styles/index.css';
+import { shadowOffset } from '#lib/testing/themes';
 import { MODES, THEMES, setMode, setTheme } from '#lib/styles/theming/theme';
 import Harness from '#lib/primitives/layout/LayoutHarness.test.svelte';
 
@@ -62,7 +63,7 @@ describe.each(THEMES)('layout in the %s theme', (theme) => {
 
 		const shadow = getComputedStyle(rail().element()).boxShadow;
 
-		if (theme === 'neo-brutalism') expect(shadow).not.toBe('none');
+		if (shadowOffset() > 0) expect(shadow).not.toBe('none');
 		else expect(shadow).toBe('none');
 	});
 });
