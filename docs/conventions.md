@@ -151,6 +151,9 @@ Wrap everything in the component layer, and only use tokens:
 | Cover   | default, each variant/prop, events, ARIA | one story per variant, `argTypes` for controls |
 | Extra   | assert behaviour, not markup             | `play` functions run as tests                  |
 
+Component tests run on the default styles and name no theme. A test that needs a theme, or runs in
+every theme, goes in `src/styles/theming/components/`.
+
 Use `getByText` only for an element with no ARIA role (`Label`, `Caption`), and `getByTestId` for decorations hidden from assistive technology.
 
 ## Comments & JSDoc
