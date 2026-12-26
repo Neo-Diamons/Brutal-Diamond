@@ -1,4 +1,4 @@
-@layer bd.tokens, bd.base, bd.components;
+@layer bd.tokens, bd.density, bd.base, bd.components;
 
 @layer bd.tokens {
 	[data-theme='outline'],
@@ -26,8 +26,6 @@
 			inset 0 0 0 1px var(--bg-destructive), inset 0 0 0 3px var(--bg-main);
 		--shadow-pressed: inset 0 0 0 1px var(--color-line);
 		--shadow-active: var(--shadow-pressed);
-
-		--margin-button: -1px;
 
 		--accordion-shadow: none;
 		--drawer-shadow: none;
@@ -59,6 +57,12 @@
 		--tabs-border: var(--border-width-thin) solid var(--color-line);
 
 		--toast-border: var(--border-width-md) solid var(--color-line);
+	}
+
+	[data-theme='outline'],
+	[data-theme='outline'] [data-mode]:not([data-theme]),
+	[data-theme='outline'] :where([data-density='compact'] [data-density='comfortable']) {
+		--margin-button: -1px;
 	}
 
 	@media (prefers-contrast: more) {

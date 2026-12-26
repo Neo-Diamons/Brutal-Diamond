@@ -1,4 +1,4 @@
-@layer bd.tokens, bd.base, bd.components;
+@layer bd.tokens, bd.density, bd.base, bd.components;
 
 @layer bd.tokens {
 	[data-mode='dark'] {

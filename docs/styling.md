@@ -30,7 +30,7 @@ If your app uses its own layers (Tailwind, for example), declare the order once,
 first, so your layers win:
 
 ```css
-@layer bd.tokens, bd.base, bd.components, app;
+@layer bd.tokens, bd.density, bd.base, bd.components, app;
 ```
 
 Import `brutal-diamond/styles.css` before your own stylesheet.

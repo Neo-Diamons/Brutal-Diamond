@@ -1,3 +1,4 @@
+@import './density.css';
 @layer bd.tokens {
 	[data-theme='neo-brutalism'],
 	[data-theme='neo-brutalism'] [data-mode]:not([data-theme]) {
@@ -32,8 +33,6 @@
 		--shadow-focus-destructive: calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0
 			var(--bg-destructive);
 
-		--margin-button: var(--space-3);
-
 		--button-hover-filter: none;
 		--button-pressed-filter: none;
 		--button-outline-hover-bg: var(--bg-surface-muted);
@@ -44,8 +43,6 @@
 
 		--card-focus-shadow: calc(var(--shadow-offset) * 2) calc(var(--shadow-offset) * 2) 0
 			var(--bg-primary);
-		--card-padding: var(--space-3) var(--space-9);
-		--card-padding-join: var(--space-3);
 
 		--layout-shadow: var(--shadow-flat);
 		--layout-shadow-rtl: calc(var(--shadow-offset) * -1) var(--shadow-offset) 0 var(--shadow-color);
@@ -107,6 +104,15 @@
 		--toast-icon-fg-accent: 0;
 		--toast-icon-border-width: var(--border-width-sm);
 		--toast-timer-height: var(--space-2);
+	}
+
+	[data-theme='neo-brutalism'],
+	[data-theme='neo-brutalism'] [data-mode]:not([data-theme]),
+	[data-theme='neo-brutalism'] :where([data-density='compact'] [data-density='comfortable']) {
+		--margin-button: var(--space-3);
+
+		--card-padding: var(--space-3) var(--space-9);
+		--card-padding-join: var(--space-3);
 	}
 
 	[data-theme='neo-brutalism'][data-mode='dark'],

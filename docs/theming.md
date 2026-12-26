@@ -23,6 +23,19 @@ Themes don't load fonts. Install the recommended one and import it at your app r
 <html data-theme="outline" data-mode="dark"></html>
 ```
 
+## Density
+
+`data-density="compact"` tightens paddings and gaps in every theme. It is built into `styles.css`,
+and works on the whole page or on one region:
+
+```html
+<section data-density="compact"></section>
+```
+
+`setDensity('compact')` and `getDensity()` do the same from code, with an optional element as last
+argument. The default, `comfortable`, is the theme's own spacing: set it on a region inside a
+compact one to opt that region out. Overlays rendered inside the region follow it.
+
 The library also exposes helpers that load the CSS on demand and set the attributes for you:
 
 ```ts

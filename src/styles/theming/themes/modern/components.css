@@ -1,4 +1,4 @@
-@layer bd.tokens, bd.base, bd.components;
+@layer bd.tokens, bd.density, bd.base, bd.components;
 
 @layer bd.tokens {
 	[data-theme='modern'],
@@ -9,7 +9,6 @@
 		--button-hover-filter: opacity(0.8);
 		--button-destructive-hover-filter: none;
 		--button-pressed-transform: translateY(1px);
-		--button-padding: var(--padding-action-block) 10px;
 		--button-secondary-hover-filter: none;
 		--button-outline-hover-filter: none;
 		--button-pressed-filter: none;
@@ -19,11 +18,8 @@
 		--button-icon-margin: -2px;
 		--button-icon-end-margin: -2px;
 		--button-sm-gap: var(--space-2);
-		--button-square-size: 2rem;
-		--button-sm-padding: 3px 10px;
 		--button-sm-font-size: 0.8rem;
 		--button-sm-radius: calc(var(--radius) * 0.8);
-		--button-lg-padding: 7px 10px;
 		--button-lg-font-size: var(--font-size-sm);
 		--button-outline-hover-bg: var(--bg-surface-muted);
 		--button-outline-pressed-bg: var(--bg-surface-muted);
@@ -40,7 +36,6 @@
 		--button-secondary-hover-shadow: none;
 		--button-secondary-pressed-shadow: none;
 
-		--accordion-gap: 0px;
 		--accordion-border: 0px none;
 		--accordion-border-block-end: var(--border-thin);
 		--accordion-bg: transparent;
@@ -52,22 +47,14 @@
 		--accordion-chevron-color: var(--color-muted);
 		--accordion-chevron-size: 0.45em;
 		--accordion-duration: 0.2s;
-		--accordion-summary-padding: var(--space-5) 0;
-		--accordion-panel-padding: 0 0 var(--space-5);
 		--accordion-panel-border: 0px none;
 
 		--card-bg: var(--bg-surface);
-		--card-padding: var(--space-8);
-		--card-padding-edge: var(--space-8);
-		--card-padding-join: var(--space-8);
-		--card-footer-gap: var(--space-4);
 		--card-footer-divider-border: var(--border-width-thin) solid transparent;
 		--card-footer-border: var(--border-thin);
 		--card-footer-bg: color-mix(in srgb, var(--bg-surface-muted) 50%, transparent);
-		--card-footer-join-padding: var(--space-8);
 		--card-header-bg: var(--card-footer-bg);
 		--card-shadow: none;
-		--card-content-gap: var(--space-8);
 		--card-description-fg: var(--color-muted);
 		--card-description-margin: var(--space-2);
 		--card-actions-join-padding: 0px;
@@ -132,7 +119,6 @@
 		--tooltip-fg: var(--bg-main);
 
 		--popover-bg: var(--bg-surface);
-		--popover-padding: var(--space-5);
 		--popover-shadow: var(--shadow-overlay);
 
 		--kbd-bg: var(--bg-surface-muted);
@@ -168,7 +154,6 @@
 		--list-item-border: var(--border-width-md) solid transparent;
 		--list-current: var(--bg-surface-muted);
 		--list-current-fg: var(--color-ink);
-		--list-gap: var(--space-2);
 
 		--navbar-item-hover-bg: var(--bg-surface-muted);
 		--navbar-item-current-bg: var(--bg-surface-muted);
@@ -221,9 +206,6 @@
 		--field-disabled-bg: color-mix(in srgb, var(--color-input) 50%, transparent);
 		--field-disabled-fg: var(--color-ink);
 		--field-disabled-border-color: var(--color-input);
-		--textarea-min-height: calc(
-			1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin)
-		);
 		--dropzone-border: var(--border-width-thin) dashed var(--color-input);
 		--dropzone-invalid-shadow:
 			0 0 0 1px var(--bg-destructive), 0 0 0 3px var(--focus-ring-destructive-color);
@@ -331,12 +313,10 @@
 
 		--notice-radius: var(--radius);
 		--notice-border: var(--border-thin);
-		--notice-padding: var(--space-4) var(--space-5);
 		--notice-error-fg: var(--bg-destructive);
 
 		--table-head-font: 500 14px / 1.7 var(--font-family);
 		--table-header-border: var(--border-thin);
-		--table-cell-padding: var(--space-4);
 
 		--tabs-list-radius: var(--radius);
 		--tabs-tab-radius: calc(var(--radius) * 0.8);
@@ -345,6 +325,38 @@
 		--tabs-tab-active-bg: var(--bg-main);
 		--tabs-tab-active-fg: var(--color-ink);
 		--tabs-tab-active-shadow: var(--shadow-raised);
+	}
+
+	[data-theme='modern'],
+	[data-theme='modern'] [data-mode]:not([data-theme]),
+	[data-theme='modern'] :where([data-density='compact'] [data-density='comfortable']) {
+		--accordion-gap: 0px;
+		--accordion-summary-padding: var(--space-5) 0;
+		--accordion-panel-padding: 0 0 var(--space-5);
+
+		--button-padding: var(--padding-action-block) 10px;
+		--button-square-size: 2rem;
+		--button-sm-padding: 3px 10px;
+		--button-lg-padding: 7px 10px;
+
+		--card-padding: var(--space-8);
+		--card-padding-edge: var(--space-8);
+		--card-padding-join: var(--space-8);
+		--card-footer-gap: var(--space-4);
+		--card-footer-join-padding: var(--space-8);
+		--card-content-gap: var(--space-8);
+
+		--list-gap: var(--space-2);
+
+		--notice-padding: var(--space-4) var(--space-5);
+
+		--popover-padding: var(--space-5);
+
+		--table-cell-padding: var(--space-4);
+
+		--textarea-min-height: calc(
+			1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin)
+		);
 	}
 
 	[data-theme='modern'][data-mode='dark'],

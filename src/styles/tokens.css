@@ -103,20 +103,8 @@
 		--outline-focus: var(--border-width-sm) solid var(--bg-primary);
 		--outline-focus-offset: var(--border-width-sm);
 
-		--gap-xs: var(--space-3);
-		--gap-sm: var(--space-4);
-		--gap-md: var(--space-6);
-		--gap-lg: var(--space-8);
-
 		--padding-icon: var(--space-2);
 		--padding-badge: var(--space-1) var(--space-4);
-		--padding-action-block: var(--space-5);
-		--padding-action: var(--padding-action-block) var(--space-8);
-		--padding-item: var(--space-5) var(--space-7);
-		--padding-control: var(--padding-action);
-
-		--margin-button: 0px;
-		--margin-field: var(--margin-button);
 
 		--font-h1: var(--font-weight-bold) var(--font-size-2xl) / var(--line-height-normal)
 			var(--font-family);
@@ -141,15 +129,12 @@
 		--accordion-pressed-shadow: initial;
 		--accordion-hover-bg: var(--button-outline-hover-bg);
 		--accordion-duration: 0.15s;
-		--accordion-gap: var(--gap-md);
 		--accordion-shadow: var(--shadow-flat);
 		--accordion-chevron-size: 0.5em;
 		--accordion-aside-height: 1lh;
 
 		--button-min-width: 90px;
-		--button-sm-padding: var(--space-3) var(--space-6);
 		--button-sm-font-size: var(--font-size-xs);
-		--button-lg-padding: var(--space-7) var(--space-9);
 		--button-lg-font-size: var(--font-size-md);
 		--button-icon-size: 1.5em;
 		--button-icon-margin: calc(var(--button-icon-size) * -0.15);
@@ -183,10 +168,6 @@
 		--button-secondary-hover-bg: color-mix(in srgb, var(--color-ink) 10%, var(--bg-main));
 
 		--card-breakpoint: 40rem;
-		--card-content-min-height: 8rem;
-		--card-footer-padding: var(--card-padding-edge);
-		--card-footer-padding-end: var(--card-padding-edge);
-		--card-footer-gap: var(--gap-md);
 		--card-footer-button-margin: var(--size-none);
 		--card-footer-button-grow: 0;
 		--card-footer-border: var(--border-none);
@@ -195,13 +176,9 @@
 		--card-footer-divider-overlap: var(--border-width-thick);
 		--card-footer-divider-start-border: var(--border-thick);
 		--card-focus-shadow: var(--shadow-focus);
-		--card-header-gap: var(--gap-md);
 		--card-horizontal-max-height: 90dvh;
 		--card-media-height: 140px;
 		--card-media-width: 40%;
-		--card-padding: var(--space-9);
-		--card-padding-edge: var(--space-9);
-		--card-padding-join: var(--space-4);
 
 		--checkbox-size: 1.75em;
 
@@ -224,9 +201,6 @@
 		--drawer-duration: var(--duration-overlay);
 		--drawer-z-index: 20;
 
-		--form-gap: var(--gap-lg);
-
-		--input-file-height: 9em;
 		--input-file-min-width: 20em;
 		--input-file-thumb-size: 3em;
 		--input-file-compact-thumb-size: 2.2em;
@@ -260,15 +234,12 @@
 		--layout-focus-shadow-rtl: var(--shadow-focus);
 		--layout-scrim-bg: color-mix(in srgb, var(--color-ink) 45%, transparent);
 		--layout-breakpoint: 40rem;
-		--layout-gap: var(--gap-md);
-		--layout-padding: var(--space-6);
 		--layout-icon-size: var(--font-size-lg);
 		--layout-icon-padding: var(--space-3);
 
 		--link-primary-fg: color-mix(in srgb, var(--bg-primary) 45%, var(--color-ink));
 		--link-secondary-fg: inherit;
 
-		--list-gap: var(--gap-md);
 		--list-current-border: initial;
 		--list-secondary-bg: var(--bg-surface-muted);
 		--list-secondary-item-bg: var(--bg-main);
@@ -338,7 +309,6 @@
 
 		--popover-bg: var(--bg-main);
 		--popover-fg: var(--color-on-surface);
-		--popover-padding: var(--card-padding);
 		--popover-shadow: var(--shadow-flat);
 
 		--progress-height: 0.75em;
@@ -392,7 +362,6 @@
 		--skeleton-pattern-size: auto;
 		--skeleton-border-width: var(--size-none);
 		--skeleton-shadow: var(--shadow-none);
-		--skeleton-gap: var(--gap-xs);
 		--skeleton-last-line-width: 60%;
 		--skeleton-circle-size: calc(var(--space-9) * 3);
 		--skeleton-rect-height: calc(var(--space-9) * 8);
@@ -428,8 +397,6 @@
 		--table-head-bg: var(--bg-surface-muted);
 		--table-head-fg: var(--color-ink);
 		--table-breakpoint: 30rem;
-		--table-cell-padding: var(--padding-item);
-		--table-cell-padding-compact: var(--space-3) var(--space-5);
 		--table-row-hover-bg: var(--button-outline-hover-bg);
 		--table-row-selected-bg: color-mix(in srgb, var(--bg-primary) 20%, var(--bg-main));
 		--table-row-selected-fg: var(--color-ink);
@@ -457,9 +424,7 @@
 		--accordion-border-block-end: initial;
 		--accordion-hover-decoration: initial;
 		--accordion-panel-border: initial;
-		--accordion-panel-padding: initial;
 		--accordion-radius: initial;
-		--accordion-summary-padding: initial;
 
 		--avatar-radius: initial;
 
@@ -495,13 +460,11 @@
 		--button-secondary-disabled-bg: initial;
 		--button-secondary-disabled-border-color: initial;
 		--button-secondary-disabled-fg: initial;
-		--button-square-size: initial;
 
 		--card-bg: initial;
 		--card-border: initial;
 		--card-footer-outline-border: initial;
 		--card-footer-bg: initial;
-		--card-content-gap: initial;
 		--card-description-fg: initial;
 		--card-description-margin: initial;
 		--card-header-border: initial;
@@ -509,7 +472,6 @@
 		--card-actions-join-padding: initial;
 		--card-media-border: initial;
 		--card-media-bg: initial;
-		--card-footer-join-padding: initial;
 		--card-shadow: initial;
 		--card-radius: initial;
 
@@ -554,7 +516,6 @@
 		--menu-radius: initial;
 
 		--notice-border: initial;
-		--notice-padding: initial;
 		--notice-radius: initial;
 
 		--popover-radius: initial;
@@ -618,8 +579,6 @@
 		--tabs-tab-padding: initial;
 		--tabs-tab-radius: initial;
 
-		--textarea-min-height: initial;
-
 		--toast-bg: initial;
 		--toast-radius: initial;
 		--toast-shadow: initial;
@@ -630,14 +589,11 @@
 		--tooltip-radius: initial;
 		--tooltip-shadow: initial;
 
-		--button-padding: initial;
-
 		--notice-error-fg: initial;
 
 		--video-bg: #000000;
 		--video-border: var(--border-thick);
 		--video-controls-fg: #ffffff;
-		--video-controls-gap: var(--gap-xs);
 		--video-controls-hover-bg: color-mix(in srgb, currentColor 20%, transparent);
 		--video-controls-icon-size: 1.5em;
 		--video-controls-inset: var(--space-6);
@@ -648,9 +604,7 @@
 		--video-feedback-size: 2em;
 		--video-menu-bg: color-mix(in srgb, #000000 85%, transparent);
 		--video-menu-edge: var(--video-controls-inset);
-		--video-menu-gap: var(--gap-xs);
 		--video-menu-icon-size: 1.25em;
-		--video-menu-item-padding: var(--space-4) var(--space-5);
 		--video-menu-max-height: 20rem;
 		--video-menu-padding: var(--space-3);
 		--video-menu-width: 16rem;
@@ -663,6 +617,73 @@
 		--video-progress-thumb-size: 0.8em;
 		--video-shadow: var(--shadow-flat);
 		--video-volume-width: 6rem;
+	}
+
+	:where(
+		:root,
+		[data-theme],
+		[data-mode],
+		[data-density='compact'] [data-density='comfortable'],
+		[data-density='compact']
+			[data-density='comfortable']
+			:is([data-theme], [data-mode]):not([data-density])
+	) {
+		--gap-xs: var(--space-3);
+		--gap-sm: var(--space-4);
+		--gap-md: var(--space-6);
+		--gap-lg: var(--space-8);
+
+		--padding-action-block: var(--space-5);
+		--padding-action: var(--padding-action-block) var(--space-8);
+		--padding-item: var(--space-5) var(--space-7);
+		--padding-control: var(--padding-action);
+
+		--margin-button: 0px;
+		--margin-field: var(--margin-button);
+
+		--accordion-gap: var(--gap-md);
+		--accordion-panel-padding: initial;
+		--accordion-summary-padding: initial;
+
+		--button-sm-padding: var(--space-3) var(--space-6);
+		--button-lg-padding: var(--space-7) var(--space-9);
+		--button-square-size: initial;
+		--button-padding: initial;
+
+		--card-content-min-height: 8rem;
+		--card-footer-padding: var(--card-padding-edge);
+		--card-footer-padding-end: var(--card-padding-edge);
+		--card-footer-gap: var(--gap-md);
+		--card-header-gap: var(--gap-md);
+		--card-padding: var(--space-9);
+		--card-padding-edge: var(--space-9);
+		--card-padding-join: var(--space-4);
+		--card-content-gap: initial;
+		--card-footer-join-padding: initial;
+
+		--form-gap: var(--gap-lg);
+
+		--input-file-height: 9em;
+
+		--layout-gap: var(--gap-md);
+		--layout-padding: var(--space-6);
+
+		--list-gap: var(--gap-md);
+
+		--notice-padding: initial;
+
+		--popover-padding: var(--card-padding);
+
+		--skeleton-gap: var(--gap-xs);
+
+		--table-cell-padding: var(--padding-item);
+		--table-cell-padding-compact: var(--space-3) var(--space-5);
+
+		--textarea-min-height: initial;
+
+		--video-controls-gap: var(--gap-xs);
+		--video-menu-gap: var(--gap-xs);
+		--video-menu-item-padding: var(--space-4) var(--space-5);
 
 		--virtual-grid-gap: calc(var(--shadow-offset) * 2 + var(--gap-md));
 		--virtual-region-padding: calc(var(--shadow-offset) * 2 + var(--gap-md));

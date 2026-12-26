@@ -1,0 +1,46 @@
+@layer bd.density {
+	[data-theme='modern']:where(
+		[data-density='compact'],
+		[data-density='compact'] [data-mode]:not([data-density]):not([data-density='comfortable'] *)
+	),
+	[data-theme='modern']
+		:where(
+			[data-density='compact'],
+			[data-density='compact']
+				[data-mode]:not([data-theme], [data-density]):not([data-density='comfortable'] *)
+		),
+	[data-density='compact']
+		[data-theme='modern']:not([data-density]):not([data-density='comfortable'] *) {
+		--padding-action-block: calc(var(--space-unit) * 1.5);
+		--padding-control: var(--padding-action-block) var(--space-4);
+		--padding-item: var(--space-2) var(--space-3);
+
+		--accordion-gap: 0px;
+		--accordion-summary-padding: var(--space-3) 0;
+		--accordion-panel-padding: 0 0 var(--space-3);
+
+		--button-padding: var(--padding-action-block) var(--space-4);
+		--button-square-size: 1.75rem;
+		--button-sm-padding: var(--space-unit) var(--space-4);
+		--button-lg-padding: var(--space-2) var(--space-4);
+
+		--card-padding: var(--space-6);
+		--card-padding-edge: var(--space-6);
+		--card-padding-join: var(--space-6);
+		--card-footer-gap: var(--space-3);
+		--card-footer-join-padding: var(--space-6);
+		--card-content-gap: var(--space-6);
+
+		--list-gap: var(--space-unit);
+
+		--notice-padding: var(--space-3) var(--space-4);
+
+		--popover-padding: var(--space-4);
+
+		--table-cell-padding: var(--space-2) var(--space-3);
+
+		--textarea-min-height: calc(
+			1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin)
+		);
+	}
+}

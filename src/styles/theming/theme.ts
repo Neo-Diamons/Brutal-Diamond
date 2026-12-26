@@ -6,6 +6,9 @@ export type Mode = keyof typeof modes;
 /** Name of a theme (a design: borders, shadows, type) the library ships. */
 export type Theme = keyof typeof themes;
 
+/** Spacing of the components: the theme's own, or tighter. */
+export type Density = 'comfortable' | 'compact';
+
 /** Names of the themes the library ships. The default one (`DEFAULT_THEME`) needs no extra CSS. */
 export const THEMES = Object.keys(themes) as Theme[];
 
@@ -17,6 +20,12 @@ export const DEFAULT_THEME: Theme = 'base';
 
 /** The mode used when neither a mode nor a theme is set. */
 export const DEFAULT_MODE: Mode = 'light';
+
+/** The densities the library ships. */
+export const DENSITIES: Density[] = ['comfortable', 'compact'];
+
+/** The density used when none is set. */
+export const DEFAULT_DENSITY: Density = 'comfortable';
 
 /** Every shipped theme with a display label, ready for a picker. */
 export const themeOptions: { value: Theme; label: string }[] = THEMES.map((value) => ({
@@ -47,6 +56,36 @@ export const isTheme = (value: unknown): value is Theme =>
  */
 export const isMode = (value: unknown): value is Mode =>
 	typeof value === 'string' && Object.hasOwn(modes, value);
+
+/**
+ * Checks that a value is the name of a shipped density.
+ *
+ * @param value - Value to test.
+ * @returns Whether `value` is a {@link Density}.
+ */
+export const isDensity = (value: unknown): value is Density => DENSITIES.includes(value as Density);
+
+/**
+ * Reads the density set on `root`.
+ *
+ * @param root - Element to read the density from.
+ * @returns The density set on `root` itself, the default one when none is set.
+ */
+export function getDensity(root: HTMLElement = document.documentElement): Density {
+	const value = root.dataset.density;
+	return isDensity(value) ? value : DEFAULT_DENSITY;
+}
+
+/**
+ * Switches the density (the spacing) of `root` by writing `data-density` on it, independently of the
+ * theme and the mode. `'comfortable'` also opts a region out of a `'compact'` ancestor.
+ *
+ * @param density - Density to apply.
+ * @param root - Element that receives the density (the whole page by default).
+ */
+export function setDensity(density: Density, root: HTMLElement = document.documentElement): void {
+	root.dataset.density = density;
+}
 
 /**
  * Reads the theme currently applied to `root`.

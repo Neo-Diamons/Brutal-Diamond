@@ -1,6 +1,7 @@
-@layer bd.tokens, bd.base, bd.components;
+@layer bd.tokens, bd.density, bd.base, bd.components;
 
 @import './theming/modes/light.css';
 @import './theming/themes/base/index.css';
 @import './tokens.css';
 @import './base.css';
+@import './density.css';

@@ -1,0 +1,20 @@
+@layer bd.density {
+	[data-theme='neo-brutalism']:where(
+		[data-density='compact'],
+		[data-density='compact'] [data-mode]:not([data-density]):not([data-density='comfortable'] *)
+	),
+	[data-theme='neo-brutalism']
+		:where(
+			[data-density='compact'],
+			[data-density='compact']
+				[data-mode]:not([data-theme], [data-density]):not([data-density='comfortable'] *)
+		),
+	[data-density='compact']
+		[data-theme='neo-brutalism']:not([data-density]):not([data-density='comfortable'] *) {
+		--margin-button: var(--space-2);
+		--margin-field: var(--margin-button);
+
+		--card-padding: var(--space-2) var(--space-6);
+		--card-padding-join: var(--space-2);
+	}
+}

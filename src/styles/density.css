@@ -1,0 +1,56 @@
+@layer bd.density {
+	:where(
+		[data-density='compact'],
+		[data-density='compact']
+			:is([data-theme], [data-mode]):not([data-density]):not([data-density='comfortable'] *)
+	) {
+		--gap-xs: var(--space-2);
+		--gap-sm: var(--space-3);
+		--gap-md: var(--space-4);
+		--gap-lg: var(--space-6);
+
+		--padding-action-block: var(--space-3);
+		--padding-action: var(--padding-action-block) var(--space-6);
+		--padding-item: var(--space-3) var(--space-5);
+		--padding-control: var(--padding-action);
+
+		--accordion-gap: var(--gap-md);
+
+		--button-sm-padding: var(--space-2) var(--space-5);
+		--button-lg-padding: var(--space-5) var(--space-7);
+
+		--card-content-min-height: 6rem;
+		--card-footer-padding: var(--card-padding-edge);
+		--card-footer-padding-end: var(--card-padding-edge);
+		--card-footer-gap: var(--gap-md);
+		--card-header-gap: var(--gap-md);
+		--card-padding: var(--space-6);
+		--card-padding-edge: var(--space-6);
+		--card-padding-join: var(--space-3);
+
+		--form-gap: var(--gap-lg);
+
+		--input-file-height: 7em;
+
+		--layout-gap: var(--gap-md);
+		--layout-padding: var(--space-4);
+
+		--list-gap: var(--gap-md);
+
+		--notice-padding: var(--space-3) var(--space-4);
+
+		--popover-padding: var(--card-padding);
+
+		--skeleton-gap: var(--gap-xs);
+
+		--table-cell-padding: var(--padding-item);
+		--table-cell-padding-compact: var(--space-2) var(--space-4);
+
+		--video-controls-gap: var(--gap-xs);
+		--video-menu-gap: var(--gap-xs);
+		--video-menu-item-padding: var(--space-3) var(--space-4);
+
+		--virtual-grid-gap: calc(var(--shadow-offset) * 2 + var(--gap-md));
+		--virtual-region-padding: calc(var(--shadow-offset) * 2 + var(--gap-md));
+	}
+}
