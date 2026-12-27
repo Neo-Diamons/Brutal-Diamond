@@ -177,7 +177,7 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-items: center;
-			gap: var(--gap-xs) var(--gap-md);
+			gap: var(--gap-xs) var(--gap-sm);
 			padding: var(--padding-control);
 			padding-inline-end: calc(var(--space-5) + 3 * var(--space-3));
 			min-block-size: calc(1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin));

@@ -181,7 +181,7 @@
 
 		.trigger[data-multiple] {
 			flex-wrap: wrap;
-			gap: var(--gap-xs) var(--gap-md);
+			gap: var(--gap-xs) var(--gap-sm);
 			block-size: auto;
 			min-block-size: calc(1lh + 2 * var(--padding-action-block) + 2 * var(--border-width-thin));
 			overflow: visible;
