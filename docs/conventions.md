@@ -178,6 +178,9 @@ property shows all its values together (`Variants`, `Sizes`, `States`, `Placemen
 per value. `Showcase` is a realistic screen that makes people want to use the component, not a list
 of its variants.
 
+Every interaction of a story can be replayed without reloading the page: what deletes, dismisses,
+disables or uses up something comes with a way back, such as an undo, a restore or a toggle.
+
 A story never works around a component or theme bug: write it as a consumer would, and fix the bug
 where it is.
 
