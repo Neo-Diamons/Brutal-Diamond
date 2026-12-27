@@ -64,6 +64,9 @@
 			<div class="more">
 				{#if loaded.length >= total}
 					<Notice>That is all the photos.</Notice>
+					<Button variant="outline" block onclick={() => (loaded = loaded.slice(0, pageSize))}>
+						Start over
+					</Button>
 				{:else}
 					<Button variant="secondary" block disabled={loading} onclick={loadMore}>
 						{#if loading}
@@ -84,6 +87,9 @@
 		padding-block: var(--gap-md);
 	}
 	.more {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-md);
 		padding-block: var(--gap-lg) var(--gap-md);
 	}
 	:global(.fill) {
