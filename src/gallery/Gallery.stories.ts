@@ -5,17 +5,21 @@ import GalleryAllPrimitives from '#lib/gallery/stories/GalleryAllPrimitives.svel
 import GalleryAllPrimitivesSource from '#lib/gallery/stories/GalleryAllPrimitives.svelte?raw';
 
 const meta = preview.meta({
-	title: 'Overview/Gallery',
+	title: 'Gallery',
 	tags: ['!autodocs'],
 	parameters: { layout: 'fullscreen', options: { showPanel: false } }
 });
 
-export const AllPrimitives = meta.story({
-	name: 'All primitives',
+export const Gallery = meta.story({
 	...demo(GalleryAllPrimitives, GalleryAllPrimitivesSource)
 });
 
-AllPrimitives.test('interaction', async ({ canvasElement }) => {
+export const GalleryTest = meta.story({
+	...demo(GalleryAllPrimitives, GalleryAllPrimitivesSource),
+	tags: ['!dev', '!autodocs']
+});
+
+GalleryTest.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 
 	const links = canvas.getAllByRole('link', { name: /^View story/ });

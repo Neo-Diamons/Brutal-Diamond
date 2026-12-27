@@ -15,7 +15,7 @@ const STATIC_DIR = join(ROOT, 'storybook-static');
 const OUTPUT = join(ROOT, 'assets/cover.png');
 
 /** Storybook id of the gallery story. */
-const STORY_ID = 'overview-gallery--all-primitives';
+const STORY_ID = 'gallery--gallery';
 
 /** Gallery components shown in each theme's column, named as in their showcase headers. */
 const SHOWN: Record<string, string[]> = {
