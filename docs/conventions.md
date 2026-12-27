@@ -197,6 +197,28 @@ A story that needs its own markup puts it in `stories/<Name><Story>.svelte` and 
 `demo(Component, source)` from `#lib/testing/story/demo` before its `args`, with the source imported with
 `?raw` so that the docs page shows it.
 
+The `<script>` of a `stories/` file is read on the docs page, so keep it tidy:
+
+- **Imports** in three groups separated by a blank line: the component of the story and its parts,
+  then the rest of `#lib/`, then packages (`svelte`, icons). Import a module once
+  (`import { H3, P }`).
+- **Declarations:** no blank line between consecutive one-line declarations of the same kind (`let`,
+  `const`, `type`). Separate different kinds, `$props()`, multi-line declarations and functions.
+
+```ts
+import Button from '#lib/primitives/button/Button.svelte';
+
+import { Card } from '#lib/primitives/card';
+import { H3, P } from '#lib/primitives/typography';
+
+import StarIcon from 'phosphor-svelte/lib/StarIcon';
+
+let name = $state('');
+let email = $state('');
+
+const isValid = $derived(email.includes('@'));
+```
+
 Component tests run on the default styles and name no theme. A test that needs a theme, or runs in
 every theme, goes in `src/styles/theming/` and imports `#lib/testing/themes`, which loads every theme
 folder:
