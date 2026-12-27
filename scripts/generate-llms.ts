@@ -1,7 +1,15 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-import { listGroups, read, readApiDoc, ROOT, THEME_API, type ApiDoc } from './public-api.ts';
+import {
+	listComponentNames,
+	listGroups,
+	read,
+	readApiDoc,
+	ROOT,
+	THEME_API,
+	type ApiDoc
+} from './public-api.ts';
 
 type PackageInfo = {
 	/** Package name on npm. */
@@ -10,6 +18,11 @@ type PackageInfo = {
 	version: string;
 	/** One-line summary of the library. */
 	description: string;
+	/** Where the sources are hosted. */
+	repository: {
+		/** Git URL of the repository. */
+		url: string;
+	};
 };
 
 const TITLE = 'Brutal Diamond';
@@ -32,7 +45,8 @@ const GUIDE_PAGES = [
 	'docs/styling.md'
 ];
 const HEADING = /^(#{1,5}) /gm;
-const PROPS_PREFIX = /^Props of `\w+`[,:]?\s*/;
+const RELATIVE_LINK = /\]\((?!https?:|#)([^)\s]+)\)/g;
+const PROPS_PREFIX = /^Props of `[\w.]+`[,:]?\s*(?:which )?/;
 
 /**
  * Joins Markdown sections with a blank line and ends the file with a newline.
@@ -85,12 +99,17 @@ function summarize({ path, types }: ApiDoc): string {
  * Renders the usage examples and the types of a file under a heading.
  * @param doc Documentation of the file.
  * @param level Heading level.
+ * @param title Heading text. Defaults to the file name.
  * @returns The Markdown section, or an empty string when the file exports nothing.
  */
-function renderDoc({ path, examples, types }: ApiDoc, level: number): string {
+function renderDoc(
+	{ path, examples, types }: ApiDoc,
+	level: number,
+	title = basename(path)
+): string {
 	if (!types) return '';
 
-	const heading = `${'#'.repeat(level)} ${basename(path)}`;
+	const heading = `${'#'.repeat(level)} ${title}`;
 	const exampleBlocks = examples.map((example) => `\`\`\`svelte\n${example}\n\`\`\``);
 	const typesBlock = `\`\`\`ts\n${types}\n\`\`\``;
 
@@ -100,17 +119,18 @@ function renderDoc({ path, examples, types }: ApiDoc, level: number): string {
 /**
  * Lists the components as links to their published sources.
  * @param docs Documentation of every public file.
+ * @param names Public name of each exported component, by path.
  * @param cdn Base URL of the published package.
- * @returns One Markdown list item per component.
+ * @returns One Markdown list item per exported component.
  */
-function listComponentLinks(docs: ApiDoc[], cdn: string): string[] {
-	return docs
-		.filter(({ path }) => path.endsWith('.svelte'))
-		.map((doc) => {
-			const name = basename(doc.path, '.svelte');
-			const url = `${cdn}/${doc.path.replace(/^src\//, 'dist/src/')}`;
-			return `- [${name}](${url}): ${summarize(doc)}`;
-		});
+function listComponentLinks(docs: ApiDoc[], names: Map<string, string>, cdn: string): string[] {
+	return docs.flatMap((doc) => {
+		const name = names.get(doc.path);
+		if (!name) return [];
+
+		const url = `${cdn}/${doc.path.replace(/^src\//, 'dist/src/')}`;
+		return [`- [${name}](${url}): ${summarize(doc)}`];
+	});
 }
 
 /**
@@ -123,6 +143,7 @@ function buildIndex(groups: GroupDoc[], pkg: PackageInfo): string {
 	const cdn = `https://unpkg.com/${pkg.name}@${pkg.version}`;
 	const components = listComponentLinks(
 		groups.flatMap(({ docs }) => docs),
+		listComponentNames(),
 		cdn
 	);
 	const themeApiUrl = `${cdn}/${THEME_API.replace(/^src\//, 'dist/types/').replace(/\.ts$/, '.d.ts')}`;
@@ -147,21 +168,32 @@ function buildIndex(groups: GroupDoc[], pkg: PackageInfo): string {
 }
 
 /**
- * Reads the consumer pages of `docs/` as one usage guide, one heading level deeper.
+ * Reads the consumer pages of `docs/` as one usage guide, one heading level deeper. Their relative
+ * links point to GitHub, at the tag of the published version.
+ * @param pkg Content of `package.json`.
  * @returns The Markdown of the guide.
  */
-function readGuide(): string {
-	const pages = GUIDE_PAGES.map((page) => read(page).replace(HEADING, '$1# '));
+function readGuide({ repository, version }: PackageInfo): string {
+	const base = repository.url.replace(/^git\+|\.git$/g, '');
+	const pages = GUIDE_PAGES.map((page) =>
+		read(page)
+			.replace(HEADING, '$1# ')
+			.replace(RELATIVE_LINK, (_, target: string) => {
+				const url = new URL(target, `${base}/blob/v${version}/${page}`);
+				return `](${url.href})`;
+			})
+	);
 	return joinSections(pages).trim();
 }
 
 /**
  * Renders the API of every file of a component folder under its name.
  * @param group Documentation of the folder.
+ * @param names Public name of each exported component, by path.
  * @returns The Markdown sections, folder heading first.
  */
-function renderGroup({ name, docs }: GroupDoc): string[] {
-	const sections = docs.map((doc) => renderDoc(doc, 4)).filter(Boolean);
+function renderGroup({ name, docs }: GroupDoc, names: Map<string, string>): string[] {
+	const sections = docs.map((doc) => renderDoc(doc, 4, names.get(doc.path))).filter(Boolean);
 	return [`### ${name}`, ...sections];
 }
 
@@ -172,12 +204,14 @@ function renderGroup({ name, docs }: GroupDoc): string[] {
  * @returns The content of `llms-full.txt`.
  */
 function buildFull(groups: GroupDoc[], pkg: PackageInfo): string {
+	const names = listComponentNames();
+
 	return joinSections([
 		`# ${TITLE}`,
 		`> ${pkg.description}`,
-		readGuide(),
+		readGuide(pkg),
 		'## Components API',
-		...groups.flatMap(renderGroup),
+		...groups.flatMap((group) => renderGroup(group, names)),
 		'## Theming API',
 		renderDoc(readApiDoc(THEME_API), 3),
 		'## Messages API',

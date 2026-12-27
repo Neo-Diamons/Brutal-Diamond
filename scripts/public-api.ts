@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 
 export type Group = {
@@ -23,6 +23,11 @@ export const THEME_API = 'src/styles/theming/theme.ts';
 
 const IGNORED_ENTRY = /\.(test|stories)\.|^(testing|tests|internal|stories)$/;
 const PUBLIC_FILE = /\.svelte(\.ts)?$/;
+const DEFAULT_EXPORT = /\bdefault as (\w+)[^}]*\} from '\.\/(\w+\.svelte)'/g;
+const DEFAULT_IMPORT = /^import (\w+) from '\.\/(\w+\.svelte)';/gm;
+const NAMESPACE_EXPORT = /^export \* as (\w+) from '\.\/parts';/m;
+const NAMESPACE_OBJECT = /^export const (\w+) = \{([\s\S]*?)^\};/m;
+const NAMESPACE_ENTRY = /(\w+): (\w+)/g;
 const MODULE_SCRIPT = /<script[^>]*\bmodule\b[^>]*>([\s\S]*?)^<\/script>/m;
 const IMPORT = /^import [\s\S]*?;\n/gm;
 const PRIVATE_BLOCK = /^(?:\/\*\*[\s\S]*?\*\/\n)?(?:const|class|function) /;
@@ -70,6 +75,55 @@ export function listGroups(): Group[] {
 		.filter((entry) => entry.isDirectory())
 		.map(({ name }) => ({ name, files: listPublicFiles(join(PRIMITIVES, name)) }))
 		.filter(({ files }) => files.length > 0);
+}
+
+/**
+ * Reads the components that the `index.ts` of a folder exports.
+ * @param dir Repo-relative folder.
+ * @returns Pairs of a repo-relative component path and its public name, such as `Card.Root`.
+ */
+function readExports(dir: string): [string, string][] {
+	const index = read(join(dir, 'index.ts'));
+	const namespace = NAMESPACE_EXPORT.exec(index)?.[1];
+
+	if (namespace) {
+		return [...read(join(dir, 'parts.ts')).matchAll(DEFAULT_EXPORT)].map(([, part, file]) => [
+			join(dir, file),
+			`${namespace}.${part}`
+		]);
+	}
+
+	const direct = [...index.matchAll(DEFAULT_EXPORT)].map(([, name, file]): [string, string] => [
+		join(dir, file),
+		name
+	]);
+	const [, object, entries = ''] = NAMESPACE_OBJECT.exec(index) ?? [];
+	const imports = new Map(
+		[...index.matchAll(DEFAULT_IMPORT)].map(([, local, file]) => [local, join(dir, file)])
+	);
+	const parts = [...entries.matchAll(NAMESPACE_ENTRY)].flatMap(
+		([, part, local]): [string, string][] => {
+			const path = imports.get(local);
+			return path ? [[path, `${object}.${part}`]] : [];
+		}
+	);
+
+	return [...direct, ...parts];
+}
+
+/**
+ * Names every component that users can import.
+ * @param dir Repo-relative folder to search, recursively.
+ * @returns The public name of each exported component, by repo-relative path.
+ */
+export function listComponentNames(dir = PRIMITIVES): Map<string, string> {
+	const names = new Map(existsSync(join(ROOT, dir, 'index.ts')) ? readExports(dir) : []);
+
+	for (const entry of listEntries(dir).filter((entry) => entry.isDirectory())) {
+		for (const [path, name] of listComponentNames(join(dir, entry.name))) names.set(path, name);
+	}
+
+	return names;
 }
 
 /**
