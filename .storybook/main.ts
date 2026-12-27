@@ -5,8 +5,27 @@ import path from 'node:path';
 const coverageDir = path.join(import.meta.dirname, '../coverage');
 
 const config: StorybookConfig = {
-	stories: ['../src/**/*.stories.@(js|ts|svelte)'],
-	storySorts: [{ method: 'alphabetical', order: ['Gallery'] }],
+	stories: ['../src/**/*.stories.@(js|ts|svelte)', './pages/*.mdx'],
+	storySorts: [
+		{
+			method: 'alphabetical',
+			order: [
+				'Gallery',
+				'Docs',
+				[
+					'Introduction',
+					'Getting started',
+					'Components',
+					'Styling',
+					'Theming',
+					'Upgrading',
+					'Changelog',
+					'Contributing',
+					'Conventions'
+				]
+			]
+		}
+	],
 	addons: ['@storybook/addon-vitest', '@storybook/addon-a11y', '@storybook/addon-docs'],
 	staticDirs: existsSync(coverageDir) ? [{ from: coverageDir, to: '/coverage' }] : [],
 	framework: '@storybook/svelte-vite',

@@ -53,6 +53,9 @@ src/primitives/<name>/
   `<Card.Header>`. Part files are named `CardRoot.svelte`, `CardHeader.svelte`; their prop types
   `CardRootProps`, `CardHeaderProps` are exported next to the namespace.
 
+The Markdown files of the repository show in Storybook under `Docs`, one page each in
+`.storybook/pages/`. A new file needs its page and an entry in the `pages` of `guide.ts`.
+
 Shared code follows the same `tests/` and `tests/harness/` layout:
 
 ```
