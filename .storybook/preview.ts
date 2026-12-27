@@ -22,6 +22,7 @@ import { SyntaxHighlighter } from 'storybook/internal/components';
 import { definePreview } from '@storybook/svelte-vite';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
+import { docsPage } from './docs-page';
 
 SyntaxHighlighter.registerLanguage('svelte', svelte);
 
@@ -84,7 +85,11 @@ export default definePreview({
 		a11y: {
 			test: 'error'
 		},
-		docs: { source: { language: 'svelte' as 'html', transform: alignSpreadProps } }
+		docs: {
+			page: docsPage,
+			stories: { filter: (story: { name: string }) => story.name !== 'Usage' },
+			source: { language: 'svelte' as 'html', transform: alignSpreadProps }
+		}
 	},
 	globalTypes: {
 		theme: {
