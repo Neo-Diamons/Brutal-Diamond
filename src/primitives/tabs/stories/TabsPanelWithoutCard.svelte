@@ -1,10 +1,12 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import Tabs from '#lib/primitives/tabs/TabsRoot.svelte';
 	import TabList from '#lib/primitives/tabs/TabsList.svelte';
 	import Tab from '#lib/primitives/tabs/TabsTab.svelte';
 	import TabPanel from '#lib/primitives/tabs/TabsPanel.svelte';
+
 	import { P } from '#lib/primitives/typography';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Tabs> = $props();
 

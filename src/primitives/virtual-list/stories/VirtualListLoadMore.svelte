@@ -1,15 +1,16 @@
 <script lang="ts">
+	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
+
 	import { Avatar } from '#lib/primitives/avatar';
 	import { List } from '#lib/primitives/list';
-	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
 	import { Button } from '#lib/primitives/button';
 	import { H2 } from '#lib/primitives/typography';
 	import { Notice } from '#lib/primitives/notice';
 	import { Spinner } from '#lib/primitives/spinner';
-	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
+
+	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
 
 	const pageSize = 30;
-
 	const total = 150;
 
 	function fetchPage(from: number, count: number): Promise<number[]> {
@@ -19,7 +20,6 @@
 	}
 
 	let loaded = $state(Array.from({ length: pageSize }, (_, id) => id));
-
 	let loading = $state(false);
 
 	async function loadMore(): Promise<void> {
@@ -31,9 +31,7 @@
 	}
 
 	const firstNames = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis', 'Barbara', 'Ken'];
-
 	const lastNames = ['Lovelace', 'Hopper', 'Turing', 'Torvalds', 'Hamilton', 'Ritchie', 'Liskov'];
-
 	const roles = ['Engineer', 'Designer', 'Product manager', 'Support', 'Researcher'];
 
 	const people = Array.from({ length: 10000 }, (_, index) => ({

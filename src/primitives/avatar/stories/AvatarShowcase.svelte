@@ -1,11 +1,10 @@
 <script lang="ts">
+	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
+
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
-	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { P, H3, Caption } from '#lib/primitives/typography';
 
 	const backups = ['Grace Hopper', 'Alan Turing', 'Barbara Liskov'];
 </script>

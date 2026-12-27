@@ -1,7 +1,8 @@
 <script lang="ts">
+	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
-	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
 

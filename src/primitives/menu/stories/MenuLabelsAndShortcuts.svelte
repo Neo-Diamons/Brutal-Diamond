@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Menu } from '#lib/primitives/menu/index';
+
 	import ArrowClockwiseIcon from 'phosphor-svelte/lib/ArrowClockwiseIcon';
 	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
 	import PencilSimpleIcon from 'phosphor-svelte/lib/PencilSimpleIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
-	import { Menu } from '#lib/primitives/menu/index';
 
 	let args = $props();
 </script>

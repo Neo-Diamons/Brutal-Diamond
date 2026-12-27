@@ -1,7 +1,8 @@
 <script lang="ts">
+	import Switch from '#lib/primitives/form/switch/Switch.svelte';
+
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
-	import Switch from '#lib/primitives/form/switch/Switch.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
 

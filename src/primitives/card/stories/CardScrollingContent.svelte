@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { Card } from '#lib/primitives/card';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
-	import { Card } from '#lib/primitives/card';
 </script>
 
 <Card.Root style="max-height: 21rem; max-width: 24rem">

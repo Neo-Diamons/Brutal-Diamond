@@ -1,9 +1,11 @@
 <script lang="ts">
+	import Spinner from '#lib/primitives/spinner/Spinner.svelte';
+
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
-	import Spinner from '#lib/primitives/spinner/Spinner.svelte';
 	import { Caption, H3 } from '#lib/primitives/typography';
+
 	import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
 	import CircleDashedIcon from 'phosphor-svelte/lib/CircleDashedIcon';
 	import GlobeIcon from 'phosphor-svelte/lib/GlobeIcon';

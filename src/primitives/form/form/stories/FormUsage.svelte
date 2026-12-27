@@ -1,8 +1,10 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import Form from '#lib/primitives/form/form/Form.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
-	import Form from '#lib/primitives/form/form/Form.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let { onsubmit }: ComponentProps<typeof Form> = $props();
 </script>

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Link from '#lib/primitives/typography/link/Link.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
+
+	import Link from '#lib/primitives/typography/link/Link.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { P, H3 } from '#lib/primitives/typography';
 </script>
 
 <div style="display: flex; flex-direction: column; gap: var(--gap-md); width: min(22rem, 90vw)">

@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Combobox } from '#lib/primitives/form/combobox';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { Combobox } from '#lib/primitives/form/combobox';
 	import { Caption, H3 } from '#lib/primitives/typography';
 
 	const teams = [
@@ -34,7 +35,6 @@
 	];
 
 	let reviewers = $state(['grace']);
-
 	let labels = $state(['Bug', 'Checkout']);
 </script>
 

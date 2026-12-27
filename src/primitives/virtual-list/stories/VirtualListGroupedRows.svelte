@@ -1,9 +1,11 @@
 <script lang="ts">
+	import VirtualList, {
+		type VirtualListMetrics
+	} from '#lib/primitives/virtual-list/VirtualList.svelte';
+
 	import { Badge } from '#lib/primitives/badge';
 	import { Card } from '#lib/primitives/card';
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
-	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
-	import { type VirtualListMetrics } from '#lib/primitives/virtual-list/VirtualList.svelte';
 
 	const placeholder = primaryImage(400, 400);
 
@@ -16,9 +18,7 @@
 	}));
 
 	const minCardWidth = 120;
-
 	const headerHeight = 40;
-
 	const captionHeight = 64;
 
 	function gridOf({ width, gap }: VirtualListMetrics): {

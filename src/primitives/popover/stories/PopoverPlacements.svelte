@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Button from '#lib/primitives/button/Button.svelte';
 	import Popover from '#lib/primitives/popover/Popover.svelte';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+
+	import Button from '#lib/primitives/button/Button.svelte';
+	import { P, H3 } from '#lib/primitives/typography';
 </script>
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-md)">

@@ -1,16 +1,18 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import RailRoot from '#lib/primitives/layout/rail/RailRoot.svelte';
 	import { Rail } from '#lib/primitives/layout/rail/index';
+
 	import { Shell } from '#lib/primitives/layout/shell';
 	import { Sidebar } from '#lib/primitives/layout/sidebar';
+	import { Notice } from '#lib/primitives/notice';
+
+	import type { ComponentProps } from 'svelte';
 	import ChartBarIcon from 'phosphor-svelte/lib/ChartBarIcon';
 	import PaperPlaneIcon from 'phosphor-svelte/lib/PaperPlaneIcon';
 	import UsersIcon from 'phosphor-svelte/lib/UsersIcon';
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
 	import TrayIcon from 'phosphor-svelte/lib/TrayIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
-	import { Notice } from '#lib/primitives/notice';
 
 	let args: ComponentProps<typeof RailRoot> = $props();
 

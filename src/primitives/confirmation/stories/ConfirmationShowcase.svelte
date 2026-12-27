@@ -1,10 +1,12 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import Confirmation from '#lib/primitives/confirmation/Confirmation.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Notice from '#lib/primitives/notice/Notice.svelte';
-	import Confirmation from '#lib/primitives/confirmation/Confirmation.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
+
+	import type { ComponentProps } from 'svelte';
 
 	let { onconfirm }: ComponentProps<typeof Confirmation> = $props();
 

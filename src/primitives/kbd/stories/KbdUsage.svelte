@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import Kbd from '#lib/primitives/kbd/Kbd.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Kbd> = $props();
 </script>

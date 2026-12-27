@@ -4,7 +4,6 @@
 	let channels = $state({ email: true, sms: false });
 
 	const allChannels = $derived(channels.email && channels.sms);
-
 	const someChannels = $derived((channels.email || channels.sms) && !allChannels);
 
 	function toggleChannels(): void {

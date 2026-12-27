@@ -1,12 +1,14 @@
 <script lang="ts">
+	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
+
 	import { Card } from '#lib/primitives/card';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
-	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Notice from '#lib/primitives/notice/Notice.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
-	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
 	import { H3, P } from '#lib/primitives/typography';
+
+	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import ShoppingCartIcon from 'phosphor-svelte/lib/ShoppingCartIcon';
 	import TrashIcon from 'phosphor-svelte/lib/TrashIcon';
 

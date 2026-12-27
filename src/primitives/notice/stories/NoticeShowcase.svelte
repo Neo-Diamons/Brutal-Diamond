@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Button from '#lib/primitives/button/Button.svelte';
 	import Notice from '#lib/primitives/notice/Notice.svelte';
+
+	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { P, H3 } from '#lib/primitives/typography';
 
 	let retried = $state(false);
 </script>

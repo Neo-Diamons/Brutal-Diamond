@@ -1,8 +1,9 @@
 <script lang="ts">
+	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
+
 	import { Avatar } from '#lib/primitives/avatar';
 	import { List } from '#lib/primitives/list';
 	import { Spinner } from '#lib/primitives/spinner';
-	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
 
 	const pageSize = 30;
 
@@ -13,7 +14,6 @@
 	}
 
 	let streamed = $state(Array.from({ length: pageSize }, (_, id) => id));
-
 	let streaming = $state(false);
 
 	async function streamMore(): Promise<void> {
@@ -25,9 +25,7 @@
 	}
 
 	const firstNames = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis', 'Barbara', 'Ken'];
-
 	const lastNames = ['Lovelace', 'Hopper', 'Turing', 'Torvalds', 'Hamilton', 'Ritchie', 'Liskov'];
-
 	const roles = ['Engineer', 'Designer', 'Product manager', 'Support', 'Researcher'];
 
 	const people = Array.from({ length: 10000 }, (_, index) => ({

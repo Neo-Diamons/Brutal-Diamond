@@ -1,7 +1,8 @@
 <script lang="ts">
-	import Button from '#lib/primitives/button/Button.svelte';
 	import Toaster from '#lib/primitives/toast/Toaster.svelte';
 	import { toaster } from '#lib/primitives/toast/toaster.svelte';
+
+	import Button from '#lib/primitives/button/Button.svelte';
 </script>
 
 <div style="display: flex; gap: 1rem; padding: 1rem">

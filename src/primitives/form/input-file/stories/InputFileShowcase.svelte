@@ -1,7 +1,8 @@
 <script lang="ts">
+	import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
-	import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
 </script>

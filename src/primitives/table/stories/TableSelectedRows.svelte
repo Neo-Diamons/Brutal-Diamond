@@ -1,6 +1,7 @@
 <script lang="ts">
-	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import { Table } from '#lib/primitives/table';
+
+	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 
 	const people = [
 		{
@@ -72,7 +73,6 @@
 	let selected = $state<string[]>(['Grace Hopper']);
 
 	const allSelected = $derived(selected.length === people.length);
-
 	const someSelected = $derived(selected.length > 0 && !allSelected);
 
 	function toggleAll(): void {

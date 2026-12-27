@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { P } from '#lib/primitives/typography';
 	import { Drawer } from '#lib/primitives/drawer';
+
+	import { P } from '#lib/primitives/typography';
 </script>
 
 <div class="grid">

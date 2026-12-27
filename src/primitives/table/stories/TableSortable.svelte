@@ -69,7 +69,6 @@
 	];
 
 	let sortKey = $state<'name' | 'tasks' | 'hours'>('name');
-
 	let direction = $state<'ascending' | 'descending'>('ascending');
 
 	const sorted = $derived(

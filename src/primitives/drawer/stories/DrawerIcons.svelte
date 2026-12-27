@@ -1,10 +1,12 @@
 <script lang="ts">
-	import FunnelIcon from 'phosphor-svelte/lib/FunnelIcon';
+	import { Drawer } from '#lib/primitives/drawer/index';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
-	import { Drawer } from '#lib/primitives/drawer/index';
+
+	import FunnelIcon from 'phosphor-svelte/lib/FunnelIcon';
 </script>
 
 {#snippet page()}

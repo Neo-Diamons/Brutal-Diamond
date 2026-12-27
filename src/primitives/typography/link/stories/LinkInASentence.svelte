@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { P } from '#lib/primitives/typography/p';
 	import Link from '#lib/primitives/typography/link/Link.svelte';
+
+	import { P } from '#lib/primitives/typography/p';
 </script>
 
 <div style="width: 32rem">

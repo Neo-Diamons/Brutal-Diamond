@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { toaster } from '#lib/primitives/toast/toaster.svelte';
+	import Toaster from '#lib/primitives/toast/Toaster.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
-	import { toaster } from '#lib/primitives/toast/toaster.svelte';
-	import Toaster from '#lib/primitives/toast/Toaster.svelte';
 
 	let url = $state('https://api.example.com');
 </script>

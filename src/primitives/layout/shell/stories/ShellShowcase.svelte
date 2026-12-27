@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
 	import { Shell } from '#lib/primitives/layout/shell/index';
+
 	import { Navbar } from '#lib/primitives/layout/navbar';
 	import { Rail } from '#lib/primitives/layout/rail';
 	import { Sidebar } from '#lib/primitives/layout/sidebar';
@@ -16,6 +16,8 @@
 	import Progress from '#lib/primitives/progress/Progress.svelte';
 	import Toaster from '#lib/primitives/toast/Toaster.svelte';
 	import { toaster } from '#lib/primitives/toast/toaster.svelte';
+
+	import type { Component } from 'svelte';
 	import CalendarBlankIcon from 'phosphor-svelte/lib/CalendarBlankIcon';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';
@@ -30,7 +32,6 @@
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
 
 	let projectName = $state('');
-
 	let rollout = $state(50);
 
 	function createProject(): void {
@@ -39,7 +40,6 @@
 	}
 
 	let section = $state('overview');
-
 	let navOpen = $state(true);
 
 	function pick(next: string): void {
@@ -48,13 +48,9 @@
 	}
 
 	let page = $state('dashboard');
-
 	let narrow = $state(false);
-
 	let emailAlerts = $state(true);
-
 	let weeklyDigest = $state(false);
-
 	let compactLists = $state(false);
 
 	const goTo = (next: string) => (event: MouseEvent) => {

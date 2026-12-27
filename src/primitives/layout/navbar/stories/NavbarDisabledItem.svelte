@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Navbar } from '#lib/primitives/layout/navbar/index';
+
 	import type { ComponentProps } from 'svelte';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
-	import { Navbar } from '#lib/primitives/layout/navbar/index';
 
 	let args: ComponentProps<typeof Navbar.Root> = $props();
 

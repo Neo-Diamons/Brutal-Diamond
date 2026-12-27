@@ -1,15 +1,16 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
-	import Button from '#lib/primitives/button/Button.svelte';
 	import Accordion from '#lib/primitives/accordion/AccordionRoot.svelte';
 	import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
+
+	import Button from '#lib/primitives/button/Button.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Accordion> = $props();
 
 	let accordion: Accordion | undefined = $state();
 
 	type Status = 'OK' | 'WARN' | 'FAILED' | 'SKIPPED';
-
 	type Step = { title: string; status: Status; duration: string; log: string };
 
 	const steps: Step[] = [

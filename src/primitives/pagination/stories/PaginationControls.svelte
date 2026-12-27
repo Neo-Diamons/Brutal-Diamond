@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import Pagination from '#lib/primitives/pagination/Pagination.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let { onpagechange }: ComponentProps<typeof Pagination> = $props();
 </script>

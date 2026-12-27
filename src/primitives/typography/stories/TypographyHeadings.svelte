@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { H1 } from '#lib/primitives/typography';
-	import { H2 } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { H1, H2, H3 } from '#lib/primitives/typography';
 </script>
 
 <div style="width: 32rem">

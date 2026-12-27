@@ -1,16 +1,16 @@
 <script lang="ts">
 	import Button from '#lib/primitives/button/Button.svelte';
+
 	import Spinner from '#lib/primitives/spinner/Spinner.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { P, H3 } from '#lib/primitives/typography';
+
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import LinkIcon from 'phosphor-svelte/lib/LinkIcon';
 	import RocketLaunchIcon from 'phosphor-svelte/lib/RocketLaunchIcon';
 	import StarIcon from 'phosphor-svelte/lib/StarIcon';
 
 	let starred = $state(false);
-
 	let status = $state<'idle' | 'running' | 'done'>('idle');
 
 	function deploy(): void {

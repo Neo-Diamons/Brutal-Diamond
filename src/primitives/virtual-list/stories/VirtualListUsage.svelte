@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
+
 	import { Avatar } from '#lib/primitives/avatar';
 	import { List } from '#lib/primitives/list';
-	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof VirtualList> = $props();
 
 	const firstNames = ['Ada', 'Grace', 'Alan', 'Linus', 'Margaret', 'Dennis', 'Barbara', 'Ken'];
-
 	const lastNames = ['Lovelace', 'Hopper', 'Turing', 'Torvalds', 'Hamilton', 'Ritchie', 'Liskov'];
-
 	const roles = ['Engineer', 'Designer', 'Product manager', 'Support', 'Researcher'];
 
 	const people = Array.from({ length: 10000 }, (_, index) => ({

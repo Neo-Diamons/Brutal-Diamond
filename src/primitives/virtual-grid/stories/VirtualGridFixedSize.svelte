@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
-	import { Card } from '#lib/primitives/card';
 	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
 
-	const placeholder = primaryImage(400, 400);
+	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
+	import { Card } from '#lib/primitives/card';
 
+	const placeholder = primaryImage(400, 400);
 	const tiles = Array.from({ length: 100_000 }, (_, id) => id);
 </script>
 

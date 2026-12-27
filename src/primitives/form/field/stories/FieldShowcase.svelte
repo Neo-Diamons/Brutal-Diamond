@@ -1,7 +1,8 @@
 <script lang="ts">
+	import Field from '#lib/primitives/form/field/Field.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
-	import Field from '#lib/primitives/form/field/Field.svelte';
 	import Form from '#lib/primitives/form/form/Form.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
 	import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
@@ -11,13 +12,9 @@
 	const minAbout = 20;
 
 	let submitted = $state(false);
-
 	let saved = $state(false);
-
 	let name = $state('');
-
 	let address = $state('');
-
 	let about = $state('');
 
 	const nameError = $derived(submitted && !name.trim() ? 'Name your workspace.' : undefined);

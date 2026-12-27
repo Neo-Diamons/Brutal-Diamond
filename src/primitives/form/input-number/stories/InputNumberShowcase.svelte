@@ -1,15 +1,13 @@
 <script lang="ts">
+	import InputNumber from '#lib/primitives/form/input-number/InputNumber.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
-	import InputNumber from '#lib/primitives/form/input-number/InputNumber.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { H3 } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { H3, Caption } from '#lib/primitives/typography';
 
 	let seats = $state<number | null>(5);
-
 	let price = $state<number | null>(12);
-
 	let discount = $state<number | null>(10);
 
 	const total = $derived(((seats ?? 0) * (price ?? 0) * (1 - (discount ?? 0) / 100)).toFixed(2));

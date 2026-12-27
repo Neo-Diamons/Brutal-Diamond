@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { P } from '#lib/primitives/typography';
-	import { Label } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { P, Label, Caption } from '#lib/primitives/typography';
 </script>
 
 <div style="display: flex; flex-direction: column; gap: var(--gap-lg); width: 32rem">

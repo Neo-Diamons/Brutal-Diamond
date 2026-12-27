@@ -1,13 +1,12 @@
 <script lang="ts">
-	import EyeIcon from 'phosphor-svelte/lib/EyeIcon';
 	import { Menu } from '#lib/primitives/menu/index';
+
+	import EyeIcon from 'phosphor-svelte/lib/EyeIcon';
 
 	let args = $props();
 
 	let showGrid = $state(true);
-
 	let showRulers = $state(false);
-
 	let sort = $state('name');
 </script>
 

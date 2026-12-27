@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { List } from '#lib/primitives/list';
 	import { Sidebar } from '#lib/primitives/layout/sidebar';
+
+	import { List } from '#lib/primitives/list';
 	import { Shell } from '#lib/primitives/layout/shell';
 </script>
 

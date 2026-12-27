@@ -1,13 +1,14 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
-	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Accordion from '#lib/primitives/accordion/AccordionRoot.svelte';
 	import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
+
+	import Badge from '#lib/primitives/badge/Badge.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Accordion> = $props();
 
 	type Status = 'OK' | 'WARN' | 'FAILED' | 'SKIPPED';
-
 	type Step = { title: string; status: Status; duration: string; log: string };
 
 	const variants = {

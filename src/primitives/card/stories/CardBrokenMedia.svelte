@@ -1,6 +1,7 @@
 <script lang="ts">
-	import P from '#lib/primitives/typography/p/P.svelte';
 	import { Card } from '#lib/primitives/card';
+
+	import P from '#lib/primitives/typography/p/P.svelte';
 </script>
 
 <div style="width: 24rem">

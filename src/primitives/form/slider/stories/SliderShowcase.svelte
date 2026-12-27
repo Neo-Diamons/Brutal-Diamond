@@ -1,13 +1,12 @@
 <script lang="ts">
+	import Slider from '#lib/primitives/form/slider/Slider.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
-	import Slider from '#lib/primitives/form/slider/Slider.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { H3 } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { H3, Caption } from '#lib/primitives/typography';
 
 	let instances = $state(3);
-
 	let memory = $state(4);
 
 	const cost = $derived(instances * memory * 3);

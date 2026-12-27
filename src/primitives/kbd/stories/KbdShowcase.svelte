@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Separator from '#lib/primitives/separator/Separator.svelte';
 	import Kbd from '#lib/primitives/kbd/Kbd.svelte';
+
+	import Separator from '#lib/primitives/separator/Separator.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { P, H3 } from '#lib/primitives/typography';
 
 	const shortcuts = [
 		{ action: 'Search projects', keys: ['⌘', 'K'] },

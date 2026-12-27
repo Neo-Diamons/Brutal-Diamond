@@ -1,9 +1,11 @@
 <script lang="ts">
+	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
+
 	import { Button } from '#lib/primitives/button';
 	import { Switch } from '#lib/primitives/form';
 	import { H2 } from '#lib/primitives/typography';
+
 	import XIcon from 'phosphor-svelte/lib/XIcon';
-	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
 
 	let fullOpen = $state(false);
 

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Badge from '#lib/primitives/badge/Badge.svelte';
+
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
 

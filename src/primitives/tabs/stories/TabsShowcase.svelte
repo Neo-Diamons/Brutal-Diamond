@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Progress from '#lib/primitives/progress/Progress.svelte';
-	import Switch from '#lib/primitives/form/switch/Switch.svelte';
 	import Tabs from '#lib/primitives/tabs/TabsRoot.svelte';
 	import TabList from '#lib/primitives/tabs/TabsList.svelte';
 	import Tab from '#lib/primitives/tabs/TabsTab.svelte';
 	import TabPanel from '#lib/primitives/tabs/TabsPanel.svelte';
+
+	import Progress from '#lib/primitives/progress/Progress.svelte';
+	import Switch from '#lib/primitives/form/switch/Switch.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { List } from '#lib/primitives/list';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { P, H3 } from '#lib/primitives/typography';
 
 	let tab = $state('overview');
 </script>

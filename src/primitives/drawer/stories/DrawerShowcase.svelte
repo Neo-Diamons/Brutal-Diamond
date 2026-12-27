@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { Drawer } from '#lib/primitives/drawer';
+
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Switch from '#lib/primitives/form/switch/Switch.svelte';
-	import { Drawer } from '#lib/primitives/drawer';
 	import { List } from '#lib/primitives/list';
 	import { H3 } from '#lib/primitives/typography';
 
@@ -13,7 +14,6 @@
 	];
 
 	let failedOnly = $state(false);
-
 	let durations = $state(true);
 
 	const shown = $derived(steps.filter((step) => !failedOnly || step.failed));

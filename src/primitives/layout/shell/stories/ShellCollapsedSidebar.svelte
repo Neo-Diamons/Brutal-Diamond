@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
 	import { Shell } from '#lib/primitives/layout/shell/index';
+
 	import { Rail } from '#lib/primitives/layout/rail';
 	import { Sidebar } from '#lib/primitives/layout/sidebar';
 	import { Badge, type BadgeVariant } from '#lib/primitives/badge';
@@ -9,6 +9,8 @@
 	import { List } from '#lib/primitives/list';
 	import { Notice } from '#lib/primitives/notice';
 	import { Caption, H1, H2 } from '#lib/primitives/typography';
+
+	import type { Component } from 'svelte';
 	import CalendarBlankIcon from 'phosphor-svelte/lib/CalendarBlankIcon';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import ListChecksIcon from 'phosphor-svelte/lib/ListChecksIcon';

@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { skeleton } from '#lib/primitives/skeleton/Skeleton.svelte';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
-	import { skeleton } from '#lib/primitives/skeleton/Skeleton.svelte';
 	import { Caption, H3, P } from '#lib/primitives/typography';
 
 	const comments = [

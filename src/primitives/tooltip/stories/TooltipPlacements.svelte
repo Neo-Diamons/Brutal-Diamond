@@ -1,6 +1,7 @@
 <script lang="ts">
-	import Button from '#lib/primitives/button/Button.svelte';
 	import Tooltip from '#lib/primitives/tooltip/Tooltip.svelte';
+
+	import Button from '#lib/primitives/button/Button.svelte';
 </script>
 
 <div class="cross">

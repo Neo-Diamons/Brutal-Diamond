@@ -1,10 +1,10 @@
 <script lang="ts">
+	import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
-	import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { H3 } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { H3, Caption } from '#lib/primitives/typography';
 
 	let reply = $state('');
 </script>

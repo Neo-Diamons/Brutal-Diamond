@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { Menu } from '#lib/primitives/menu/index';
+
 	import ExportIcon from 'phosphor-svelte/lib/ExportIcon';
 	import FilePdfIcon from 'phosphor-svelte/lib/FilePdfIcon';
 	import FilePlusIcon from 'phosphor-svelte/lib/FilePlusIcon';
 	import ImageIcon from 'phosphor-svelte/lib/ImageIcon';
 	import PrinterIcon from 'phosphor-svelte/lib/PrinterIcon';
-	import { Menu } from '#lib/primitives/menu/index';
 
 	let args = $props();
 </script>

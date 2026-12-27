@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Radio } from '#lib/primitives/form/radio';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
-	import { Radio } from '#lib/primitives/form/radio';
 
 	const plans = [
 		{ id: 'hobby', name: 'Hobby', price: 0 },

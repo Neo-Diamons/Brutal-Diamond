@@ -1,18 +1,19 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import { Card } from '#lib/primitives/card';
-	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
 	import { Button } from '#lib/primitives/button';
 	import { H2 } from '#lib/primitives/typography';
 	import { Notice } from '#lib/primitives/notice';
 	import { Spinner } from '#lib/primitives/spinner';
-	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
+	import type { ComponentProps } from 'svelte';
+	import ArrowsClockwiseIcon from 'phosphor-svelte/lib/ArrowsClockwiseIcon';
 
 	let args: ComponentProps<typeof VirtualGrid> = $props();
 
 	const pageSize = 30;
-
 	const total = 150;
 
 	function fetchPage(from: number, count: number): Promise<number[]> {
@@ -22,7 +23,6 @@
 	}
 
 	let loaded = $state(Array.from({ length: pageSize }, (_, id) => id));
-
 	let loading = $state(false);
 
 	async function loadMore(): Promise<void> {
@@ -34,7 +34,6 @@
 	}
 
 	const placeholder = primaryImage(400, 400);
-
 	const captionHeight = 88;
 </script>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Progress> = $props();
 </script>

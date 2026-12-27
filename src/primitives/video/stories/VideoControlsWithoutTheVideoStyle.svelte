@@ -1,9 +1,10 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
-	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
 	import Video from '#lib/primitives/video/Video.svelte';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 	import { VideoPlayer } from '#lib/primitives/video/player';
+
+	import type { ComponentProps } from 'svelte';
+	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
 
 	let args: ComponentProps<typeof Video> = $props();
 </script>

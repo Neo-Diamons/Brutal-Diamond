@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { Select } from '#lib/primitives/form/select';
+
+	import { Badge } from '#lib/primitives/badge';
+
 	import BookOpenIcon from 'phosphor-svelte/lib/BookOpenIcon';
 	import ListBulletsIcon from 'phosphor-svelte/lib/ListBulletsIcon';
 	import PauseIcon from 'phosphor-svelte/lib/PauseIcon';
-	import { Badge } from '#lib/primitives/badge';
-	import { Select } from '#lib/primitives/form/select';
 </script>
 
 <div style="width: 20rem">

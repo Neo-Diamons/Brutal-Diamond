@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { skeleton } from '#lib/primitives/skeleton/Skeleton.svelte';
+
 	import { Avatar } from '#lib/primitives/avatar';
 	import { Badge } from '#lib/primitives/badge';
 	import { Button } from '#lib/primitives/button';
@@ -7,7 +9,6 @@
 	import { Notice } from '#lib/primitives/notice';
 	import { Progress } from '#lib/primitives/progress';
 	import { H3, Link, P } from '#lib/primitives/typography';
-	import { skeleton } from '#lib/primitives/skeleton/Skeleton.svelte';
 
 	let loading = $state(true);
 </script>

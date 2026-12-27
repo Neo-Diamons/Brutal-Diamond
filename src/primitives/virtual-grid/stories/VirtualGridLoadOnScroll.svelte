@@ -1,9 +1,11 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { Spinner } from '#lib/primitives/spinner';
-	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof VirtualGrid> = $props();
 
@@ -16,7 +18,6 @@
 	}
 
 	let streamed = $state(Array.from({ length: pageSize }, (_, id) => id));
-
 	let streaming = $state(false);
 
 	async function streamMore(): Promise<void> {
@@ -28,9 +29,7 @@
 	}
 
 	const placeholder = primaryImage(400, 400);
-
 	const ratios = [1, 0.75, 1.5, 0.66, 1.78, 0.8];
-
 	const captionHeight = 88;
 
 	function cardHeight(photo: { ratio: number }, width: number): number {

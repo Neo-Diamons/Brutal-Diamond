@@ -1,9 +1,10 @@
 <script lang="ts">
+	import Dialog from '#lib/primitives/dialog/Dialog.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
-	import Dialog from '#lib/primitives/dialog/Dialog.svelte';
 </script>
 
 <div style="display: flex; align-items: center; gap: var(--gap-md)">

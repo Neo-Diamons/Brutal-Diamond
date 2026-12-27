@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import Toast from '#lib/primitives/toast/Toast.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Toast> = $props();
 </script>

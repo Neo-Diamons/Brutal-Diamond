@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Button from '#lib/primitives/button/Button.svelte';
-	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Accordion from '#lib/primitives/accordion/AccordionRoot.svelte';
 	import AccordionItem from '#lib/primitives/accordion/AccordionItem.svelte';
+
+	import Button from '#lib/primitives/button/Button.svelte';
+	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { P } from '#lib/primitives/typography';
-	import { H3 } from '#lib/primitives/typography';
+	import { P, H3 } from '#lib/primitives/typography';
 
 	const steps = [
 		{

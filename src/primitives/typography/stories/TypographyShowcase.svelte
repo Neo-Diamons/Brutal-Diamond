@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { Caption, H1, H2, H3, Link, P } from '#lib/primitives/typography';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Notice from '#lib/primitives/notice/Notice.svelte';
 	import Separator from '#lib/primitives/separator/Separator.svelte';
-	import { Caption, H1, H2, H3, Link, P } from '#lib/primitives/typography';
 
 	const figures = [
 		{ value: '2×', label: 'Faster deploys' },

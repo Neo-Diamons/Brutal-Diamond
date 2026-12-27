@@ -1,9 +1,11 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import Popover from '#lib/primitives/popover/Popover.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
-	import Popover from '#lib/primitives/popover/Popover.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Popover> = $props();
 

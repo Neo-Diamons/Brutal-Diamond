@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { List } from '#lib/primitives/list';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { List } from '#lib/primitives/list';
 	import { H3 } from '#lib/primitives/typography';
 
 	const folders = [

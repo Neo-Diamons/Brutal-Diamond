@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Drawer } from '#lib/primitives/drawer/index';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
-	import { Drawer } from '#lib/primitives/drawer/index';
 </script>
 
 {#snippet page()}

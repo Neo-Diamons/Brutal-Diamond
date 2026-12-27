@@ -1,14 +1,15 @@
 <script lang="ts">
-	import Button from '#lib/primitives/button/Button.svelte';
 	import Dialog from '#lib/primitives/dialog/Dialog.svelte';
+
+	import Button from '#lib/primitives/button/Button.svelte';
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
+
 	import UserPlusIcon from 'phosphor-svelte/lib/UserPlusIcon';
 
 	let members = $state(['Ada Lovelace', 'Grace Hopper']);
-
 	let name = $state('');
 
 	function invite(): void {

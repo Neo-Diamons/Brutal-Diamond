@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import { Navbar } from '#lib/primitives/layout/navbar/index';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Input from '#lib/primitives/form/input/Input.svelte';
@@ -7,20 +8,18 @@
 	import { List } from '#lib/primitives/list';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
 	import { H1 } from '#lib/primitives/typography';
+
+	import type { ComponentProps } from 'svelte';
 	import ChatCircleIcon from 'phosphor-svelte/lib/ChatCircleIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 	import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
 	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
-	import { Navbar } from '#lib/primitives/layout/navbar/index';
 
 	let args: ComponentProps<typeof Navbar.Root> = $props();
 
 	let value = $state('home');
-
 	let query = $state('');
-
 	let push = $state(true);
-
 	let digest = $state(false);
 
 	const projects = ['Checkout redesign', 'Design system', 'Mobile app', 'Billing API'];

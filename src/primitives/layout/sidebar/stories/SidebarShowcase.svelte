@@ -1,18 +1,20 @@
 <script lang="ts">
-	import { Card } from '#lib/primitives/card';
-	import Progress from '#lib/primitives/progress/Progress.svelte';
-	import { H1, H2 } from '#lib/primitives/typography';
-	import type { ComponentProps } from 'svelte';
 	import SidebarRoot from '#lib/primitives/layout/sidebar/SidebarRoot.svelte';
 	import SidebarHeader from '#lib/primitives/layout/sidebar/SidebarHeader.svelte';
 	import SidebarContent from '#lib/primitives/layout/sidebar/SidebarContent.svelte';
 	import SidebarGroup from '#lib/primitives/layout/sidebar/SidebarGroup.svelte';
-	import { Shell } from '#lib/primitives/layout/shell';
 	import SidebarToggle from '#lib/primitives/layout/sidebar/SidebarToggle.svelte';
-	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
+
+	import { Card } from '#lib/primitives/card';
+	import Progress from '#lib/primitives/progress/Progress.svelte';
+	import { H1, H2 } from '#lib/primitives/typography';
+	import { Shell } from '#lib/primitives/layout/shell';
 	import { Input } from '#lib/primitives/form';
 	import { List } from '#lib/primitives/list';
 	import { Notice } from '#lib/primitives/notice';
+
+	import type { ComponentProps } from 'svelte';
+	import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
 
 	let args: ComponentProps<typeof SidebarRoot> = $props();
 

@@ -1,15 +1,17 @@
 <script lang="ts">
+	import { Rail } from '#lib/primitives/layout/rail';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Badge, { type BadgeVariant } from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Switch from '#lib/primitives/form/switch/Switch.svelte';
 	import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
-	import { Rail } from '#lib/primitives/layout/rail';
 	import { Shell } from '#lib/primitives/layout/shell';
 	import { List } from '#lib/primitives/list';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
 	import { Caption, H1, H2 } from '#lib/primitives/typography';
+
 	import FolderIcon from 'phosphor-svelte/lib/FolderIcon';
 	import GearIcon from 'phosphor-svelte/lib/GearIcon';
 	import PaperPlaneTiltIcon from 'phosphor-svelte/lib/PaperPlaneTiltIcon';
@@ -82,7 +84,6 @@
 	];
 
 	let mentions = $state(true);
-
 	let digest = $state(false);
 </script>
 

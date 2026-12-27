@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Button from '#lib/primitives/button/Button.svelte';
+
 	import ListIcon from 'phosphor-svelte/lib/ListIcon';
 
 	let { onclick }: { onclick?: (event: MouseEvent) => void } = $props();

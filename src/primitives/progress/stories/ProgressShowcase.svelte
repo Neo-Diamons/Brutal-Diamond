@@ -1,7 +1,8 @@
 <script lang="ts">
+	import Progress from '#lib/primitives/progress/Progress.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Notice from '#lib/primitives/notice/Notice.svelte';
-	import Progress from '#lib/primitives/progress/Progress.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
 

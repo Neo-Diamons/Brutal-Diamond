@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import { Card } from '#lib/primitives/card';
-	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof VirtualGrid> = $props();
 
 	const placeholder = primaryImage(400, 400);
-
 	const ratios = [1, 0.75, 1.5, 0.66, 1.78, 0.8];
-
 	const captionHeight = 88;
 
 	const photos = Array.from({ length: 5000 }, (_, index) => ({

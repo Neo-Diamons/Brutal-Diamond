@@ -1,20 +1,17 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
-	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
 	import Video from '#lib/primitives/video/Video.svelte';
 	import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
 	import { VideoMenu } from '#lib/primitives/video/menu';
 
+	import type { ComponentProps } from 'svelte';
+	import ArrowCounterClockwiseIcon from 'phosphor-svelte/lib/ArrowCounterClockwiseIcon';
+
 	let args: ComponentProps<typeof Video> = $props();
 
 	let looping = $state(false);
-
 	let quality = $state('720p');
-
 	let brightness = $state(1);
-
 	let subtitles = $state('Off');
-
 	let subtitleSize = $state('Medium');
 
 	function resetSettings(): void {

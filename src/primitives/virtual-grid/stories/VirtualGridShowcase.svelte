@@ -1,14 +1,13 @@
 <script lang="ts">
 	import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
+
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import { Card } from '#lib/primitives/card';
 
 	const image = primaryImage(400, 180);
-
 	const kinds = ['Blog', 'Store', 'Dashboard', 'Portfolio', 'Docs'];
-
 	const stacks = ['Svelte', 'Node', 'Static'];
 
 	const templates = Array.from({ length: 2000 }, (_, index) => ({

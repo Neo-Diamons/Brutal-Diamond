@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof InputFile> = $props();
 </script>

@@ -1,6 +1,7 @@
 <script lang="ts">
-	import Input from '#lib/primitives/form/input/Input.svelte';
 	import Field from '#lib/primitives/form/field/Field.svelte';
+
+	import Input from '#lib/primitives/form/input/Input.svelte';
 </script>
 
 <div style="display: flex; flex-direction: column; gap: var(--form-gap); width: 22rem">

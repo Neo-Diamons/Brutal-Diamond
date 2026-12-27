@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { P } from '#lib/primitives/typography';
-	import { H1 } from '#lib/primitives/typography';
 	import { Shell } from '#lib/primitives/layout/shell';
+
+	import { P, H1 } from '#lib/primitives/typography';
 </script>
 
 <div style="height: 100vh">

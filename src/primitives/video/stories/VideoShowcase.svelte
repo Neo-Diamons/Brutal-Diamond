@@ -1,11 +1,13 @@
 <script lang="ts">
 	import Video from '#lib/primitives/video/Video.svelte';
+
 	import sampleVideo from '#lib/testing/story/sample-clip.webm?url';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
+
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 
 	let watched = $state(false);

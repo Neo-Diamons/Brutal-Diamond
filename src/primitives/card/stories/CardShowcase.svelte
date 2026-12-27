@@ -1,12 +1,12 @@
 <script lang="ts">
+	import { Card } from '#lib/primitives/card';
+
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Progress from '#lib/primitives/progress/Progress.svelte';
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
-	import { Card } from '#lib/primitives/card';
-	import { H3 } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { H3, Caption } from '#lib/primitives/typography';
 
 	const image = primaryImage(400, 140);
 

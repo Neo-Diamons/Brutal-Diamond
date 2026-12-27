@@ -1,7 +1,8 @@
 <script lang="ts">
+	import Input from '#lib/primitives/form/input/Input.svelte';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
-	import Input from '#lib/primitives/form/input/Input.svelte';
 	import { Card } from '#lib/primitives/card';
 	import { H3 } from '#lib/primitives/typography';
 </script>

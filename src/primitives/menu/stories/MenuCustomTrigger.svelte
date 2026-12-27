@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { Menu } from '#lib/primitives/menu/index';
+
+	import { Avatar } from '#lib/primitives/avatar';
+
 	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import CreditCardIcon from 'phosphor-svelte/lib/CreditCardIcon';
 	import SignOutIcon from 'phosphor-svelte/lib/SignOutIcon';
 	import UserIcon from 'phosphor-svelte/lib/UserIcon';
-	import { Avatar } from '#lib/primitives/avatar';
-	import { Menu } from '#lib/primitives/menu/index';
 
 	let args = $props();
 </script>

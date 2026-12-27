@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Select } from '#lib/primitives/form/select';
+
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Input from '#lib/primitives/form/input/Input.svelte';
-	import { Select } from '#lib/primitives/form/select';
 	import { H3 } from '#lib/primitives/typography';
 
 	const projects = [
@@ -24,9 +25,7 @@
 	] as const;
 
 	let project = $state('Checkout redesign');
-
 	let chosen = $state(['Bug', 'Billing']);
-
 	let priority = $state('high');
 </script>
 

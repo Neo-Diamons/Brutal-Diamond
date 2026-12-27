@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Pagination from '#lib/primitives/pagination/Pagination.svelte';
+
 	import { Card } from '#lib/primitives/card';
 	import { List } from '#lib/primitives/list';
-	import { H3 } from '#lib/primitives/typography';
-	import { Caption } from '#lib/primitives/typography';
+	import { H3, Caption } from '#lib/primitives/typography';
 
 	let page = $state(1);
 

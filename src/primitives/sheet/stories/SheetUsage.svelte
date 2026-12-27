@@ -1,16 +1,15 @@
 <script lang="ts">
+	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
+
 	import { Button } from '#lib/primitives/button';
 	import { Checkbox } from '#lib/primitives/form';
 	import { H2 } from '#lib/primitives/typography';
+
 	import XIcon from 'phosphor-svelte/lib/XIcon';
-	import Sheet from '#lib/primitives/sheet/Sheet.svelte';
 
 	let open = $state(false);
-
 	let failed = $state(true);
-
 	let mine = $state(false);
-
 	let recent = $state(false);
 </script>
 

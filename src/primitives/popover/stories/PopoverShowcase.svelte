@@ -1,12 +1,14 @@
 <script lang="ts">
+	import Popover from '#lib/primitives/popover/Popover.svelte';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 	import Input from '#lib/primitives/form/input/Input.svelte';
-	import Popover from '#lib/primitives/popover/Popover.svelte';
 	import { Caption, H3 } from '#lib/primitives/typography';
+
 	import BellIcon from 'phosphor-svelte/lib/BellIcon';
 	import FunnelIcon from 'phosphor-svelte/lib/FunnelIcon';
 	import ShareNetworkIcon from 'phosphor-svelte/lib/ShareNetworkIcon';
@@ -26,13 +28,9 @@
 	const unread = ['Build failed on checkout-redesign', 'Grace approved your review'];
 
 	let notices = $state(unread);
-
 	let filtersOpen = $state(false);
-
 	let failedOnly = $state(false);
-
 	let productionOnly = $state(false);
-
 	let copied = $state(false);
 
 	const filters = $derived(Number(failedOnly) + Number(productionOnly));

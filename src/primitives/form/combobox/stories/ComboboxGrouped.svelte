@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import { Combobox } from '#lib/primitives/form/combobox';
 	import ComboboxRoot from '#lib/primitives/form/combobox/ComboboxRoot.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof ComboboxRoot> = $props();
 </script>

@@ -1,10 +1,12 @@
 <script lang="ts">
+	import Tooltip from '#lib/primitives/tooltip/Tooltip.svelte';
+
 	import { Card } from '#lib/primitives/card';
 	import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
 	import { H3 } from '#lib/primitives/typography';
 	import Button from '#lib/primitives/button/Button.svelte';
-	import Tooltip from '#lib/primitives/tooltip/Tooltip.svelte';
 	import Kbd from '#lib/primitives/kbd/Kbd.svelte';
+
 	import LinkIcon from 'phosphor-svelte/lib/LinkIcon';
 	import TextBIcon from 'phosphor-svelte/lib/TextBIcon';
 	import TextItalicIcon from 'phosphor-svelte/lib/TextItalicIcon';

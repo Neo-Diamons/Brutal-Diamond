@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { Menu } from '#lib/primitives/menu';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import { Card } from '#lib/primitives/card';
-	import { Menu } from '#lib/primitives/menu';
 	import { Caption, H3 } from '#lib/primitives/typography';
+
 	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
 	import DotsThreeIcon from 'phosphor-svelte/lib/DotsThreeIcon';
 	import FileIcon from 'phosphor-svelte/lib/FileIcon';
@@ -23,13 +25,9 @@
 	]);
 
 	let sort = $state('name');
-
 	let showSizes = $state(true);
-
 	let message = $state('Right where you left off.');
-
 	let removed = $state<File[]>([]);
-
 	let nextId = 4;
 
 	const shown = $derived(

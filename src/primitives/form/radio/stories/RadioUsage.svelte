@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import { Radio } from '#lib/primitives/form/radio';
 	import RadioRoot from '#lib/primitives/form/radio/RadioRoot.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof RadioRoot> = $props();
 </script>

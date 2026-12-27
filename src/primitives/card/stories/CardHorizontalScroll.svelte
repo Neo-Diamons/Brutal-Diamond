@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Card } from '#lib/primitives/card';
+
 	import Button from '#lib/primitives/button/Button.svelte';
 	import H3 from '#lib/primitives/typography/h3/H3.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
-	import { Card } from '#lib/primitives/card';
 
 	const tall = primaryImage(400, 600);
 

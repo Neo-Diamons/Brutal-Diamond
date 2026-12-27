@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { Card } from '#lib/primitives/card';
+
 	import P from '#lib/primitives/typography/p/P.svelte';
 	import { primaryImage } from '#lib/testing/story/primary-image.svelte';
-	import { Card } from '#lib/primitives/card';
 
 	const wide = primaryImage(400, 140);
 </script>

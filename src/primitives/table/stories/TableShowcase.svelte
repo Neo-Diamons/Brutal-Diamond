@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { Table, type TableSort } from '#lib/primitives/table';
+
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Caption from '#lib/primitives/typography/caption/Caption.svelte';
 	import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
-	import { Table, type TableSort } from '#lib/primitives/table';
 
 	const people = [
 		{
@@ -73,9 +74,7 @@
 	];
 
 	let sortKey = $state<'name' | 'tasks' | 'hours'>('name');
-
 	let direction = $state<'ascending' | 'descending'>('ascending');
-
 	let selected = $state<string[]>(['Grace Hopper']);
 
 	const sorted = $derived(
@@ -86,11 +85,8 @@
 	);
 
 	const totalHours = $derived(people.reduce((sum, person) => sum + person.hours, 0));
-
 	const totalTasks = $derived(people.reduce((sum, person) => sum + person.tasks, 0));
-
 	const allSelected = $derived(selected.length === people.length);
-
 	const someSelected = $derived(selected.length > 0 && !allSelected);
 
 	function toggleAll(): void {

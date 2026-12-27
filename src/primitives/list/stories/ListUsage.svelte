@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import List from '#lib/primitives/list/ListRoot.svelte';
 	import ListItem from '#lib/primitives/list/ListItem.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof List> = $props();
 

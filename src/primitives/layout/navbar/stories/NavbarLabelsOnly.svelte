@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
 	import { Navbar } from '#lib/primitives/layout/navbar/index';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Navbar.Root> = $props();
 

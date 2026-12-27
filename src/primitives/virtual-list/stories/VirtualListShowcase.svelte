@@ -1,5 +1,6 @@
 <script lang="ts">
 	import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
+
 	import Badge from '#lib/primitives/badge/Badge.svelte';
 	import Avatar from '#lib/primitives/avatar/Avatar.svelte';
 	import { Card } from '#lib/primitives/card';

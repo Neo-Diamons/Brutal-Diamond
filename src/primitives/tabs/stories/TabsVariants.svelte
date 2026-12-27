@@ -3,6 +3,7 @@
 	import TabList from '#lib/primitives/tabs/TabsList.svelte';
 	import Tab from '#lib/primitives/tabs/TabsTab.svelte';
 	import TabPanel from '#lib/primitives/tabs/TabsPanel.svelte';
+
 	import { P } from '#lib/primitives/typography';
 </script>
 

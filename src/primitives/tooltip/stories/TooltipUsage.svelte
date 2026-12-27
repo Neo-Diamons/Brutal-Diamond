@@ -1,8 +1,10 @@
 <script lang="ts">
-	import type { ComponentProps } from 'svelte';
+	import Tooltip from '#lib/primitives/tooltip/Tooltip.svelte';
+
 	import Link from '#lib/primitives/typography/link/Link.svelte';
 	import P from '#lib/primitives/typography/p/P.svelte';
-	import Tooltip from '#lib/primitives/tooltip/Tooltip.svelte';
+
+	import type { ComponentProps } from 'svelte';
 
 	let args: ComponentProps<typeof Tooltip> = $props();
 </script>
