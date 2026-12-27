@@ -467,7 +467,7 @@
 				onclick={() => pick('deployments')}
 			>
 				{#snippet icon()}<RocketLaunchIcon weight="bold" />{/snippet}
-				Deploys
+				Deployments
 			</Navbar.Item>
 			<Navbar.Item
 				href="#settings"

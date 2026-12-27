@@ -300,7 +300,7 @@
 		--navbar-clearance-content: initial;
 		--navbar-item-margin: initial;
 		--navbar-item-radius: initial;
-		--navbar-item-padding: var(--space-3) var(--space-2);
+		--navbar-item-padding: var(--space-3) 0;
 		--navbar-item-gap: var(--space-1);
 		--navbar-item-min-height: calc(26 * var(--space-unit));
 		--navbar-item-icon-size: calc(var(--layout-icon-size) * 1.25);
