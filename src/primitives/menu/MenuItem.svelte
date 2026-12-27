@@ -42,7 +42,7 @@
 </script>
 
 <script lang="ts">
-	import MenuItemBase from './MenuItemBase.svelte';
+	import MenuItemBase from './internal/MenuItemBase.svelte';
 
 	let { children, ...rest }: MenuItemProps = $props();
 </script>

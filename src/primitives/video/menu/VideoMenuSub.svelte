@@ -47,7 +47,7 @@
 		VIDEO_MENU_PAGE,
 		type VideoMenuPageContext
 	} from './context';
-	import VideoMenuRow from './VideoMenuRow.svelte';
+	import VideoMenuRow from './internal/VideoMenuRow.svelte';
 
 	let { label, value, disabled = false, children }: VideoMenuSubProps = $props();
 

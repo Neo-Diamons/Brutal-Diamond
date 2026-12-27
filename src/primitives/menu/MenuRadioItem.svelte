@@ -33,7 +33,7 @@
 
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import MenuItemBase from './MenuItemBase.svelte';
+	import MenuItemBase from './internal/MenuItemBase.svelte';
 	import { MENU_RADIO, type MenuRadioContext } from './context';
 
 	let { value, children, ...rest }: MenuRadioItemProps = $props();

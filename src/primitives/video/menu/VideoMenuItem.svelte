@@ -33,7 +33,7 @@
 
 <script lang="ts">
 	import { getVideoMenu, getVideoMenuPage } from './context';
-	import VideoMenuRow from './VideoMenuRow.svelte';
+	import VideoMenuRow from './internal/VideoMenuRow.svelte';
 
 	let { value, onselect, keepOpen = false, children, ...rest }: VideoMenuItemProps = $props();
 

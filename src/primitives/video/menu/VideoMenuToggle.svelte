@@ -28,7 +28,7 @@
 
 <script lang="ts">
 	import { getVideoMenuPage } from './context';
-	import VideoMenuRow from './VideoMenuRow.svelte';
+	import VideoMenuRow from './internal/VideoMenuRow.svelte';
 
 	let { checked = $bindable(), children, ...rest }: VideoMenuToggleProps = $props();
 

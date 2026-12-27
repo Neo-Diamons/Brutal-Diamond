@@ -33,7 +33,7 @@
 <script lang="ts">
 	import { getMenu } from './context';
 	import { ownItems } from './items';
-	import MenuItemBase from './MenuItemBase.svelte';
+	import MenuItemBase from './internal/MenuItemBase.svelte';
 	import { safeTriangle, type Point } from '#lib/utils/overlay/safe-triangle';
 
 	let {

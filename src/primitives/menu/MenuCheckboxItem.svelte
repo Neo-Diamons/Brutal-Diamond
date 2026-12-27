@@ -31,7 +31,7 @@
 </script>
 
 <script lang="ts">
-	import MenuItemBase from './MenuItemBase.svelte';
+	import MenuItemBase from './internal/MenuItemBase.svelte';
 
 	let { checked = $bindable(), children, ...rest }: MenuCheckboxItemProps = $props();
 </script>

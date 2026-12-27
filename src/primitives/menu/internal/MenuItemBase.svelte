@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
-	import type { MenuItemVariant } from './MenuItem.svelte';
+	import type { MenuItemVariant } from '#lib/primitives/menu/MenuItem.svelte';
 
 	/** Props shared by every kind of menu item; `Menu.Item` and its siblings wrap this. */
 	export type MenuItemBaseProps = Omit<
@@ -36,8 +36,8 @@
 
 <script lang="ts">
 	import { Kbd } from '#lib/primitives/kbd';
-	import { getMenu } from './context';
-	import { shortcutText } from './items';
+	import { getMenu } from '#lib/primitives/menu/context';
+	import { shortcutText } from '#lib/primitives/menu/items';
 
 	let {
 		role = 'menuitem',

@@ -30,7 +30,7 @@
 	import { getContext } from 'svelte';
 
 	import { VIDEO_MENU_GROUP, type VideoMenuGroupContext } from './context';
-	import VideoMenuRow from './VideoMenuRow.svelte';
+	import VideoMenuRow from './internal/VideoMenuRow.svelte';
 
 	let { value, children, ...rest }: VideoMenuOptionProps = $props();
 
