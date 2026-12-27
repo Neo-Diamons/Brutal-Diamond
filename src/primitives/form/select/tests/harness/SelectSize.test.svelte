@@ -9,6 +9,20 @@
 	</svg>
 {/snippet}
 
+<Select.Root label="Tall">
+	<Select.Trigger />
+	<Select.Content>
+		<Select.Item value="one">One line</Select.Item>
+		<Select.Item value="two" label="Two lines">
+			<span>
+				Two lines
+				<br />
+				Second line
+			</span>
+		</Select.Item>
+	</Select.Content>
+</Select.Root>
+
 <Select.Root label="Mixed" value="b">
 	<Select.Trigger>
 		{#snippet children({ label })}

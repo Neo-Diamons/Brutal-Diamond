@@ -176,6 +176,16 @@ describe('Select.Root sizing', () => {
 		expect(new Set(heights(items)).size).toBe(1);
 	});
 
+	it('grows an item to show all of a two-line content', async () => {
+		render(SizeHarness);
+		await page.getByRole('combobox', { name: 'Tall' }).click();
+
+		const [one, two] = page.getByRole('option').elements();
+
+		expect(heights([two])[0]).toBeGreaterThan(heights([one])[0]);
+		expect(two.scrollHeight).toBeLessThanOrEqual(two.clientHeight);
+	});
+
 	it('keeps the trigger as tall as a native select, selected content included', async () => {
 		render(SizeHarness);
 		render(SelectNative, { id: 'native', label: 'Native', options: [{ value: 'x', label: 'X' }] });

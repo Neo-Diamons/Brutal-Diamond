@@ -123,8 +123,10 @@
 			align-items: center;
 			gap: var(--gap-xs);
 			padding: var(--menu-item-padding, var(--padding-control));
+			padding-block: var(--space-2);
 			font: var(--font-field);
-			block-size: var(
+			flex-shrink: 0;
+			min-block-size: var(
 				--menu-item-height,
 				calc(1lh + 2 * var(--padding-action-block) + var(--border-width-thin))
 			);
