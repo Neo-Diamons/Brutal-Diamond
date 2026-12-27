@@ -8,8 +8,6 @@ import '../src/styles/theming/themes/outline/index.css';
 import '../src/styles/theming/modes/dark.css';
 import './preview.css';
 import {
-	setMode,
-	setTheme,
 	themeOptions,
 	modeOptions,
 	isMode,
@@ -17,6 +15,7 @@ import {
 	isDensity,
 	setDensity
 } from '../src/styles/theming/theme';
+import { themes } from '../src/styles/theming/registry';
 import { svelte } from './svelte-language';
 import { SyntaxHighlighter } from 'storybook/internal/components';
 import { definePreview } from '@storybook/svelte-vite';
@@ -62,6 +61,26 @@ const alignSpreadProps = (code: string): string => {
 
 	return aligned.join('\n');
 };
+
+const initialTheme: string = import.meta.env.VITE_STORYBOOK_THEME ?? 'neo-brutalism';
+const initialMode: string = import.meta.env.VITE_STORYBOOK_MODE ?? 'auto';
+
+/**
+ * Applies the theme and the mode of the toolbar at once. `setTheme` waits for the CSS of a theme to
+ * load, which shows the story in the base theme first; all of it is already imported here.
+ *
+ * @param theme - Value of the theme global.
+ * @param mode - Value of the mode global, where anything but a mode follows the theme.
+ */
+const applyTheme = (theme: unknown, mode: unknown): void => {
+	if (!isTheme(theme)) return;
+
+	const root = document.documentElement;
+	root.dataset.theme = theme;
+	root.dataset.mode = isMode(mode) ? mode : themes[theme].mode;
+};
+
+applyTheme(initialTheme, initialMode);
 
 export default definePreview({
 	addons: [addonA11y(), addonDocs()],
@@ -141,15 +160,14 @@ export default definePreview({
 	initialGlobals: {
 		direction: 'ltr',
 		density: 'comfortable',
-		theme: import.meta.env.VITE_STORYBOOK_THEME ?? 'neo-brutalism',
-		mode: import.meta.env.VITE_STORYBOOK_MODE ?? 'auto'
+		theme: initialTheme,
+		mode: initialMode
 	},
 	decorators: [
 		(story, { globals }) => {
 			document.documentElement.dir = globals.direction === 'rtl' ? 'rtl' : 'ltr';
-			if (isTheme(globals.theme)) setTheme(globals.theme).catch(console.error);
+			applyTheme(globals.theme, globals.mode);
 			if (isDensity(globals.density)) setDensity(globals.density);
-			setMode(isMode(globals.mode) ? globals.mode : null).catch(console.error);
 			return story();
 		}
 	]
