@@ -249,8 +249,8 @@
 					<Card.Header><H2>{build.name}</H2></Card.Header>
 					<Card.Content>{build.reason}</Card.Content>
 					<Card.Footer>
-						<Button disabled={build.retried} onclick={() => (build.retried = true)}>
-							{build.retried ? 'Queued' : 'Retry'}
+						<Button onclick={() => (build.retried = !build.retried)}>
+							{build.retried ? 'Cancel retry' : 'Retry'}
 						</Button>
 					</Card.Footer>
 				</Card.Root>

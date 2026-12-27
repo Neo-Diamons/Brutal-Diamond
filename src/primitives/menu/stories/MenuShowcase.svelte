@@ -28,7 +28,7 @@
 
 	let message = $state('Right where you left off.');
 
-	let removed = $state<File>();
+	let removed = $state<File[]>([]);
 
 	let nextId = 4;
 
@@ -38,21 +38,20 @@
 
 	function add(name: string, size = 0): void {
 		files.push({ id: nextId++, name, size, starred: false });
-		removed = undefined;
 		message = `${name} added`;
 	}
 
 	function remove(file: File, outcome: string): void {
 		files = files.filter((other) => other.id !== file.id);
-		removed = file;
+		removed.push(file);
 		message = `${file.name} ${outcome}`;
 	}
 
 	function restore(): void {
-		if (!removed) return;
-		files.push(removed);
-		message = `${removed.name} restored`;
-		removed = undefined;
+		const file = removed.pop();
+		if (!file) return;
+		files.push(file);
+		message = `${file.name} restored`;
 	}
 </script>
 
@@ -143,7 +142,7 @@
 		<Card.Footer>
 			<div class="row status">
 				<span role="status"><Caption>{message}</Caption></span>
-				{#if removed}
+				{#if removed.length > 0}
 					<Button size="sm" variant="outline" onclick={restore}>Undo</Button>
 				{/if}
 			</div>

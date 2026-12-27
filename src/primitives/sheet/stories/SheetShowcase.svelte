@@ -17,11 +17,22 @@
 		{ name: 'Extra build minutes', price: 8 }
 	]);
 
+	let removed = $state<typeof items>([]);
+
 	const total = $derived(items.reduce((sum, item) => sum + item.price, 0));
 
 	function addSeat(): void {
 		items = [...items, { name: 'Pro seat, monthly', price: 12 }];
 		open = true;
+	}
+
+	function remove(index: number): void {
+		removed.push(...items.splice(index, 1));
+	}
+
+	function restore(): void {
+		const item = removed.pop();
+		if (item) items.push(item);
 	}
 </script>
 
@@ -62,7 +73,7 @@
 						variant="ghost"
 						icon
 						aria-label="Remove {item.name}"
-						onclick={() => (items = items.filter((other) => other !== item))}
+						onclick={() => remove(index)}
 					>
 						<TrashIcon weight="bold" aria-hidden="true" />
 					</Button>
@@ -70,6 +81,9 @@
 			{:else}
 				<Notice>Your cart is empty.</Notice>
 			{/each}
+			{#if removed.length > 0}
+				<Button size="sm" variant="outline" onclick={restore}>Undo remove</Button>
+			{/if}
 			<Separator />
 			<Button disabled={items.length === 0}>Pay {total} €</Button>
 		</div>

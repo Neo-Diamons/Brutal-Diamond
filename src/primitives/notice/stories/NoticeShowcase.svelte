@@ -25,7 +25,9 @@
 		</Card.Content>
 		<Card.Footer>
 			<Button variant="outline">View logs</Button>
-			<Button onclick={() => (retried = true)} disabled={retried}>Retry build</Button>
+			<Button onclick={() => (retried = !retried)}>
+				{retried ? 'Cancel retry' : 'Retry build'}
+			</Button>
 		</Card.Footer>
 	</Card.Root>
 </div>

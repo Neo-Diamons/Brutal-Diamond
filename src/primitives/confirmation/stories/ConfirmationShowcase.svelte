@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { ComponentProps } from 'svelte';
+	import Button from '#lib/primitives/button/Button.svelte';
 	import Notice from '#lib/primitives/notice/Notice.svelte';
 	import Confirmation from '#lib/primitives/confirmation/Confirmation.svelte';
 	import { Card } from '#lib/primitives/card';
@@ -7,7 +8,9 @@
 
 	let { onconfirm }: ComponentProps<typeof Confirmation> = $props();
 
-	let projects = $state(['Legacy API', 'Old landing page']);
+	const initial = ['Legacy API', 'Old landing page'];
+
+	let projects = $state(initial);
 </script>
 
 <div style="display: flex; flex-direction: column; gap: var(--gap-md); width: min(28rem, 90vw)">
@@ -23,7 +26,7 @@
 						itemName={project}
 						onconfirm={() => {
 							projects = projects.filter((other) => other !== project);
-							onconfirm();
+							onconfirm?.();
 						}}
 					/>
 				</div>
@@ -31,6 +34,15 @@
 				<Notice>Every project is deleted.</Notice>
 			{/each}
 		</Card.Content>
+		<Card.Footer>
+			<Button
+				variant="outline"
+				disabled={projects.length === initial.length}
+				onclick={() => (projects = initial)}
+			>
+				Restore projects
+			</Button>
+		</Card.Footer>
 	</Card.Root>
 </div>
 

@@ -23,7 +23,9 @@
 		{ branch: 'login-fixes', author: 'Alan Turing', failed: false, production: false }
 	];
 
-	let notices = $state(['Build failed on checkout-redesign', 'Grace approved your review']);
+	const unread = ['Build failed on checkout-redesign', 'Grace approved your review'];
+
+	let notices = $state(unread);
 
 	let filtersOpen = $state(false);
 
@@ -67,8 +69,12 @@
 							{:else}
 								<Caption>You are all caught up.</Caption>
 							{/each}
-							<Button size="sm" variant="outline" onclick={() => (notices = [])}>
-								Mark all as read
+							<Button
+								size="sm"
+								variant="outline"
+								onclick={() => (notices = notices.length > 0 ? [] : unread)}
+							>
+								{notices.length > 0 ? 'Mark all as read' : 'Mark all as unread'}
 							</Button>
 						</div>
 					</Popover>
