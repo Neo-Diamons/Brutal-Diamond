@@ -4,10 +4,12 @@ import { Shell } from '#lib/primitives/layout/shell/index';
 import { deviceActions } from '#lib/testing/story/devices';
 import {} from '#lib/primitives/badge';
 import preview from '../../../../.storybook/preview';
-import ShellDefault from '#lib/primitives/layout/shell/stories/ShellDefault.svelte';
-import ShellDefaultSource from '#lib/primitives/layout/shell/stories/ShellDefault.svelte?raw';
+import ShellShowcase from '#lib/primitives/layout/shell/stories/ShellShowcase.svelte';
+import ShellShowcaseSource from '#lib/primitives/layout/shell/stories/ShellShowcase.svelte?raw';
 import ShellCollapsedSidebar from '#lib/primitives/layout/shell/stories/ShellCollapsedSidebar.svelte';
 import ShellCollapsedSidebarSource from '#lib/primitives/layout/shell/stories/ShellCollapsedSidebar.svelte?raw';
+import ShellUsage from '#lib/primitives/layout/shell/stories/ShellUsage.svelte';
+import ShellUsageSource from '#lib/primitives/layout/shell/stories/ShellUsage.svelte?raw';
 
 const switchSection = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 	const canvas = within(canvasElement);
@@ -118,13 +120,13 @@ const meta = preview.meta({
 	parameters: { layout: 'fullscreen' }
 });
 
-export const Default = meta.story({
-	...demo(ShellDefault, ShellDefaultSource, {
+export const Showcase = meta.story({
+	...demo(ShellShowcase, ShellShowcaseSource, {
 		docs: { canvas: { additionalActions: deviceActions() } }
 	})
 });
 
-Default.test('interaction', switchSection);
+export const Usage = meta.story({ ...demo(ShellUsage, ShellUsageSource) });
 
 export const CollapsedSidebar = meta.story({
 	name: 'Collapsed sidebar',
@@ -164,3 +166,12 @@ WithoutNavbar.test('interaction', async ({ canvasElement }) => {
 		'true'
 	);
 });
+
+export const ShowcaseTest = meta.story({
+	...demo(ShellShowcase, ShellShowcaseSource, {
+		docs: { canvas: { additionalActions: deviceActions() } }
+	}),
+	tags: ['!dev', '!autodocs']
+});
+
+ShowcaseTest.test('interaction', switchSection);

@@ -4,8 +4,10 @@ import Checkbox from '#lib/primitives/form/checkbox/Checkbox.svelte';
 import preview from '../../../../.storybook/preview';
 import CheckboxGroup from '#lib/primitives/form/checkbox/stories/CheckboxGroup.svelte';
 import CheckboxGroupSource from '#lib/primitives/form/checkbox/stories/CheckboxGroup.svelte?raw';
-import CheckboxDisabled from '#lib/primitives/form/checkbox/stories/CheckboxDisabled.svelte';
-import CheckboxDisabledSource from '#lib/primitives/form/checkbox/stories/CheckboxDisabled.svelte?raw';
+import CheckboxShowcase from '#lib/primitives/form/checkbox/stories/CheckboxShowcase.svelte';
+import CheckboxShowcaseSource from '#lib/primitives/form/checkbox/stories/CheckboxShowcase.svelte?raw';
+import CheckboxStates from '#lib/primitives/form/checkbox/stories/CheckboxStates.svelte';
+import CheckboxStatesSource from '#lib/primitives/form/checkbox/stories/CheckboxStates.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Checkbox',
@@ -13,21 +15,26 @@ const meta = preview.meta({
 	args: { label: 'Accept the terms' }
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(CheckboxShowcase, CheckboxShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const box = within(canvasElement).getByRole('checkbox', { name: 'Accept the terms' });
 	await userEvent.click(box);
 	await expect(box).toBeChecked();
 });
 
-export const Checked = meta.story({ args: { checked: true } });
+export const States = meta.story({ ...demo(CheckboxStates, CheckboxStatesSource) });
 
-export const Indeterminate = meta.story({ args: { indeterminate: true } });
-
-Indeterminate.test('interaction', async ({ canvasElement }) => {
-	const box = within(canvasElement).getByRole('checkbox', { name: 'Accept the terms' });
-	await expect(box).toBePartiallyChecked();
+States.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	await expect(canvas.getByRole('checkbox', { name: 'Indeterminate' })).toBePartiallyChecked();
+	await expect(canvas.getByRole('checkbox', { name: /Required/ })).toBeRequired();
+	await expect(canvas.getByRole('checkbox', { name: 'Invalid' })).toBeInvalid();
+	await expect(canvas.getByRole('checkbox', { name: 'Disabled and checked' })).toBeDisabled();
 });
 
 export const Group = meta.story({ ...demo(CheckboxGroup, CheckboxGroupSource) });
@@ -45,25 +52,4 @@ Group.test('interaction', async ({ canvasElement }) => {
 	await expect(all).toBePartiallyChecked();
 	await userEvent.click(all);
 	await expect(all).toBeChecked();
-});
-
-export const Required = meta.story({ args: { required: true } });
-
-Required.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('checkbox', { name: /Accept/ })).toBeRequired();
-});
-
-export const Disabled = meta.story({ ...demo(CheckboxDisabled, CheckboxDisabledSource) });
-
-Disabled.test('interaction', async ({ canvasElement }) => {
-	const canvas = within(canvasElement);
-	await expect(canvas.getByRole('checkbox', { name: 'Unchecked' })).toBeDisabled();
-	await expect(canvas.getByRole('checkbox', { name: 'Checked' })).toBeChecked();
-	await expect(canvas.getByRole('checkbox', { name: 'Indeterminate' })).toBePartiallyChecked();
-});
-
-export const Invalid = meta.story({ args: { 'aria-invalid': 'true', required: true } });
-
-Invalid.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('checkbox')).toBeInvalid();
 });

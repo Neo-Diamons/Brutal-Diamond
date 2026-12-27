@@ -2,16 +2,14 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, within } from 'storybook/test';
 import Badge from '#lib/primitives/badge/Badge.svelte';
 import preview from '../../../.storybook/preview';
-import BadgePrimary from '#lib/primitives/badge/stories/BadgePrimary.svelte';
-import BadgePrimarySource from '#lib/primitives/badge/stories/BadgePrimary.svelte?raw';
-import BadgeSecondary from '#lib/primitives/badge/stories/BadgeSecondary.svelte';
-import BadgeSecondarySource from '#lib/primitives/badge/stories/BadgeSecondary.svelte?raw';
-import BadgeOutline from '#lib/primitives/badge/stories/BadgeOutline.svelte';
-import BadgeOutlineSource from '#lib/primitives/badge/stories/BadgeOutline.svelte?raw';
-import BadgeDestructive from '#lib/primitives/badge/stories/BadgeDestructive.svelte';
-import BadgeDestructiveSource from '#lib/primitives/badge/stories/BadgeDestructive.svelte?raw';
 import BadgeCustomFill from '#lib/primitives/badge/stories/BadgeCustomFill.svelte';
 import BadgeCustomFillSource from '#lib/primitives/badge/stories/BadgeCustomFill.svelte?raw';
+import BadgeShowcase from '#lib/primitives/badge/stories/BadgeShowcase.svelte';
+import BadgeShowcaseSource from '#lib/primitives/badge/stories/BadgeShowcase.svelte?raw';
+import BadgeUsage from '#lib/primitives/badge/stories/BadgeUsage.svelte';
+import BadgeUsageSource from '#lib/primitives/badge/stories/BadgeUsage.svelte?raw';
+import BadgeVariants from '#lib/primitives/badge/stories/BadgeVariants.svelte';
+import BadgeVariantsSource from '#lib/primitives/badge/stories/BadgeVariants.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Badge',
@@ -21,28 +19,20 @@ const meta = preview.meta({
 	}
 });
 
-export const Primary = meta.story({ ...demo(BadgePrimary, BadgePrimarySource) });
+export const Showcase = meta.story({
+	...demo(BadgeShowcase, BadgeShowcaseSource, { controls: { disable: true } })
+});
 
-Primary.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(BadgeUsage, BadgeUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	await expect(within(canvasElement).getByText('Badge')).toBeVisible();
 });
 
-export const Secondary = meta.story({ ...demo(BadgeSecondary, BadgeSecondarySource) });
+export const Variants = meta.story({ ...demo(BadgeVariants, BadgeVariantsSource) });
 
-Secondary.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByText('Badge')).toBeVisible();
-});
-
-export const Outline = meta.story({ ...demo(BadgeOutline, BadgeOutlineSource) });
-
-Outline.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByText('Badge')).toBeVisible();
-});
-
-export const Destructive = meta.story({ ...demo(BadgeDestructive, BadgeDestructiveSource) });
-
-Destructive.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByText('Badge')).toBeVisible();
+Variants.test('interaction', async ({ canvasElement }) => {
+	await expect(within(canvasElement).getByText('Destructive')).toBeVisible();
 });
 
 export const CustomFill = meta.story({

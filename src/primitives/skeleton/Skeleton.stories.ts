@@ -10,6 +10,10 @@ import SkeletonAroundComponents from '#lib/primitives/skeleton/stories/SkeletonA
 import SkeletonAroundComponentsSource from '#lib/primitives/skeleton/stories/SkeletonAroundComponents.svelte?raw';
 import SkeletonShapes from '#lib/primitives/skeleton/stories/SkeletonShapes.svelte';
 import SkeletonShapesSource from '#lib/primitives/skeleton/stories/SkeletonShapes.svelte?raw';
+import SkeletonShowcase from '#lib/primitives/skeleton/stories/SkeletonShowcase.svelte';
+import SkeletonShowcaseSource from '#lib/primitives/skeleton/stories/SkeletonShowcase.svelte?raw';
+import SkeletonUsage from '#lib/primitives/skeleton/stories/SkeletonUsage.svelte';
+import SkeletonUsageSource from '#lib/primitives/skeleton/stories/SkeletonUsage.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Skeleton',
@@ -20,6 +24,14 @@ const meta = preview.meta({
 		height: { control: 'text' }
 	}
 });
+
+export const Showcase = meta.story({
+	...demo(SkeletonShowcase, SkeletonShowcaseSource, { controls: { disable: true } })
+});
+
+export const Usage = meta.story({ ...demo(SkeletonUsage, SkeletonUsageSource) });
+
+export const Shapes = meta.story({ ...demo(SkeletonShapes, SkeletonShapesSource) });
 
 export const Text = meta.story({ ...demo(SkeletonText, SkeletonTextSource) });
 
@@ -40,5 +52,3 @@ AroundComponents.test('interaction', async ({ canvasElement }) => {
 	await expect(canvasElement.querySelector('button[data-skeleton]')).toHaveProperty('inert', true);
 	await expect(canvasElement.querySelector('input[type="range"][data-skeleton]')).not.toBeNull();
 });
-
-export const Shapes = meta.story({ ...demo(SkeletonShapes, SkeletonShapesSource) });

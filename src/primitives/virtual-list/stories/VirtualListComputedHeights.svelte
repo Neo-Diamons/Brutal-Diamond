@@ -11,20 +11,22 @@
 	}
 </script>
 
-<VirtualList
-	label="Messages"
-	viewportHeight="24rem"
-	items={messages}
-	size={messageHeight}
-	key={(message) => message.id}
->
-	{#snippet item(message)}
-		<li class="message" style:block-size="{messageHeight(message)}px">
-			<strong>Message {message.id + 1}</strong>
-			<span>{message.lines} {message.lines === 1 ? 'line' : 'lines'}</span>
-		</li>
-	{/snippet}
-</VirtualList>
+<div style="width: 34rem; max-width: 100%">
+	<VirtualList
+		label="Messages"
+		viewportHeight="24rem"
+		items={messages}
+		size={messageHeight}
+		key={(message) => message.id}
+	>
+		{#snippet item(message)}
+			<li class="message" style:block-size="{messageHeight(message)}px">
+				<strong>Message {message.id + 1}</strong>
+				<span>{message.lines} {message.lines === 1 ? 'line' : 'lines'}</span>
+			</li>
+		{/snippet}
+	</VirtualList>
+</div>
 
 <style>
 	.message {

@@ -11,17 +11,21 @@
 	let value = $state('home');
 </script>
 
-<Navbar.Root {...args} bind:value>
-	<Navbar.Item href="#home" value="home" label="Home">
-		{#snippet icon()}<HouseIcon />{/snippet}
-	</Navbar.Item>
-	<Navbar.Item href="#search" value="search" label="Search">
-		{#snippet icon()}<MagnifyingGlassIcon />{/snippet}
-	</Navbar.Item>
-	<Navbar.Item href="#inbox" value="inbox" label="Inbox">
-		{#snippet icon()}<ChatCircleIcon />{/snippet}
-	</Navbar.Item>
-	<Navbar.Item href="#settings" value="settings" label="Settings">
-		{#snippet icon()}<GearIcon />{/snippet}
-	</Navbar.Item>
-</Navbar.Root>
+<div style="display: flex; flex-direction: column; min-height: var(--navbar-story-height, 100vh)">
+	<div style="flex: 1"></div>
+
+	<Navbar.Root {...args} bind:value>
+		<Navbar.Item href="#home" value="home" label="Home">
+			{#snippet icon()}<HouseIcon />{/snippet}
+		</Navbar.Item>
+		<Navbar.Item href="#search" value="search" label="Search">
+			{#snippet icon()}<MagnifyingGlassIcon />{/snippet}
+		</Navbar.Item>
+		<Navbar.Item href="#inbox" value="inbox" label="Inbox">
+			{#snippet icon()}<ChatCircleIcon />{/snippet}
+		</Navbar.Item>
+		<Navbar.Item href="#settings" value="settings" label="Settings">
+			{#snippet icon()}<GearIcon />{/snippet}
+		</Navbar.Item>
+	</Navbar.Root>
+</div>

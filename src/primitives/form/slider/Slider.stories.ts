@@ -1,6 +1,13 @@
+import { demo } from '#lib/testing/story/demo';
 import { expect, within } from 'storybook/test';
 import Slider from '#lib/primitives/form/slider/Slider.svelte';
 import preview from '../../../../.storybook/preview';
+import SliderShowcase from '#lib/primitives/form/slider/stories/SliderShowcase.svelte';
+import SliderShowcaseSource from '#lib/primitives/form/slider/stories/SliderShowcase.svelte?raw';
+import SliderStates from '#lib/primitives/form/slider/stories/SliderStates.svelte';
+import SliderStatesSource from '#lib/primitives/form/slider/stories/SliderStates.svelte?raw';
+import SliderValues from '#lib/primitives/form/slider/stories/SliderValues.svelte';
+import SliderValuesSource from '#lib/primitives/form/slider/stories/SliderValues.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Slider',
@@ -15,26 +22,25 @@ const meta = preview.meta({
 	}
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(SliderShowcase, SliderShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	await expect(within(canvasElement).getByRole('slider', { name: 'Volume' })).toHaveValue('50');
 });
 
-export const WithValue = meta.story({ name: 'With value', args: { showValue: true, value: 30 } });
-
-export const Stepped = meta.story({
-	args: { min: 0, max: 1, step: 0.1, value: 0.5, showValue: true }
+export const Values = meta.story({
+	name: 'Values and steps',
+	...demo(SliderValues, SliderValuesSource)
 });
 
-export const Disabled = meta.story({ args: { disabled: true, value: 40, showValue: true } });
+export const States = meta.story({ ...demo(SliderStates, SliderStatesSource) });
 
-Disabled.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('slider')).toBeDisabled();
-});
-
-export const Invalid = meta.story({ args: { 'aria-invalid': 'true' } });
-
-Invalid.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('slider')).toBeInvalid();
+States.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	await expect(canvas.getByRole('slider', { name: 'Invalid' })).toBeInvalid();
+	await expect(canvas.getByRole('slider', { name: 'Disabled' })).toBeDisabled();
 });

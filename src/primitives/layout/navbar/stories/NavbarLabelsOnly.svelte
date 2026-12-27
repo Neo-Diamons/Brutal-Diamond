@@ -7,8 +7,12 @@
 	let value = $state('home');
 </script>
 
-<Navbar.Root {...args} bind:value>
-	<Navbar.Item href="#home" value="home">Home</Navbar.Item>
-	<Navbar.Item href="#search" value="search">Search</Navbar.Item>
-	<Navbar.Item href="#settings" value="settings">Settings</Navbar.Item>
-</Navbar.Root>
+<div style="display: flex; flex-direction: column; min-height: var(--navbar-story-height, 100vh)">
+	<div style="flex: 1"></div>
+
+	<Navbar.Root {...args} bind:value>
+		<Navbar.Item href="#home" value="home">Home</Navbar.Item>
+		<Navbar.Item href="#search" value="search">Search</Navbar.Item>
+		<Navbar.Item href="#settings" value="settings">Settings</Navbar.Item>
+	</Navbar.Root>
+</div>

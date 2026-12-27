@@ -37,38 +37,40 @@
 	}
 </script>
 
-<VirtualList
-	class="days"
-	label="Days"
-	viewportHeight="30rem"
-	items={days}
-	size={(day, _, metrics) => groupHeight(day.cards.length, metrics)}
-	key={(day) => day.label}
->
-	{#snippet item(day, index, metrics)}
-		<li
-			aria-posinset={index + 1}
-			aria-setsize={days.length}
-			style:block-size="{groupHeight(day.cards.length, metrics)}px"
-		>
-			<h3 style:block-size="{headerHeight}px">
-				{day.label}
-				<Badge variant="outline">{day.cards.length}</Badge>
-			</h3>
-			<div
-				style:--columns={gridOf(metrics).columns}
-				style:--card-height="{gridOf(metrics).cardHeight}px"
+<div style="width: 60rem; max-width: 100%">
+	<VirtualList
+		class="days"
+		label="Days"
+		viewportHeight="30rem"
+		items={days}
+		size={(day, _, metrics) => groupHeight(day.cards.length, metrics)}
+		key={(day) => day.label}
+	>
+		{#snippet item(day, index, metrics)}
+			<li
+				aria-posinset={index + 1}
+				aria-setsize={days.length}
+				style:block-size="{groupHeight(day.cards.length, metrics)}px"
 			>
-				{#each day.cards as card (card.id)}
-					<Card.Root>
-						<Card.Media src={placeholder.src} alt={card.title} />
-						<Card.Content>{card.title}</Card.Content>
-					</Card.Root>
-				{/each}
-			</div>
-		</li>
-	{/snippet}
-</VirtualList>
+				<h3 style:block-size="{headerHeight}px">
+					{day.label}
+					<Badge variant="outline">{day.cards.length}</Badge>
+				</h3>
+				<div
+					style:--columns={gridOf(metrics).columns}
+					style:--card-height="{gridOf(metrics).cardHeight}px"
+				>
+					{#each day.cards as card (card.id)}
+						<Card.Root>
+							<Card.Media src={placeholder.src} alt={card.title} />
+							<Card.Content>{card.title}</Card.Content>
+						</Card.Root>
+					{/each}
+				</div>
+			</li>
+		{/snippet}
+	</VirtualList>
+</div>
 
 <style>
 	:global(.days) {

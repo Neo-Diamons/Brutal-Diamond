@@ -38,28 +38,30 @@
 	}));
 </script>
 
-<VirtualList
-	label="People"
-	viewportHeight="24rem"
-	items={streamed}
-	estimate="4rem"
-	onreachend={streamMore}
-	class="people"
->
-	{#snippet item(id)}
-		<List.Item>
-			<Avatar name={people[id].name} />
-			<span class="person">
-				<strong>{people[id].name}</strong>
-				<small>{people[id].role}</small>
-			</span>
-		</List.Item>
-	{/snippet}
-</VirtualList>
-<p class="status">
-	{#if streaming}<Spinner size="sm" messages={{ label: 'Loading more people' }} />{/if}
-	{streamed.length} people
-</p>
+<div style="width: 34rem; max-width: 100%">
+	<VirtualList
+		label="People"
+		viewportHeight="24rem"
+		items={streamed}
+		estimate="4rem"
+		onreachend={streamMore}
+		class="people"
+	>
+		{#snippet item(id)}
+			<List.Item>
+				<Avatar name={people[id].name} />
+				<span class="person">
+					<strong>{people[id].name}</strong>
+					<small>{people[id].role}</small>
+				</span>
+			</List.Item>
+		{/snippet}
+	</VirtualList>
+	<p class="status">
+		{#if streaming}<Spinner size="sm" messages={{ label: 'Loading more people' }} />{/if}
+		{streamed.length} people
+	</p>
+</div>
 
 <style>
 	.status {

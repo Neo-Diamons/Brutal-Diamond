@@ -2,8 +2,8 @@ import { demo } from '#lib/testing/story/demo';
 import { deviceActions } from '#lib/testing/story/devices';
 import { Card } from '#lib/primitives/card';
 import preview from '../../../.storybook/preview';
-import CardBasic from '#lib/primitives/card/stories/CardBasic.svelte';
-import CardBasicSource from '#lib/primitives/card/stories/CardBasic.svelte?raw';
+import CardUsage from '#lib/primitives/card/stories/CardUsage.svelte';
+import CardUsageSource from '#lib/primitives/card/stories/CardUsage.svelte?raw';
 import CardScrollingContent from '#lib/primitives/card/stories/CardScrollingContent.svelte';
 import CardScrollingContentSource from '#lib/primitives/card/stories/CardScrollingContent.svelte?raw';
 import CardHeaderActions from '#lib/primitives/card/stories/CardHeaderActions.svelte';
@@ -20,6 +20,8 @@ import CardBrokenMedia from '#lib/primitives/card/stories/CardBrokenMedia.svelte
 import CardBrokenMediaSource from '#lib/primitives/card/stories/CardBrokenMedia.svelte?raw';
 import CardHorizontalScroll from '#lib/primitives/card/stories/CardHorizontalScroll.svelte';
 import CardHorizontalScrollSource from '#lib/primitives/card/stories/CardHorizontalScroll.svelte?raw';
+import CardShowcase from '#lib/primitives/card/stories/CardShowcase.svelte';
+import CardShowcaseSource from '#lib/primitives/card/stories/CardShowcase.svelte?raw';
 
 // @ts-expect-error -- The union of element and link props is too complex for TypeScript.
 const meta = preview.meta({
@@ -28,12 +30,11 @@ const meta = preview.meta({
 });
 
 // @ts-expect-error -- The union of element and link props is too complex for TypeScript.
-export const Basic = meta.story({ ...demo(CardBasic, CardBasicSource) });
-
-export const ScrollingContent = meta.story({
-	name: 'Scrolling content',
-	...demo(CardScrollingContent, CardScrollingContentSource)
+export const Showcase = meta.story({
+	...demo(CardShowcase, CardShowcaseSource, { controls: { disable: true } })
 });
+
+export const Usage = meta.story({ ...demo(CardUsage, CardUsageSource) });
 
 export const HeaderActions = meta.story({
 	name: 'Header actions',
@@ -45,12 +46,15 @@ export const FlushFooter = meta.story({
 	...demo(CardFlushFooter, CardFlushFooterSource)
 });
 
+export const ScrollingContent = meta.story({
+	name: 'Scrolling content',
+	...demo(CardScrollingContent, CardScrollingContentSource)
+});
+
 export const WithMedia = meta.story({
 	name: 'With media',
 	...demo(CardWithMedia, CardWithMediaSource)
 });
-
-export const Overlay = meta.story({ ...demo(CardOverlay, CardOverlaySource) });
 
 export const MediaRatios = meta.story({
 	name: 'Media ratios',
@@ -61,6 +65,8 @@ export const BrokenMedia = meta.story({
 	name: 'Broken media',
 	...demo(CardBrokenMedia, CardBrokenMediaSource)
 });
+
+export const Overlay = meta.story({ ...demo(CardOverlay, CardOverlaySource) });
 
 export const HorizontalScroll = meta.story({
 	name: 'Horizontal scroll',

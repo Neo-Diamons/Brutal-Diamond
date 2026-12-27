@@ -2,10 +2,12 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import RadioRoot from '#lib/primitives/form/radio/RadioRoot.svelte';
 import preview from '../../../../.storybook/preview';
-import RadioDefault from '#lib/primitives/form/radio/stories/RadioDefault.svelte';
-import RadioDefaultSource from '#lib/primitives/form/radio/stories/RadioDefault.svelte?raw';
-import RadioDisabled from '#lib/primitives/form/radio/stories/RadioDisabled.svelte';
-import RadioDisabledSource from '#lib/primitives/form/radio/stories/RadioDisabled.svelte?raw';
+import RadioUsage from '#lib/primitives/form/radio/stories/RadioUsage.svelte';
+import RadioUsageSource from '#lib/primitives/form/radio/stories/RadioUsage.svelte?raw';
+import RadioShowcase from '#lib/primitives/form/radio/stories/RadioShowcase.svelte';
+import RadioShowcaseSource from '#lib/primitives/form/radio/stories/RadioShowcase.svelte?raw';
+import RadioStates from '#lib/primitives/form/radio/stories/RadioStates.svelte';
+import RadioStatesSource from '#lib/primitives/form/radio/stories/RadioStates.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Radio',
@@ -13,34 +15,23 @@ const meta = preview.meta({
 	args: { label: 'Plan', name: 'plan', value: 'free' }
 });
 
-export const Default = meta.story({ ...demo(RadioDefault, RadioDefaultSource) });
+export const Showcase = meta.story({
+	...demo(RadioShowcase, RadioShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(RadioUsage, RadioUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 	await userEvent.click(canvas.getByRole('radio', { name: 'Pro' }));
 	await expect(canvas.getByRole('radio', { name: 'Pro' })).toBeChecked();
 	await expect(canvas.getByRole('radio', { name: 'Free' })).not.toBeChecked();
 });
 
-export const Required = meta.story({
-	...demo(RadioDefault, RadioDefaultSource),
-	args: { required: true, value: undefined }
-});
+export const States = meta.story({ ...demo(RadioStates, RadioStatesSource) });
 
-Required.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('radio', { name: 'Free' })).toBeRequired();
-});
-
-export const Disabled = meta.story({
-	...demo(RadioDisabled, RadioDisabledSource),
-	args: { disabled: true }
-});
-
-export const Invalid = meta.story({
-	...demo(RadioDisabled, RadioDisabledSource),
-	args: { 'aria-invalid': 'true', required: true, value: undefined }
-});
-
-Invalid.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('group', { name: /Plan/ })).toBeInvalid();
+States.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	await expect(canvas.getByRole('group', { name: /Invalid plan/ })).toBeInvalid();
+	await expect(canvas.getByRole('group', { name: /Disabled plan/ })).toBeDisabled();
 });

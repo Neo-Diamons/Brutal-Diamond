@@ -17,24 +17,26 @@
 	}));
 </script>
 
-<VirtualList
-	label="People"
-	viewportHeight="24rem"
-	items={people}
-	height="calc({people.length} * (4rem + var(--list-gap)))"
-	key={(person) => person.id}
-	class="people"
->
-	{#snippet item(person)}
-		<List.Item badge={person.unread}>
-			<Avatar name={person.name} />
-			<span class="person">
-				<strong>{person.name}</strong>
-				<small>{person.role}</small>
-			</span>
-		</List.Item>
-	{/snippet}
-</VirtualList>
+<div style="width: 34rem; max-width: 100%">
+	<VirtualList
+		label="People"
+		viewportHeight="24rem"
+		items={people}
+		height="calc({people.length} * (4rem + var(--list-gap)))"
+		key={(person) => person.id}
+		class="people"
+	>
+		{#snippet item(person)}
+			<List.Item badge={person.unread}>
+				<Avatar name={person.name} />
+				<span class="person">
+					<strong>{person.name}</strong>
+					<small>{person.role}</small>
+				</span>
+			</List.Item>
+		{/snippet}
+	</VirtualList>
+</div>
 
 <style>
 	:global(.people) {

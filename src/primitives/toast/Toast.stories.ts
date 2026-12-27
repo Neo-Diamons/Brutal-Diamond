@@ -2,12 +2,14 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import Toast from '#lib/primitives/toast/Toast.svelte';
 import preview from '../../../.storybook/preview';
-import ToastDefault from '#lib/primitives/toast/stories/ToastDefault.svelte';
-import ToastDefaultSource from '#lib/primitives/toast/stories/ToastDefault.svelte?raw';
-import ToastError from '#lib/primitives/toast/stories/ToastError.svelte';
-import ToastErrorSource from '#lib/primitives/toast/stories/ToastError.svelte?raw';
 import ToastStack from '#lib/primitives/toast/stories/ToastStack.svelte';
 import ToastStackSource from '#lib/primitives/toast/stories/ToastStack.svelte?raw';
+import ToastShowcase from '#lib/primitives/toast/stories/ToastShowcase.svelte';
+import ToastShowcaseSource from '#lib/primitives/toast/stories/ToastShowcase.svelte?raw';
+import ToastUsage from '#lib/primitives/toast/stories/ToastUsage.svelte';
+import ToastUsageSource from '#lib/primitives/toast/stories/ToastUsage.svelte?raw';
+import ToastVariants from '#lib/primitives/toast/stories/ToastVariants.svelte';
+import ToastVariantsSource from '#lib/primitives/toast/stories/ToastVariants.svelte?raw';
 
 /** Waits until every entering animation of the story has finished, including pending ones. */
 const settle = async (canvasElement: HTMLElement) => {
@@ -32,26 +34,27 @@ const meta = preview.meta({
 	}
 });
 
-export const Default = meta.story({
-	...demo(ToastDefault, ToastDefaultSource),
+export const Showcase = meta.story({
+	...demo(ToastShowcase, ToastShowcaseSource, { controls: { disable: true } })
+});
+
+export const Usage = meta.story({
+	...demo(ToastUsage, ToastUsageSource),
 	args: { duration: 4000 }
 });
 
-Default.test('interaction', async ({ canvasElement }) => {
+Usage.test('interaction', async ({ canvasElement }) => {
 	await settle(canvasElement);
 });
 
-export const Error = meta.story({
-	...demo(ToastError, ToastErrorSource),
-	args: { variant: 'error', duration: 4000 }
-});
+export const Variants = meta.story({ ...demo(ToastVariants, ToastVariantsSource) });
 
-Error.test('interaction', async ({ canvasElement }) => {
+Variants.test('interaction', async ({ canvasElement }) => {
 	await settle(canvasElement);
 });
 
 export const Stack = meta.story({
-	...demo(ToastStack, ToastStackSource, { layout: 'fullscreen' })
+	...demo(ToastStack, ToastStackSource)
 });
 
 Stack.test('interaction', async ({ canvasElement }) => {

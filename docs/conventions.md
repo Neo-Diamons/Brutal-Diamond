@@ -165,12 +165,27 @@ Wrap everything in the component layer, and only use tokens:
 
 ## Tests & stories
 
-|         | Tests (`*.test.ts`)                      | Stories (`*.stories.ts`)                       |
-| ------- | ---------------------------------------- | ---------------------------------------------- |
-| Tooling | `vitest-browser-svelte`, real Chromium   | `preview.meta` + `meta.story`                  |
-| Query   | `page.getByRole(role, { name })`         | `within(canvasElement).getByRole(...)`         |
-| Cover   | default, each variant/prop, events, ARIA | one story per variant, `argTypes` for controls |
-| Extra   | assert behaviour, not markup             | `.test()` for interactions, never `play`       |
+|         | Tests (`*.test.ts`)                      | Stories (`*.stories.ts`)                        |
+| ------- | ---------------------------------------- | ----------------------------------------------- |
+| Tooling | `vitest-browser-svelte`, real Chromium   | `preview.meta` + `meta.story`                   |
+| Query   | `page.getByRole(role, { name })`         | `within(canvasElement).getByRole(...)`          |
+| Cover   | default, each variant/prop, events, ARIA | one story per property, `argTypes` for controls |
+| Extra   | assert behaviour, not markup             | `.test()` for interactions, never `play`        |
+
+The first story is `Showcase`, an advanced example, and the second is `Usage`,
+the simplest use case; the docs page shows their controls under `Usage`. After them, one story per
+property shows all its values together (`Variants`, `Sizes`, `States`, `Placements`), not one story
+per value. `Showcase` is a realistic screen that makes people want to use the component, not a list
+of its variants.
+
+A story never works around a component or theme bug: write it as a consumer would, and fix the bug
+where it is.
+
+A story with a `.test()` shows as a folder in the sidebar, so `Showcase` and the gallery have none:
+their test goes on a copy tagged `['!dev', '!autodocs']`, such as `ShowcaseTest`.
+
+Stories are centred, the default layout: give a demo that needs room a width and `max-width: 100%`.
+Only whole pages, such as the layout components and the gallery, use `layout: 'fullscreen'`.
 
 Every story renders and is checked for accessibility in each theme and mode. Its `.test()` runs only
 on `base-light`, while a `play` function would run in all eight.

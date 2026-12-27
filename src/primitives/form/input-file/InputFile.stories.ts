@@ -2,8 +2,12 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, within } from 'storybook/test';
 import InputFile from '#lib/primitives/form/input-file/InputFile.svelte';
 import preview from '../../../../.storybook/preview';
-import InputFileDisabled from '#lib/primitives/form/input-file/stories/InputFileDisabled.svelte';
-import InputFileDisabledSource from '#lib/primitives/form/input-file/stories/InputFileDisabled.svelte?raw';
+import InputFilePair from '#lib/primitives/form/input-file/stories/InputFilePair.svelte';
+import InputFilePairSource from '#lib/primitives/form/input-file/stories/InputFilePair.svelte?raw';
+import InputFileShowcase from '#lib/primitives/form/input-file/stories/InputFileShowcase.svelte';
+import InputFileShowcaseSource from '#lib/primitives/form/input-file/stories/InputFileShowcase.svelte?raw';
+import InputFileVariants from '#lib/primitives/form/input-file/stories/InputFileVariants.svelte';
+import InputFileVariantsSource from '#lib/primitives/form/input-file/stories/InputFileVariants.svelte?raw';
 
 const sample = [new File(['hello'], 'notes.txt', { type: 'text/plain' })];
 
@@ -20,13 +24,19 @@ const meta = preview.meta({
 	}
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(InputFileShowcase, InputFileShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const input = within(canvasElement).getByLabelText('Resume');
 	await expect(input).toHaveAttribute('type', 'file');
 	await expect(input).toBeEnabled();
 });
+
+export const Variants = meta.story({ ...demo(InputFileVariants, InputFileVariantsSource) });
 
 export const Multiple = meta.story({ args: { label: 'Attachments', multiple: true, maxFiles: 5 } });
 
@@ -39,23 +49,6 @@ export const ImagesOnly = meta.story({
 		maxSize: 5 * 1024 * 1024,
 		messages: { prompt: 'Drop photos here or click to browse' }
 	}
-});
-
-export const SingleFile = meta.story({
-	name: 'Single file',
-	args: { label: 'Resume', files: sample }
-});
-
-export const WithFiles = meta.story({
-	name: 'With files',
-	args: { multiple: true, files: sample }
-});
-
-export const Compact = meta.story({ args: { variant: 'compact', accept: 'image/*' } });
-
-export const CompactWithFile = meta.story({
-	name: 'Compact with file',
-	args: { variant: 'compact', files: sample }
 });
 
 export const UploadStatus = meta.story({
@@ -94,7 +87,7 @@ export const Translated = meta.story({
 export const Required = meta.story({ args: { required: true } });
 
 export const Disabled = meta.story({
-	...demo(InputFileDisabled, InputFileDisabledSource),
+	...demo(InputFilePair, InputFilePairSource),
 	args: { disabled: true, files: sample }
 });
 
@@ -105,13 +98,12 @@ Disabled.test('interaction', async ({ canvasElement }) => {
 });
 
 export const Invalid = meta.story({
-	...demo(InputFileDisabled, InputFileDisabledSource),
+	...demo(InputFilePair, InputFilePairSource),
 	args: { 'aria-invalid': true, required: true }
 });
 
 Invalid.test('interaction', async ({ canvasElement }) => {
-	const canvas = within(canvasElement);
-	const inputs = canvas.getAllByLabelText(/Resume/);
+	const inputs = within(canvasElement).getAllByLabelText(/Resume/);
 	await expect(inputs).toHaveLength(2);
 	for (const input of inputs) await expect(input).toBeInvalid();
 });

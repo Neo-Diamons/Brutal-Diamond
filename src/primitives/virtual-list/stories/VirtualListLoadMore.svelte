@@ -44,38 +44,40 @@
 	}));
 </script>
 
-<VirtualList label="People" viewportHeight="24rem" items={loaded} estimate="4rem" class="people">
-	{#snippet header()}
-		<div class="heading">
-			<H2>People</H2>
-		</div>
-	{/snippet}
-	{#snippet item(id)}
-		<List.Item>
-			<Avatar name={people[id].name} />
-			<span class="person">
-				<strong>{people[id].name}</strong>
-				<small>{people[id].role}</small>
-			</span>
-		</List.Item>
-	{/snippet}
-	{#snippet footer()}
-		<div class="more">
-			{#if loaded.length >= total}
-				<Notice>That is all the people.</Notice>
-			{:else}
-				<Button variant="secondary" block disabled={loading} onclick={loadMore}>
-					{#if loading}
-						<Spinner size="sm" messages={{ label: 'Loading' }} />
-					{:else}
-						<ArrowsClockwiseIcon weight="bold" aria-hidden="true" />
-					{/if}
-					Load more
-				</Button>
-			{/if}
-		</div>
-	{/snippet}
-</VirtualList>
+<div style="width: 34rem; max-width: 100%">
+	<VirtualList label="People" viewportHeight="24rem" items={loaded} estimate="4rem" class="people">
+		{#snippet header()}
+			<div class="heading">
+				<H2>People</H2>
+			</div>
+		{/snippet}
+		{#snippet item(id)}
+			<List.Item>
+				<Avatar name={people[id].name} />
+				<span class="person">
+					<strong>{people[id].name}</strong>
+					<small>{people[id].role}</small>
+				</span>
+			</List.Item>
+		{/snippet}
+		{#snippet footer()}
+			<div class="more">
+				{#if loaded.length >= total}
+					<Notice>That is all the people.</Notice>
+				{:else}
+					<Button variant="secondary" block disabled={loading} onclick={loadMore}>
+						{#if loading}
+							<Spinner size="sm" messages={{ label: 'Loading' }} />
+						{:else}
+							<ArrowsClockwiseIcon weight="bold" aria-hidden="true" />
+						{/if}
+						Load more
+					</Button>
+				{/if}
+			</div>
+		{/snippet}
+	</VirtualList>
+</div>
 
 <style>
 	.heading {

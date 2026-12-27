@@ -10,17 +10,21 @@
 	let value = $state('home');
 </script>
 
-<Navbar.Root {...args} bind:value>
-	<Navbar.Item href="#home" value="home">
-		{#snippet icon()}<HouseIcon />{/snippet}
-		Home
-	</Navbar.Item>
-	<Navbar.Item href="#inbox" value="inbox" disabled>
-		{#snippet icon()}<ChatCircleIcon />{/snippet}
-		Inbox
-	</Navbar.Item>
-	<Navbar.Item href="#settings" value="settings">
-		{#snippet icon()}<GearIcon />{/snippet}
-		Settings
-	</Navbar.Item>
-</Navbar.Root>
+<div style="display: flex; flex-direction: column; min-height: var(--navbar-story-height, 100vh)">
+	<div style="flex: 1"></div>
+
+	<Navbar.Root {...args} bind:value>
+		<Navbar.Item href="#home" value="home">
+			{#snippet icon()}<HouseIcon />{/snippet}
+			Home
+		</Navbar.Item>
+		<Navbar.Item href="#inbox" value="inbox" disabled>
+			{#snippet icon()}<ChatCircleIcon />{/snippet}
+			Inbox
+		</Navbar.Item>
+		<Navbar.Item href="#settings" value="settings">
+			{#snippet icon()}<GearIcon />{/snippet}
+			Settings
+		</Navbar.Item>
+	</Navbar.Root>
+</div>

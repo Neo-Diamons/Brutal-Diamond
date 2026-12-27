@@ -6,6 +6,8 @@ import SpinnerSizes from '#lib/primitives/spinner/stories/SpinnerSizes.svelte';
 import SpinnerSizesSource from '#lib/primitives/spinner/stories/SpinnerSizes.svelte?raw';
 import SpinnerInAButton from '#lib/primitives/spinner/stories/SpinnerInAButton.svelte';
 import SpinnerInAButtonSource from '#lib/primitives/spinner/stories/SpinnerInAButton.svelte?raw';
+import SpinnerShowcase from '#lib/primitives/spinner/stories/SpinnerShowcase.svelte';
+import SpinnerShowcaseSource from '#lib/primitives/spinner/stories/SpinnerShowcase.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Spinner',
@@ -17,9 +19,13 @@ const meta = preview.meta({
 	}
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(SpinnerShowcase, SpinnerShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	await expect(within(canvasElement).getByRole('status', { name: 'Loading' })).toBeVisible();
 });
 

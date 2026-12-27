@@ -2,20 +2,25 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import Sheet from '#lib/primitives/sheet/Sheet.svelte';
 import preview from '../../../.storybook/preview';
-import SheetDefault from '#lib/primitives/sheet/stories/SheetDefault.svelte';
-import SheetDefaultSource from '#lib/primitives/sheet/stories/SheetDefault.svelte?raw';
+import SheetUsage from '#lib/primitives/sheet/stories/SheetUsage.svelte';
+import SheetUsageSource from '#lib/primitives/sheet/stories/SheetUsage.svelte?raw';
 import SheetFull from '#lib/primitives/sheet/stories/SheetFull.svelte';
 import SheetFullSource from '#lib/primitives/sheet/stories/SheetFull.svelte?raw';
+import SheetShowcase from '#lib/primitives/sheet/stories/SheetShowcase.svelte';
+import SheetShowcaseSource from '#lib/primitives/sheet/stories/SheetShowcase.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Sheet',
-	component: Sheet,
-	parameters: { layout: 'fullscreen' }
+	component: Sheet
 });
 
-export const Default = meta.story({ ...demo(SheetDefault, SheetDefaultSource) });
+export const Showcase = meta.story({
+	...demo(SheetShowcase, SheetShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(SheetUsage, SheetUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 
 	await expect(canvas.queryByRole('dialog', { name: 'Filters' })).toBeNull();

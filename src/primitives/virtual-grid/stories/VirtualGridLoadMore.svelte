@@ -38,44 +38,46 @@
 	const captionHeight = 88;
 </script>
 
-<VirtualGrid
-	label="Photos"
-	viewportHeight="28rem"
-	columns={args.columns}
-	overscan={args.overscan}
-	items={loaded}
-	cellSize={(width) => width + captionHeight}
->
-	{#snippet header()}
-		<div class="heading">
-			<H2>Photos</H2>
-		</div>
-	{/snippet}
-	{#snippet item(id)}
-		<Card.Root class="fill">
-			<Card.Media src={placeholder.src} alt="Photo {id + 1}" />
-			<Card.Content>
-				<strong>Photo {id + 1}</strong>
-			</Card.Content>
-		</Card.Root>
-	{/snippet}
-	{#snippet footer()}
-		<div class="more">
-			{#if loaded.length >= total}
-				<Notice>That is all the photos.</Notice>
-			{:else}
-				<Button variant="secondary" block disabled={loading} onclick={loadMore}>
-					{#if loading}
-						<Spinner size="sm" messages={{ label: 'Loading' }} />
-					{:else}
-						<ArrowsClockwiseIcon weight="bold" aria-hidden="true" />
-					{/if}
-					Load more
-				</Button>
-			{/if}
-		</div>
-	{/snippet}
-</VirtualGrid>
+<div style="width: 56rem; max-width: 100%">
+	<VirtualGrid
+		label="Photos"
+		viewportHeight="28rem"
+		columns={args.columns}
+		overscan={args.overscan}
+		items={loaded}
+		cellSize={(width) => width + captionHeight}
+	>
+		{#snippet header()}
+			<div class="heading">
+				<H2>Photos</H2>
+			</div>
+		{/snippet}
+		{#snippet item(id)}
+			<Card.Root class="fill">
+				<Card.Media src={placeholder.src} alt="Photo {id + 1}" />
+				<Card.Content>
+					<strong>Photo {id + 1}</strong>
+				</Card.Content>
+			</Card.Root>
+		{/snippet}
+		{#snippet footer()}
+			<div class="more">
+				{#if loaded.length >= total}
+					<Notice>That is all the photos.</Notice>
+				{:else}
+					<Button variant="secondary" block disabled={loading} onclick={loadMore}>
+						{#if loading}
+							<Spinner size="sm" messages={{ label: 'Loading' }} />
+						{:else}
+							<ArrowsClockwiseIcon weight="bold" aria-hidden="true" />
+						{/if}
+						Load more
+					</Button>
+				{/if}
+			</div>
+		{/snippet}
+	</VirtualGrid>
+</div>
 
 <style>
 	.heading {

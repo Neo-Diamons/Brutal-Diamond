@@ -4,16 +4,18 @@ import { deviceActions } from '#lib/testing/story/devices';
 import { coveredByScrollbar } from '#lib/testing/story/scrollbar';
 import VirtualGrid from '#lib/primitives/virtual-grid/VirtualGrid.svelte';
 import preview from '../../../.storybook/preview';
-import VirtualGridDefault from '#lib/primitives/virtual-grid/stories/VirtualGridDefault.svelte';
-import VirtualGridDefaultSource from '#lib/primitives/virtual-grid/stories/VirtualGridDefault.svelte?raw';
-import VirtualGridResponsiveColumns from '#lib/primitives/virtual-grid/stories/VirtualGridResponsiveColumns.svelte';
-import VirtualGridResponsiveColumnsSource from '#lib/primitives/virtual-grid/stories/VirtualGridResponsiveColumns.svelte?raw';
+import VirtualGridUsage from '#lib/primitives/virtual-grid/stories/VirtualGridUsage.svelte';
+import VirtualGridUsageSource from '#lib/primitives/virtual-grid/stories/VirtualGridUsage.svelte?raw';
+import VirtualGridShowcase from '#lib/primitives/virtual-grid/stories/VirtualGridShowcase.svelte';
+import VirtualGridShowcaseSource from '#lib/primitives/virtual-grid/stories/VirtualGridShowcase.svelte?raw';
 import VirtualGridFixedSize from '#lib/primitives/virtual-grid/stories/VirtualGridFixedSize.svelte';
 import VirtualGridFixedSizeSource from '#lib/primitives/virtual-grid/stories/VirtualGridFixedSize.svelte?raw';
 import VirtualGridLoadMore from '#lib/primitives/virtual-grid/stories/VirtualGridLoadMore.svelte';
 import VirtualGridLoadMoreSource from '#lib/primitives/virtual-grid/stories/VirtualGridLoadMore.svelte?raw';
 import VirtualGridLoadOnScroll from '#lib/primitives/virtual-grid/stories/VirtualGridLoadOnScroll.svelte';
 import VirtualGridLoadOnScrollSource from '#lib/primitives/virtual-grid/stories/VirtualGridLoadOnScroll.svelte?raw';
+import VirtualGridResponsiveColumns from '#lib/primitives/virtual-grid/stories/VirtualGridResponsiveColumns.svelte';
+import VirtualGridResponsiveColumnsSource from '#lib/primitives/virtual-grid/stories/VirtualGridResponsiveColumns.svelte?raw';
 
 const columnsShown = (canvasElement: HTMLElement): number => {
 	const cells = within(canvasElement).getAllByRole('listitem');
@@ -113,29 +115,26 @@ const meta = preview.meta({
 		columns: { control: { type: 'number', min: 1, max: 6 } },
 		overscan: { control: { type: 'number', min: 0, max: 2000 } }
 	},
-	parameters: { layout: 'padded', controls: { include: ['columns', 'overscan'] } }
+	parameters: { controls: { include: ['columns', 'overscan'] } }
 });
 
-export const Default = meta.story({
-	...demo(VirtualGridDefault, VirtualGridDefaultSource, {
+export const Showcase = meta.story({
+	...demo(VirtualGridShowcase, VirtualGridShowcaseSource, {
 		docs: {
 			canvas: { additionalActions: deviceActions() }
 		}
 	})
 });
 
-Default.test('interaction', keepsTheDomSmall);
-
-export const ResponsiveColumns = meta.story({
-	name: 'Responsive columns',
-	...demo(VirtualGridResponsiveColumns, VirtualGridResponsiveColumnsSource, {
+export const Usage = meta.story({
+	...demo(VirtualGridUsage, VirtualGridUsageSource, {
 		docs: {
 			canvas: { additionalActions: deviceActions() }
 		}
 	})
 });
 
-ResponsiveColumns.test('interaction', adaptsToTheWidth);
+Usage.test('interaction', keepsTheDomSmall);
 
 export const FixedSize = meta.story({
 	name: 'Fixed size',
@@ -167,3 +166,12 @@ export const LoadOnScroll = meta.story({
 });
 
 LoadOnScroll.test('interaction', loadsOnScroll);
+
+export const ResponsiveColumns = meta.story({
+	name: 'Responsive columns',
+	...demo(VirtualGridResponsiveColumns, VirtualGridResponsiveColumnsSource, {
+		docs: { canvas: { additionalActions: deviceActions() } }
+	})
+});
+
+ResponsiveColumns.test('interaction', adaptsToTheWidth);

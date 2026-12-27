@@ -3,14 +3,14 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { deviceActions } from '#lib/testing/story/devices';
 import { Table } from '#lib/primitives/table';
 import preview from '../../../.storybook/preview';
-import TableBasic from '#lib/primitives/table/stories/TableBasic.svelte';
-import TableBasicSource from '#lib/primitives/table/stories/TableBasic.svelte?raw';
+import TableUsage from '#lib/primitives/table/stories/TableUsage.svelte';
+import TableUsageSource from '#lib/primitives/table/stories/TableUsage.svelte?raw';
 import TableSortable from '#lib/primitives/table/stories/TableSortable.svelte';
 import TableSortableSource from '#lib/primitives/table/stories/TableSortable.svelte?raw';
 import TableSelectedRows from '#lib/primitives/table/stories/TableSelectedRows.svelte';
 import TableSelectedRowsSource from '#lib/primitives/table/stories/TableSelectedRows.svelte?raw';
-import TableComplete from '#lib/primitives/table/stories/TableComplete.svelte';
-import TableCompleteSource from '#lib/primitives/table/stories/TableComplete.svelte?raw';
+import TableShowcase from '#lib/primitives/table/stories/TableShowcase.svelte';
+import TableShowcaseSource from '#lib/primitives/table/stories/TableShowcase.svelte?raw';
 
 const bodyRows = (canvas: ReturnType<typeof within>): HTMLElement[] =>
 	within(canvas.getAllByRole('rowgroup')[1]).getAllByRole('row');
@@ -75,12 +75,13 @@ const completeCheck = async (context: { canvasElement: HTMLElement }) => {
 
 const meta = preview.meta({
 	title: 'Primitives/Table',
-	component: Table.Root,
-	parameters: { layout: 'padded' }
+	component: Table.Root
 });
 
-export const Basic = meta.story({
-	...demo(TableBasic, TableBasicSource, {
+export const Showcase = meta.story({ ...demo(TableShowcase, TableShowcaseSource) });
+
+export const Usage = meta.story({
+	...demo(TableUsage, TableUsageSource, {
 		docs: { canvas: { additionalActions: deviceActions('30rem') } }
 	})
 });
@@ -96,6 +97,9 @@ export const SelectedRows = meta.story({
 
 SelectedRows.test('interaction', selectAndCheck);
 
-export const Complete = meta.story({ ...demo(TableComplete, TableCompleteSource) });
+export const ShowcaseTest = meta.story({
+	...demo(TableShowcase, TableShowcaseSource),
+	tags: ['!dev', '!autodocs']
+});
 
-Complete.test('interaction', completeCheck);
+ShowcaseTest.test('interaction', completeCheck);

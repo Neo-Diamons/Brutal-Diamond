@@ -6,8 +6,12 @@ import FieldWithoutLabel from '#lib/primitives/form/field/stories/FieldWithoutLa
 import FieldWithoutLabelSource from '#lib/primitives/form/field/stories/FieldWithoutLabel.svelte?raw';
 import FieldLiveValidation from '#lib/primitives/form/field/stories/FieldLiveValidation.svelte';
 import FieldLiveValidationSource from '#lib/primitives/form/field/stories/FieldLiveValidation.svelte?raw';
-import FieldDefault from '#lib/primitives/form/field/stories/FieldDefault.svelte';
-import FieldDefaultSource from '#lib/primitives/form/field/stories/FieldDefault.svelte?raw';
+import FieldUsage from '#lib/primitives/form/field/stories/FieldUsage.svelte';
+import FieldUsageSource from '#lib/primitives/form/field/stories/FieldUsage.svelte?raw';
+import FieldShowcase from '#lib/primitives/form/field/stories/FieldShowcase.svelte';
+import FieldShowcaseSource from '#lib/primitives/form/field/stories/FieldShowcase.svelte?raw';
+import FieldStates from '#lib/primitives/form/field/stories/FieldStates.svelte';
+import FieldStatesSource from '#lib/primitives/form/field/stories/FieldStates.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Field',
@@ -15,10 +19,30 @@ const meta = preview.meta({
 	args: { label: 'Email' }
 });
 
-export const Default = meta.story({ ...demo(FieldDefault, FieldDefaultSource) });
+export const Showcase = meta.story({
+	...demo(FieldShowcase, FieldShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(FieldUsage, FieldUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	await expect(within(canvasElement).getByRole('textbox', { name: 'Email' })).toBeVisible();
+});
+
+export const States = meta.story({
+	name: 'Description and error',
+	...demo(FieldStates, FieldStatesSource)
+});
+
+States.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	await expect(canvas.getByRole('textbox', { name: 'Described' })).toHaveAccessibleDescription(
+		'We never share it.'
+	);
+	await expect(canvas.getByRole('textbox', { name: /Failed/ })).toBeInvalid();
+	await expect(canvas.getByRole('textbox', { name: 'Both' })).toHaveAccessibleDescription(
+		'Enter a valid email. We never share it.'
+	);
 });
 
 export const WithoutLabel = meta.story({
@@ -30,43 +54,6 @@ export const WithoutLabel = meta.story({
 WithoutLabel.test('interaction', async ({ canvasElement }) => {
 	const input = within(canvasElement).getByRole('textbox', { name: 'Email address' });
 	await expect(input).toHaveAccessibleDescription('We never share it.');
-});
-
-export const WithDescription = meta.story({
-	name: 'With description',
-	...demo(FieldDefault, FieldDefaultSource),
-	args: { description: 'We never share it.' }
-});
-
-WithDescription.test('interaction', async ({ canvasElement }) => {
-	const input = within(canvasElement).getByRole('textbox', { name: 'Email' });
-	await expect(input).toHaveAccessibleDescription('We never share it.');
-});
-
-export const WithError = meta.story({
-	name: 'With error',
-	...demo(FieldDefault, FieldDefaultSource),
-	args: { error: 'Enter a valid email.', required: true }
-});
-
-WithError.test('interaction', async ({ canvasElement }) => {
-	const input = within(canvasElement).getByRole('textbox', { name: 'Email' });
-	await expect(input).toBeInvalid();
-});
-
-export const KeepDescription = meta.story({
-	name: 'Keep description',
-	...demo(FieldDefault, FieldDefaultSource),
-	args: {
-		description: 'We never share it.',
-		keepDescription: true,
-		error: 'Enter a valid email.'
-	}
-});
-
-KeepDescription.test('interaction', async ({ canvasElement }) => {
-	const input = within(canvasElement).getByRole('textbox', { name: 'Email' });
-	await expect(input).toHaveAccessibleDescription('Enter a valid email. We never share it.');
 });
 
 export const LiveValidation = meta.story({

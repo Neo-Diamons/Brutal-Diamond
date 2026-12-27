@@ -1,6 +1,15 @@
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import InputNumber from '#lib/primitives/form/input-number/InputNumber.svelte';
 import preview from '../../../../.storybook/preview';
+import InputNumberFormats from '#lib/primitives/form/input-number/stories/InputNumberFormats.svelte';
+import InputNumberFormatsSource from '#lib/primitives/form/input-number/stories/InputNumberFormats.svelte?raw';
+import InputNumberShowcase from '#lib/primitives/form/input-number/stories/InputNumberShowcase.svelte';
+import InputNumberShowcaseSource from '#lib/primitives/form/input-number/stories/InputNumberShowcase.svelte?raw';
+import InputNumberStates from '#lib/primitives/form/input-number/stories/InputNumberStates.svelte';
+import InputNumberStatesSource from '#lib/primitives/form/input-number/stories/InputNumberStates.svelte?raw';
+import InputNumberSuffixes from '#lib/primitives/form/input-number/stories/InputNumberSuffixes.svelte';
+import InputNumberSuffixesSource from '#lib/primitives/form/input-number/stories/InputNumberSuffixes.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Form/InputNumber',
@@ -8,28 +17,27 @@ const meta = preview.meta({
 	args: { id: 'quantity', label: 'Quantity', placeholder: '0' }
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(InputNumberShowcase, InputNumberShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const input = within(canvasElement).getByRole('spinbutton', { name: 'Quantity' });
 	await userEvent.type(input, '12');
 	await expect(input).toHaveValue('12');
 });
 
-export const Currency = meta.story({
-	args: { id: 'price', label: 'Price', suffix: '€', min: 0, step: 0.01, placeholder: '0.00' }
-});
+export const Formats = meta.story({ ...demo(InputNumberFormats, InputNumberFormatsSource) });
 
-Currency.test('interaction', async ({ canvasElement }) => {
+export const Suffixes = meta.story({ ...demo(InputNumberSuffixes, InputNumberSuffixesSource) });
+
+Suffixes.test('interaction', async ({ canvasElement }) => {
 	const input = within(canvasElement).getByRole('spinbutton', { name: 'Price' });
 	await userEvent.type(input, '19.9');
 	await expect(input).toHaveValue('19.9');
 	await expect(input).toHaveAccessibleDescription('€');
-});
-
-export const WithoutStepper = meta.story({
-	name: 'Without stepper',
-	args: { id: 'seats', label: 'Seats', stepper: false }
 });
 
 export const Stepper = meta.story({
@@ -42,41 +50,9 @@ Stepper.test('interaction', async ({ canvasElement }) => {
 	await expect(canvas.getByRole('spinbutton')).toHaveValue('2');
 });
 
-export const FrenchFormat = meta.story({
-	name: 'French format',
-	args: { label: 'Prix', locale: 'fr-FR', decimals: 2, value: 1234.5 }
-});
-
-export const CurrencyFormat = meta.story({
-	name: 'Currency format',
-	args: {
-		label: 'Budget',
-		locale: 'en-US',
-		decimals: 2,
-		value: 1234.5,
-		formatOptions: { style: 'currency', currency: 'USD' }
-	}
-});
-
-export const WithoutGrouping = meta.story({
-	name: 'Without grouping',
-	args: { label: 'Year', value: 2026, formatOptions: { useGrouping: false } }
-});
-
-export const Unit = meta.story({ args: { id: 'weight', label: 'Weight', suffix: 'kg', min: 0 } });
-
-export const Percentage = meta.story({
-	args: { id: 'rate', label: 'Rate', suffix: '%', min: 0, max: 100 }
-});
-
-export const Required = meta.story({ args: { required: true, suffix: '€' } });
-
-export const Disabled = meta.story({ args: { disabled: true, value: 40, suffix: '€' } });
-
-export const Invalid = meta.story({ args: { 'aria-invalid': 'true', suffix: '€' } });
-
-Invalid.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('spinbutton')).toBeInvalid();
+export const WithoutStepper = meta.story({
+	name: 'Without stepper',
+	args: { id: 'seats', label: 'Seats', stepper: false }
 });
 
 export const WithSlider = meta.story({
@@ -88,4 +64,12 @@ WithSlider.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 	await userEvent.click(canvas.getByRole('button', { name: 'Show slider' }));
 	await expect(await canvas.findByRole('slider', { name: 'Volume value' })).toHaveValue('40');
+});
+
+export const States = meta.story({ ...demo(InputNumberStates, InputNumberStatesSource) });
+
+States.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	await expect(canvas.getByRole('spinbutton', { name: 'Invalid' })).toBeInvalid();
+	await expect(canvas.getByRole('spinbutton', { name: 'Disabled' })).toBeDisabled();
 });

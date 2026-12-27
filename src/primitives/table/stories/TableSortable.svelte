@@ -90,23 +90,25 @@
 	}
 </script>
 
-<Table.Root regionLabel="Sortable team table">
-	<Table.Header>
-		<Table.Row>
-			<Table.Head sort={sortOf('name')} onsort={() => sortBy('name')}>Name</Table.Head>
-			<Table.Head>Role</Table.Head>
-			<Table.Head align="end" sort={sortOf('hours')} onsort={() => sortBy('hours')}>
-				Hours
-			</Table.Head>
-		</Table.Row>
-	</Table.Header>
-	<Table.Body>
-		{#each sorted as person (person.name)}
+<div style="width: 60rem; max-width: 100%">
+	<Table.Root regionLabel="Sortable team table">
+		<Table.Header>
 			<Table.Row>
-				<Table.Cell>{person.name}</Table.Cell>
-				<Table.Cell>{person.role}</Table.Cell>
-				<Table.Cell align="end">{person.hours}</Table.Cell>
+				<Table.Head sort={sortOf('name')} onsort={() => sortBy('name')}>Name</Table.Head>
+				<Table.Head>Role</Table.Head>
+				<Table.Head align="end" sort={sortOf('hours')} onsort={() => sortBy('hours')}>
+					Hours
+				</Table.Head>
 			</Table.Row>
-		{/each}
-	</Table.Body>
-</Table.Root>
+		</Table.Header>
+		<Table.Body>
+			{#each sorted as person (person.name)}
+				<Table.Row>
+					<Table.Cell>{person.name}</Table.Cell>
+					<Table.Cell>{person.role}</Table.Cell>
+					<Table.Cell align="end">{person.hours}</Table.Cell>
+				</Table.Row>
+			{/each}
+		</Table.Body>
+	</Table.Root>
+</div>

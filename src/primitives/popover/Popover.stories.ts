@@ -2,8 +2,12 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import Popover from '#lib/primitives/popover/Popover.svelte';
 import preview from '../../../.storybook/preview';
-import PopoverDefault from '#lib/primitives/popover/stories/PopoverDefault.svelte';
-import PopoverDefaultSource from '#lib/primitives/popover/stories/PopoverDefault.svelte?raw';
+import PopoverPlacements from '#lib/primitives/popover/stories/PopoverPlacements.svelte';
+import PopoverPlacementsSource from '#lib/primitives/popover/stories/PopoverPlacements.svelte?raw';
+import PopoverShowcase from '#lib/primitives/popover/stories/PopoverShowcase.svelte';
+import PopoverShowcaseSource from '#lib/primitives/popover/stories/PopoverShowcase.svelte?raw';
+import PopoverUsage from '#lib/primitives/popover/stories/PopoverUsage.svelte';
+import PopoverUsageSource from '#lib/primitives/popover/stories/PopoverUsage.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Popover',
@@ -30,10 +34,16 @@ const meta = preview.meta({
 	}
 });
 
-export const Default = meta.story({ ...demo(PopoverDefault, PopoverDefaultSource) });
+export const Showcase = meta.story({
+	...demo(PopoverShowcase, PopoverShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(PopoverUsage, PopoverUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 	await userEvent.click(canvas.getByRole('button', { name: 'Filters' }));
 	await waitFor(() => expect(canvas.getByRole('dialog')).toBeVisible());
 });
+
+export const Placements = meta.story({ ...demo(PopoverPlacements, PopoverPlacementsSource) });

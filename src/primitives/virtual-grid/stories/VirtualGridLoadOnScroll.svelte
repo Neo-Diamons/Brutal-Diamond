@@ -38,28 +38,30 @@
 	}
 </script>
 
-<VirtualGrid
-	label="Photos"
-	viewportHeight="28rem"
-	columns={args.columns}
-	overscan={args.overscan}
-	items={streamed}
-	size={(id, width) => cardHeight({ ratio: ratios[(id * 7) % ratios.length] }, width)}
-	onreachend={streamMore}
->
-	{#snippet item(id)}
-		<Card.Root class="fill">
-			<Card.Media src={placeholder.src} alt="Photo {id + 1}" />
-			<Card.Content>
-				<strong>Photo {id + 1}</strong>
-			</Card.Content>
-		</Card.Root>
-	{/snippet}
-</VirtualGrid>
-<p class="status">
-	{#if streaming}<Spinner size="sm" messages={{ label: 'Loading more photos' }} />{/if}
-	{streamed.length} photos
-</p>
+<div style="width: 56rem; max-width: 100%">
+	<VirtualGrid
+		label="Photos"
+		viewportHeight="28rem"
+		columns={args.columns}
+		overscan={args.overscan}
+		items={streamed}
+		size={(id, width) => cardHeight({ ratio: ratios[(id * 7) % ratios.length] }, width)}
+		onreachend={streamMore}
+	>
+		{#snippet item(id)}
+			<Card.Root class="fill">
+				<Card.Media src={placeholder.src} alt="Photo {id + 1}" />
+				<Card.Content>
+					<strong>Photo {id + 1}</strong>
+				</Card.Content>
+			</Card.Root>
+		{/snippet}
+	</VirtualGrid>
+	<p class="status">
+		{#if streaming}<Spinner size="sm" messages={{ label: 'Loading more photos' }} />{/if}
+		{streamed.length} photos
+	</p>
+</div>
 
 <style>
 	.status {

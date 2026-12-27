@@ -1,6 +1,11 @@
+import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import Textarea from '#lib/primitives/form/textarea/Textarea.svelte';
 import preview from '../../../../.storybook/preview';
+import TextareaShowcase from '#lib/primitives/form/textarea/stories/TextareaShowcase.svelte';
+import TextareaShowcaseSource from '#lib/primitives/form/textarea/stories/TextareaShowcase.svelte?raw';
+import TextareaStates from '#lib/primitives/form/textarea/stories/TextareaStates.svelte';
+import TextareaStatesSource from '#lib/primitives/form/textarea/stories/TextareaStates.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Textarea',
@@ -8,9 +13,13 @@ const meta = preview.meta({
 	args: { label: 'Targets', rows: 5, placeholder: 'One URL per line' }
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(TextareaShowcase, TextareaShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const area = within(canvasElement).getByPlaceholderText('One URL per line');
 	await userEvent.type(area, 'a{enter}b');
 	await expect(area).toHaveValue('a\nb');
@@ -27,16 +36,11 @@ WithoutLabel.test('interaction', async ({ canvasElement }) => {
 	await expect(area).toHaveValue('a\nb');
 });
 
-export const Required = meta.story({ args: { required: true } });
+export const States = meta.story({ ...demo(TextareaStates, TextareaStatesSource) });
 
-Required.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByLabelText(/Targets/)).toBeRequired();
-});
-
-export const Disabled = meta.story({ args: { disabled: true } });
-
-export const Invalid = meta.story({ args: { 'aria-invalid': 'true' } });
-
-Invalid.test('interaction', async ({ canvasElement }) => {
-	await expect(within(canvasElement).getByRole('textbox')).toBeInvalid();
+States.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	await expect(canvas.getByLabelText(/Required/)).toBeRequired();
+	await expect(canvas.getByRole('textbox', { name: 'Invalid' })).toBeInvalid();
+	await expect(canvas.getByRole('textbox', { name: 'Disabled' })).toBeDisabled();
 });

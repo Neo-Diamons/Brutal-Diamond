@@ -3,14 +3,16 @@ import { expect, within } from 'storybook/test';
 import Video from '#lib/primitives/video/Video.svelte';
 import sampleVideo from '#lib/testing/story/sample-clip.webm?url';
 import preview from '../../../.storybook/preview';
-import VideoDefault from '#lib/primitives/video/stories/VideoDefault.svelte';
-import VideoDefaultSource from '#lib/primitives/video/stories/VideoDefault.svelte?raw';
+import VideoUsage from '#lib/primitives/video/stories/VideoUsage.svelte';
+import VideoUsageSource from '#lib/primitives/video/stories/VideoUsage.svelte?raw';
 import VideoSquareCropped from '#lib/primitives/video/stories/VideoSquareCropped.svelte';
 import VideoSquareCroppedSource from '#lib/primitives/video/stories/VideoSquareCropped.svelte?raw';
-import VideoCustomControlsAndSettings from '#lib/primitives/video/stories/VideoCustomControlsAndSettings.svelte';
-import VideoCustomControlsAndSettingsSource from '#lib/primitives/video/stories/VideoCustomControlsAndSettings.svelte?raw';
 import VideoControlsWithoutTheVideoStyle from '#lib/primitives/video/stories/VideoControlsWithoutTheVideoStyle.svelte';
 import VideoControlsWithoutTheVideoStyleSource from '#lib/primitives/video/stories/VideoControlsWithoutTheVideoStyle.svelte?raw';
+import VideoShowcase from '#lib/primitives/video/stories/VideoShowcase.svelte';
+import VideoShowcaseSource from '#lib/primitives/video/stories/VideoShowcase.svelte?raw';
+import VideoCustomControlsAndSettings from '#lib/primitives/video/stories/VideoCustomControlsAndSettings.svelte';
+import VideoCustomControlsAndSettingsSource from '#lib/primitives/video/stories/VideoCustomControlsAndSettings.svelte?raw';
 
 const documentedProps = [
 	'src',
@@ -59,12 +61,34 @@ const meta = preview.meta({
 	args: { src: sampleVideo, 'aria-label': 'Product demo', muted: true }
 });
 
-export const Default = meta.story({ ...demo(VideoDefault, VideoDefaultSource) });
+export const Showcase = meta.story({
+	...demo(VideoShowcase, VideoShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(VideoUsage, VideoUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 	await expect(canvas.getByRole('button', { name: 'Play' })).toBeVisible();
 	await expect(canvas.getByRole('slider', { name: 'Seek' })).toBeVisible();
+});
+
+export const WithSettings = meta.story({
+	name: 'With settings',
+	...demo(VideoUsage, VideoUsageSource),
+	args: { showSettings: true }
+});
+
+export const CustomSpeeds = meta.story({
+	name: 'Custom speeds',
+	...demo(VideoUsage, VideoUsageSource),
+	args: { showSettings: true, speeds: [1, 1.5, 2, 3] }
+});
+
+export const WithoutControls = meta.story({
+	name: 'Without controls',
+	...demo(VideoUsage, VideoUsageSource),
+	args: { showControls: false, loop: true, autoplay: true }
 });
 
 export const SquareCropped = meta.story({
@@ -73,34 +97,16 @@ export const SquareCropped = meta.story({
 	args: { ratio: 1, fit: 'cover' }
 });
 
-export const WithSettings = meta.story({
-	name: 'With settings',
-	...demo(VideoDefault, VideoDefaultSource),
-	args: { showSettings: true }
-});
-
-export const CustomSpeeds = meta.story({
-	name: 'Custom speeds',
-	...demo(VideoDefault, VideoDefaultSource),
-	args: { showSettings: true, speeds: [1, 1.5, 2, 3] }
-});
-
-export const WithoutControls = meta.story({
-	name: 'Without controls',
-	...demo(VideoDefault, VideoDefaultSource),
-	args: { showControls: false, loop: true, autoplay: true }
+export const ControlsWithoutTheVideoStyle = meta.story({
+	name: 'Controls without the video style',
+	...demo(VideoControlsWithoutTheVideoStyle, VideoControlsWithoutTheVideoStyleSource, {
+		controls: { disable: true }
+	})
 });
 
 export const CustomControlsAndSettings = meta.story({
 	name: 'Custom controls and settings',
 	...demo(VideoCustomControlsAndSettings, VideoCustomControlsAndSettingsSource, {
-		controls: { disable: true }
-	})
-});
-
-export const ControlsWithoutTheVideoStyle = meta.story({
-	name: 'Controls without the video style',
-	...demo(VideoControlsWithoutTheVideoStyle, VideoControlsWithoutTheVideoStyleSource, {
 		controls: { disable: true }
 	})
 });

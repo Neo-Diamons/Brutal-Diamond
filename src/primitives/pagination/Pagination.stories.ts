@@ -1,6 +1,15 @@
+import { demo } from '#lib/testing/story/demo';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import Pagination from '#lib/primitives/pagination/Pagination.svelte';
 import preview from '../../../.storybook/preview';
+import PaginationControls from '#lib/primitives/pagination/stories/PaginationControls.svelte';
+import PaginationControlsSource from '#lib/primitives/pagination/stories/PaginationControls.svelte?raw';
+import PaginationRanges from '#lib/primitives/pagination/stories/PaginationRanges.svelte';
+import PaginationRangesSource from '#lib/primitives/pagination/stories/PaginationRanges.svelte?raw';
+import PaginationShowcase from '#lib/primitives/pagination/stories/PaginationShowcase.svelte';
+import PaginationShowcaseSource from '#lib/primitives/pagination/stories/PaginationShowcase.svelte?raw';
+import PaginationStates from '#lib/primitives/pagination/stories/PaginationStates.svelte';
+import PaginationStatesSource from '#lib/primitives/pagination/stories/PaginationStates.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Pagination',
@@ -19,9 +28,13 @@ const meta = preview.meta({
 	args: { page: 1, pageCount: 10, onpagechange: fn() }
 });
 
-export const Default = meta.story();
+export const Showcase = meta.story({
+	...demo(PaginationShowcase, PaginationShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ args, canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ args, canvasElement }) => {
 	const canvas = within(canvasElement);
 	await userEvent.click(canvas.getByRole('button', { name: 'Page 3' }));
 	await expect(args.onpagechange).toHaveBeenCalledWith(3);
@@ -31,50 +44,17 @@ Default.test('interaction', async ({ args, canvasElement }) => {
 	);
 });
 
-export const ManyPages = meta.story({ name: 'Many pages', args: { page: 10, pageCount: 40 } });
-
-export const MoreSiblings = meta.story({
-	name: 'More siblings',
-	args: { page: 15, pageCount: 40, siblingCount: 2 }
+export const Ranges = meta.story({
+	name: 'Page ranges',
+	...demo(PaginationRanges, PaginationRangesSource)
 });
 
-export const BoundaryPages = meta.story({
-	name: 'Boundary pages',
-	args: { page: 20, pageCount: 40, boundaryCount: 2 }
-});
+export const Buttons = meta.story({ ...demo(PaginationControls, PaginationControlsSource) });
 
-export const WithFirstAndLast = meta.story({
-	name: 'With first and last',
-	args: { page: 20, pageCount: 40, showFirstLast: true }
-});
-
-export const SkipPages = meta.story({
-	name: 'Skip pages',
-	args: { page: 20, pageCount: 100, skip: 10, showFirstLast: true }
-});
-
-SkipPages.test('interaction', async ({ args, canvasElement }) => {
-	await userEvent.click(
-		within(canvasElement).getByRole('button', { name: 'Skip forward 10 pages' })
-	);
+Buttons.test('interaction', async ({ args, canvasElement }) => {
+	const bar = within(within(canvasElement).getByRole('navigation', { name: 'Skip pages' }));
+	await userEvent.click(bar.getByRole('button', { name: 'Skip forward 10 pages' }));
 	await expect(args.onpagechange).toHaveBeenCalledWith(30);
 });
 
-export const CurrentPageOnly = meta.story({
-	name: 'Current page only',
-	args: { page: 20, pageCount: 40, siblingCount: 0, boundaryCount: 0 }
-});
-
-export const WithoutPreviousAndNext = meta.story({
-	name: 'Without previous and next',
-	args: { showPrevNext: false }
-});
-
-export const WithEllipsis = meta.story({
-	name: 'With ellipsis',
-	args: { page: 20, pageCount: 40, boundaryCount: 1, showEllipsis: true }
-});
-
-export const LastPage = meta.story({ name: 'Last page', args: { page: 10, pageCount: 10 } });
-
-export const Disabled = meta.story({ args: { disabled: true } });
+export const States = meta.story({ ...demo(PaginationStates, PaginationStatesSource) });

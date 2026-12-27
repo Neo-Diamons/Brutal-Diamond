@@ -2,12 +2,16 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import DrawerRoot from '#lib/primitives/drawer/DrawerRoot.svelte';
 import preview from '../../../.storybook/preview';
-import DrawerDefault from '#lib/primitives/drawer/stories/DrawerDefault.svelte';
-import DrawerDefaultSource from '#lib/primitives/drawer/stories/DrawerDefault.svelte?raw';
-import DrawerVariants from '#lib/primitives/drawer/stories/DrawerVariants.svelte';
-import DrawerVariantsSource from '#lib/primitives/drawer/stories/DrawerVariants.svelte?raw';
+import DrawerUsage from '#lib/primitives/drawer/stories/DrawerUsage.svelte';
+import DrawerUsageSource from '#lib/primitives/drawer/stories/DrawerUsage.svelte?raw';
 import DrawerIcons from '#lib/primitives/drawer/stories/DrawerIcons.svelte';
 import DrawerIconsSource from '#lib/primitives/drawer/stories/DrawerIcons.svelte?raw';
+import DrawerOrientations from '#lib/primitives/drawer/stories/DrawerOrientations.svelte';
+import DrawerOrientationsSource from '#lib/primitives/drawer/stories/DrawerOrientations.svelte?raw';
+import DrawerShowcase from '#lib/primitives/drawer/stories/DrawerShowcase.svelte';
+import DrawerShowcaseSource from '#lib/primitives/drawer/stories/DrawerShowcase.svelte?raw';
+import DrawerTriggers from '#lib/primitives/drawer/stories/DrawerTriggers.svelte';
+import DrawerTriggersSource from '#lib/primitives/drawer/stories/DrawerTriggers.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Drawer',
@@ -19,27 +23,34 @@ const meta = preview.meta({
 	}
 });
 
-export const Default = meta.story({ ...demo(DrawerDefault, DrawerDefaultSource) });
+export const Showcase = meta.story({
+	...demo(DrawerShowcase, DrawerShowcaseSource, { controls: { disable: true } })
+});
 
-Default.test('interaction', async ({ canvasElement }) => {
+export const Usage = meta.story({ ...demo(DrawerUsage, DrawerUsageSource) });
+
+Usage.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 	await expect(canvas.getByText('Failed steps only')).not.toBeVisible();
 	await userEvent.click(canvas.getByRole('button', { name: 'Filters' }));
 	await expect(canvas.getByRole('checkbox', { name: 'Failed steps only' })).toBeVisible();
 });
 
+export const Orientations = meta.story({ ...demo(DrawerOrientations, DrawerOrientationsSource) });
+
+export const Triggers = meta.story({
+	name: 'Trigger variants',
+	...demo(DrawerTriggers, DrawerTriggersSource, { controls: { disable: true } })
+});
+
 export const Disabled = meta.story({
-	...demo(DrawerDefault, DrawerDefaultSource),
+	...demo(DrawerUsage, DrawerUsageSource),
 	args: { disabled: true }
 });
 
 Disabled.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 	await expect(canvas.getByRole('button', { name: 'Filters' })).toBeDisabled();
-});
-
-export const Variants = meta.story({
-	...demo(DrawerVariants, DrawerVariantsSource, { controls: { disable: true } })
 });
 
 export const Icons = meta.story({

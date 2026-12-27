@@ -87,3 +87,7 @@ code {
 	white-space: nowrap;
 	pointer-events: none;
 }
+
+.docs-story {
+	--navbar-story-height: 32rem;
+}

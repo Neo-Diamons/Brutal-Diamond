@@ -53,6 +53,8 @@
 <style>
 	@layer bd.components {
 		.stage {
+			inline-size: 34rem;
+			max-inline-size: 100%;
 			position: relative;
 			display: flex;
 			align-items: center;

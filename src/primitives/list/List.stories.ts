@@ -2,10 +2,6 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import List from '#lib/primitives/list/ListRoot.svelte';
 import preview from '../../../.storybook/preview';
-import ListDefault from '#lib/primitives/list/stories/ListDefault.svelte';
-import ListDefaultSource from '#lib/primitives/list/stories/ListDefault.svelte?raw';
-import ListSecondary from '#lib/primitives/list/stories/ListSecondary.svelte';
-import ListSecondarySource from '#lib/primitives/list/stories/ListSecondary.svelte?raw';
 import ListBadges from '#lib/primitives/list/stories/ListBadges.svelte';
 import ListBadgesSource from '#lib/primitives/list/stories/ListBadges.svelte?raw';
 import ListDescriptions from '#lib/primitives/list/stories/ListDescriptions.svelte';
@@ -20,6 +16,12 @@ import ListMixed from '#lib/primitives/list/stories/ListMixed.svelte';
 import ListMixedSource from '#lib/primitives/list/stories/ListMixed.svelte?raw';
 import ListLongLabel from '#lib/primitives/list/stories/ListLongLabel.svelte';
 import ListLongLabelSource from '#lib/primitives/list/stories/ListLongLabel.svelte?raw';
+import ListShowcase from '#lib/primitives/list/stories/ListShowcase.svelte';
+import ListShowcaseSource from '#lib/primitives/list/stories/ListShowcase.svelte?raw';
+import ListUsage from '#lib/primitives/list/stories/ListUsage.svelte';
+import ListUsageSource from '#lib/primitives/list/stories/ListUsage.svelte?raw';
+import ListVariants from '#lib/primitives/list/stories/ListVariants.svelte';
+import ListVariantsSource from '#lib/primitives/list/stories/ListVariants.svelte?raw';
 
 const selectSecondItem = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 	const canvas = within(canvasElement);
@@ -39,24 +41,23 @@ const meta = preview.meta({
 	argTypes: { variant: { control: 'select', options: ['primary', 'secondary'] } }
 });
 
-export const Default = meta.story({ ...demo(ListDefault, ListDefaultSource) });
-
-Default.test('interaction', selectSecondItem);
-
-export const Secondary = meta.story({
-	...demo(ListSecondary, ListSecondarySource),
-	args: { variant: 'secondary' }
+export const Showcase = meta.story({
+	...demo(ListShowcase, ListShowcaseSource, { controls: { disable: true } })
 });
 
-Secondary.test('interaction', selectSecondItem);
+export const Usage = meta.story({ ...demo(ListUsage, ListUsageSource) });
+
+Usage.test('interaction', selectSecondItem);
+
+export const Variants = meta.story({ ...demo(ListVariants, ListVariantsSource) });
+
+export const Disabled = meta.story({ ...demo(ListDisabled, ListDisabledSource) });
 
 export const Badges = meta.story({ ...demo(ListBadges, ListBadgesSource) });
 
 export const Descriptions = meta.story({ ...demo(ListDescriptions, ListDescriptionsSource) });
 
 export const Ordered = meta.story({ ...demo(ListOrdered, ListOrderedSource) });
-
-export const Disabled = meta.story({ ...demo(ListDisabled, ListDisabledSource) });
 
 export const Links = meta.story({ ...demo(ListLinks, ListLinksSource) });
 

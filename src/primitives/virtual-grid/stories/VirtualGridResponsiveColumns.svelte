@@ -19,24 +19,26 @@
 	}
 </script>
 
-<VirtualGrid
-	label="Photos"
-	viewportHeight="28rem"
-	items={photos}
-	size={cardHeight}
-	columns={(width) => Math.max(1, Math.floor(width / 220))}
-	key={(photo) => photo.id}
->
-	{#snippet item(photo)}
-		<Card.Root class="fill">
-			<Card.Media src={placeholder.src} alt="Photo {photo.id + 1}" />
-			<Card.Content>
-				<strong>Photo {photo.id + 1}</strong>
-				<small>Ratio {photo.ratio}</small>
-			</Card.Content>
-		</Card.Root>
-	{/snippet}
-</VirtualGrid>
+<div style="width: 56rem; max-width: 100%">
+	<VirtualGrid
+		label="Photos"
+		viewportHeight="28rem"
+		items={photos}
+		size={cardHeight}
+		columns={(width) => Math.max(1, Math.floor(width / 220))}
+		key={(photo) => photo.id}
+	>
+		{#snippet item(photo)}
+			<Card.Root class="fill">
+				<Card.Media src={placeholder.src} alt="Photo {photo.id + 1}" />
+				<Card.Content>
+					<strong>Photo {photo.id + 1}</strong>
+					<small>Ratio {photo.ratio}</small>
+				</Card.Content>
+			</Card.Root>
+		{/snippet}
+	</VirtualGrid>
+</div>
 
 <style>
 	:global(.fill) {

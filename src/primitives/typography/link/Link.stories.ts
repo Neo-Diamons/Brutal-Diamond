@@ -2,11 +2,13 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import Link from '#lib/primitives/typography/link/Link.svelte';
 import preview from '../../../../.storybook/preview';
-import LinkPlain from '#lib/primitives/typography/link/stories/LinkPlain.svelte';
-import LinkPlainSource from '#lib/primitives/typography/link/stories/LinkPlain.svelte?raw';
 import LinkInASentence from '#lib/primitives/typography/link/stories/LinkInASentence.svelte';
 import LinkInASentenceSource from '#lib/primitives/typography/link/stories/LinkInASentence.svelte?raw';
 import { createRawSnippet } from 'svelte';
+import LinkShowcase from '#lib/primitives/typography/link/stories/LinkShowcase.svelte';
+import LinkShowcaseSource from '#lib/primitives/typography/link/stories/LinkShowcase.svelte?raw';
+import LinkVariants from '#lib/primitives/typography/link/stories/LinkVariants.svelte';
+import LinkVariantsSource from '#lib/primitives/typography/link/stories/LinkVariants.svelte?raw';
 
 const readTheDocs = createRawSnippet(() => ({ render: () => '<span>Read the docs</span>' }));
 
@@ -24,17 +26,19 @@ const meta = preview.meta({
 	}
 });
 
-export const Primary = meta.story();
+export const Showcase = meta.story({
+	...demo(LinkShowcase, LinkShowcaseSource, { controls: { disable: true } })
+});
 
-Primary.test('interaction', async ({ args, canvasElement }) => {
+export const Usage = meta.story();
+
+Usage.test('interaction', async ({ args, canvasElement }) => {
 	const link = within(canvasElement).getByRole('link', { name: 'Read the docs' });
 	await userEvent.click(link);
 	await expect(args.onclick).toHaveBeenCalledOnce();
 });
 
-export const Secondary = meta.story({ args: { variant: 'secondary' } });
-
-export const Plain = meta.story({ ...demo(LinkPlain, LinkPlainSource) });
+export const Variants = meta.story({ ...demo(LinkVariants, LinkVariantsSource) });
 
 export const InASentence = meta.story({
 	name: 'In a sentence',

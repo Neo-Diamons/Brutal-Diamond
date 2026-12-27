@@ -84,40 +84,42 @@
 	}
 </script>
 
-<Table.Root>
-	<Table.Header>
-		<Table.Row>
-			<Table.Head>
-				<Checkbox
-					aria-label="Select all"
-					checked={allSelected}
-					indeterminate={someSelected}
-					onchange={toggleAll}
-				/>
-			</Table.Head>
-			<Table.Head>Name</Table.Head>
-			<Table.Head>Email</Table.Head>
-			<Table.Head>Role</Table.Head>
-			<Table.Head>Team</Table.Head>
-			<Table.Head align="end">Hours</Table.Head>
-		</Table.Row>
-	</Table.Header>
-	<Table.Body>
-		{#each people as person (person.name)}
-			<Table.Row selected={selected.includes(person.name)}>
-				<Table.Cell>
+<div style="width: 60rem; max-width: 100%">
+	<Table.Root>
+		<Table.Header>
+			<Table.Row>
+				<Table.Head>
 					<Checkbox
-						aria-label="Select {person.name}"
-						checked={selected.includes(person.name)}
-						onchange={() => toggle(person.name)}
+						aria-label="Select all"
+						checked={allSelected}
+						indeterminate={someSelected}
+						onchange={toggleAll}
 					/>
-				</Table.Cell>
-				<Table.Cell>{person.name}</Table.Cell>
-				<Table.Cell>{person.email}</Table.Cell>
-				<Table.Cell>{person.role}</Table.Cell>
-				<Table.Cell>{person.team}</Table.Cell>
-				<Table.Cell align="end">{person.hours}</Table.Cell>
+				</Table.Head>
+				<Table.Head>Name</Table.Head>
+				<Table.Head>Email</Table.Head>
+				<Table.Head>Role</Table.Head>
+				<Table.Head>Team</Table.Head>
+				<Table.Head align="end">Hours</Table.Head>
 			</Table.Row>
-		{/each}
-	</Table.Body>
-</Table.Root>
+		</Table.Header>
+		<Table.Body>
+			{#each people as person (person.name)}
+				<Table.Row selected={selected.includes(person.name)}>
+					<Table.Cell>
+						<Checkbox
+							aria-label="Select {person.name}"
+							checked={selected.includes(person.name)}
+							onchange={() => toggle(person.name)}
+						/>
+					</Table.Cell>
+					<Table.Cell>{person.name}</Table.Cell>
+					<Table.Cell>{person.email}</Table.Cell>
+					<Table.Cell>{person.role}</Table.Cell>
+					<Table.Cell>{person.team}</Table.Cell>
+					<Table.Cell align="end">{person.hours}</Table.Cell>
+				</Table.Row>
+			{/each}
+		</Table.Body>
+	</Table.Root>
+</div>

@@ -4,18 +4,20 @@ import { deviceActions } from '#lib/testing/story/devices';
 import { coveredByScrollbar } from '#lib/testing/story/scrollbar';
 import VirtualList from '#lib/primitives/virtual-list/VirtualList.svelte';
 import preview from '../../../.storybook/preview';
-import VirtualListDefault from '#lib/primitives/virtual-list/stories/VirtualListDefault.svelte';
-import VirtualListDefaultSource from '#lib/primitives/virtual-list/stories/VirtualListDefault.svelte?raw';
+import VirtualListUsage from '#lib/primitives/virtual-list/stories/VirtualListUsage.svelte';
+import VirtualListUsageSource from '#lib/primitives/virtual-list/stories/VirtualListUsage.svelte?raw';
 import VirtualListFullHeight from '#lib/primitives/virtual-list/stories/VirtualListFullHeight.svelte';
 import VirtualListFullHeightSource from '#lib/primitives/virtual-list/stories/VirtualListFullHeight.svelte?raw';
 import VirtualListComputedHeights from '#lib/primitives/virtual-list/stories/VirtualListComputedHeights.svelte';
 import VirtualListComputedHeightsSource from '#lib/primitives/virtual-list/stories/VirtualListComputedHeights.svelte?raw';
-import VirtualListGroupedRows from '#lib/primitives/virtual-list/stories/VirtualListGroupedRows.svelte';
-import VirtualListGroupedRowsSource from '#lib/primitives/virtual-list/stories/VirtualListGroupedRows.svelte?raw';
+import VirtualListShowcase from '#lib/primitives/virtual-list/stories/VirtualListShowcase.svelte';
+import VirtualListShowcaseSource from '#lib/primitives/virtual-list/stories/VirtualListShowcase.svelte?raw';
 import VirtualListLoadMore from '#lib/primitives/virtual-list/stories/VirtualListLoadMore.svelte';
 import VirtualListLoadMoreSource from '#lib/primitives/virtual-list/stories/VirtualListLoadMore.svelte?raw';
 import VirtualListLoadOnScroll from '#lib/primitives/virtual-list/stories/VirtualListLoadOnScroll.svelte';
 import VirtualListLoadOnScrollSource from '#lib/primitives/virtual-list/stories/VirtualListLoadOnScroll.svelte?raw';
+import VirtualListGroupedRows from '#lib/primitives/virtual-list/stories/VirtualListGroupedRows.svelte';
+import VirtualListGroupedRowsSource from '#lib/primitives/virtual-list/stories/VirtualListGroupedRows.svelte?raw';
 
 const keepsTheDomSmall = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 	const canvas = within(canvasElement);
@@ -129,14 +131,21 @@ const meta = preview.meta({
 		ordered: { control: 'boolean' }
 	},
 	parameters: {
-		layout: 'padded',
 		controls: { include: ['estimate', 'overscan', 'variant', 'ordered'] }
 	}
 });
 
-export const Default = meta.story({ ...demo(VirtualListDefault, VirtualListDefaultSource) });
+export const Showcase = meta.story({
+	...demo(VirtualListShowcase, VirtualListShowcaseSource, {
+		docs: {
+			canvas: { additionalActions: deviceActions() }
+		}
+	})
+});
 
-Default.test('interaction', keepsTheDomSmall);
+export const Usage = meta.story({ ...demo(VirtualListUsage, VirtualListUsageSource) });
+
+Usage.test('interaction', keepsTheDomSmall);
 
 export const FullHeight = meta.story({
 	name: 'Full height',
@@ -152,17 +161,6 @@ export const ComputedHeights = meta.story({
 
 ComputedHeights.test('interaction', skipsToTheEnd);
 
-export const GroupedRows = meta.story({
-	name: 'Grouped rows',
-	...demo(VirtualListGroupedRows, VirtualListGroupedRowsSource, {
-		docs: {
-			canvas: { additionalActions: deviceActions() }
-		}
-	})
-});
-
-GroupedRows.test('interaction', groupedRows);
-
 export const LoadMore = meta.story({
 	name: 'Load more',
 	...demo(VirtualListLoadMore, VirtualListLoadMoreSource)
@@ -176,3 +174,12 @@ export const LoadOnScroll = meta.story({
 });
 
 LoadOnScroll.test('interaction', loadsOnScroll);
+
+export const GroupedRows = meta.story({
+	name: 'Grouped rows',
+	...demo(VirtualListGroupedRows, VirtualListGroupedRowsSource, {
+		docs: { canvas: { additionalActions: deviceActions() } }
+	})
+});
+
+GroupedRows.test('interaction', groupedRows);
