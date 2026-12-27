@@ -49,6 +49,24 @@ describe('playExit', () => {
 		await expect.poll(() => host.querySelector('[data-exit-copy]')).toBeNull();
 	});
 
+	it('keeps the full size of a popover closed while it is scaled down', () => {
+		const host = document.createElement('div');
+		host.innerHTML =
+			'<div popover="manual" style="margin:0;inset:auto;top:50px;left:50px;width:80px;height:30px;transform:scale(0.5)">Body</div>';
+		document.body.append(host);
+		onTestFinished(() => host.remove());
+		const original = host.querySelector<HTMLElement>('[popover]')!;
+		original.style.setProperty('--duration-overlay', '300ms');
+		original.showPopover();
+
+		playExit(original);
+
+		const copy = host.querySelector<HTMLElement>('[data-exit-copy]')!;
+		expect(copy.offsetWidth).toBe(original.offsetWidth);
+		expect(copy.offsetHeight).toBe(original.offsetHeight);
+		expect(copy.getBoundingClientRect().left).toBeCloseTo(original.getBoundingClientRect().left, 0);
+	});
+
 	describe('edge cases', () => {
 		const hosts: HTMLElement[] = [];
 		const makePopover = (html = 'Body') => {

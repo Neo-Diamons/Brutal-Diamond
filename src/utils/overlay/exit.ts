@@ -21,7 +21,8 @@ export type PlayExitOptions = {
 /**
  * Fades out a copy of a popover that is about to close, so the exit shows in browsers that cannot
  * transition an element out of the top layer. Call it from `beforetoggle`, while the element is
- * still shown. The copy is on screen in the same task that closes the popover, so no frame is ever
+ * still shown. A popover closed while it is still scaling in keeps its full size, so its content
+ * does not wrap again. The copy is on screen in the same task that closes the popover, so no frame is ever
  * empty, and it is lifted into the top layer right after so it stays above the page. Does nothing
  * when `--duration-overlay` is zero, as with reduced motion.
  *
@@ -37,14 +38,14 @@ export function playExit(element: HTMLElement, options: PlayExitOptions = {}): v
 	const parent = element.parentElement;
 	if (!parent) return;
 
-	const rect = element.getBoundingClientRect();
+	const { rect, from } = measure(element, styles);
 	const copy = makeCopy(element, rect, styles.display);
 	parent.append(copy);
 
 	const place = placeOver(copy, rect);
 	const animation = copy.animate(
 		[
-			{ opacity: 1, transform: 'none' },
+			{ opacity: 1, transform: from },
 			{ opacity: 0, transform: `scale(${String(scale).trim().split(/\s+/).join(', ')})` }
 		],
 		{ duration, easing: 'ease' }
@@ -54,6 +55,29 @@ export function playExit(element: HTMLElement, options: PlayExitOptions = {}): v
 	animation.addEventListener('cancel', remove);
 
 	setTimeout(() => liftToTopLayer(copy, rect, place));
+}
+
+/**
+ * Rectangle the popover takes without its current scale, and that scale as a `transform` value, so
+ * a copy starts from what is on screen while being laid out at full size.
+ *
+ * @param element - The popover element that is closing.
+ * @param styles - Computed style of the popover.
+ */
+function measure(element: HTMLElement, styles: CSSStyleDeclaration) {
+	const shown = element.getBoundingClientRect();
+	const { a, d } = new DOMMatrix(styles.transform);
+	if (a === 1 && d === 1) return { rect: shown, from: 'none' };
+
+	const [originX, originY] = styles.transformOrigin.split(' ').map(parseFloat);
+	const rect = new DOMRect(
+		shown.left - originX * (1 - a),
+		shown.top - originY * (1 - d),
+		shown.width / a,
+		shown.height / d
+	);
+
+	return { rect, from: `scale(${a}, ${d})` };
 }
 
 /** Position of the copy, in pixels from the viewport. */
