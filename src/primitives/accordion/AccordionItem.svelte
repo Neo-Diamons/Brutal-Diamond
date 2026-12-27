@@ -151,6 +151,9 @@
 
 		.item:not(:has(> summary[aria-disabled='true'])) > summary:hover {
 			background-color: var(--accordion-hover-bg);
+		}
+
+		.item:not(:has(> summary[aria-disabled='true'])) > summary:hover .title {
 			text-decoration: var(--accordion-hover-decoration, none);
 		}
 
@@ -171,9 +174,9 @@
 
 		.item:has(> summary[aria-disabled='true']) {
 			opacity: var(--disabled-opacity, 1);
-			background-color: var(--bg-disabled);
+			background-color: var(--accordion-disabled-bg, var(--bg-disabled));
 			color: var(--color-disabled);
-			border-color: var(--color-border-disabled);
+			border-color: var(--accordion-disabled-border-color, var(--color-border-disabled));
 			box-shadow: var(--shadow-none);
 		}
 
@@ -197,6 +200,7 @@
 		.chevron {
 			width: var(--accordion-chevron-size);
 			height: var(--accordion-chevron-size);
+			margin-inline: calc(var(--accordion-chevron-size) * 0.21);
 			/* stylelint-disable-next-line property-disallowed-list -- rotated corner, must not flip in rtl */
 			border-right: var(--border-md);
 			border-bottom: var(--border-md);

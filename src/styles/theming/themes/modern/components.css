@@ -39,6 +39,8 @@
 		--accordion-border: 0px none;
 		--accordion-border-block-end: var(--border-thin);
 		--accordion-bg: transparent;
+		--accordion-disabled-bg: transparent;
+		--accordion-disabled-border-color: var(--color-line);
 		--accordion-shadow: none;
 		--accordion-hover-shadow: none;
 		--accordion-pressed-shadow: none;

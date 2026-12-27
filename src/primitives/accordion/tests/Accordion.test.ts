@@ -50,6 +50,34 @@ describe('Accordion', () => {
 });
 
 describe('AccordionItem', () => {
+	it('underlines only the title on hover, not the content beside it', async () => {
+		document.body.style.setProperty('--accordion-hover-decoration', 'underline');
+		try {
+			render(AccordionItem, { title: 'Step 1', aside: text('OK'), children: text('Details') });
+
+			await page.getByText('Step 1').hover();
+
+			const decoration = (element: Element) => getComputedStyle(element).textDecorationLine;
+			expect(decoration(page.getByText('Step 1').element())).toBe('underline');
+			expect(decoration(document.querySelector('summary')!)).toBe('none');
+		} finally {
+			document.body.style.removeProperty('--accordion-hover-decoration');
+		}
+	});
+
+	it('keeps the rotated chevron inside an item without side padding', async () => {
+		document.body.style.setProperty('--accordion-summary-padding', '0');
+		try {
+			render(AccordionItem, { title: 'Step 1', 'data-testid': 'item', children: text('Details') });
+
+			const item = page.getByTestId('item').element().getBoundingClientRect();
+			const chevron = document.querySelector('.chevron')!.getBoundingClientRect();
+			expect(chevron.right).toBeLessThanOrEqual(item.right);
+		} finally {
+			document.body.style.removeProperty('--accordion-summary-padding');
+		}
+	});
+
 	it('colours the chevron with --accordion-chevron-color', async () => {
 		document.body.style.setProperty('--accordion-chevron-color', 'rgb(1, 2, 3)');
 		try {

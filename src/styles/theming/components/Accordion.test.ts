@@ -28,7 +28,8 @@ describe.each(THEMES)('accordion legibility in the %s theme', (theme) => {
 
 		const clear = 'rgba(0, 0, 0, 0)';
 		const read = () => {
-			const { color, backgroundColor, textDecorationLine } = getComputedStyle(summary);
+			const { color, backgroundColor } = getComputedStyle(summary);
+			const { textDecorationLine } = getComputedStyle(summary.querySelector('.title')!);
 			const behind = [backgroundColor, getComputedStyle(item).backgroundColor].find(
 				(fill) => fill !== clear
 			);
