@@ -1,5 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { Menu } from '#lib/primitives/menu';
 import preview from '../../../.storybook/preview';
 import MenuGroups from '#lib/primitives/menu/stories/MenuGroups.svelte';
 import MenuGroupsSource from '#lib/primitives/menu/stories/MenuGroups.svelte?raw';
@@ -22,6 +23,20 @@ import MenuUsageSource from '#lib/primitives/menu/stories/MenuUsage.svelte?raw';
 
 const meta = preview.meta({
 	title: 'Primitives/Menu',
+	component: Menu.Root,
+	subcomponents: {
+		'Menu.Trigger': Menu.Trigger,
+		'Menu.Content': Menu.Content,
+		'Menu.Group': Menu.Group,
+		'Menu.Label': Menu.Label,
+		'Menu.Item': Menu.Item,
+		'Menu.CheckboxItem': Menu.CheckboxItem,
+		'Menu.RadioGroup': Menu.RadioGroup,
+		'Menu.RadioItem': Menu.RadioItem,
+		'Menu.Sub': Menu.Sub,
+		'Menu.SubTrigger': Menu.SubTrigger,
+		'Menu.SubContent': Menu.SubContent
+	},
 	args: { placement: 'bottom-start' },
 	argTypes: {
 		placement: {

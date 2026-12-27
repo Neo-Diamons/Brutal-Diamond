@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import DrawerRoot from '#lib/primitives/drawer/DrawerRoot.svelte';
+import { Drawer } from '#lib/primitives/drawer';
 import preview from '../../../.storybook/preview';
 import DrawerUsage from '#lib/primitives/drawer/stories/DrawerUsage.svelte';
 import DrawerUsageSource from '#lib/primitives/drawer/stories/DrawerUsage.svelte?raw';
@@ -15,7 +15,8 @@ import DrawerTriggersSource from '#lib/primitives/drawer/stories/DrawerTriggers.
 
 const meta = preview.meta({
 	title: 'Primitives/Drawer',
-	component: DrawerRoot,
+	subcomponents: { 'Drawer.Trigger': Drawer.Trigger, 'Drawer.Content': Drawer.Content },
+	component: Drawer.Root,
 	argTypes: {
 		orientation: { control: 'inline-radio', options: ['left', 'right', 'top', 'bottom'] },
 		open: { control: 'boolean' },

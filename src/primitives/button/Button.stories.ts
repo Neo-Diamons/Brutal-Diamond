@@ -23,6 +23,7 @@ const meta = preview.meta({
 	title: 'Primitives/Button',
 	component: Button,
 	argTypes: {
+		onclick: { description: 'Called when the button is clicked.' },
 		variant: {
 			control: 'select',
 			options: ['primary', 'secondary', 'outline', 'destructive', 'ghost', 'link']

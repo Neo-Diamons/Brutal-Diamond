@@ -12,7 +12,12 @@ import InputStatesSource from '#lib/primitives/form/input/stories/InputStates.sv
 const meta = preview.meta({
 	title: 'Primitives/Form/Input',
 	component: Input,
-	args: { id: 'url', label: 'Target URL', placeholder: 'https://svelte.dev' }
+	args: { id: 'url', label: 'Target URL', placeholder: 'https://svelte.dev' },
+	argTypes: {
+		id: { description: 'Id of the field, which ties the label to it. Generated when left out.' },
+		placeholder: { description: 'Hint shown while the field is empty.' },
+		value: { description: 'Text of the field. Bindable.' }
+	}
 });
 
 export const Showcase = meta.story({

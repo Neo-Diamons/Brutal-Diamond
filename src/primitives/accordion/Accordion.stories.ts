@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import Accordion from '#lib/primitives/accordion/AccordionRoot.svelte';
+import { Accordion } from '#lib/primitives/accordion';
 import preview from '../../../.storybook/preview';
 import AccordionOpenByDefault from '#lib/primitives/accordion/stories/AccordionOpenByDefault.svelte';
 import AccordionOpenByDefaultSource from '#lib/primitives/accordion/stories/AccordionOpenByDefault.svelte?raw';
@@ -19,7 +19,8 @@ import AccordionShowcaseSource from '#lib/primitives/accordion/stories/Accordion
 
 const meta = preview.meta({
 	title: 'Primitives/Accordion',
-	component: Accordion,
+	subcomponents: { 'Accordion.Item': Accordion.Item },
+	component: Accordion.Root,
 	argTypes: { multiple: { control: 'boolean' } }
 });
 

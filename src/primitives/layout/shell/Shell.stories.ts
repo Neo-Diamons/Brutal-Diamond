@@ -2,7 +2,6 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Shell } from '#lib/primitives/layout/shell/index';
 import { deviceActions } from '#lib/testing/story/devices';
-import {} from '#lib/primitives/badge';
 import preview from '../../../../.storybook/preview';
 import ShellShowcase from '#lib/primitives/layout/shell/stories/ShellShowcase.svelte';
 import ShellShowcaseSource from '#lib/primitives/layout/shell/stories/ShellShowcase.svelte?raw';
@@ -116,6 +115,7 @@ const expand = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 
 const meta = preview.meta({
 	title: 'Primitives/Layout/Shell',
+	subcomponents: { 'Shell.Main': Shell.Main },
 	component: Shell.Root,
 	parameters: { layout: 'fullscreen' }
 });

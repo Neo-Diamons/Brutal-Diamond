@@ -26,6 +26,12 @@ import CardShowcaseSource from '#lib/primitives/card/stories/CardShowcase.svelte
 // @ts-expect-error -- The union of element and link props is too complex for TypeScript.
 const meta = preview.meta({
 	title: 'Primitives/Card',
+	subcomponents: {
+		'Card.Media': Card.Media,
+		'Card.Header': Card.Header,
+		'Card.Content': Card.Content,
+		'Card.Footer': Card.Footer
+	},
 	component: Card.Root
 });
 

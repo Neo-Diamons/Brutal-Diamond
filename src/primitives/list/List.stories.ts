@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import List from '#lib/primitives/list/ListRoot.svelte';
+import { List } from '#lib/primitives/list';
 import preview from '../../../.storybook/preview';
 import ListBadges from '#lib/primitives/list/stories/ListBadges.svelte';
 import ListBadgesSource from '#lib/primitives/list/stories/ListBadges.svelte?raw';
@@ -37,7 +37,8 @@ const selectSecondItem = async ({ canvasElement }: { canvasElement: HTMLElement 
 
 const meta = preview.meta({
 	title: 'Primitives/List',
-	component: List,
+	subcomponents: { 'List.Item': List.Item },
+	component: List.Root,
 	argTypes: { variant: { control: 'select', options: ['primary', 'secondary'] } }
 });
 

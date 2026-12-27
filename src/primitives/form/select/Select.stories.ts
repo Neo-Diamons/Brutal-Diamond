@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import SelectRoot from '#lib/primitives/form/select/SelectRoot.svelte';
+import { Select } from '#lib/primitives/form/select';
 import preview from '../../../../.storybook/preview';
 import SelectUsage from '#lib/primitives/form/select/stories/SelectUsage.svelte';
 import SelectUsageSource from '#lib/primitives/form/select/stories/SelectUsage.svelte?raw';
@@ -19,7 +19,13 @@ import SelectStatesSource from '#lib/primitives/form/select/stories/SelectStates
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Select',
-	component: SelectRoot,
+	subcomponents: {
+		'Select.Trigger': Select.Trigger,
+		'Select.Content': Select.Content,
+		'Select.Group': Select.Group,
+		'Select.Item': Select.Item
+	},
+	component: Select.Root,
 	args: {
 		label: 'Status'
 	}

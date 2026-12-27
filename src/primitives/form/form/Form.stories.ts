@@ -12,7 +12,8 @@ import FormUsageSource from '#lib/primitives/form/form/stories/FormUsage.svelte?
 const meta = preview.meta({
 	title: 'Primitives/Form/Form',
 	component: Form,
-	args: { onsubmit: fn() }
+	args: { onsubmit: fn() },
+	argTypes: { onsubmit: { description: 'Called when the form is submitted.' } }
 });
 
 export const Showcase = meta.story({

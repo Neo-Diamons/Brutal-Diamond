@@ -12,7 +12,10 @@ import CheckboxStatesSource from '#lib/primitives/form/checkbox/stories/Checkbox
 const meta = preview.meta({
 	title: 'Primitives/Form/Checkbox',
 	component: Checkbox,
-	args: { label: 'Accept the terms' }
+	args: { label: 'Accept the terms' },
+	argTypes: {
+		checked: { description: 'Whether the box is ticked. Bindable. Defaults to `false`.' }
+	}
 });
 
 export const Showcase = meta.story({

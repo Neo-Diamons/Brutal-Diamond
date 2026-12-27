@@ -10,7 +10,11 @@ import TextareaStatesSource from '#lib/primitives/form/textarea/stories/Textarea
 const meta = preview.meta({
 	title: 'Primitives/Form/Textarea',
 	component: Textarea,
-	args: { label: 'Targets', rows: 5, placeholder: 'One URL per line' }
+	args: { label: 'Targets', rows: 5, placeholder: 'One URL per line' },
+	argTypes: {
+		placeholder: { description: 'Hint shown while the field is empty.' },
+		value: { description: 'Text of the field. Bindable.' }
+	}
 });
 
 export const Showcase = meta.story({

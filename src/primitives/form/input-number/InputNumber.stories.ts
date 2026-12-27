@@ -14,7 +14,11 @@ import InputNumberSuffixesSource from '#lib/primitives/form/input-number/stories
 const meta = preview.meta({
 	title: 'Primitives/Form/InputNumber',
 	component: InputNumber,
-	args: { id: 'quantity', label: 'Quantity', placeholder: '0' }
+	args: { id: 'quantity', label: 'Quantity', placeholder: '0' },
+	argTypes: {
+		id: { description: 'Id of the field, which ties the label to it. Generated when left out.' },
+		placeholder: { description: 'Hint shown while the field is empty.' }
+	}
 });
 
 export const Showcase = meta.story({

@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import SidebarRoot from '#lib/primitives/layout/sidebar/SidebarRoot.svelte';
+import { Sidebar } from '#lib/primitives/layout/sidebar';
 import preview from '../../../../.storybook/preview';
 import SidebarShowcase from '#lib/primitives/layout/sidebar/stories/SidebarShowcase.svelte';
 import SidebarShowcaseSource from '#lib/primitives/layout/sidebar/stories/SidebarShowcase.svelte?raw';
@@ -9,7 +9,15 @@ import SidebarUsageSource from '#lib/primitives/layout/sidebar/stories/SidebarUs
 
 const meta = preview.meta({
 	title: 'Primitives/Layout/Sidebar',
-	component: SidebarRoot,
+	subcomponents: {
+		'Sidebar.Header': Sidebar.Header,
+		'Sidebar.Content': Sidebar.Content,
+		'Sidebar.Section': Sidebar.Section,
+		'Sidebar.Group': Sidebar.Group,
+		'Sidebar.Toggle': Sidebar.Toggle,
+		'Sidebar.Footer': Sidebar.Footer
+	},
+	component: Sidebar.Root,
 	parameters: { layout: 'fullscreen' }
 });
 

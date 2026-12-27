@@ -15,6 +15,7 @@ import NavbarUsageSource from '#lib/primitives/layout/navbar/stories/NavbarUsage
 
 const meta = preview.meta({
 	title: 'Primitives/Layout/Navbar',
+	subcomponents: { 'Navbar.Item': Navbar.Item },
 	component: Navbar.Root,
 	parameters: { layout: 'fullscreen' },
 	globals: { viewport: { value: 'phone', isRotated: false } },

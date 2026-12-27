@@ -16,11 +16,15 @@ const meta = preview.meta({
 	component: InputFile,
 	args: { id: 'resume', label: 'Resume' },
 	argTypes: {
+		id: { description: 'Id of the field, which ties the label to it. Generated when left out.' },
 		variant: { control: 'inline-radio', options: ['dropzone', 'compact'] },
-		multiple: { control: 'boolean' },
+		multiple: { control: 'boolean', description: 'Accepts several files. Defaults to `false`.' },
 		maxSize: { control: 'number' },
 		maxFiles: { control: 'number' },
-		disabled: { control: 'boolean' }
+		disabled: {
+			control: 'boolean',
+			description: 'Blocks picking and dropping files. Defaults to `false`.'
+		}
 	}
 });
 

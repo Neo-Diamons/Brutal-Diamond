@@ -16,6 +16,8 @@ const meta = preview.meta({
 	title: 'Primitives/Typography/Link',
 	component: Link,
 	argTypes: {
+		href: { description: 'URL the link points to.' },
+		onclick: { description: 'Called when the link is clicked.' },
 		variant: { control: 'select', options: ['primary', 'secondary', 'plain'] },
 		children: { control: false }
 	},

@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import Toast from '#lib/primitives/toast/Toast.svelte';
+import { Toast, Toaster } from '#lib/primitives/toast';
 import preview from '../../../.storybook/preview';
 import ToastStack from '#lib/primitives/toast/stories/ToastStack.svelte';
 import ToastStackSource from '#lib/primitives/toast/stories/ToastStack.svelte?raw';
@@ -27,6 +27,7 @@ const settle = async (canvasElement: HTMLElement) => {
 
 const meta = preview.meta({
 	title: 'Primitives/Toast',
+	subcomponents: { Toaster },
 	component: Toast,
 	argTypes: {
 		variant: { control: 'select', options: ['info', 'error'] },

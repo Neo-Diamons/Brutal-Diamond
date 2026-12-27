@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import RailRoot from '#lib/primitives/layout/rail/RailRoot.svelte';
+import { Rail } from '#lib/primitives/layout/rail';
 import preview from '../../../../.storybook/preview';
 import RailShowcase from '#lib/primitives/layout/rail/stories/RailShowcase.svelte';
 import RailShowcaseSource from '#lib/primitives/layout/rail/stories/RailShowcase.svelte?raw';
@@ -11,7 +11,13 @@ import RailGroupsSource from '#lib/primitives/layout/rail/stories/RailGroups.sve
 
 const meta = preview.meta({
 	title: 'Primitives/Layout/Rail',
-	component: RailRoot,
+	subcomponents: {
+		'Rail.Header': Rail.Header,
+		'Rail.Group': Rail.Group,
+		'Rail.Item': Rail.Item,
+		'Rail.Footer': Rail.Footer
+	},
+	component: Rail.Root,
 	parameters: { layout: 'fullscreen' }
 });
 

@@ -10,7 +10,8 @@ import SwitchStatesSource from '#lib/primitives/form/switch/stories/SwitchStates
 const meta = preview.meta({
 	title: 'Primitives/Form/Switch',
 	component: Switch,
-	args: { label: 'Notifications' }
+	args: { label: 'Notifications' },
+	argTypes: { checked: { description: 'Whether the switch is on. Bindable. Defaults to `false`.' } }
 });
 
 export const Showcase = meta.story({

@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import ComboboxRoot from '#lib/primitives/form/combobox/ComboboxRoot.svelte';
+import { Combobox } from '#lib/primitives/form/combobox';
 import preview from '../../../../.storybook/preview';
 import ComboboxGrouped from '#lib/primitives/form/combobox/stories/ComboboxGrouped.svelte';
 import ComboboxGroupedSource from '#lib/primitives/form/combobox/stories/ComboboxGrouped.svelte?raw';
@@ -17,7 +17,13 @@ import ComboboxUsageSource from '#lib/primitives/form/combobox/stories/ComboboxU
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Combobox',
-	component: ComboboxRoot,
+	subcomponents: {
+		'Combobox.Input': Combobox.Input,
+		'Combobox.Content': Combobox.Content,
+		'Combobox.Group': Combobox.Group,
+		'Combobox.Item': Combobox.Item
+	},
+	component: Combobox.Root,
 	args: { label: 'Country' }
 });
 

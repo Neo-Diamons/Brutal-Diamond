@@ -1,7 +1,7 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import Tabs from '#lib/primitives/tabs/TabsRoot.svelte';
 import { deviceActions } from '#lib/testing/story/devices';
+import { Tabs } from '#lib/primitives/tabs';
 import preview from '../../../.storybook/preview';
 import TabsVertical from '#lib/primitives/tabs/stories/TabsVertical.svelte';
 import TabsVerticalSource from '#lib/primitives/tabs/stories/TabsVertical.svelte?raw';
@@ -27,7 +27,8 @@ const switchTab = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 
 const meta = preview.meta({
 	title: 'Primitives/Tabs',
-	component: Tabs,
+	subcomponents: { 'Tabs.List': Tabs.List, 'Tabs.Tab': Tabs.Tab, 'Tabs.Panel': Tabs.Panel },
+	component: Tabs.Root,
 	argTypes: {
 		orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
 		variant: { control: 'select', options: ['primary', 'secondary'] }

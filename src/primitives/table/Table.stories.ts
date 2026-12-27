@@ -75,6 +75,15 @@ const completeCheck = async (context: { canvasElement: HTMLElement }) => {
 
 const meta = preview.meta({
 	title: 'Primitives/Table',
+	subcomponents: {
+		'Table.Caption': Table.Caption,
+		'Table.Header': Table.Header,
+		'Table.Body': Table.Body,
+		'Table.Footer': Table.Footer,
+		'Table.Row': Table.Row,
+		'Table.Head': Table.Head,
+		'Table.Cell': Table.Cell
+	},
 	component: Table.Root
 });
 

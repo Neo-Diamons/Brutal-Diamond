@@ -2,6 +2,9 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, within } from 'storybook/test';
 import Video from '#lib/primitives/video/Video.svelte';
 import sampleVideo from '#lib/testing/story/sample-clip.webm?url';
+import VideoControl from '#lib/primitives/video/control/VideoControl.svelte';
+import { VideoMenu } from '#lib/primitives/video/menu';
+import { VideoPlayer } from '#lib/primitives/video/player';
 import preview from '../../../.storybook/preview';
 import VideoUsage from '#lib/primitives/video/stories/VideoUsage.svelte';
 import VideoUsageSource from '#lib/primitives/video/stories/VideoUsage.svelte?raw';
@@ -32,14 +35,58 @@ const documentedProps = [
 	'settings'
 ];
 
+const documentedPartProps = [
+	'label',
+	'value',
+	'checked',
+	'disabled',
+	'onselect',
+	'keepOpen',
+	'min',
+	'max',
+	'step',
+	'format',
+	'stops',
+	'marks',
+	'formatMark',
+	'shortcuts',
+	'player',
+	'messages',
+	'togglesOnClick',
+	'ref',
+	'children'
+];
+
+const includedProps = [...documentedProps, ...documentedPartProps];
+
 const meta = preview.meta({
 	title: 'Primitives/Video',
+	subcomponents: {
+		VideoControl,
+		'VideoMenu.Item': VideoMenu.Item,
+		'VideoMenu.Sub': VideoMenu.Sub,
+		'VideoMenu.Group': VideoMenu.Group,
+		'VideoMenu.Option': VideoMenu.Option,
+		'VideoMenu.Toggle': VideoMenu.Toggle,
+		'VideoMenu.Slider': VideoMenu.Slider,
+		'VideoPlayer.Root': VideoPlayer.Root,
+		'VideoPlayer.Screen': VideoPlayer.Screen,
+		'VideoPlayer.Play': VideoPlayer.Play,
+		'VideoPlayer.Time': VideoPlayer.Time,
+		'VideoPlayer.Seek': VideoPlayer.Seek,
+		'VideoPlayer.Sound': VideoPlayer.Sound,
+		'VideoPlayer.Settings': VideoPlayer.Settings,
+		'VideoPlayer.Fullscreen': VideoPlayer.Fullscreen,
+		'VideoPlayer.Feedback': VideoPlayer.Feedback
+	},
 	component: Video,
 	parameters: {
-		controls: { include: documentedProps },
-		docs: { controls: { include: documentedProps } }
+		controls: { include: includedProps },
+		docs: { controls: { include: includedProps } }
 	},
 	argTypes: {
+		src: { description: 'URL of the video file.' },
+		'aria-label': { description: 'Accessible name of the video.' },
 		ratio: { control: 'text', description: 'Aspect ratio of the picture, like `16 / 9` or `1`.' },
 		fit: {
 			control: 'select',
@@ -55,8 +102,15 @@ const meta = preview.meta({
 		speeds: { control: 'object', description: 'Speeds the playback speed slider snaps to.' },
 		playbackRate: { control: 'number', description: 'Current playback speed.' },
 		muted: { control: 'boolean' },
-		loop: { control: 'boolean' },
-		autoplay: { control: 'boolean' }
+		loop: {
+			control: 'boolean',
+			description: 'Starts over when the video ends. Defaults to `false`.'
+		},
+		autoplay: {
+			control: 'boolean',
+			description:
+				'Plays as soon as it can. Browsers only allow it when muted. Defaults to `false`.'
+		}
 	},
 	args: { src: sampleVideo, 'aria-label': 'Product demo', muted: true }
 });

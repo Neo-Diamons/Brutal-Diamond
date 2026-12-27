@@ -178,6 +178,10 @@ property shows all its values together (`Variants`, `Sizes`, `States`, `Placemen
 per value. `Showcase` is a realistic screen that makes people want to use the component, not a list
 of its variants.
 
+The meta of a component with other public parts lists them in `subcomponents`, keyed by the name a
+consumer writes (`'Card.Media'`), so that the docs page shows a props tab for each. Give a native
+attribute that shows up in a table a `description` in `argTypes`.
+
 Every interaction of a story can be replayed without reloading the page: what deletes, dismisses,
 disables or uses up something comes with a way back, such as an undo, a restore or a toggle.
 

@@ -14,11 +14,11 @@ const meta = preview.meta({
 	component: Slider,
 	args: { label: 'Volume' },
 	argTypes: {
-		min: { control: 'number' },
-		max: { control: 'number' },
-		step: { control: 'number' },
+		min: { control: 'number', description: 'Lowest value. Defaults to `0`.' },
+		max: { control: 'number', description: 'Highest value. Defaults to `100`.' },
+		step: { control: 'number', description: 'Gap between two values. Defaults to `1`.' },
 		showValue: { control: 'boolean' },
-		disabled: { control: 'boolean' }
+		disabled: { control: 'boolean', description: 'Blocks changing the value. Defaults to `false`.' }
 	}
 });
 

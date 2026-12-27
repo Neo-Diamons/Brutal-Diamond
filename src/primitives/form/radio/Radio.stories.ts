@@ -1,6 +1,6 @@
 import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
-import RadioRoot from '#lib/primitives/form/radio/RadioRoot.svelte';
+import { Radio } from '#lib/primitives/form/radio';
 import preview from '../../../../.storybook/preview';
 import RadioUsage from '#lib/primitives/form/radio/stories/RadioUsage.svelte';
 import RadioUsageSource from '#lib/primitives/form/radio/stories/RadioUsage.svelte?raw';
@@ -11,7 +11,8 @@ import RadioStatesSource from '#lib/primitives/form/radio/stories/RadioStates.sv
 
 const meta = preview.meta({
 	title: 'Primitives/Form/Radio',
-	component: RadioRoot,
+	subcomponents: { 'Radio.Item': Radio.Item },
+	component: Radio.Root,
 	args: { label: 'Plan', name: 'plan', value: 'free' }
 });
 
