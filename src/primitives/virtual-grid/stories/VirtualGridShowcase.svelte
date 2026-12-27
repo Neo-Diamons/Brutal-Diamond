@@ -18,11 +18,11 @@
 	}));
 </script>
 
-<div style="width: 56rem; max-width: 100%">
+<div style="width: var(--virtual-grid-story-width, 56rem); max-width: 100%">
 	<div style="width: 100%">
 		<VirtualGrid
 			label="Templates"
-			viewportHeight="32rem"
+			viewportHeight="var(--virtual-grid-story-height, 32rem)"
 			items={templates}
 			columns={(width) => Math.max(1, Math.floor(width / 260))}
 			size={() => 270}
