@@ -41,10 +41,12 @@
 						disabled={step.status === 'SKIPPED'}
 					>
 						{#snippet aside()}<Badge variant={step.variant}>{step.status}</Badge>{/snippet}
-						<P>{step.log}</P>
-						{#if step.status === 'FAILED'}
-							<Button size="sm">Retry from here</Button>
-						{/if}
+						<div class="log">
+							<P>{step.log}</P>
+							{#if step.status === 'FAILED'}
+								<Button size="sm">Retry from here</Button>
+							{/if}
+						</div>
 					</AccordionItem>
 				{/each}
 			</Accordion>
@@ -53,6 +55,13 @@
 </div>
 
 <style>
+	.log {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--gap-md);
+	}
+
 	.between {
 		display: flex;
 		align-items: center;

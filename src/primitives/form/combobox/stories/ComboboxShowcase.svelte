@@ -55,8 +55,8 @@
 									<Combobox.Item value={person.id} label={person.name} disabled={person.away}>
 										<span class="person">
 											<Avatar name={person.name} alt="" size="sm" />
-											{person.name}
-											<span class="role">
+											<span class="identity">
+												{person.name}
 												<Caption>{person.away ? 'On leave' : person.role}</Caption>
 											</span>
 										</span>
@@ -107,7 +107,8 @@
 		gap: var(--gap-md);
 	}
 
-	.role {
-		margin-inline-start: auto;
+	.identity {
+		display: flex;
+		flex-direction: column;
 	}
 </style>
