@@ -30,22 +30,45 @@
 	> & {
 		/** Accessible name of the menu. Defaults to the text of the trigger. */
 		label?: string;
-		/** The `Menu.Item`s and `Menu.Group`s to offer. */
+		/** The `Menu.Item`s and `Menu.Group`s to offer, rendered when the menu first opens and kept from then on. */
 		children?: Snippet;
 	};
 </script>
 
 <script lang="ts">
+	import { flushSync } from 'svelte';
+
 	import { floating } from '#lib/utils/overlay/floating.svelte';
 	import { getMenu } from './context';
 	import { isCharacterKey, moveFocus } from '#lib/utils/keyboard/keys';
 	import { createTypeahead } from '#lib/utils/keyboard/typeahead';
 	import { itemText, ownItems } from './items';
 
-	let { label, class: className, children, onkeydown, ...rest }: MenuContentProps = $props();
+	let {
+		label,
+		class: className,
+		children,
+		onkeydown,
+		onbeforetoggle,
+		...rest
+	}: MenuContentProps = $props();
 
 	const menu = getMenu('Menu.Content');
 	const typeahead = createTypeahead();
+	let rendered = $state(menu.open);
+
+	$effect.pre(() => {
+		if (menu.open) rendered = true;
+	});
+
+	function renderBeforeShow(event: ToggleEvent & { currentTarget: HTMLDivElement }): void {
+		onbeforetoggle?.(event);
+		const isFirstOpening = event.newState === 'open' && !rendered;
+		if (!isFirstOpening) return;
+
+		rendered = true;
+		flushSync();
+	}
 
 	function focusEntry(panel: HTMLElement): void {
 		const items = ownItems(panel);
@@ -141,8 +164,11 @@
 	aria-labelledby={label ? undefined : menu.triggerId}
 	popover="auto"
 	onkeydown={handleKeydown}
+	onbeforetoggle={renderBeforeShow}
 >
-	{@render children?.()}
+	{#if rendered}
+		{@render children?.()}
+	{/if}
 </div>
 
 <style>
