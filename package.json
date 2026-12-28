@@ -87,12 +87,12 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@fontsource-variable/geist": "^6.0.0",
+		"@fontsource-variable/geist": "^6.0.1",
 		"@fontsource-variable/karla": "^6.0.0",
-		"@storybook/addon-a11y": "^11.1.0",
-		"@storybook/addon-docs": "^11.1.0",
-		"@storybook/addon-vitest": "^11.1.0",
-		"@storybook/svelte-vite": "^11.1.0",
+		"@storybook/addon-a11y": "^11.1.1",
+		"@storybook/addon-docs": "^11.1.1",
+		"@storybook/addon-vitest": "^11.1.1",
+		"@storybook/svelte-vite": "^11.1.1",
 		"@sveltejs/package": "^4.0.1",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/node": "^26.6.12",
@@ -102,7 +102,7 @@
 		"axe-core": "^4.14.0",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
-		"eslint-plugin-storybook": "^11.1.0",
+		"eslint-plugin-storybook": "^11.1.1",
 		"eslint-plugin-svelte": "^3.19.0",
 		"globals": "^17.15.1",
 		"jiti": "^2.7.0",
@@ -112,7 +112,7 @@
 		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.1.0",
 		"publint": "^0.3.21",
-		"storybook": "^11.1.0",
+		"storybook": "^11.1.1",
 		"stylelint": "^18.3.0",
 		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.2",
@@ -133,5 +133,10 @@
 	],
 	"allowScripts": {
 		"esbuild@0.28.2": true
+	},
+	"overrides": {
+		"postcss-html": {
+			"htmlparser2": "^12.0.0"
+		}
 	}
 }
