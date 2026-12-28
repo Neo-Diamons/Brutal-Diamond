@@ -1,5 +1,84 @@
 # Changelog
 
+## [0.7.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.6.0...v0.7.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **theming:** setTheme, setMode and followSystemMode no longer load CSS; import the themes and modes your app can show, or brutal-diamond/themes/builtin.css. setMode now stops an active followSystemMode; call followSystemMode or setMode('system') to follow the system again.
+* **button:** Button icon no longer reads --padding-icon, and the modern theme no longer sets --button-square-size. Set --button-square-size to choose the side of an icon button.
+* **select:** --select-item-check now only turns the mark on; set its shape with --select-item-check-mask. Select and combobox item content is wrapped in one element, so update CSS that targets direct children of an item.
+* **theming:** brutal-diamond/font is removed and @fontsource-variable/karla is no longer a peer dependency. Install it and import '@fontsource-variable/karla' instead.
+
+### Features
+
+* **button:** add ghost and link variants ([6012b7e](https://github.com/Neo-Diamons/Brutal-Diamond/commit/6012b7e57726e58a3483e985d443b991b6967b65))
+* **card:** add an overlay option that lays content over the media ([7b24306](https://github.com/Neo-Diamons/Brutal-Diamond/commit/7b243069c94cf35472b07c671fef7d42459bb8aa))
+* **card:** add divided headers, scrolling content and surface tokens ([4148df3](https://github.com/Neo-Diamons/Brutal-Diamond/commit/4148df3b8b01088e8136a955eec53757aa0c6cbd))
+* mark controls and surfaces with data-part ([c702d63](https://github.com/Neo-Diamons/Brutal-Diamond/commit/c702d63de2b0b6f90dc58034f490fa20f67c9715))
+* **nav-list:** add the NavList component ([56237e2](https://github.com/Neo-Diamons/Brutal-Diamond/commit/56237e21874a6b87396db99c6a86319e4613db82))
+* **navbar:** float the shell navbar in the modern theme ([018dc82](https://github.com/Neo-Diamons/Brutal-Diamond/commit/018dc825a60dcd2c732126477c9cce204f4e91fc))
+* **select:** take the choices as data with items ([307aade](https://github.com/Neo-Diamons/Brutal-Diamond/commit/307aadeb2493cc3a8f5a3310620614850b1ebbdb))
+* **sidebar:** float the sidebar sheet in the modern theme ([8699b02](https://github.com/Neo-Diamons/Brutal-Diamond/commit/8699b02de707ad6e6bdccc8fff8cb54dc2fd409b))
+* **theming:** add a radius token per component ([eaa5b34](https://github.com/Neo-Diamons/Brutal-Diamond/commit/eaa5b34bff037c4de8e33c07d671d67a27b0c46f))
+* **theming:** add button and tab tokens ([13cea91](https://github.com/Neo-Diamons/Brutal-Diamond/commit/13cea91222b7756896f61dae3fd53bc115e2451a))
+* **theming:** add compact density ([bbdaaf3](https://github.com/Neo-Diamons/Brutal-Diamond/commit/bbdaaf3dc0772effea3b6e9ffd9c437ad1cacfbf))
+* **theming:** add the modern theme ([6356586](https://github.com/Neo-Diamons/Brutal-Diamond/commit/63565863642bdbbb70fbea0bbb69442d0ae25f7b))
+* **theming:** expose component values as tokens ([5c47ba9](https://github.com/Neo-Diamons/Brutal-Diamond/commit/5c47ba90a39ae92b10476d78d4448a0a4ace9b1f))
+* **theming:** follow shadcn Nova in the modern theme ([fd00fe4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/fd00fe48fe4625050ec5c6a3bc72e99e746c6ed1))
+* **theming:** persist the theme and mode choice ([65729c7](https://github.com/Neo-Diamons/Brutal-Diamond/commit/65729c734b7f9b51c018754bd91bb0339adf52d3))
+* **theming:** set the text colour of each accent separately ([d2945bf](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d2945bf54b66ca6d05e0145584cdf7acb6f07aa3))
+* **theming:** ship only the themes an app imports ([8444419](https://github.com/Neo-Diamons/Brutal-Diamond/commit/84444191e1038270b1e609706203d5f3899d4eb1))
+* **theming:** stop shipping a font import ([60df7b6](https://github.com/Neo-Diamons/Brutal-Diamond/commit/60df7b69c96c5de0607c7987eded5a3c39a109d5))
+* **theming:** tighten toasts and video menus in compact density ([cbd6906](https://github.com/Neo-Diamons/Brutal-Diamond/commit/cbd6906b1642ec3f90ebf9855781ca67ee0e9108))
+
+
+### Bug Fixes
+
+* **accordion:** correct hover underline, chevron and disabled style ([0463b76](https://github.com/Neo-Diamons/Brutal-Diamond/commit/0463b76e29ddc15ee21fc766b9cb3e80740c3490))
+* **avatar:** keep accents and emoji whole in initials ([6c0c741](https://github.com/Neo-Diamons/Brutal-Diamond/commit/6c0c741c9ab2bc5b275d6941aba06bdc7535d61a))
+* **button:** size icon buttons to match text buttons ([e9eec24](https://github.com/Neo-Diamons/Brutal-Diamond/commit/e9eec247dd36c75a2bfa12f44f9096ecab1409bd))
+* **card:** pad the last part of a card despite the narrow probe ([32f9fdd](https://github.com/Neo-Diamons/Brutal-Diamond/commit/32f9fddd56e5bbc82ce02655551ecf14effe1703))
+* **card:** replace the camera emoji in the media placeholder ([a0aab78](https://github.com/Neo-Diamons/Brutal-Diamond/commit/a0aab788788ba6027f6a4a574e8e78bd0cd666ef))
+* **form:** tighten the gap between multiple selected values ([938e052](https://github.com/Neo-Diamons/Brutal-Diamond/commit/938e0528b3f641b4fa4bdf11be8fda9c61c22fb2))
+* **input-number:** accept any decimals without crashing ([d4460ab](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d4460ab99cf9530eb89c55b333d7bd412bb71d29))
+* **input-number:** let the field draw the stepper outline ([b8d6e78](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b8d6e781adbd476cd1b3c0ff21a5a26c163499fe))
+* **input-number:** round the stepper like its field ([b0f43e4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/b0f43e45b0ddc3be6fa3a8c5b578d7129bbef799))
+* **input:** align the icon with the field text ([aba7f04](https://github.com/Neo-Diamons/Brutal-Diamond/commit/aba7f049bde75cb46699729dccbc5460538932be))
+* **list:** centre an item icon with its label ([aa63e9f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/aa63e9f0f52508780d176568adf932e2879a4487))
+* **llms:** list public components under their public names ([3a2510c](https://github.com/Neo-Diamons/Brutal-Diamond/commit/3a2510c0cb5d1e62e5b93b05ae4cdcfdc253ee5a))
+* **narrow:** avoid firefox scroll-linked effect warning ([12d628a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/12d628a6ed7e5f6347d31ebd8dfb889cd978559b))
+* **navbar:** drop the hover highlight on touch ([9017877](https://github.com/Neo-Diamons/Brutal-Diamond/commit/90178776eb66ac3a2d904791bedd4d379a887a15))
+* **navbar:** remove the side padding of items ([64e098f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/64e098f1ac695d5491e6814072b723907a795f51))
+* **overlay:** keep floating panels clear of offset shadows ([f475af3](https://github.com/Neo-Diamons/Brutal-Diamond/commit/f475af31797ca3db4891ce6002e5819e6fab68c6))
+* **overlay:** keep the full size of a popover closed while scaling in ([8ef128f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/8ef128f8033f789f284bf6463282b65d9dd59f63))
+* **pagination:** show whole pages for a fractional or NaN page ([0db4181](https://github.com/Neo-Diamons/Brutal-Diamond/commit/0db418113fd4f0faf2fecfb52d08dea4d1771e4a))
+* **progress:** show an indeterminate bar for a NaN value ([2a8244d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/2a8244dd1422269cc7efb711704c61fd2a6ca8ca))
+* **select:** draw the check mark with a mask and align item content ([bee3bac](https://github.com/Neo-Diamons/Brutal-Diamond/commit/bee3bac6ad93ef81c2e98069f6e86ed012495445))
+* **select:** grow items to fit content taller than one line ([317191f](https://github.com/Neo-Diamons/Brutal-Diamond/commit/317191fe15c7f93c3cf53a85dd3f069994028e30))
+* **shell:** keep sheets clear of a floating navbar ([8d9b080](https://github.com/Neo-Diamons/Brutal-Diamond/commit/8d9b080976890876d42cbdca419493f4638eaf0a))
+* **sidebar:** let selects fill the sidebar ([63ce20a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/63ce20a7181484b2a01bc83cd76dec1a1c5606d2))
+* **sidebar:** start the sheet closed without an open prop ([70c032a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/70c032afab0c8b86d049dd5711a54df3a597a1e3))
+* **slider:** keep the shown value and fill inside the range ([a60f7c2](https://github.com/Neo-Diamons/Brutal-Diamond/commit/a60f7c2e996d6dd5e62fdaa977f78eea969c7727))
+* **storybook:** remove incomplete snippet warnings from link and form ([44c1cc1](https://github.com/Neo-Diamons/Brutal-Diamond/commit/44c1cc12e43e161cb3215810d30dafcda3409618))
+* **storybook:** stop the base theme flashing on load ([0c675be](https://github.com/Neo-Diamons/Brutal-Diamond/commit/0c675be4f75ef686c6b1e47a912da8d012cf0921))
+* **table:** draw the sort indicators as icons ([023bd9b](https://github.com/Neo-Diamons/Brutal-Diamond/commit/023bd9be7424c89913c362c07f975c7575513664))
+* **theme:** raise link contrast in neo-brutalism dark ([d9e4724](https://github.com/Neo-Diamons/Brutal-Diamond/commit/d9e47248bddcc11c20b1ff27c13d36acf2636b95))
+* **theming:** hide the tap highlight of mobile browsers ([75ef2b3](https://github.com/Neo-Diamons/Brutal-Diamond/commit/75ef2b3eb9f1740eb00dd33eafd31eb51064a7bf))
+* **theming:** round modern toasts less ([9b6c701](https://github.com/Neo-Diamons/Brutal-Diamond/commit/9b6c70174c8a48f5213f8f0b8c26cc60c2ea397e))
+* **theming:** space card and popover content clear of shadows ([fe7e7d5](https://github.com/Neo-Diamons/Brutal-Diamond/commit/fe7e7d54e3bed7636210a708d96870d5856b7257))
+* **theming:** use a chevron for selects in neo-brutalism ([715f85a](https://github.com/Neo-Diamons/Brutal-Diamond/commit/715f85a0ef69740734cc0008db7a3c609ae2ae24))
+* **toast:** draw the status and dismiss marks as icons ([5aebc8d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/5aebc8d3ac694ce4fcf9b3f7a8d5f4a4c26d17c3))
+* **toast:** keep very long and NaN durations from dismissing at once ([31bde3d](https://github.com/Neo-Diamons/Brutal-Diamond/commit/31bde3da6b22b54756057b9284c5ae6036c2a981))
+
+
+### Performance Improvements
+
+* **card:** batch the layout reads of mounting cards ([02d71d3](https://github.com/Neo-Diamons/Brutal-Diamond/commit/02d71d3cf212129a0c76e7831570df26756cdfa7))
+* **menu:** render the items when the menu first opens ([53ebdc4](https://github.com/Neo-Diamons/Brutal-Diamond/commit/53ebdc459b0c0af6ce14fedf832f01fabf9e9168))
+* **select:** apply item labels in one pass when mounting long lists ([361afde](https://github.com/Neo-Diamons/Brutal-Diamond/commit/361afdea925d10838bde9c3bdd71874c923eabd7))
+* **virtual-grid:** skip the end distance without onreachend ([900a1d9](https://github.com/Neo-Diamons/Brutal-Diamond/commit/900a1d9219a84c8fb7e9328a0f4c8a77ab7f2544))
+
 ## [0.6.0](https://github.com/Neo-Diamons/Brutal-Diamond/compare/v0.5.0...v0.6.0) (2026-12-25)
 
 
