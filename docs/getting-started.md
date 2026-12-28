@@ -87,7 +87,7 @@ This covers static sites and `ssr = false`. Save the choice with `persistAppeara
 script of the root layout:
 
 ```ts
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { persistAppearance } from 'brutal-diamond';
 
 if (browser) void persistAppearance({ fallback: { theme: 'neo-brutalism' } });
@@ -95,6 +95,8 @@ if (browser) void persistAppearance({ fallback: { theme: 'neo-brutalism' } });
 
 Don't move the call to `onMount`: a picker's `onMount` runs before the layout's, so `getAppearance`
 would not know the saved choice yet. Without SvelteKit, call it before mounting the app.
+
+On SvelteKit 2, import `browser` from `$app/environment` instead, here and below.
 
 It restores the saved theme and mode, then saves every change made with `setAppearance`, `setTheme`
 or `setMode`. Apply it before the first paint with this script, in the `<head>` of `src/app.html`:
@@ -152,15 +154,16 @@ Pass the saved choice to the browser from `src/routes/+layout.server.ts`. `saved
 `'system'`, or `null` when the user hasn't chosen one:
 
 ```ts
-import { isMode, isTheme } from 'brutal-diamond';
+import { isMode, isTheme, type ModeChoice } from 'brutal-diamond';
 
 export const load = ({ cookies }) => {
 	const theme = cookies.get('theme');
 	const mode = cookies.get('mode');
+	const savedMode: ModeChoice = mode === 'system' || isMode(mode) ? mode : null;
 
 	return {
 		savedTheme: isTheme(theme) ? theme : undefined,
-		savedMode: mode === 'system' || isMode(mode) ? mode : null
+		savedMode
 	};
 };
 ```
@@ -171,7 +174,7 @@ picker reads it when it mounts:
 ```svelte
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { setAppearance } from 'brutal-diamond';
 
 	let { data, children } = $props();
