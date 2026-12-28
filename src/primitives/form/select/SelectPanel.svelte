@@ -1,22 +1,49 @@
-<script lang="ts">
+<script lang="ts" generics="Data extends SelectItemData">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { floating } from '#lib/utils/overlay/floating.svelte';
 	import { getSelect } from './context';
+	import type { SelectItemData, SelectItemGroup } from './SelectContent.svelte';
+	import SelectGroup from './SelectGroup.svelte';
+	import SelectItem, { type SelectItemState } from './SelectItem.svelte';
 
 	type Props = Omit<HTMLAttributes<HTMLUListElement>, 'children' | 'role' | 'id'> & {
 		children?: Snippet;
 		footer?: Snippet;
+		items?: readonly (Data | SelectItemGroup<Data>)[];
+		item?: Snippet<[Data, SelectItemState]>;
 	};
 
-	let { class: className, children, footer, ...rest }: Props = $props();
+	let { class: className, children, footer, items, item, ...rest }: Props = $props();
 
 	const select = getSelect('Select.Content');
+
+	let opened = $state(false);
+
+	$effect.pre(() => {
+		if (select.open) opened = true;
+	});
+
+	$effect(() => {
+		if (items) return select.provide(items);
+	});
 
 	function keepTriggerFocus(event: MouseEvent): void {
 		event.preventDefault();
 	}
 </script>
+
+{#snippet choice(entry: Data)}
+	<SelectItem value={entry.value} label={entry.label} disabled={entry.disabled}>
+		{#snippet children(state)}
+			{#if item}
+				{@render item(entry, state)}
+			{:else}
+				{entry.label}
+			{/if}
+		{/snippet}
+	</SelectItem>
+{/snippet}
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
@@ -40,7 +67,21 @@
 		aria-labelledby={select.labelId}
 		aria-multiselectable={select.multiple || undefined}
 	>
-		{@render children?.()}
+		{#if !items}
+			{@render children?.()}
+		{:else if opened}
+			{#each items as entry ('items' in entry ? entry : entry.value)}
+				{#if 'items' in entry}
+					<SelectGroup label={entry.label}>
+						{#each entry.items as grouped (grouped.value)}
+							{@render choice(grouped)}
+						{/each}
+					</SelectGroup>
+				{:else}
+					{@render choice(entry)}
+				{/if}
+			{/each}
+		{/if}
 	</ul>
 	{@render footer?.()}
 </div>

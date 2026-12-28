@@ -127,8 +127,8 @@
 	import { Label } from '#lib/primitives/typography';
 	import SelectNative from './SelectNative.svelte';
 	import SelectProxy from './internal/SelectProxy.svelte';
-	import { createLabels } from './internal/labels.svelte';
-	import { enabledValues, stepped } from './navigate';
+	import { createCatalog } from './internal/catalog.svelte';
+	import { stepped } from './navigate';
 	import { SELECT, type SelectContext } from './context';
 	import { createTypeahead } from '#lib/utils/keyboard/typeahead';
 	import { matchesQuery } from './search';
@@ -155,22 +155,26 @@
 	const anchorName = `--bd-select-${generatedId}`;
 	const labelId = $derived(label ? `${triggerId}-label` : undefined);
 
-	const { labels, register } = createLabels();
+	const catalog = createCatalog();
 	let open = $state(false);
 	let activeValue = $state<string>();
 	let query = $state('');
 	const typeahead = createTypeahead();
 	let control = $state() as HTMLElement;
 	const values = $derived(toValues(value));
-	const selectedLabels = $derived(withLabels(values, labels));
+	const selectedLabels = $derived(withLabels(values, catalog.labels));
 	const hasMatch = $derived(
-		Array.from(labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
+		Array.from(catalog.labels.values()).some((itemLabel) => matchesQuery(itemLabel, query))
 	);
+
+	function reachable(): string[] {
+		return catalog.reachable(control, query);
+	}
 
 	function show(): void {
 		if (disabled) return;
 
-		const enabled = enabledValues(control);
+		const enabled = reachable();
 		const chosen = enabled.find((entry) => values.includes(entry));
 		activeValue = chosen ?? enabled[0];
 		query = '';
@@ -180,9 +184,9 @@
 	function type(char: string): void {
 		if (disabled) return;
 
-		const entries = enabledValues(control).map((entryValue) => ({
+		const entries = reachable().map((entryValue) => ({
 			value: entryValue,
-			label: labels.get(entryValue) as string
+			label: catalog.labels.get(entryValue) as string
 		}));
 		const match = typeahead.type(char, entries, open ? activeValue : values[0]);
 		if (match === undefined) return;
@@ -204,7 +208,7 @@
 		query = next;
 
 		await tick();
-		activeValue = enabledValues(control)[0];
+		activeValue = reachable()[0];
 	}
 
 	function toggle(): void {
@@ -249,7 +253,7 @@
 			return;
 		}
 
-		activeValue = stepped(enabledValues(control), activeValue, step);
+		activeValue = stepped(reachable(), activeValue, step);
 	}
 
 	function jump(edge: 'first' | 'last'): void {
@@ -258,7 +262,7 @@
 			return;
 		}
 
-		const values = enabledValues(control);
+		const values = reachable();
 		activeValue = edge === 'first' ? values[0] : values[values.length - 1];
 	}
 
@@ -324,7 +328,8 @@
 			return hasMatch;
 		},
 		optionId: (itemValue) => `${triggerId}-option-${encodeURIComponent(itemValue)}`,
-		register,
+		register: catalog.register,
+		provide: catalog.provide,
 		isSelected: (itemValue) => values.includes(itemValue),
 		select,
 		setActive,

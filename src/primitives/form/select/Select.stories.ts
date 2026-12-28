@@ -4,6 +4,10 @@ import { Select } from '#lib/primitives/form/select';
 import preview from '../../../../.storybook/preview';
 import SelectUsage from '#lib/primitives/form/select/stories/SelectUsage.svelte';
 import SelectUsageSource from '#lib/primitives/form/select/stories/SelectUsage.svelte?raw';
+import SelectItems from '#lib/primitives/form/select/stories/SelectItems.svelte';
+import SelectItemsSource from '#lib/primitives/form/select/stories/SelectItems.svelte?raw';
+import SelectGroupedItems from '#lib/primitives/form/select/stories/SelectGroupedItems.svelte';
+import SelectGroupedItemsSource from '#lib/primitives/form/select/stories/SelectGroupedItems.svelte?raw';
 import SelectGrouped from '#lib/primitives/form/select/stories/SelectGrouped.svelte';
 import SelectGroupedSource from '#lib/primitives/form/select/stories/SelectGrouped.svelte?raw';
 import SelectNativeGrouped from '#lib/primitives/form/select/stories/SelectNativeGrouped.svelte';
@@ -99,6 +103,35 @@ MultipleCompact.test('interaction', async ({ canvasElement }) => {
 
 	await expect(trigger).toHaveTextContent('+1');
 	await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+});
+
+export const Items = meta.story({
+	...demo(SelectItems, SelectItemsSource),
+	args: { options: undefined }
+});
+
+Items.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	const field = canvas.getByRole('combobox', { name: 'Place' });
+
+	await userEvent.click(field);
+	await userEvent.click(canvas.getByRole('option', { name: /Place 3 / }));
+	await expect(field).toHaveTextContent('Place 3');
+});
+
+export const GroupedItems = meta.story({
+	name: 'Grouped items',
+	...demo(SelectGroupedItems, SelectGroupedItemsSource),
+	args: { options: undefined }
+});
+
+GroupedItems.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	const field = canvas.getByRole('combobox', { name: 'Produce' });
+
+	await userEvent.click(field);
+	await userEvent.click(canvas.getByRole('option', { name: 'Carrot' }));
+	await expect(field).toHaveTextContent('Carrot');
 });
 
 export const Native = meta.story({

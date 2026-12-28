@@ -1,6 +1,9 @@
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
-	import type { SelectContentProps } from '#lib/primitives/form/select/SelectContent.svelte';
+	import type {
+		SelectContentProps,
+		SelectItemData
+	} from '#lib/primitives/form/select/SelectContent.svelte';
 	import type { ComboboxMessages } from '#lib/utils/i18n/messages.svelte';
 
 	/**
@@ -22,26 +25,36 @@
 	 * </Combobox.Root>
 	 * ```
 	 */
-	export type ComboboxContentProps = SelectContentProps & {
-		/** Texts of the component, to translate or reword. */
-		messages?: Partial<ComboboxMessages>;
-		/** The `Combobox.Item`s to offer. */
-		children?: Snippet;
-	};
+	export type ComboboxContentProps<Data extends SelectItemData = SelectItemData> =
+		SelectContentProps<Data> & {
+			/** Texts of the component, to translate or reword. */
+			messages?: Partial<ComboboxMessages>;
+			/** The `Combobox.Item`s to offer. Ignored with `items`. */
+			children?: Snippet;
+		};
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="Data extends SelectItemData">
 	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
+	import { isDev } from '#lib/utils/dev';
 	import SelectPanel from '#lib/primitives/form/select/SelectPanel.svelte';
 	import { getSelect } from '#lib/primitives/form/select/context';
 
-	let { messages, children, ...rest }: ComboboxContentProps = $props();
+	let { messages, children, ...rest }: ComboboxContentProps<Data> = $props();
 
 	const text = $derived(
 		resolveMessages<ComboboxMessages>('combobox', { empty: 'No results' }, messages)
 	);
 
 	const select = getSelect('Combobox.Content', 'Combobox.Root');
+
+	$effect(() => {
+		if (isDev() && children && rest.items) {
+			console.warn(
+				'Combobox.Content: give `items` or `Combobox.Item`s, not both; the children are ignored.'
+			);
+		}
+	});
 </script>
 
 <SelectPanel {...rest}>

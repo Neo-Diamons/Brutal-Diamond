@@ -12,6 +12,6 @@ export type {
 	SelectRootCustomProps
 } from './SelectRoot.svelte';
 export type { SelectTriggerProps, SelectTriggerState } from './SelectTrigger.svelte';
-export type { SelectContentProps } from './SelectContent.svelte';
+export type { SelectContentProps, SelectItemData, SelectItemGroup } from './SelectContent.svelte';
 export type { SelectItemProps, SelectItemState } from './SelectItem.svelte';
 export type { SelectGroupProps } from './SelectGroup.svelte';

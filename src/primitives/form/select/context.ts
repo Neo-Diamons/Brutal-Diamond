@@ -1,5 +1,7 @@
 import { getContext } from 'svelte';
 
+import type { SelectItemData, SelectItemGroup } from './SelectContent.svelte';
+
 /** Context key under which `Select.Root` shares its state with its parts. */
 export const SELECT = Symbol.for('bd-select');
 
@@ -48,6 +50,8 @@ export type SelectContext = {
 	optionId: (value: string) => string;
 	/** Registers a mounted item's label; returns the function that unregisters it. */
 	register: (value: string, label: string) => () => void;
+	/** Gives the data of every item, created or not; returns the function that withdraws it. */
+	provide: (items: readonly (SelectItemData | SelectItemGroup)[]) => () => void;
 	/** Whether the item with this value is chosen. */
 	isSelected: (value: string) => boolean;
 	/**

@@ -2,6 +2,10 @@ import { demo } from '#lib/testing/story/demo';
 import { expect, userEvent, within } from 'storybook/test';
 import { Combobox } from '#lib/primitives/form/combobox';
 import preview from '../../../../.storybook/preview';
+import ComboboxItems from '#lib/primitives/form/combobox/stories/ComboboxItems.svelte';
+import ComboboxItemsSource from '#lib/primitives/form/combobox/stories/ComboboxItems.svelte?raw';
+import ComboboxGroupedItems from '#lib/primitives/form/combobox/stories/ComboboxGroupedItems.svelte';
+import ComboboxGroupedItemsSource from '#lib/primitives/form/combobox/stories/ComboboxGroupedItems.svelte?raw';
 import ComboboxGrouped from '#lib/primitives/form/combobox/stories/ComboboxGrouped.svelte';
 import ComboboxGroupedSource from '#lib/primitives/form/combobox/stories/ComboboxGrouped.svelte?raw';
 import ComboboxMultiple from '#lib/primitives/form/combobox/stories/ComboboxMultiple.svelte';
@@ -87,6 +91,33 @@ MultipleCompact.test('interaction', async ({ canvasElement }) => {
 	await expect(canvas.getByText('+1')).toBeVisible();
 	await userEvent.click(canvas.getByRole('option', { name: 'Italy' }));
 	await expect(canvas.getByText('+2')).toBeVisible();
+});
+
+export const Items = meta.story({
+	...demo(ComboboxItems, ComboboxItemsSource)
+});
+
+Items.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	const field = canvas.getByRole('combobox', { name: 'Place' });
+
+	await userEvent.click(field);
+	await userEvent.keyboard('place 499{Enter}');
+	await expect(field).toHaveValue('Place 499');
+});
+
+export const GroupedItems = meta.story({
+	name: 'Grouped items',
+	...demo(ComboboxGroupedItems, ComboboxGroupedItemsSource)
+});
+
+GroupedItems.test('interaction', async ({ canvasElement }) => {
+	const canvas = within(canvasElement);
+	const field = canvas.getByRole('combobox', { name: 'Produce' });
+
+	await userEvent.click(field);
+	await userEvent.keyboard('car{Enter}');
+	await expect(field).toHaveValue('Carrot');
 });
 
 export const States = meta.story({ ...demo(ComboboxStates, ComboboxStatesSource) });
