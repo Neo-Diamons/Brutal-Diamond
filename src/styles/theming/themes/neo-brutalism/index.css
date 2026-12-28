@@ -122,7 +122,8 @@
 		--margin-button: var(--space-3);
 
 		--card-padding: var(--space-3) var(--space-9);
-		--card-padding-join: var(--space-3);
+		--card-padding-join: var(--space-6);
+		--popover-padding: var(--card-padding-edge);
 	}
 
 	[data-theme='neo-brutalism'][data-mode='dark'],

@@ -15,6 +15,7 @@
 		--margin-field: var(--margin-button);
 
 		--card-padding: var(--space-2) var(--space-6);
-		--card-padding-join: var(--space-2);
+		--card-padding-join: var(--space-6);
+		--popover-padding: var(--card-padding-edge);
 	}
 }
