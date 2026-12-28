@@ -55,7 +55,7 @@
 <script lang="ts">
 	import { resolveMessages } from '#lib/utils/i18n/messages.svelte';
 	import Button from '#lib/primitives/button/Button.svelte';
-	import { getPageItems } from './pages';
+	import { getPageItems, toCount, toPage } from './pages';
 
 	let {
 		page = $bindable(1),
@@ -73,13 +73,14 @@
 		...rest
 	}: PaginationProps = $props();
 
-	const current = $derived(Math.min(Math.max(page, 1), Math.max(pageCount, 1)));
+	const total = $derived(toCount(pageCount));
+	const current = $derived(toPage(page, total));
 	const items = $derived(
-		getPageItems({ page: current, pageCount, siblingCount, boundaryCount, showEllipsis })
+		getPageItems({ page: current, pageCount: total, siblingCount, boundaryCount, showEllipsis })
 	);
 	const isFirst = $derived(current <= 1);
-	const isLast = $derived(current >= pageCount);
-	const skipSize = $derived(skip > 1 && skip < pageCount ? Math.floor(skip) : 0);
+	const isLast = $derived(current >= total);
+	const skipSize = $derived(skip > 1 && skip < total ? Math.floor(skip) : 0);
 
 	const text = $derived(
 		resolveMessages<PaginationMessages>(
@@ -100,7 +101,7 @@
 
 	/** Moves to `requested`, kept inside the page range, and tells the consumer if it changed. */
 	function goTo(requested: number): void {
-		const next = Math.min(Math.max(requested, 1), pageCount);
+		const next = toPage(requested, total);
 		if (next === current) return;
 
 		page = next;
@@ -171,7 +172,7 @@
 			)}
 		{/if}
 		{#if showFirstLast}
-			{@render control(text.last, pageCount, isLast, 'M7 5l7 7-7 7M18 5v14')}
+			{@render control(text.last, total, isLast, 'M7 5l7 7-7 7M18 5v14')}
 		{/if}
 	</ul>
 </nav>

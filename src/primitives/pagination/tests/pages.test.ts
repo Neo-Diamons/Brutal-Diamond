@@ -66,6 +66,22 @@ describe('getPageItems', () => {
 		expect(items(1, 1)).toEqual([1]);
 	});
 
+	it.each([
+		[10.5, 10],
+		[0.5, 1],
+		[NaN, 1],
+		[Infinity, 20],
+		[-Infinity, 1]
+	])('treats page %s as page %s', (given, expected) => {
+		expect(items(given, 20)).toEqual(items(expected, 20));
+		expect(plain(given, 20)).toEqual(plain(expected, 20));
+	});
+
+	it('rounds a fractional page count down and lists nothing for NaN', () => {
+		expect(items(5, 5.9)).toEqual([1, 2, 3, 4, 5]);
+		expect(items(1, NaN)).toEqual([]);
+	});
+
 	describe('without gaps', () => {
 		it('keeps the same number of pages on every page', () => {
 			for (const [siblings, boundary] of [

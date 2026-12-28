@@ -75,6 +75,28 @@ describe('Pagination', () => {
 		await expect.element(pageButton(12)).toBeVisible();
 	});
 
+	it.each([
+		[2.5, 'Page 2'],
+		[NaN, 'Page 1']
+	])('shows page %s as a whole page', async (current, name) => {
+		render(Pagination, { pageCount: 5, page: current });
+
+		await expect
+			.element(screen.getByRole('button', { name, exact: true }))
+			.toHaveAttribute('aria-current', 'page');
+	});
+
+	it('steps by whole pages from a fractional page and page count', async () => {
+		const onpagechange = vi.fn();
+		render(Pagination, { pageCount: 5.9, page: 2.5, showFirstLast: true, onpagechange });
+
+		await screen.getByRole('button', { name: 'Next page' }).click();
+		await screen.getByRole('button', { name: 'Last page' }).click();
+
+		expect(onpagechange.mock.calls).toEqual([[3], [5]]);
+		await expect.element(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+	});
+
 	it('disables every control when disabled', async () => {
 		const onpagechange = vi.fn();
 		render(Pagination, { pageCount: 5, page: 3, disabled: true, onpagechange });

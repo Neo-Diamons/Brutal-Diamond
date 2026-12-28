@@ -25,7 +25,7 @@ export function getPageItems(options: PageItemsOptions): PageItem[] {
 	const total = toCount(options.pageCount);
 	const siblings = toCount(options.siblingCount);
 	const boundary = toCount(options.boundaryCount);
-	const page = Math.min(Math.max(options.page, 1), Math.max(total, 1));
+	const page = toPage(options.page, total);
 
 	if (!options.showEllipsis) return getSlidingItems({ page, total, siblings, boundary });
 
@@ -88,9 +88,24 @@ function endGap(edges: { windowEnd: number; boundary: number; total: number }): 
 	return [];
 }
 
-/** Turns a count into a whole number of at least zero. */
-function toCount(value: number): number {
-	return Math.max(0, Math.floor(value));
+/**
+ * Turns a count into a whole number of at least zero.
+ *
+ * @param value - Count to normalise; `NaN` counts as zero.
+ */
+export function toCount(value: number): number {
+	return Math.max(0, Math.floor(value) || 0);
+}
+
+/**
+ * Turns a requested page into a page of the range.
+ *
+ * @param page - Requested page; a fraction is rounded down and `NaN` gives the first page.
+ * @param pageCount - Total number of pages.
+ */
+export function toPage(page: number, pageCount: number): number {
+	const atLeastFirst = Math.max(toCount(page), 1);
+	return Math.min(atLeastFirst, Math.max(toCount(pageCount), 1));
 }
 
 /** Lists the integers from `from` to `to`, both included. */
