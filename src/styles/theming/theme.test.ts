@@ -4,8 +4,29 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import '#lib/styles/index.css';
 import '#lib/testing/themes';
 import '@fontsource-variable/karla';
-import { modes, themes } from './registry';
-import { MODES, followSystemMode, getMode, getTheme, setMode, setTheme } from './theme';
+import { themes } from './registry';
+import {
+	MODES,
+	followSystemMode,
+	getAppearance,
+	getMode,
+	getTheme,
+	getThemeMode,
+	isTheme,
+	registerTheme,
+	setAppearance,
+	setMode,
+	setTheme,
+	themeOptions,
+	type Theme
+} from './theme';
+
+const failingTheme = (): Theme => {
+	const name = 'failing' as Theme;
+	const load = () => Promise.reject(new Error('offline'));
+	registerTheme(name, { label: 'Failing', mode: 'light', load });
+	return name;
+};
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -14,11 +35,15 @@ afterEach(() => {
 });
 
 describe('theme', () => {
+	it('ships no loader, so that unused themes stay out of an app', () => {
+		expect(Object.values(themes).filter((theme) => 'load' in theme)).toEqual([]);
+	});
+
 	it('defaults to base', () => {
 		expect(getTheme()).toBe('base');
 	});
 
-	it('switches the page and loads the outline styles on demand', async () => {
+	it('switches the page to the imported outline styles', async () => {
 		await setTheme('outline');
 
 		expect(getTheme()).toBe('outline');
@@ -58,6 +83,82 @@ describe('theme', () => {
 		document.documentElement.dataset.theme = 'nope';
 		expect(base).not.toBe('');
 		expect(accent()).toBe(base);
+	});
+
+	it('keeps a custom theme when the mode changes', async () => {
+		const root = document.createElement('div');
+		root.dataset.theme = 'mine';
+
+		await setMode('dark', root);
+		expect(root.dataset.theme).toBe('mine');
+		expect(root.dataset.mode).toBe('dark');
+
+		await setMode(null, root);
+		expect(root.dataset.theme).toBe('mine');
+		expect(root.dataset.mode).toBe('light');
+	});
+
+	it('registers a custom theme once, with its default mode and loader', async () => {
+		const name = 'registered' as Theme;
+		const load = vi.fn(async () => {});
+		registerTheme(name, { label: 'Old', mode: 'light' });
+		registerTheme(name, { label: 'Registered', mode: 'dark', load });
+		const root = document.createElement('div');
+
+		await setTheme(name, root);
+
+		expect(isTheme(name)).toBe(true);
+		expect(getThemeMode(name)).toBe('dark');
+		expect(themeOptions.filter(({ value }) => value === name)).toEqual([
+			{ value: name, label: 'Registered' }
+		]);
+		expect(load).toHaveBeenCalledOnce();
+		expect(getTheme(root)).toBe(name);
+		expect(root.dataset.mode).toBe('dark');
+	});
+
+	it('sets and reports the theme and the mode at once', async () => {
+		const root = document.createElement('div');
+		const done = setAppearance({ theme: 'outline', mode: 'light' }, root);
+
+		expect(getAppearance(root)).toEqual({ theme: 'outline', mode: 'light' });
+		await done;
+		expect(root.dataset.theme).toBe('outline');
+		expect(root.dataset.mode).toBe('light');
+
+		await setAppearance({ mode: null }, root);
+		expect(getAppearance(root)).toEqual({ theme: 'outline', mode: null });
+		expect(root.dataset.mode).toBe('dark');
+	});
+
+	it('keeps what is passed as undefined', async () => {
+		const root = document.createElement('div');
+		await setAppearance({ theme: 'outline', mode: 'light' }, root);
+
+		await setAppearance({ theme: undefined, mode: undefined }, root);
+
+		expect(getAppearance(root)).toEqual({ theme: 'outline', mode: 'light' });
+		expect(root.dataset.theme).toBe('outline');
+		expect(root.dataset.mode).toBe('light');
+	});
+
+	it('follows the system until another mode is chosen', async () => {
+		const listeners = new Set<() => void>();
+		const query = {
+			matches: true,
+			addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+			removeEventListener: (_: string, fn: () => void) => listeners.delete(fn)
+		};
+		vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+		const root = document.createElement('div');
+
+		await setAppearance({ mode: 'system' }, root);
+		expect(getAppearance(root).mode).toBe('system');
+		expect(root.dataset.mode).toBe('dark');
+
+		await setMode('light', root);
+		expect(listeners.size).toBe(0);
+		expect(getAppearance(root).mode).toBe('light');
 	});
 
 	it('returns to base', async () => {
@@ -109,16 +210,16 @@ describe('theme', () => {
 		expect(listeners.size).toBe(0);
 	});
 
-	it('stays on the current mode when the system one fails to load', async () => {
-		const load = vi.spyOn(modes.dark, 'load').mockRejectedValue(new Error('offline'));
-		const query = { matches: true, addEventListener: () => {}, removeEventListener: () => {} };
-		vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+	it('ignores the stop of an earlier follow', async () => {
 		const root = document.createElement('div');
+		const stop = followSystemMode(root);
+		await setMode('dark', root);
+		followSystemMode(root);
 
-		followSystemMode(root)();
-		await vi.waitUntil(() => load.mock.settledResults[0]?.type === 'rejected');
+		stop();
 
-		expect(root.dataset.mode).toBeUndefined();
+		expect(getAppearance(root).mode).toBe('system');
+		await setMode(null, root);
 	});
 
 	it('keeps a mode already set on the element when switching theme', async () => {
@@ -149,22 +250,21 @@ describe('theme', () => {
 	});
 
 	it('rejects and keeps the applied theme when its CSS fails to load', async () => {
-		vi.spyOn(themes.outline, 'load').mockRejectedValue(new Error('offline'));
-
+		const name = failingTheme();
 		const root = document.createElement('div');
 
-		await expect(setTheme('outline', root)).rejects.toThrow('offline');
+		await expect(setTheme(name, root)).rejects.toThrow('offline');
 
 		expect(getTheme(root)).toBe('base');
 		expect(root.dataset.theme).toBeUndefined();
 	});
 
 	it('falls back to the last applied choice after a failed load', async () => {
+		const name = failingTheme();
 		const root = document.createElement('div');
 		await setTheme('base', root);
-		vi.spyOn(themes.outline, 'load').mockRejectedValueOnce(new Error('offline'));
 
-		await expect(setTheme('outline', root)).rejects.toThrow('offline');
+		await expect(setTheme(name, root)).rejects.toThrow('offline');
 		await setMode('dark', root);
 
 		expect(getTheme(root)).toBe('base');
@@ -172,9 +272,8 @@ describe('theme', () => {
 	});
 
 	it('does not clobber a newer choice when an older load fails', async () => {
-		vi.spyOn(themes.outline, 'load').mockRejectedValueOnce(new Error('offline'));
-
-		const failing = setTheme('outline');
+		const name = failingTheme();
+		const failing = setTheme(name);
 		const newer = setTheme('base');
 
 		await expect(failing).rejects.toThrow('offline');

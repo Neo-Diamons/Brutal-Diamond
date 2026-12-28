@@ -1,27 +1,114 @@
 # Theming
 
-Themes set the design (borders, shadows, type); modes set the colours. Both are applied with
-`data-theme` and `data-mode` attributes on the root element.
+A theme sets the design (borders, shadows, type) and a mode sets the colours. Each is a
+`data-theme` or `data-mode` attribute on the root element, plus a CSS file.
 
-Base and light are built into `styles.css`. Other themes and modes are separate files:
+Base and light are built into `styles.css`. Every other theme and mode is a separate file, and your
+app only ships the ones it imports.
+
+## Use one theme
+
+Import its CSS after the base styles:
 
 ```ts
-import 'brutal-diamond/themes/modern.css';
+import 'brutal-diamond/styles.css';
 import 'brutal-diamond/themes/neo-brutalism.css';
-import 'brutal-diamond/themes/outline.css';
-import 'brutal-diamond/modes/dark.css';
 ```
 
-Themes don't load fonts. Install the recommended one and import it at your app root:
+and name it on the root element:
 
-| Theme                              | Font  | Import                       |
-| ---------------------------------- | ----- | ---------------------------- |
-| `base`, `neo-brutalism`, `outline` | Karla | `@fontsource-variable/karla` |
-| `modern`                           | Geist | `@fontsource-variable/geist` |
+```html
+<html data-theme="neo-brutalism"></html>
+```
+
+That is all: no JavaScript is involved.
+
+| Theme           | Import                                    | Designed for | Font  |
+| --------------- | ----------------------------------------- | ------------ | ----- |
+| `base`          | built in                                  | light        | Karla |
+| `neo-brutalism` | `brutal-diamond/themes/neo-brutalism.css` | light        | Karla |
+| `modern`        | `brutal-diamond/themes/modern.css`        | dark         | Geist |
+| `outline`       | `brutal-diamond/themes/outline.css`       | dark         | Karla |
+
+Themes don't load fonts: import `@fontsource-variable/karla` or `@fontsource-variable/geist` at your
+app root.
+
+## Dark mode
+
+Import the dark colours and set `data-mode`:
+
+```ts
+import 'brutal-diamond/modes/dark.css';
+```
 
 ```html
 <html data-theme="outline" data-mode="dark"></html>
 ```
+
+In HTML, a theme designed for dark needs `data-mode="dark"` written too. `setTheme` adds it for you.
+
+## Switch at runtime
+
+Import the CSS of every theme and mode the user can pick, then switch with the helpers:
+
+```ts
+import 'brutal-diamond/themes/outline.css';
+import 'brutal-diamond/modes/dark.css';
+```
+
+```ts
+import { setAppearance, getAppearance } from 'brutal-diamond';
+
+await setAppearance({ theme: 'outline', mode: 'dark' }); // both in one change
+await setAppearance({ mode: 'system' }); // follow the OS light/dark preference, live
+await setAppearance({ mode: null }); // back to the theme's own mode
+
+getAppearance(); // { theme: 'outline', mode: null }, to show the choice in a picker
+```
+
+`setTheme` and `setMode` change one of the two, and `getTheme` and `getMode` read what is on screen.
+The helpers only set the attributes: a theme whose CSS isn't imported looks like `base`.
+
+If users can pick any theme, import all of them and the dark mode at once:
+
+```ts
+import 'brutal-diamond/themes/builtin.css';
+```
+
+## Build a picker
+
+`themeOptions` lists every theme of the library, so keep the ones you import:
+
+```ts
+import { themeOptions, modeOptions } from 'brutal-diamond';
+
+const themes = themeOptions.filter(({ value }) => ['base', 'outline'].includes(value));
+```
+
+Add `'system'` and `null` to the mode picker yourself if you offer them. `THEMES`, `MODES`,
+`isTheme`, `isMode` and `getThemeMode(theme)`, the mode a theme is designed for, are also exported.
+
+## Load a theme on demand
+
+To fetch a theme's CSS only when the user picks it, give it a loader before the first `setTheme`:
+
+```ts
+import { registerTheme } from 'brutal-diamond';
+
+registerTheme('outline', {
+	label: 'Outline',
+	mode: 'dark',
+	load: () => import('brutal-diamond/themes/outline.css')
+});
+```
+
+The dark mode is under 1 KB, so import it statically. For your own themes, see
+[Build your own theme](styling.md#build-your-own-theme).
+
+## Remember the choice
+
+`persistAppearance()` saves the choice and restores it on the next visit, see
+[Theme and mode without a flash](getting-started.md#theme-and-mode-without-a-flash).
 
 ## Density
 
@@ -35,27 +122,3 @@ and works on the whole page or on one region:
 `setDensity('compact')` and `getDensity()` do the same from code, with an optional element as last
 argument. The default, `comfortable`, is the theme's own spacing: set it on a region inside a
 compact one to opt that region out. Overlays rendered inside the region follow it.
-
-The library also exposes helpers that load the CSS on demand and set the attributes for you:
-
-```ts
-import {
-	setTheme,
-	setMode,
-	followSystemMode,
-	getTheme,
-	getMode,
-	themeOptions,
-	modeOptions
-} from 'brutal-diamond';
-
-await setTheme('outline'); // loads the theme's CSS, then applies it
-await setMode('dark');
-await setMode(null); // back to the theme's own mode
-
-const stop = followSystemMode(); // follow the OS light/dark preference, live
-stop(); // e.g. before the user picks a mode with setMode
-```
-
-`THEMES`, `MODES`, `isTheme` and `isMode` are also exported, and `themeOptions` / `modeOptions`
-are ready to feed a picker.

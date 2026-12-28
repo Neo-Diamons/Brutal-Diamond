@@ -66,8 +66,8 @@ const initialTheme: string = import.meta.env.VITE_STORYBOOK_THEME ?? 'neo-brutal
 const initialMode: string = import.meta.env.VITE_STORYBOOK_MODE ?? 'auto';
 
 /**
- * Applies the theme and the mode of the toolbar at once. `setTheme` waits for the CSS of a theme to
- * load, which shows the story in the base theme first; all of it is already imported here.
+ * Applies the theme and the mode of the toolbar at once. `setTheme` applies them asynchronously,
+ * which would show the story in the base theme first.
  *
  * @param theme - Value of the theme global.
  * @param mode - Value of the mode global, where anything but a mode follows the theme.

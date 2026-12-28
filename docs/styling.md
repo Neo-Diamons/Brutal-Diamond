@@ -5,11 +5,12 @@ your own CSS: no build step, no `!important`, no fork.
 
 ## How the CSS is layered
 
-`styles.css` declares three cascade layers, lowest priority first:
+`styles.css` declares four cascade layers, lowest priority first:
 
 | Layer           | Content                                                           |
 | --------------- | ----------------------------------------------------------------- |
 | `bd.tokens`     | Every token, the theme and the colour mode                        |
+| `bd.density`    | The compact spacing of `data-density`                             |
 | `bd.base`       | Minimal resets (`box-sizing`, `body` font and colours, selection) |
 | `bd.components` | The rules of the components, using tokens only                    |
 
@@ -62,9 +63,9 @@ the app:
 | `--duration-*`, `--ease-*`                     | Motion                    | `--duration-overlay`, `--ease-pop`             |
 | `--<component>-*`                              | One component             | `--button-primary-bg`, `--textarea-max-height` |
 
-The full list, with defaults, is in `src/styles/tokens.css` (and the theme and mode files next to
-it). Prefer the global tokens: they keep every component consistent. Reach for a component token
-only when one component must differ.
+The full list, with defaults, is in `node_modules/brutal-diamond/dist/src/styles/tokens.css` (and the
+theme and mode files in `theming/`). Prefer the global tokens: they keep every component consistent.
+Reach for a component token only when one component must differ.
 
 ## Style one component
 
@@ -170,7 +171,8 @@ To change a token for one theme or mode only, scope it with the attribute:
 
 ## Build your own theme
 
-Copy a theme's `themes/<name>/index.css` (and a file from `modes/` for colours) as a starting point: a theme is a set of
+Copy a theme's `theming/themes/<name>/index.css` (and a file from `theming/modes/` for colours) from
+`node_modules/brutal-diamond/dist/src/styles/` as a starting point: a theme is a set of
 primitives (accent colours, `--shadow-offset`, font weights, tracking) plus the component tokens
 that differ. Declare it with your own attribute value:
 
@@ -185,6 +187,24 @@ that differ. Declare it with your own attribute value:
 
 ```html
 <html data-theme="mine"></html>
+```
+
+Register it so that `setTheme`, `setAppearance` and `themeOptions` know it:
+
+```ts
+import { registerTheme } from 'brutal-diamond';
+
+registerTheme('mine', {
+	label: 'Mine',
+	mode: 'light',
+	load: () => import('./mine.css') // leave out when the CSS is already imported
+});
+
+declare module 'brutal-diamond' {
+	interface CustomThemes {
+		mine: true;
+	}
+}
 ```
 
 ## Motion

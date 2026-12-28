@@ -69,7 +69,8 @@
 		"./themes/modern.css": "./dist/src/styles/theming/themes/modern/index.css",
 		"./themes/neo-brutalism.css": "./dist/src/styles/theming/themes/neo-brutalism/index.css",
 		"./themes/outline.css": "./dist/src/styles/theming/themes/outline/index.css",
-		"./modes/dark.css": "./dist/src/styles/theming/modes/dark.css"
+		"./modes/dark.css": "./dist/src/styles/theming/modes/dark.css",
+		"./themes/builtin.css": "./dist/src/styles/theming/builtin.css"
 	},
 	"peerDependencies": {
 		"svelte": "^5.56.0"

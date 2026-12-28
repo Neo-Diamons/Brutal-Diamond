@@ -19,6 +19,14 @@ A breaking commit is marked with `!` (`feat!:`), and its description says what t
 
 ### 0.7.0
 
+- **Theme and mode CSS:** `setTheme`, `setMode` and `followSystemMode` no longer load it, so that
+  apps don't ship themes they never use. Import what your app can show, such as
+  `brutal-diamond/themes/modern.css` and `brutal-diamond/modes/dark.css` (or
+  `brutal-diamond/themes/builtin.css` for all of them). To keep loading a theme on demand, see
+  [Load a theme on demand](theming.md#load-a-theme-on-demand).
+- **Following the system mode:** `setMode` now stops an active `followSystemMode`, so the mode you
+  set stays when the operating system changes. Call `followSystemMode` or `setMode('system')` to
+  follow it again.
 - **Font:** `brutal-diamond/font` is gone, and `@fontsource-variable/karla` is no longer a peer
   dependency. Install it and `import '@fontsource-variable/karla'` instead.
 - **Select check mark:** the mark is now drawn with a mask. `--select-item-check` only turns it on

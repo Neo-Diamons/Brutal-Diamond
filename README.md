@@ -9,8 +9,9 @@
 ## Features
 
 - **Svelte 5** components, individually exported and tree-shakeable
-- **Design tokens** as CSS custom properties, scoped in CSS cascade layers (`bd.tokens`, `bd.base`, `bd.components`), see [Styling](docs/styling.md)
-- **Themes and colour modes**: Base (default), Neo-Brutalism, Modern and Outline; light and dark
+- **Design tokens** as CSS custom properties, scoped in CSS cascade layers (`bd.tokens`, `bd.density`, `bd.base`, `bd.components`), see [Styling](docs/styling.md)
+- **Themes and colour modes**: Base (default), Neo-Brutalism, Modern and Outline; light and dark. Your
+  app only ships the ones it imports, see [Theming](docs/theming.md)
 - **Accessible**: ARIA-driven states, axe checks and WCAG contrast tests on the tokens, `prefers-reduced-motion` and right-to-left layouts respected
 - **Typed**: every component exports its props and variant types
 - **SvelteKit and SSR ready**, see [Getting started](docs/getting-started.md#server-rendering-and-sveltekit)
