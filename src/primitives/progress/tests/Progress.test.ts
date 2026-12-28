@@ -40,6 +40,17 @@ describe('Progress', () => {
 			.toBeCloseTo(element.clientWidth / 2, 0);
 	});
 
+	it('is indeterminate for a value that is not a number', async () => {
+		const screen = await render(Progress, { value: NaN, label: 'Upload', showValue: true });
+
+		await expect.element(bar()).not.toHaveAttribute('aria-valuenow');
+		await expect.element(bar()).toHaveClass('indeterminate');
+		await expect.element(page.getByText('%')).not.toBeInTheDocument();
+
+		await screen.rerender({ value: 40 });
+		await expect.element(bar()).toHaveAttribute('aria-valuenow', '40');
+	});
+
 	it('keeps a value out of range inside the bar', async () => {
 		const screen = await render(Progress, { value: 250 });
 		await expect.element(bar()).toHaveAttribute('aria-valuenow', '100');

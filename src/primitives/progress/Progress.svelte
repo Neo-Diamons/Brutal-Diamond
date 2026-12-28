@@ -19,7 +19,7 @@
 	 * ```
 	 */
 	export type ProgressProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-		/** Current amount of work done, between `0` and `max`. Leave it out for an indeterminate bar. */
+		/** Current amount of work done, between `0` and `max`. Leave it out, or pass `NaN`, for an indeterminate bar. */
 		value?: number;
 		/** Amount of work that means the task is complete. Defaults to `100`. */
 		max?: number;
@@ -44,7 +44,7 @@
 
 	const generatedId = $props.id();
 	const labelId = $derived(`${id?.trim() || generatedId}-label`);
-	const isIndeterminate = $derived(value === undefined);
+	const isIndeterminate = $derived(value === undefined || Number.isNaN(value));
 	const total = $derived(max > 0 ? max : 100);
 	const current = $derived(Math.min(Math.max(value ?? 0, 0), total));
 	const ratio = $derived(current / total);
