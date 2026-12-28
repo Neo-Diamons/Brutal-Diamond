@@ -1,6 +1,7 @@
 import { page } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from 'vitest-browser-svelte';
+import { tick } from 'svelte';
 import '#lib/styles/index.css';
 import { tabTo } from '#lib/testing/focus';
 import { Card } from '#lib/primitives/card';
@@ -31,12 +32,14 @@ describe('Card', () => {
 
 		it('stacks the media above the other parts in a narrow container', async () => {
 			render(HorizontalHarness, { width: '20rem', tall: false });
+			await tick();
 			expect(mediaRect().bottom).toBeLessThanOrEqual(rect(page.getByText('Body')).top);
 			expect(mediaRect().width).toBeCloseTo(cardRect().width - 6, -1);
 		});
 
 		it('follows its container, not the viewport', async () => {
 			render(HorizontalHarness, { width: '20rem', tall: false });
+			await tick();
 			const narrow = mediaRect().width / cardRect().width;
 			cleanup();
 			render(HorizontalHarness, { width: '40rem', tall: false });

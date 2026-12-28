@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flushSync, mount, unmount } from 'svelte';
+import { flushSync, mount, tick, unmount } from 'svelte';
 
 import '#lib/styles/index.css';
 import Harness from './harness/Narrow.test.svelte';
@@ -11,12 +11,13 @@ describe('the first frame of a narrow container', () => {
 		const narrow = () => target.querySelector('.card')!.hasAttribute('data-narrow');
 
 		flushSync();
-		const afterFlush = narrow();
+		await tick();
+		const beforeFrame = narrow();
 		await new Promise(requestAnimationFrame);
 		const atFirstFrame = narrow();
 
 		unmount(component);
 		target.remove();
-		expect([afterFlush, atFirstFrame]).toEqual([true, true]);
+		expect([beforeFrame, atFirstFrame]).toEqual([true, true]);
 	});
 });

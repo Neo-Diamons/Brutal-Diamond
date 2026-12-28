@@ -42,7 +42,7 @@
 			resize.observe(element);
 			mutation.observe(element, { childList: true, subtree: true, characterData: true });
 		}
-		check();
+		queueMicrotask(check);
 		return () => {
 			resize.disconnect();
 			mutation.disconnect();

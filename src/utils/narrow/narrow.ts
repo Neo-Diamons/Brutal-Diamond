@@ -12,10 +12,14 @@ import type { Attachment } from 'svelte/attachments';
  *
  * @param breakpoint - Name of the custom property holding the width, such as `--card-breakpoint`.
  * @param onchange - Called with the first measure and whenever the answer changes.
+ * @param options - With `batched`, the first measure waits for a microtask, still before paint:
+ * elements mounted together are all added before the first is read, which costs one layout instead
+ * of one each. Meant for elements that repeat many times on a page.
  */
 export function trackNarrow(
 	breakpoint: string,
-	onchange: (narrow: boolean) => void
+	onchange: (narrow: boolean) => void,
+	{ batched = false }: { batched?: boolean } = {}
 ): Attachment<HTMLElement> {
 	return (element) => {
 		let current: boolean | undefined;
@@ -27,6 +31,8 @@ export function trackNarrow(
 		element.append(probe);
 
 		const measure = () => {
+			if (!element.isConnected) return;
+
 			const narrow = element.getBoundingClientRect().width < probe.getBoundingClientRect().width;
 			if (narrow === current) return;
 
@@ -37,7 +43,8 @@ export function trackNarrow(
 		const observer = new ResizeObserver(measure);
 		observer.observe(element);
 		observer.observe(probe);
-		measure();
+		if (batched) queueMicrotask(measure);
+		else measure();
 
 		return () => {
 			observer.disconnect();

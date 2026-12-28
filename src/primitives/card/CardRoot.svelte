@@ -111,7 +111,9 @@
 	}: CardRootProps = $props();
 
 	provideNarrow(() => narrow);
-	const measure = trackNarrow('--card-breakpoint', (value) => (narrow = value));
+	const measure = trackNarrow('--card-breakpoint', (value) => (narrow = value), {
+		batched: true
+	});
 
 	const layout = $derived(overlay ? 'vertical' : orientation);
 	const styleValue = $derived(
