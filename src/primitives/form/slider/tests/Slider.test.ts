@@ -23,6 +23,19 @@ describe('Slider', () => {
 		await expect.element(input).toHaveAttribute('max', '20');
 	});
 
+	it.each([
+		[250, '100', '1'],
+		[-50, '0', '0'],
+		[NaN, '50', '0.5']
+	])('shows and fills a value of %s as %s', async (value, shown, ratio) => {
+		render(Slider, { label: 'Volume', value, showValue: true });
+
+		await expect.element(page.getByText(shown, { exact: true })).toBeVisible();
+		await expect.element(slider()).toHaveValue(shown);
+		const element = slider().element() as HTMLElement;
+		expect(element.style.getPropertyValue('--bd-ratio')).toBe(ratio);
+	});
+
 	it('moves with the arrow keys by its step', async () => {
 		render(Slider, { label: 'Volume', value: 40, step: 5 });
 		const input = slider();

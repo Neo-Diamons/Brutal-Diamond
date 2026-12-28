@@ -48,7 +48,9 @@
 
 	const low = $derived(Number(min));
 	const high = $derived(Number(max));
-	const current = $derived(value ?? low + (high - low) / 2);
+	const middle = $derived(low + (high - low) / 2);
+	const requested = $derived(value === undefined || Number.isNaN(value) ? middle : value);
+	const current = $derived(Math.max(low, Math.min(requested, high)));
 	const span = $derived(high - low);
 	const ratio = $derived(span > 0 ? (current - low) / span : 0);
 	const fillStyle = $derived([`--bd-ratio: ${ratio}`, style].filter(Boolean).join('; '));
