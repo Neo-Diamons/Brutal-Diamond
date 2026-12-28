@@ -124,10 +124,10 @@
 
 <script lang="ts" generics="Multiple extends boolean = false, Value extends string = string">
 	import { setContext, tick } from 'svelte';
-	import { SvelteMap } from 'svelte/reactivity';
 	import { Label } from '#lib/primitives/typography';
 	import SelectNative from './SelectNative.svelte';
 	import SelectProxy from './internal/SelectProxy.svelte';
+	import { createLabels } from './internal/labels.svelte';
 	import { enabledValues, stepped } from './navigate';
 	import { SELECT, type SelectContext } from './context';
 	import { createTypeahead } from '#lib/utils/keyboard/typeahead';
@@ -155,7 +155,7 @@
 	const anchorName = `--bd-select-${generatedId}`;
 	const labelId = $derived(label ? `${triggerId}-label` : undefined);
 
-	const labels = new SvelteMap<string, string>();
+	const { labels, register } = createLabels();
 	let open = $state(false);
 	let activeValue = $state<string>();
 	let query = $state('');
@@ -260,11 +260,6 @@
 
 		const values = enabledValues(control);
 		activeValue = edge === 'first' ? values[0] : values[values.length - 1];
-	}
-
-	function register(itemValue: string, itemLabel: string): () => void {
-		labels.set(itemValue, itemLabel);
-		return () => labels.delete(itemValue);
 	}
 
 	function handleNativeChange(event: Event & { currentTarget: HTMLSelectElement }): void {
