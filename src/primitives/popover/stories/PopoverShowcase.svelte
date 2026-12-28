@@ -109,7 +109,7 @@
 							<H3 id="filters-title">Filters</H3>
 							<Checkbox label="Failed only" bind:checked={failedOnly} />
 							<Checkbox label="Production only" bind:checked={productionOnly} />
-							<div class="between">
+							<div class="row end">
 								<Button size="sm" variant="outline" onclick={reset}>Reset</Button>
 								<Button size="sm" onclick={() => (filtersOpen = false)}>Done</Button>
 							</div>
@@ -180,5 +180,9 @@
 
 	.between {
 		justify-content: space-between;
+	}
+
+	.end {
+		justify-content: flex-end;
 	}
 </style>
