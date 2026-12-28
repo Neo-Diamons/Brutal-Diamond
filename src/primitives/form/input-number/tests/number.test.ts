@@ -12,6 +12,7 @@ import {
 	isAllowedText,
 	normalizePasted,
 	parseText,
+	resolveDecimals,
 	stripGrouping,
 	stepNumber,
 	toEditableText
@@ -202,5 +203,19 @@ describe('number helpers', () => {
 
 	it('keeps the locale separator when rounding', () => {
 		expect(fitToRules('1,239', { separator: ',', decimals: 2, allowNegative: true })).toBe('1,24');
+	});
+});
+
+describe('resolveDecimals', () => {
+	it.each([
+		[undefined, 2],
+		[NaN, 2],
+		[-1, 0],
+		[1.5, 1],
+		[101, 100],
+		[Infinity, 100],
+		[3, 3]
+	])('turns %s decimals into %s with a step of 0.01', (decimals, expected) => {
+		expect(resolveDecimals(decimals, 0.01)).toBe(expected);
 	});
 });

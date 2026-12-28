@@ -75,3 +75,25 @@ describe('InputNumber', () => {
 		}
 	});
 });
+
+describe('InputNumber given unusable decimals', () => {
+	it.each([
+		[-1, '3'],
+		[NaN, '3'],
+		[101, '3.25']
+	])('still renders with %s decimals', async (decimals, shown) => {
+		render(InputNumber, { label: 'Weight', locale: 'en-US', decimals, value: 3.25 });
+
+		await expect.element(page.getByRole('spinbutton', { name: 'Weight' })).toHaveValue(shown);
+	});
+
+	it('accepts typed decimals up to a fractional count rounded down', async () => {
+		render(InputNumber, { label: 'Weight', locale: 'en-US', decimals: 1.5 });
+		const input = page.getByRole('spinbutton', { name: 'Weight' });
+
+		await input.click();
+		await userEvent.keyboard('2.75');
+
+		await expect.element(input).toHaveValue('2.7');
+	});
+});

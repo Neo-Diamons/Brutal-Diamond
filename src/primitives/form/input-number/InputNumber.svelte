@@ -41,7 +41,7 @@
 		slider?: boolean;
 		/** BCP 47 locale that decides the decimal separator and the grouping, such as `'fr-FR'`. Defaults to the locale set with `setLocale`, then to the browser's. */
 		locale?: string;
-		/** Number of digits kept after the decimal separator. Defaults to the digits of `step`, so `0` for a step of `1` and `2` for `0.01`. */
+		/** Number of digits kept after the decimal separator. Kept between `0` and `100` and rounded down. Defaults to the digits of `step`, so `0` for a step of `1` and `2` for `0.01`. */
 		decimals?: number;
 		/** `Intl.NumberFormat` options that override how the number is shown when the field is not focused, such as `{ style: 'currency', currency: 'EUR' }`; `{ useGrouping: false }` also turns off the grouping while typing. */
 		formatOptions?: Intl.NumberFormatOptions;
@@ -59,7 +59,7 @@
 	import EndButtons from './internal/EndButtons.svelte';
 	import FieldSuffix from './internal/FieldSuffix.svelte';
 	import SliderPanel from './internal/SliderPanel.svelte';
-	import { clamp, decimalsOfStep, formatNumber, stepByArrow, stepNumber } from './number';
+	import { clamp, formatNumber, resolveDecimals, stepByArrow, stepNumber } from './number';
 
 	let {
 		label,
@@ -104,7 +104,7 @@
 	const minValue = $derived(min === undefined || min === '' ? undefined : Number(min));
 	const maxValue = $derived(max === undefined || max === '' ? undefined : Number(max));
 	const stepSize = $derived(step === 'any' || Number(step) <= 0 ? 1 : Number(step));
-	const maxDecimals = $derived(decimals ?? decimalsOfStep(step));
+	const maxDecimals = $derived(resolveDecimals(decimals, step));
 	const locale = $derived(localeProp ?? getLocale());
 	const format = $derived(
 		editingFormat({

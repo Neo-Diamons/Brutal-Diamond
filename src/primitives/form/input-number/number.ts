@@ -10,6 +10,7 @@ export type NumberFormatOptions = {
 
 const MAX_DECIMALS = 20;
 const UNBOUNDED_DECIMALS = 12;
+const MOST_FORMATTED_DECIMALS = 100;
 
 /**
  * Counts the digits after the decimal point of a step, such as `2` for `0.01`.
@@ -27,6 +28,22 @@ export function decimalsOfStep(step: number | string | null | undefined): number
 		if (Math.abs(Math.round(scaled) - scaled) < 1e-9) return digits;
 	}
 	return MAX_DECIMALS;
+}
+
+/**
+ * Picks the digits kept after the decimal separator: the requested ones as a whole number the
+ * formatter accepts, or else the digits of the step.
+ *
+ * @param decimals - Requested digits; `undefined` and `NaN` follow the step.
+ * @param step - Value of the `step` attribute.
+ */
+export function resolveDecimals(
+	decimals: number | undefined,
+	step: number | string | null | undefined
+): number {
+	if (decimals === undefined || Number.isNaN(decimals)) return decimalsOfStep(step);
+
+	return clamp(Math.floor(decimals), 0, MOST_FORMATTED_DECIMALS);
 }
 
 /**
