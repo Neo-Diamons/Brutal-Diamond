@@ -26,7 +26,7 @@
 	export type ToastProps = HTMLAttributes<HTMLDivElement> & {
 		/** `'error'` is announced as an alert, `'info'` as a status. Defaults to `'info'`. */
 		variant?: ToastVariant;
-		/** Milliseconds before `ondismiss` is called; `0` never dismisses. Pauses while hovered or focused, and restarts when changed. Defaults to `4000`. */
+		/** Milliseconds before `ondismiss` is called; `0` never dismisses. Pauses while hovered or focused, and restarts when changed. `Infinity` and other very long times wait about 24 days, and `NaN` counts as the default. Defaults to `4000`. */
 		duration?: number;
 		/** Texts of the component, to translate or reword. */
 		messages?: Partial<ToastMessages>;
@@ -42,9 +42,12 @@
 	import { cubicOut } from 'svelte/easing';
 	import { fade, fly, type FlyParams } from 'svelte/transition';
 
+	const DEFAULT_DURATION = 4000;
+	const LONGEST_TIMER = 2 ** 31 - 1;
+
 	let {
 		variant = 'info',
-		duration = 4000,
+		duration = DEFAULT_DURATION,
 		messages,
 		ondismiss,
 		onmouseenter,
@@ -63,6 +66,10 @@
 	const paused = $derived(hovered || focused);
 	const icon = $derived(variant === 'error' ? 'M12 4v11M12 17v3' : 'M12 4v3M12 9v11');
 
+	const delay = $derived(
+		Number.isNaN(duration) ? DEFAULT_DURATION : Math.min(duration, LONGEST_TIMER)
+	);
+
 	let remaining = 0;
 	let lastDuration: number | undefined;
 
@@ -76,11 +83,11 @@
 	}
 
 	$effect(() => {
-		if (duration !== lastDuration) {
-			lastDuration = duration;
-			remaining = duration;
+		if (delay !== lastDuration) {
+			lastDuration = delay;
+			remaining = delay;
 		}
-		if (duration <= 0 || paused || remaining <= 0) return;
+		if (delay <= 0 || paused || remaining <= 0) return;
 
 		const startedAt = Date.now();
 		const timer = setTimeout(() => {

@@ -46,6 +46,26 @@ describe('Toast', () => {
 		expect(ondismiss).not.toHaveBeenCalled();
 	});
 
+	it.each([Infinity, 3e9])('stays open for a duration of %s', async (duration) => {
+		vi.useFakeTimers();
+		const ondismiss = vi.fn();
+		await render(Toast, { duration, ondismiss, children });
+		await vi.advanceTimersByTimeAsync(60_000);
+
+		expect(ondismiss).not.toHaveBeenCalled();
+	});
+
+	it('uses the default duration for NaN', async () => {
+		vi.useFakeTimers();
+		const ondismiss = vi.fn();
+		await render(Toast, { duration: NaN, ondismiss, children });
+
+		await vi.advanceTimersByTimeAsync(3900);
+		expect(ondismiss).not.toHaveBeenCalled();
+		await vi.advanceTimersByTimeAsync(200);
+		expect(ondismiss).toHaveBeenCalledOnce();
+	});
+
 	it('does not time out while hovered', async () => {
 		vi.useFakeTimers();
 		const ondismiss = vi.fn();
