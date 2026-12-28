@@ -21,8 +21,12 @@ const STORY_ID = 'gallery--gallery';
 const SHOWN: Record<string, string[]> = {
 	base: ['Accordion', 'Badge', 'List', 'Notice', 'Form/Checkbox', 'Form/Radio'],
 	'neo-brutalism': ['Button', 'Card', 'Tabs', 'Toast', 'Form/Input', 'Confirmation'],
-	outline: ['Form/Combobox', 'Form/Textarea', 'Form/Select', 'Separator', 'Tooltip', 'Form/Switch']
+	outline: ['Form/Combobox', 'Form/Textarea', 'Form/Select', 'Separator', 'Tooltip', 'Form/Switch'],
+	modern: ['Avatar', 'Form/InputNumber', 'Form/Slider', 'Kbd', 'Pagination', 'Progress']
 };
+
+/** Showcases too tall for their cell, of which the cover keeps only the first item. */
+const FIRST_ITEM_ONLY = ['Card'];
 
 /** Themes shown in the cover, from left to right. */
 const THEMES = Object.keys(SHOWN);
@@ -59,7 +63,7 @@ const GAP = 24;
 
 /** Pins the gallery grid, as themes change borders and padding. */
 const PIN_LAYOUT = `
-	.grid {
+	.grid:has(> .showcase) {
 		grid-template-columns: repeat(${CARD_COLUMNS}, 1fr);
 		grid-auto-rows: 440px;
 		gap: ${GAP}px;
@@ -128,6 +132,21 @@ async function serveStorybook(): Promise<{ port: number; stop: () => void }> {
 	};
 }
 
+/** Zooms out every showcase that is taller or wider than its cell, so none is cut off. */
+function fitShowcases(): void {
+	for (const cell of document.querySelectorAll<HTMLElement>('.grid .cell')) {
+		const content = cell.firstElementChild;
+		if (!(content instanceof HTMLElement)) continue;
+
+		const style = getComputedStyle(cell);
+		const height =
+			cell.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+		const width = cell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+		const scale = Math.min(1, height / content.scrollHeight, width / content.scrollWidth);
+		if (scale < 1) content.style.zoom = String(scale);
+	}
+}
+
 /** Screenshots the gallery in one theme, keeping only the components listed for that theme. */
 async function captureColumn(browser: Browser, port: number, theme: string): Promise<Shot> {
 	const page = await browser.newPage({ viewport: COLUMN, deviceScaleFactor: SCALE });
@@ -137,15 +156,24 @@ async function captureColumn(browser: Browser, port: number, theme: string): Pro
 	await page.locator('#storybook-root').waitFor();
 	await page.evaluate(() => document.fonts.ready);
 
-	await page.evaluate((shown) => {
-		for (const showcase of document.querySelectorAll('.grid > .showcase')) {
-			const header = showcase.querySelector('.showcase-header');
-			const name = header?.firstElementChild?.textContent?.trim();
-			if (!name || !shown.includes(name)) showcase.remove();
-		}
-	}, SHOWN[theme]);
+	await page.evaluate(
+		({ shown, trimmed }) => {
+			for (const showcase of document.querySelectorAll('.grid > .showcase')) {
+				const header = showcase.querySelector('.showcase-header');
+				const name = header?.firstElementChild?.textContent?.trim();
+				if (!name || !shown.includes(name)) showcase.remove();
+				else if (trimmed.includes(name)) {
+					const items = showcase.querySelectorAll('.cell > :first-child > *');
+					for (const item of [...items].slice(1)) item.remove();
+				}
+			}
+		},
+		{ shown: SHOWN[theme], trimmed: FIRST_ITEM_ONLY }
+	);
 	await page.addStyleTag({ content: PIN_LAYOUT });
 	await page.evaluate((zoom) => (document.body.style.zoom = String(zoom)), ZOOM);
+	await page.waitForTimeout(500);
+	await page.evaluate(fitShowcases);
 	await page.waitForTimeout(500);
 
 	const image = await page.screenshot();
