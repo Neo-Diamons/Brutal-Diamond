@@ -12,6 +12,7 @@ import Notice from '#lib/primitives/notice/Notice.svelte';
 import Button from '#lib/primitives/button/Button.svelte';
 import Input from '#lib/primitives/form/input/Input.svelte';
 import Toast from '#lib/primitives/toast/Toast.svelte';
+import NavListItem from '#lib/primitives/nav-list/NavListItem.svelte';
 import { THEMES, getDensity, setDensity, setTheme } from './theme';
 
 const sheets = import.meta.glob<string>(
@@ -76,6 +77,17 @@ describe('density', () => {
 			expect(height(card)).toBeLessThan(comfortable[0]);
 			expect(height(notice)).toBeLessThan(comfortable[1]);
 			expect(toast.offsetHeight).toBeLessThan(comfortable[2]);
+		});
+
+		it('shortens navigation rows, which keep a 24px target', async () => {
+			await setTheme(theme);
+			render(NavListItem, { children: label('Profile') });
+			const comfortable = height(button('Profile'));
+
+			setDensity('compact');
+
+			expect(height(button('Profile'))).toBeLessThan(comfortable);
+			expect(height(button('Profile'))).toBeGreaterThanOrEqual(24);
 		});
 
 		it('tightens one region only, whatever mode is set inside it', async () => {

@@ -40,6 +40,8 @@
 
 		--list-gap: var(--gap-md);
 
+		--nav-list-item-min-height: calc(16 * var(--space-unit));
+
 		--notice-padding: var(--space-3) var(--space-4);
 
 		--popover-padding: var(--card-padding);

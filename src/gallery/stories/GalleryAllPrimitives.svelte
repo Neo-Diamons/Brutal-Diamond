@@ -23,6 +23,7 @@
 	import KbdShowcase from '#lib/primitives/kbd/stories/KbdShowcase.svelte';
 	import ListShowcase from '#lib/primitives/list/stories/ListShowcase.svelte';
 	import MenuShowcase from '#lib/primitives/menu/stories/MenuShowcase.svelte';
+	import NavListShowcase from '#lib/primitives/nav-list/stories/NavListShowcase.svelte';
 	import NoticeShowcase from '#lib/primitives/notice/stories/NoticeShowcase.svelte';
 	import PaginationShowcase from '#lib/primitives/pagination/stories/PaginationShowcase.svelte';
 	import PopoverShowcase from '#lib/primitives/popover/stories/PopoverShowcase.svelte';
@@ -163,6 +164,7 @@
 	{@render showcase('Layout/Sidebar', 'Primitives/Layout/Sidebar')}
 	{@render showcase('List', 'Primitives/List', ListShowcase)}
 	{@render showcase('Menu', 'Primitives/Menu', MenuShowcase)}
+	{@render showcase('NavList', 'Primitives/NavList', NavListShowcase)}
 	{@render showcase('Notice', 'Primitives/Notice', NoticeShowcase)}
 	{@render showcase('Pagination', 'Primitives/Pagination', PaginationShowcase)}
 	{@render showcase('Popover', 'Primitives/Popover', PopoverShowcase)}

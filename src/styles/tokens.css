@@ -278,6 +278,17 @@
 		--menu-indicator-size: 1em;
 		--menu-side-gap: calc(var(--gap-xs) + var(--shadow-offset));
 
+		--nav-list-bg: var(--bg-main);
+		--nav-list-border: var(--border-thick);
+		--nav-list-radius: initial;
+		--nav-list-shadow: var(--shadow-flat);
+		--nav-list-divider: var(--border-width-thin) solid var(--color-line);
+		--nav-list-item-hover-bg: var(--button-outline-hover-bg);
+		--nav-list-item-pressed-bg: var(--button-outline-pressed-bg);
+		--nav-list-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 55%, var(--color-ink));
+		--nav-list-item-current-bg: var(--bg-primary);
+		--nav-list-item-current-fg: var(--color-on-primary, var(--color-on-accent));
+
 		--navbar-bg: var(--bg-main);
 		--navbar-fg: var(--color-ink);
 		--navbar-border: var(--border-thick);
@@ -680,6 +691,8 @@
 		--layout-padding: var(--space-6);
 
 		--list-gap: var(--gap-md);
+
+		--nav-list-item-min-height: calc(22 * var(--space-unit));
 
 		--notice-padding: initial;
 

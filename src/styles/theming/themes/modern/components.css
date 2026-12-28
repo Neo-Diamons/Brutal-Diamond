@@ -159,6 +159,16 @@
 		--list-current: var(--bg-surface-muted);
 		--list-current-fg: var(--color-ink);
 
+		--nav-list-bg: var(--bg-surface);
+		--nav-list-border: var(--border-thin);
+		--nav-list-radius: calc(var(--radius) * 1.4);
+		--nav-list-shadow: none;
+		--nav-list-item-hover-bg: var(--bg-surface-muted);
+		--nav-list-item-pressed-bg: var(--bg-surface-muted);
+		--nav-list-item-destructive-fg: var(--bg-destructive);
+		--nav-list-item-current-bg: var(--bg-surface-muted);
+		--nav-list-item-current-fg: var(--color-ink);
+
 		--navbar-item-hover-bg: var(--bg-surface-muted);
 		--navbar-item-current-bg: var(--bg-surface-muted);
 		--navbar-item-current-fg: var(--color-ink);

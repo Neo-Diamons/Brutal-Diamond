@@ -148,6 +148,7 @@
 		--bg-overlay: oklch(0 0 0 / 0.7);
 
 		--menu-item-destructive-fg: color-mix(in srgb, var(--bg-destructive) 20%, var(--color-ink));
+		--nav-list-item-destructive-fg: var(--menu-item-destructive-fg);
 
 		--switch-thumb-bg: var(--color-line);
 

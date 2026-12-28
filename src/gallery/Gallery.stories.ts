@@ -34,7 +34,7 @@ GalleryTest.test('interaction', async ({ canvasElement }) => {
 	const canvas = within(canvasElement);
 
 	const links = canvas.getAllByRole('link', { name: /^View story/ });
-	await expect(links).toHaveLength(44);
+	await expect(links).toHaveLength(45);
 	await expect(canvas.getByRole('link', { name: 'View story, Form/Input' })).toHaveAttribute(
 		'href',
 		expect.stringContaining('primitives-form-input--docs')
