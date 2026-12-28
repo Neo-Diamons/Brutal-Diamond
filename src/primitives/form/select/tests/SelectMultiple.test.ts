@@ -46,6 +46,16 @@ describe('Select.Root multiple', () => {
 		await expect.element(chips.getByText('+1')).toBeVisible();
 	});
 
+	it('drops the chip of a chosen item that is removed', async () => {
+		const { rerender } = await render(Harness, { value: ['a', 'b'] });
+		const chips = page.getByRole('list', { name: 'Selected' });
+
+		await rerender({ withAlpha: false });
+
+		await expect.element(chips.getByText('Alpha')).not.toBeInTheDocument();
+		await expect.element(chips.getByText('Beta')).toBeVisible();
+	});
+
 	it('unchooses an item picked again and reports the new list', async () => {
 		const onchange = vi.fn();
 		render(Harness, { value: ['a', 'b'], onchange });

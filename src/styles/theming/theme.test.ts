@@ -271,6 +271,45 @@ describe('theme', () => {
 		expect(getMode(root)).toBe('dark');
 	});
 
+	it('keeps following the system when a theme chosen with it fails to load', async () => {
+		const name = failingTheme();
+		const root = document.createElement('div');
+
+		await expect(setAppearance({ theme: name, mode: 'system' }, root)).rejects.toThrow('offline');
+
+		expect(getAppearance(root)).toEqual({ theme: 'base', mode: 'system' });
+		await setMode(null, root);
+	});
+
+	it('swallows a failed load while following the system', async () => {
+		const listeners = new Set<() => unknown>();
+		const query = {
+			matches: true,
+			addEventListener: (_: string, fn: () => unknown) => listeners.add(fn),
+			removeEventListener: (_: string, fn: () => unknown) => listeners.delete(fn)
+		};
+		vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+		const root = document.createElement('div');
+		root.dataset.theme = failingTheme();
+
+		const stop = followSystemMode(root);
+		await new Promise((resolve) => setTimeout(resolve));
+		listeners.forEach((listener) => listener());
+		await new Promise((resolve) => setTimeout(resolve));
+
+		expect(getAppearance(root).mode).toBe('system');
+		expect(root.dataset.mode).toBeUndefined();
+		stop();
+	});
+
+	it('reports the defaults for a theme it does not know', () => {
+		const root = document.createElement('div');
+		root.dataset.theme = 'nope';
+
+		expect(getAppearance(root)).toEqual({ theme: 'base', mode: null });
+		expect(getThemeMode('nope' as Theme)).toBe('light');
+	});
+
 	it('does not clobber a newer choice when an older load fails', async () => {
 		const name = failingTheme();
 		const failing = setTheme(name);

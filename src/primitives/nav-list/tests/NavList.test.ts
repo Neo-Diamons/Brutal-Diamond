@@ -1,9 +1,11 @@
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { createRawSnippet } from 'svelte';
 
 import '#lib/styles/index.css';
 import NavList from './harness/NavList.test.svelte';
+import { NavList as Parts } from '#lib/primitives/nav-list';
 
 const button = () => page.getByRole('button', { name: /Profile/ });
 const link = () => page.getByRole('link', { name: /Profile/ });
@@ -15,6 +17,22 @@ describe('NavList', () => {
 		await expect.element(page.getByRole('navigation', { name: 'Settings' })).toBeVisible();
 		const list = page.getByRole('list', { name: 'Account' });
 		await expect.element(list).toHaveAccessibleDescription('Kept on this device.');
+	});
+
+	it('leaves the list unnamed and undescribed without a title or a footer', async () => {
+		render(Parts.Group);
+
+		const list = page.getByRole('list');
+		await expect.element(list).not.toHaveAttribute('aria-labelledby');
+		await expect.element(list).not.toHaveAttribute('aria-describedby');
+	});
+
+	it('keeps the icon out of the name of its item', async () => {
+		const icon = createRawSnippet(() => ({ render: () => '<span>star</span>' }));
+		render(NavList, { icon });
+
+		await expect.element(page.getByText('star')).toBeVisible();
+		await expect.element(page.getByRole('button')).toHaveAccessibleName('Profile');
 	});
 
 	it('is a button that calls onclick', async () => {

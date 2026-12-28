@@ -1,5 +1,5 @@
 import { page, userEvent } from 'vitest/browser';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 
 import Toaster from '#lib/primitives/toast/Toaster.svelte';
@@ -23,21 +23,44 @@ describe('Toaster', () => {
 		await expect.element(page.getByRole('alert')).toMatchTextContent('Second');
 	});
 
-	it('shows a new toast above a modal dialog opened before it', async () => {
-		render(Toaster);
-		const dialog = document.createElement('dialog');
-		document.body.append(dialog);
-		dialog.showModal();
+	it.each(['before', 'while'])(
+		'enters the top layer after a modal dialog opened %s it shows a toast',
+		async (moment) => {
+			render(Toaster);
+			const region = page.getByRole('region', { name: 'Notifications', includeHidden: true });
+			const states: string[] = [];
+			region.element().addEventListener('beforetoggle', (event) => {
+				states.push((event as ToggleEvent).newState);
+			});
+			if (moment === 'while') toaster.push('Before', { duration: 0 });
+			await expect.poll(() => states.length).toBe(moment === 'while' ? 1 : 0);
+			const dialog = document.createElement('dialog');
+			onTestFinished(() => dialog.remove());
+			document.body.append(dialog);
+			dialog.showModal();
+			states.length = 0;
 
-		toaster.push('Above', { duration: 0 });
+			toaster.push('Above', { duration: 0 });
 
-		await expect.element(page.getByText('Above')).toBeVisible();
-		const toast = document.querySelector('.toast')!.getBoundingClientRect();
-		const topmost = document.elementsFromPoint(toast.left + 4, toast.top + 4);
-		const toastLayer = topmost.findIndex((el) => el.closest('.toaster'));
-		const dialogLayer = topmost.findIndex((el) => el === dialog);
-		expect(dialogLayer === -1 || toastLayer < dialogLayer).toBe(true);
-		dialog.remove();
+			await expect.element(page.getByText('Above')).toBeVisible();
+			expect(states).toEqual(moment === 'while' ? ['closed', 'open'] : ['open']);
+		}
+	);
+
+	it('gives a toast four seconds and the info variant by default', () => {
+		toaster.push('Plain');
+
+		expect(toaster.items.at(-1)).toMatchObject({ variant: 'info', duration: 4000 });
+	});
+
+	it('ignores the dismissal of a toast that is already gone', () => {
+		const id = toaster.push('Once', { duration: 0 });
+		toaster.push('Stays', { duration: 0 });
+
+		toaster.dismiss(id);
+		toaster.dismiss(id);
+
+		expect(toaster.items.map((item) => item.message)).toEqual(['Stays']);
 	});
 
 	it('removes a toast when it is dismissed', async () => {

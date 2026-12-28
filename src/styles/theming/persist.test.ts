@@ -1,10 +1,10 @@
 /// <reference types="vite/client" />
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import '#lib/styles/index.css';
 import guide from '../../../docs/getting-started.md?raw';
 import { persistAppearance } from './persist';
-import { getAppearance, setAppearance } from './theme';
+import { followSystemMode, getAppearance, setAppearance } from './theme';
 
 const KEY = 'bd-appearance';
 const root = document.documentElement;
@@ -17,6 +17,7 @@ const reload = () => {
 const saved = () => JSON.parse(localStorage.getItem(KEY) ?? '{}');
 
 afterEach(async () => {
+	vi.restoreAllMocks();
 	await setAppearance({ theme: 'base', mode: null });
 	localStorage.clear();
 	delete root.dataset.theme;
@@ -56,6 +57,28 @@ describe('persistAppearance', () => {
 		await persistAppearance({ fallback: { theme: 'outline' } });
 
 		expect(getAppearance().theme).toBe('outline');
+	});
+
+	it('still applies a choice when the storage refuses it', async () => {
+		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+			throw new DOMException('full', 'QuotaExceededError');
+		});
+
+		await persistAppearance({ fallback: { theme: 'outline' } });
+
+		expect(root.dataset.theme).toBe('outline');
+	});
+
+	it('saves the mode kept when it stops following the system', async () => {
+		const query = { matches: true, addEventListener() {}, removeEventListener() {} };
+		vi.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+		await persistAppearance();
+		const stop = followSystemMode();
+		await vi.waitFor(() => expect(saved().mode).toBe('system'));
+
+		stop();
+
+		expect(saved()).toMatchObject({ mode: 'dark', shown: 'dark' });
 	});
 
 	it('leaves the choice of a subtree out', async () => {
