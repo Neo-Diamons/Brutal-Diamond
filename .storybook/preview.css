@@ -91,3 +91,7 @@ code {
 .docs-story {
 	--navbar-story-height: 32rem;
 }
+
+body:has(.toaster:not(.bd-link-toaster > .toaster)) .bd-link-toaster {
+	display: none;
+}

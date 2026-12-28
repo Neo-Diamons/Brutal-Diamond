@@ -7,6 +7,9 @@ import '../src/styles/theming/themes/neo-brutalism/index.css';
 import '../src/styles/theming/themes/outline/index.css';
 import '../src/styles/theming/modes/dark.css';
 import './preview.css';
+import { mount } from 'svelte';
+import Toaster from '../src/primitives/toast/Toaster.svelte';
+import { toaster } from '../src/primitives/toast/toaster.svelte';
 import {
 	themeOptions,
 	modeOptions,
@@ -25,9 +28,31 @@ import { docsPage } from './docs-page';
 
 SyntaxHighlighter.registerLanguage('svelte', svelte);
 
+const toasts = document.createElement('div');
+toasts.className = 'bd-link-toaster';
+let toastsMounted = false;
+let toastId: number | undefined;
+
+/**
+ * Says in a toast that a link was clicked but not followed.
+ *
+ * @param href - Destination of the link.
+ */
+const showBlocked = (href: string): void => {
+	if (!toastsMounted) {
+		document.body.append(toasts);
+		mount(Toaster, { target: toasts });
+		toastsMounted = true;
+	}
+	if (toastId !== undefined) toaster.dismiss(toastId);
+	toastId = toaster.push(`Link to ${href} clicked, navigation is off here`, { duration: 2000 });
+};
+
 document.addEventListener('click', (event) => {
 	const link = (event.target as Element).closest('a[href^="#"]');
-	if (link) event.preventDefault();
+	if (!link || event.defaultPrevented) return;
+	event.preventDefault();
+	showBlocked(link.getAttribute('href') ?? '#');
 });
 
 const isBlank = (line = ''): boolean => line.trim() === '';
