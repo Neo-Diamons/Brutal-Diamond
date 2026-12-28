@@ -266,8 +266,10 @@
 		const to = Math.ceil((viewport - offset + overscan) / step) * step;
 		if (from !== band.from || to !== band.to) band = { from, to };
 
-		const near = settled && distanceToEnd(element, scroller) <= threshold;
-		if (onreachend && shouldNotify(near, items.length)) {
+		if (
+			onreachend &&
+			shouldNotify(settled && distanceToEnd(element, scroller) <= threshold, items.length)
+		) {
 			onreachend();
 		}
 	}
