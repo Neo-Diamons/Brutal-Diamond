@@ -37,6 +37,17 @@ Then use the components:
 </Card.Root>
 ```
 
+For another theme or the dark mode, import its CSS as well and name it on the root element, see
+[Theming](theming.md):
+
+```ts
+import 'brutal-diamond/themes/neo-brutalism.css';
+```
+
+```html
+<html data-theme="neo-brutalism"></html>
+```
+
 ## Server rendering and SvelteKit
 
 The components render on the server and need no browser-only setup. The CSS is plain CSS, so it is
@@ -59,40 +70,121 @@ In SvelteKit, import the styles once in the root layout, `src/routes/+layout.sve
 
 ### Theme and mode without a flash
 
-`setTheme`, `setMode` and `followSystemMode` read `document` or `window`, so call them in the
-browser only (in `onMount`, an `$effect` or an event handler), never while rendering on the server.
-They also load a theme's CSS on demand, so the first paint would still use the default theme.
+The page shows the right theme from the first paint when both are there before it: the CSS of the
+theme, and the `data-theme` and `data-mode` attributes.
 
-To render a theme and mode from the first byte, set the attributes in `src/app.html` and import the
-CSS statically in the root layout:
-
-```html
-<html lang="en" data-theme="outline" data-mode="dark"></html>
-```
+Import the CSS of the themes and modes the user can pick statically in the root layout, so that it is
+linked in the `<head>`:
 
 ```ts
-import 'brutal-diamond/themes/outline.css';
+import 'brutal-diamond/themes/neo-brutalism.css';
 import 'brutal-diamond/modes/dark.css';
 ```
 
-To let the user choose, store the choice in a cookie and set the attributes from it in
-`transformPageChunk` in `src/hooks.server.ts`:
+#### Static and client-only apps
+
+This covers static sites and `ssr = false`. Save the choice with `persistAppearance`, once, in the
+script of the root layout:
 
 ```ts
+import { browser } from '$app/environment';
+import { persistAppearance } from 'brutal-diamond';
+
+if (browser) void persistAppearance({ fallback: { theme: 'neo-brutalism' } });
+```
+
+Don't move the call to `onMount`: a picker's `onMount` runs before the layout's, so `getAppearance`
+would not know the saved choice yet. Without SvelteKit, call it before mounting the app.
+
+It restores the saved theme and mode, then saves every change made with `setAppearance`, `setTheme`
+or `setMode`. Apply it before the first paint with this script, in the `<head>` of `src/app.html`:
+
+```html
+<script>
+	try {
+		const saved = JSON.parse(localStorage.getItem('bd-appearance'));
+		if (saved) {
+			const dark = saved.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches;
+			document.documentElement.dataset.theme = saved.theme;
+			document.documentElement.dataset.mode =
+				saved.mode === 'system' ? (dark ? 'dark' : 'light') : saved.shown;
+		}
+	} catch {}
+</script>
+```
+
+On a first visit, the script does nothing, so write the fallback on the `<html>` element of
+`src/app.html` too:
+
+```html
+<html lang="en" data-theme="neo-brutalism"></html>
+```
+
+For a fallback theme that is dark by default, add `data-mode="dark"` there and `mode: null` to
+`fallback`, so that the mode still follows the theme.
+
+#### Server-rendered apps
+
+With a server, store the choice in cookies, add two placeholders in `src/app.html`:
+
+```html
+<html lang="en" data-theme="%theme%" data-mode="%mode%"></html>
+```
+
+and fill them in `src/hooks.server.ts`:
+
+```ts
+import { getThemeMode, isMode, isTheme } from 'brutal-diamond';
+
 export const handle = async ({ event, resolve }) => {
-	const theme = event.cookies.get('theme') ?? 'base';
-	const mode = event.cookies.get('mode') ?? 'light';
+	const savedTheme = event.cookies.get('theme');
+	const savedMode = event.cookies.get('mode');
+	const theme = isTheme(savedTheme) ? savedTheme : 'base';
+	const mode = isMode(savedMode) ? savedMode : getThemeMode(theme);
 
 	return resolve(event, {
-		transformPageChunk: ({ html }) =>
-			html.replace('<html', `<html data-theme="${theme}" data-mode="${mode}"`)
+		transformPageChunk: ({ html }) => html.replace('%theme%', theme).replace('%mode%', mode)
 	});
 };
 ```
 
-Validate cookie values with `isTheme` and `isMode` before using them, because they come from the
-request. Then make the picker call `setTheme` and `setMode` and write the cookies, so both sides
-agree.
+Pass the saved choice to the browser from `src/routes/+layout.server.ts`. `savedMode` is a mode,
+`'system'`, or `null` when the user hasn't chosen one:
+
+```ts
+import { isMode, isTheme } from 'brutal-diamond';
+
+export const load = ({ cookies }) => {
+	const theme = cookies.get('theme');
+	const mode = cookies.get('mode');
+
+	return {
+		savedTheme: isTheme(theme) ? theme : undefined,
+		savedMode: mode === 'system' || isMode(mode) ? mode : null
+	};
+};
+```
+
+Then restore it once with `setAppearance`, in the script of `src/routes/+layout.svelte` so that a
+picker reads it when it mounts:
+
+```svelte
+<script lang="ts">
+	import { untrack } from 'svelte';
+	import { browser } from '$app/environment';
+	import { setAppearance } from 'brutal-diamond';
+
+	let { data, children } = $props();
+
+	if (browser) {
+		untrack(() => void setAppearance({ theme: data.savedTheme, mode: data.savedMode }));
+	}
+</script>
+
+{@render children()}
+```
+
+Then make the picker call `setAppearance` and write the cookies, so both sides agree.
 
 ### Browser-only behaviour
 

@@ -1,5 +1,6 @@
 export * from './primitives';
 export * from './styles/theming/theme';
+export { persistAppearance, type PersistOptions } from './styles/theming/persist';
 export { getNarrow, type Narrow } from './utils/narrow/narrow-context';
 export {
 	getMessages,

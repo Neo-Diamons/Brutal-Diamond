@@ -27,6 +27,7 @@ type PackageInfo = {
 
 const TITLE = 'Brutal Diamond';
 const OUTPUT_DIR = 'dist';
+const PERSIST_API = 'src/styles/theming/persist.ts';
 const MESSAGES_API = 'src/utils/i18n/messages.svelte.ts';
 const INTRO =
 	'Import components from `brutal-diamond` and the base styles from `brutal-diamond/styles.css`. Every component accepts a `class` and the native attributes of its element.';
@@ -214,6 +215,7 @@ function buildFull(groups: GroupDoc[], pkg: PackageInfo): string {
 		...groups.flatMap((group) => renderGroup(group, names)),
 		'## Theming API',
 		renderDoc(readApiDoc(THEME_API), 3),
+		renderDoc(readApiDoc(PERSIST_API), 3),
 		'## Messages API',
 		renderDoc(readApiDoc(MESSAGES_API), 3)
 	]);
