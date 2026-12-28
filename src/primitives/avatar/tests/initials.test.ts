@@ -9,6 +9,8 @@ describe('getInitials', () => {
 		['Madonna', 'M'],
 		['  Jean   Claude  Van Damme ', 'JD'],
 		['édith piaf', 'ÉP'],
+		['édith piaf'.normalize('NFD'), 'ÉP'.normalize('NFD')],
+		['👩‍🚀 Jones', '👩‍🚀J'],
 		['', ''],
 		['   ', '']
 	])('turns %j into %j', (name, expected) => {
