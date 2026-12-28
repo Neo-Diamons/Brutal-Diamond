@@ -203,28 +203,28 @@
 		.bottom-start {
 			--bd-panel-origin: top left;
 			position-area: self-block-end span-self-inline-end;
-			margin-block-start: var(--gap-xs);
+			margin-block-start: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom-end {
 			--bd-panel-origin: top right;
 			position-area: self-block-end span-self-inline-start;
-			margin-block-start: var(--gap-xs);
+			margin-block-start: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-start {
 			--bd-panel-origin: bottom left;
 			position-area: self-block-start span-self-inline-end;
-			margin-block-end: var(--gap-xs);
+			margin-block-end: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-end {
 			--bd-panel-origin: bottom right;
 			position-area: self-block-start span-self-inline-start;
-			margin-block-end: var(--gap-xs);
+			margin-block-end: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-block;
 		}
 

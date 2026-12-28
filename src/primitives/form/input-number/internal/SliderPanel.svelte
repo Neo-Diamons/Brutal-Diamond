@@ -90,7 +90,7 @@
 			position-try-fallbacks: flip-block;
 			width: anchor-size(width);
 			margin: 0;
-			margin-block: var(--gap-xs);
+			margin-block: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			padding: var(--padding-control);
 			--margin-field: 0;
 			background-color: var(--bg-main);

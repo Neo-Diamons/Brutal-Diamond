@@ -144,28 +144,28 @@
 		.top {
 			--bd-tip-origin: bottom center;
 			position-area: top;
-			margin-block-end: var(--gap-xs);
+			margin-block-end: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom {
 			--bd-tip-origin: top center;
 			position-area: bottom;
-			margin-block-start: var(--gap-xs);
+			margin-block-start: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-block;
 		}
 
 		.left {
 			--bd-tip-origin: center right;
 			position-area: left;
-			margin-inline-end: var(--gap-xs);
+			margin-inline-end: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-inline;
 		}
 
 		.right {
 			--bd-tip-origin: center left;
 			position-area: right;
-			margin-inline-start: var(--gap-xs);
+			margin-inline-start: calc(var(--gap-xs) + var(--shadow-offset) * 2);
 			position-try-fallbacks: flip-inline;
 		}
 	}

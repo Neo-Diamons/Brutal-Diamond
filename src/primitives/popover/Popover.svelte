@@ -186,77 +186,77 @@
 
 		@position-try --popover-right-start {
 			position-area: right span-bottom;
-			margin-inline: var(--gap-md) 0;
+			margin-inline: calc(var(--gap-md) + var(--shadow-offset)) 0;
 		}
 
 		@position-try --popover-right-end {
 			position-area: right span-top;
-			margin-inline: var(--gap-md) 0;
+			margin-inline: calc(var(--gap-md) + var(--shadow-offset)) 0;
 		}
 
 		@position-try --popover-left-start {
 			position-area: left span-bottom;
-			margin-inline: 0 var(--gap-md);
+			margin-inline: 0 calc(var(--gap-md) + var(--shadow-offset));
 		}
 
 		@position-try --popover-left-end {
 			position-area: left span-top;
-			margin-inline: 0 var(--gap-md);
+			margin-inline: 0 calc(var(--gap-md) + var(--shadow-offset));
 		}
 
 		.top {
 			--bd-panel-origin: bottom center;
 			position-area: top;
-			margin-block-end: var(--gap-md);
+			margin-block-end: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom {
 			--bd-panel-origin: top center;
 			position-area: bottom;
-			margin-block-start: var(--gap-md);
+			margin-block-start: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-block;
 		}
 
 		.left {
 			--bd-panel-origin: center right;
 			position-area: left;
-			margin-inline-end: var(--gap-md);
+			margin-inline-end: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-inline;
 		}
 
 		.right {
 			--bd-panel-origin: center left;
 			position-area: right;
-			margin-inline-start: var(--gap-md);
+			margin-inline-start: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-inline;
 		}
 
 		.bottom-start {
 			--bd-panel-origin: top left;
 			position-area: self-block-end span-self-inline-end;
-			margin-block-start: var(--gap-md);
+			margin-block-start: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-block;
 		}
 
 		.bottom-end {
 			--bd-panel-origin: top right;
 			position-area: self-block-end span-self-inline-start;
-			margin-block-start: var(--gap-md);
+			margin-block-start: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-start {
 			--bd-panel-origin: bottom left;
 			position-area: self-block-start span-self-inline-end;
-			margin-block-end: var(--gap-md);
+			margin-block-end: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-block;
 		}
 
 		.top-end {
 			--bd-panel-origin: bottom right;
 			position-area: self-block-start span-self-inline-start;
-			margin-block-end: var(--gap-md);
+			margin-block-end: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: flip-block;
 		}
 
@@ -279,28 +279,28 @@
 		.right-start {
 			--bd-panel-origin: left top;
 			position-area: right span-bottom;
-			margin-inline-start: var(--gap-md);
+			margin-inline-start: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: --popover-left-start, --popover-right-end, --popover-left-end;
 		}
 
 		.right-end {
 			--bd-panel-origin: left bottom;
 			position-area: right span-top;
-			margin-inline-start: var(--gap-md);
+			margin-inline-start: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: --popover-left-end, --popover-right-start, --popover-left-start;
 		}
 
 		.left-start {
 			--bd-panel-origin: right top;
 			position-area: left span-bottom;
-			margin-inline-end: var(--gap-md);
+			margin-inline-end: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: --popover-right-start, --popover-left-end, --popover-right-end;
 		}
 
 		.left-end {
 			--bd-panel-origin: right bottom;
 			position-area: left span-top;
-			margin-inline-end: var(--gap-md);
+			margin-inline-end: calc(var(--gap-md) + var(--shadow-offset));
 			position-try-fallbacks: --popover-right-end, --popover-left-start, --popover-right-start;
 		}
 	}
